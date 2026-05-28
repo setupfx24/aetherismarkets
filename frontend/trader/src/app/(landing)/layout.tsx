@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { Children, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { PopupProvider } from '@/landing/components/PopupContext'
 import ScrollProgress from '@/landing/components/animations/ScrollProgress'
@@ -181,7 +181,15 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
           subNavLeft={null}
           subNavRight={null}
         />
-        {children}
+        {/* App Router passes `children` as an array of streamed RSC
+            boundary nodes (NotFoundBoundary, RedirectBoundary, the page
+            element, ...). When that array is rendered alongside sibling
+            JSX elements like the footer below, React sees a nested
+            unkeyed list at this slot and fires "Each child in a list
+            should have a unique 'key' prop. Check the render method of
+            `LandingLayout`." `Children.toArray` walks the array and
+            assigns stable keys without changing the rendered tree. */}
+        {Children.toArray(children)}
         {isLight ? <LandingFooter /> : <Footer />}
       </div>
     </PopupProvider>

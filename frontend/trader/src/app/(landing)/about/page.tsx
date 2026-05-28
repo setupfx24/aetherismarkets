@@ -1,4 +1,4 @@
-import { Users, Target, Shield, Globe } from 'lucide-react'
+import Image from 'next/image'
 
 export const metadata = { title: 'About Us — SwissCresta' }
 
@@ -6,13 +6,22 @@ export default function AboutPage() {
   return (
     <div className="bg-white text-gray-900">
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-white to-gray-50 pt-16 pb-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+      <section className="relative overflow-hidden pt-16 pb-20">
+        <Image
+          src="/assets/partner_hero_bg.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover -z-10"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-white/70" />
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <h1 className="text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight mb-6">
             About SwissCresta<br />
             <span className="text-[#E94E1B]">Revolutionizing Global Trading</span>
           </h1>
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto leading-relaxed">
             We're on a mission to democratize trading by providing everyone with institutional-grade tools, transparent pricing, and complete financial freedom.
           </p>
         </div>
@@ -49,14 +58,14 @@ export default function AboutPage() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { icon: Users, title: 'Trader-First', desc: 'Every decision we make starts with what\'s best for our traders.' },
-              { icon: Target, title: 'Innovation', desc: 'Continuously pushing boundaries with cutting-edge technology.' },
-              { icon: Shield, title: 'Trust', desc: 'Building long-term relationships through transparency and reliability.' },
-              { icon: Globe, title: 'Global Access', desc: 'Making institutional-grade trading available to everyone, everywhere.' },
-            ].map(({ icon: Icon, title, desc }) => (
+              { icon: '/assets/Vision_icon1.png', title: 'Trader-First', desc: 'Every decision we make starts with what\'s best for our traders.' },
+              { icon: '/assets/Vision_icon2.png', title: 'Innovation', desc: 'Continuously pushing boundaries with cutting-edge technology.' },
+              { icon: '/assets/Vision_icon3.png', title: 'Trust', desc: 'Building long-term relationships through transparency and reliability.' },
+              { icon: '/assets/Vision_icon4.png', title: 'Global Access', desc: 'Making institutional-grade trading available to everyone, everywhere.' },
+            ].map(({ icon, title, desc }) => (
               <div key={title} className="text-center">
                 <div className="w-16 h-16 bg-[#FCE6DD] rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <Icon className="w-8 h-8 text-[#E94E1B]" />
+                  <Image src={icon} alt="" width={32} height={32} className="w-8 h-8 object-contain" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">{title}</h3>
                 <p className="text-gray-500 text-sm">{desc}</p>

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { Monitor, Smartphone, Globe, Zap, BarChart3, Shield } from 'lucide-react'
 
 export const metadata = { title: 'Trading Platforms — SwissCresta' }
@@ -6,8 +7,19 @@ export default function PlatformsPage() {
   return (
     <div className="bg-white text-gray-900">
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-white to-gray-50 pt-16 pb-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+      <section className="relative overflow-hidden pt-16 pb-20">
+        <Image
+          src="/assets/Platforms_hero_bg.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover -z-10"
+        />
+        {/* Soft white veil keeps the dark headline / muted body copy
+            readable over the photographic background. */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-white/70" />
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <span className="inline-block bg-[#FCE6DD] text-[#E94E1B] text-xs font-semibold px-4 py-1.5 rounded-full mb-6">
             Cross-Platform Trading
           </span>
@@ -15,7 +27,7 @@ export default function PlatformsPage() {
             Professional Trading Terminals<br />
             <span className="text-[#E94E1B]">for All Traders</span>
           </h1>
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto leading-relaxed">
             Access institutional-grade platforms on desktop, web, and mobile. 100+ chart tools, 50+ indicators, and execution speeds under 40ms.
           </p>
         </div>

@@ -79,11 +79,13 @@ export default function PolicyPage() {
       <section className="bg-white pb-16 md:pb-20">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {DOCS.map(({ icon: Icon, title, body, href }) => (
+            {DOCS.map(({ icon: Icon, title, body, href }, i) => (
               <Link
                 key={title}
                 href={href}
-                className="group bg-gray-50 hover:bg-white rounded-2xl p-7 md:p-8 border border-gray-200/60 hover:border-[#E94E1B]/40 hover:shadow-lg transition-all flex flex-col gap-4"
+                className={`group bg-gray-50 hover:bg-white rounded-2xl p-7 md:p-8 border border-gray-200/60 hover:border-[#E94E1B]/40 hover:shadow-lg transition-all flex flex-col gap-4 ${
+                  i === 2 ? 'md:mt-4' : ''
+                }`}
               >
                 <span className="w-12 h-12 rounded-xl bg-[#E94E1B]/10 text-[#E94E1B] flex items-center justify-center">
                   <Icon className="w-5 h-5" strokeWidth={2} />
