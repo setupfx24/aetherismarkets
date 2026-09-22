@@ -1,7 +1,8 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Globe, Zap, BarChart3, Bell } from 'lucide-react';
 import { Section, SectionHeading, PageHero, FeatureGrid, CtaBanner } from '@/marketing/components';
-import { BRAND_NAME, BRAND_LOGO } from '@/lib/brand';
+import { BRAND_NAME } from '@/lib/brand';
 
 /**
  * Platforms → Web. Restyled onto the shared marketing design system.
@@ -69,22 +70,14 @@ export default function WebPlatformPage() {
 
           <article className="mk-card overflow-hidden" style={{ padding: 0 }}>
             <div className="aspect-video overflow-hidden">
-              {BRAND_LOGO ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={BRAND_LOGO}
-                  alt={`${BRAND_NAME} Web Platform`}
-                  className="w-full h-full object-contain p-16"
-                  style={{ background: 'var(--mk-surface-2)' }}
-                />
-              ) : (
-                <div
-                  className="w-full h-full flex items-center justify-center p-10 text-center"
-                  style={{ background: 'var(--mk-surface-2)' }}
-                >
-                  <span className="mk-h1">{BRAND_NAME}</span>
-                </div>
-              )}
+              <Image
+                src="/images/img_asses.png"
+                alt={`Trader using the ${BRAND_NAME} web platform on a desktop monitor`}
+                width={1662}
+                height={946}
+                sizes="(max-width: 1024px) 100vw, 600px"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="flex flex-col gap-4" style={{ padding: 'var(--mk-space-6)' }}>
               <h3 className="mk-h3">Access Anywhere</h3>
