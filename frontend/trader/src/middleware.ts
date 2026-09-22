@@ -115,7 +115,7 @@ function checkRateLimit(
  *     /trading/terminal keeps serving. */
 const TENANT_BLOCKED_EXACT = new Set<string>(['/', '/trading']);
 const TENANT_BLOCKED_PREFIXES = [
-  '/about', '/account-deletion', '/careers', '/cfds', '/collaboration',
+  '/about', '/account-deletion', '/cfds', '/collaboration',
   '/company', '/contact', '/currency-pairs', '/demo-account', '/group',
   '/how-it-works', '/institutional', '/introducing-brokers', '/markets',
   '/money-managers', '/partners', '/platforms', '/policy',

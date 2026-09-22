@@ -66,7 +66,6 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/services/market-research',
     children: [
       { label: 'Market Research', href: '/services/market-research' },
-      { label: 'Portfolio Management', href: '/services/portfolio-management' },
       { label: 'Education', href: '/services/education' },
     ],
   },
@@ -75,7 +74,6 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/company/about',
     children: [
       { label: 'About Us', href: '/company/about' },
-      { label: 'Careers', href: '/careers' },
       { label: 'Contact', href: '/company/contact' },
     ],
   },
@@ -283,7 +281,6 @@ export const FOOTER_PLATFORM = [
 export const FOOTER_COMPANY = [
   { label: 'How it Works', href: '/how-it-works' },
   { label: 'About Us',     href: '/company/about' },
-  { label: 'Careers',      href: '/careers' },
   { label: 'Contact',      href: '/company/contact' },
 ];
 

@@ -75,7 +75,7 @@ const RULES: { keys: string[]; reply: string; cta?: { label: string; href: strin
     keys: ['portfolio', 'mam', 'pamm', 'managed account', 'manager'],
     reply:
       'Portfolio Management offers MAM (Multi-Account Manager) and PAMM (Percentage Allocation Management Module) models. Verified managers, segregated funds, transparent high-water-mark fees. $1,000 minimum for PAMM, $5,000 for MAM.',
-    cta: [{ label: 'View managers', href: '/services/portfolio-management' }],
+    cta: [{ label: 'See copy trading', href: '/platforms/copy-trading' }],
   },
   {
     keys: ['withdraw', 'withdrawal', 'cash out', 'payout', 'paise nikalna'],

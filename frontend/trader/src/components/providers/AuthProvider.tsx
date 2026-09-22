@@ -17,7 +17,7 @@ const PUBLIC_EXACT_PATHS = new Set<string>([
   '/about', '/contact', '/how-it-works', '/platforms', '/white-label',
   '/privacy', '/terms', '/risk',
   // New Swistrade-port marketing pages
-  '/careers', '/collaboration', '/group', '/institutional',
+  '/collaboration', '/group', '/institutional',
   '/introducing-brokers', '/money-managers', '/partners',
   // home/page marketing rebuild pages
   '/policy', '/how-it-works', '/white-label',

@@ -17,7 +17,6 @@ const columns = {
   ],
   Solutions: [
     { name: 'Market Research',       path: '/services/market-research' },
-    { name: 'Portfolio Management',  path: '/services/portfolio-management' },
     { name: 'Education',             path: '/services/education' },
   ],
   Resources: [
@@ -28,7 +27,6 @@ const columns = {
   Company: [
     { name: 'About Us',  path: '/company/about' },
     { name: 'Contact',   path: '/company/contact' },
-    { name: 'Careers',   path: '/careers' },
     { name: 'FAQ',       path: '/faq' },
   ],
 }
