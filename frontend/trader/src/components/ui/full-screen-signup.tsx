@@ -1,10 +1,13 @@
 'use client';
 
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, useEffect, useRef, useMemo, type FormEvent, type KeyboardEvent, type ClipboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Eye, EyeOff, Loader2, X } from 'lucide-react';
+import {
+  Eye, EyeOff, Loader2, X, Mail, Lock, ArrowRight, ShieldCheck,
+  Globe2, Zap, Sparkles, AlertCircle, ChevronLeft,
+} from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { useAuthStore } from '@/stores/authStore';
@@ -53,6 +56,12 @@ const COPY: Record<Mode, {
   },
 };
 
+const TRUST_ITEMS: Array<{ icon: React.ElementType; title: string; sub: string }> = [
+  { icon: ShieldCheck, title: 'Bank-grade security', sub: 'TLS 1.3 · 2FA · segregated funds' },
+  { icon: Zap,         title: 'Institutional execution', sub: 'Sub-20 ms matching, deep liquidity' },
+  { icon: Globe2,      title: 'Global multi-asset', sub: 'FX · indices · metals · crypto' },
+];
+
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
@@ -74,6 +83,7 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
   // failures left no visible explanation after the toast cleared. Cleared
   // when they edit email or password.
   const [formError, setFormError] = useState<{ msg: string; hint?: 'no_account' | 'oauth_only' } | null>(null);
+  const [capsOn, setCapsOn] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [step, setStep] = useState<SignupStep>('credentials');
   // IB referral code from the signup link (?ref=CODE). Captured on mount so
@@ -85,14 +95,14 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
   // White-label tenants get their own name in every piece of copy and
   // a neutral hero line (the platform's Swiss-precision pitch is
   // SwissCresta marketing, not theirs).
-  const copy = brand.isWhiteLabel
+  const copy = useMemo(() => (brand.isWhiteLabel
     ? {
         ...COPY[mode],
         hero: 'A professional multi-asset trading platform.',
         eyebrow: mode === 'signup' ? `Welcome to ${brand.name}` : 'Welcome back',
         title: mode === 'signup' ? 'Create your account' : `Sign in to ${brand.name}`,
       }
-    : COPY[mode];
+    : COPY[mode]), [brand.isWhiteLabel, brand.name, mode]);
 
   useEffect(() => {
     try {
@@ -178,7 +188,7 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
 
   const submitOtp = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (submitting) return; // double-click guard
+    if (submitting) return;
     const code = otp.replace(/\D/g, '');
     if (code.length !== 6) {
       setErrors({ otp: 'Enter the 6-digit code.' });
@@ -187,9 +197,6 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
     setErrors({});
     try {
       setSubmitting(true);
-      // This is now the ONLY step that actually creates the user row
-      // and issues auth cookies. The response sets the cookies via
-      // Set-Cookie; refreshUser() then hydrates the trader store.
       await api.post('/auth/register/verify', {
         email: email.trim().toLowerCase(),
         otp: code,
@@ -204,6 +211,7 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Invalid or expired code.';
       toast.error(msg);
+      setErrors({ otp: msg });
     } finally {
       setSubmitting(false);
     }
@@ -237,6 +245,7 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
       router.push('/dashboard');
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Could not start a demo session.';
+      setFormError({ msg });
       toast.error(msg);
     } finally {
       setSubmitting(false);
@@ -244,7 +253,7 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
   };
 
   const resendOtp = async () => {
-    if (submitting) return; // double-click guard
+    if (submitting) return;
     try {
       setSubmitting(true);
       await api.post('/auth/register/resend', { email: email.trim().toLowerCase() });
@@ -258,62 +267,123 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center overflow-hidden bg-[#FAFAFA] p-4">
-      <div className="w-full relative max-w-5xl rounded-3xl overflow-hidden flex flex-col md:flex-row shadow-2xl ring-1 ring-black/5">
-        {/* Decorative orange ball + blurred bands behind the left panel */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-t from-transparent to-black/60" />
-          <div className="absolute -bottom-12 -left-8 w-60 h-60 bg-[#E94E1B] rounded-full opacity-90" />
-          <div className="absolute -bottom-6 left-32 w-32 h-20 bg-white rounded-full opacity-90 blur-2xl" />
-          <div className="absolute bottom-2 left-12 w-32 h-20 bg-white rounded-full opacity-70 blur-xl" />
-        </div>
+    <div
+      className="min-h-screen w-full relative overflow-hidden flex items-center justify-center p-4 md:p-6"
+      style={{
+        background:
+          'radial-gradient(1200px 600px at 15% 0%, rgba(233,78,27,0.14), transparent 60%),' +
+          'radial-gradient(900px 500px at 85% 100%, rgba(233,78,27,0.08), transparent 55%),' +
+          '#0A0A0A',
+      }}
+    >
+      {/* Soft grid texture behind everything */}
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-[0.035] pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px),' +
+            'linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      />
 
-        {/* Left dark hero panel */}
-        <div className="bg-black text-white p-8 md:p-12 md:w-1/2 relative overflow-hidden z-10 flex flex-col justify-between min-h-[20rem] md:min-h-[36rem]">
-          <Link
-            href="/"
-            aria-label={`${brand.name} home`}
-            className="inline-flex items-center self-start relative z-10 bg-white/95 rounded-lg px-3 py-1.5"
-          >
-            {brand.isWhiteLabel ? (
-              brand.logoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={brand.logoUrl}
-                  alt={brand.name}
-                  className="h-8 w-auto max-w-[180px] object-contain"
-                />
+      <div className="w-full max-w-6xl relative z-10 rounded-2xl md:rounded-3xl overflow-hidden flex flex-col md:flex-row shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10 backdrop-blur-xl">
+        {/* ────────────── Left hero panel ────────────── */}
+        <div className="relative md:w-[46%] p-6 md:p-10 overflow-hidden text-white bg-gradient-to-br from-[#141414] via-[#0F0F0F] to-[#1A1A1A] flex flex-col justify-between min-h-[14rem] md:min-h-[42rem]">
+          {/* Decorative blurred orange glow */}
+          <div
+            aria-hidden
+            className="absolute -top-24 -right-24 w-80 h-80 rounded-full"
+            style={{ background: 'radial-gradient(closest-side, rgba(233,78,27,0.45), transparent 70%)' }}
+          />
+          <div
+            aria-hidden
+            className="absolute -bottom-24 -left-20 w-72 h-72 rounded-full"
+            style={{ background: 'radial-gradient(closest-side, rgba(233,78,27,0.22), transparent 70%)' }}
+          />
+
+          <div className="relative z-10 flex items-center justify-between gap-4">
+            <Link
+              href="/"
+              aria-label={`${brand.name} home`}
+              className="inline-flex items-center self-start bg-white rounded-lg px-3 py-1.5"
+            >
+              {brand.isWhiteLabel ? (
+                brand.logoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={brand.logoUrl}
+                    alt={brand.name}
+                    className="h-7 md:h-8 w-auto max-w-[180px] object-contain"
+                  />
+                ) : (
+                  <span className="font-bold tracking-tight text-base md:text-lg text-[#0A0A0A] select-none">
+                    {brand.name}
+                  </span>
+                )
               ) : (
-                <span className="font-bold tracking-tight text-lg text-[#0A0A0A] select-none">
-                  {brand.name}
+                <Image
+                  src="/marketing/swisscresta-logo.png"
+                  alt="SwissCresta"
+                  width={220}
+                  height={48}
+                  priority
+                  className="h-7 md:h-8 w-auto"
+                />
+              )}
+            </Link>
+            <Link
+              href="/"
+              className="hidden md:inline-flex items-center gap-1 text-xs text-white/60 hover:text-white transition-colors"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" /> Back to home
+            </Link>
+          </div>
+
+          <div className="relative z-10 mt-8 md:mt-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 ring-1 ring-white/10 text-xs text-white/80 mb-5">
+              <Sparkles className="h-3.5 w-3.5 text-[#E94E1B]" />
+              <span>Trusted by 50,000+ traders worldwide</span>
+            </div>
+            <h1 className="text-2xl md:text-4xl font-semibold leading-tight tracking-tight">
+              {copy.hero}
+            </h1>
+            <p className="hidden md:block mt-4 text-sm md:text-base text-white/70 max-w-md">
+              One account to trade global markets. Instant deposits, transparent
+              pricing, and tools built for serious investors.
+            </p>
+          </div>
+
+          <ul className="hidden md:flex relative z-10 flex-col gap-3 mt-10">
+            {TRUST_ITEMS.map(({ icon: Icon, title, sub }) => (
+              <li key={title} className="flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+                  <Icon className="h-4 w-4 text-[#E94E1B]" />
                 </span>
-              )
-            ) : (
-              <Image
-                src="/marketing/swisscresta-logo.png"
-                alt="SwissCresta"
-                width={220}
-                height={48}
-                priority
-                className="h-8 w-auto"
-              />
-            )}
-          </Link>
-          <h1 className="text-2xl md:text-3xl font-medium leading-tight tracking-tight relative z-10">
-            {copy.hero}
-          </h1>
+                <div>
+                  <p className="text-sm font-medium text-white">{title}</p>
+                  <p className="text-xs text-white/55">{sub}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <p className="hidden md:block relative z-10 mt-10 text-[11px] text-white/40">
+            Trading in leveraged products carries risk and can result in losses that exceed deposits.
+          </p>
         </div>
 
-        {/* Right form panel */}
-        <div className="p-8 md:p-12 md:w-1/2 flex flex-col bg-white text-[#0A0A0A] relative z-20">
+        {/* ────────────── Right form panel ────────────── */}
+        <div className="relative md:w-[54%] p-6 md:p-12 bg-white text-[#0A0A0A] flex flex-col">
           {step === 'credentials' && (
             <>
-              <div className="mb-8">
-                <p className="text-sm uppercase tracking-wider text-[#E94E1B] font-semibold mb-3">
+              <div className="mb-7 md:mb-9">
+                <p className="text-xs uppercase tracking-[0.14em] text-[#E94E1B] font-semibold mb-2.5">
                   {copy.eyebrow}
                 </p>
-                <h2 className="text-3xl font-medium mb-2 tracking-tight">{copy.title}</h2>
-                <p className="text-[#5B5B5B]">{copy.subtitle}</p>
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">{copy.title}</h2>
+                <p className="mt-2 text-sm text-[#5B5B5B]">{copy.subtitle}</p>
               </div>
 
               <form className="flex flex-col gap-4" onSubmit={submitCredentials} noValidate>
@@ -323,6 +393,7 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
                   type="email"
                   autoComplete="email"
                   placeholder="you@example.com"
+                  icon={Mail}
                   value={email}
                   onChange={(v) => { setEmail(v); if (formError) setFormError(null); }}
                   error={errors.email}
@@ -334,21 +405,32 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
                   type="password"
                   revealable
                   autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  placeholder={mode === 'signup' ? 'At least 8 characters' : ''}
+                  placeholder={mode === 'signup' ? 'At least 8 characters' : 'Your password'}
+                  icon={Lock}
                   value={password}
                   onChange={(v) => { setPassword(v); if (formError) setFormError(null); }}
+                  onKeyDown={(e) => {
+                    try { setCapsOn(e.getModifierState('CapsLock')); } catch { /* no-op */ }
+                  }}
                   error={errors.password}
                   rightSlot={
                     mode === 'login' ? (
                       <Link
                         href="/auth/reset-password"
-                        className="text-xs text-[#5B5B5B] hover:text-[#E94E1B] transition-colors"
+                        className="text-xs font-medium text-[#5B5B5B] hover:text-[#E94E1B] transition-colors"
                       >
                         Forgot password?
                       </Link>
                     ) : null
                   }
                 />
+
+                {capsOn && (
+                  <div className="-mt-2 flex items-center gap-1.5 text-xs text-amber-700">
+                    <AlertCircle className="h-3.5 w-3.5" />
+                    Caps Lock is on.
+                  </div>
+                )}
 
                 {mode === 'signup' && <PasswordStrengthMeter password={password} />}
 
@@ -359,26 +441,29 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
                   <div
                     role="alert"
                     aria-live="polite"
-                    className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700"
+                    className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-700 flex gap-2"
                   >
-                    <div>{formError.msg}</div>
-                    {formError.hint === 'no_account' && mode === 'login' && (
-                      <div className="mt-1.5">
-                        <Link
-                          href="/auth/register"
-                          className="font-medium text-red-800 underline underline-offset-2 hover:text-red-900"
-                        >
-                          Open an account →
-                        </Link>
-                        <span className="mx-2 text-red-300">|</span>
-                        <Link
-                          href="/auth/reset-password"
-                          className="font-medium text-red-800 underline underline-offset-2 hover:text-red-900"
-                        >
-                          Forgot password?
-                        </Link>
-                      </div>
-                    )}
+                    <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-red-600" />
+                    <div className="flex-1">
+                      <div>{formError.msg}</div>
+                      {formError.hint === 'no_account' && mode === 'login' && (
+                        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                          <Link
+                            href="/auth/register"
+                            className="font-medium text-red-800 underline underline-offset-2 hover:text-red-900 inline-flex items-center gap-1"
+                          >
+                            Open an account <ArrowRight className="h-3 w-3" />
+                          </Link>
+                          <span className="text-red-300">·</span>
+                          <Link
+                            href="/auth/reset-password"
+                            className="font-medium text-red-800 underline underline-offset-2 hover:text-red-900"
+                          >
+                            Forgot password?
+                          </Link>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )}
 
@@ -390,24 +475,39 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
                     revealable
                     autoComplete="new-password"
                     placeholder="Re-type your password"
+                    icon={Lock}
                     value={confirmPassword}
                     onChange={setConfirmPassword}
                     error={errors.confirmPassword}
                   />
                 )}
 
+                {mode === 'signup' && (
+                  <p className="text-xs text-[#5B5B5B] leading-relaxed">
+                    By creating an account you agree to our{' '}
+                    <Link href="/terms" className="underline underline-offset-2 hover:text-[#0A0A0A]">Terms</Link>
+                    {' '}and{' '}
+                    <Link href="/privacy" className="underline underline-offset-2 hover:text-[#0A0A0A]">Privacy Policy</Link>.
+                  </p>
+                )}
+
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full bg-[#E94E1B] hover:bg-[#C73E11] disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium py-2.5 px-4 rounded-lg transition-colors inline-flex items-center justify-center gap-2 mt-2"
+                  className="group w-full bg-[#E94E1B] hover:bg-[#C73E11] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 px-4 rounded-xl transition-all inline-flex items-center justify-center gap-2 shadow-[0_8px_24px_-8px_rgba(233,78,27,0.5)] hover:shadow-[0_12px_28px_-8px_rgba(233,78,27,0.6)] mt-1"
                 >
-                  {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                  {submitting ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : null}
                   {submitting ? 'Please wait…' : copy.cta}
+                  {!submitting && (
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  )}
                 </button>
 
                 <div className="flex items-center gap-3 my-1">
                   <span className="flex-1 h-px bg-[#E5E5E5]" aria-hidden />
-                  <span className="text-xs uppercase tracking-wider text-[#9A9A9A]">or</span>
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-[#9A9A9A]">or</span>
                   <span className="flex-1 h-px bg-[#E5E5E5]" aria-hidden />
                 </div>
 
@@ -415,21 +515,28 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
                   type="button"
                   onClick={handleDemo}
                   disabled={submitting}
-                  className="w-full bg-white hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed border border-[#E5E5E5] text-[#0A0A0A] font-medium py-2.5 px-4 rounded-lg transition-colors inline-flex items-center justify-center gap-2"
+                  className="w-full bg-white hover:bg-[#FAFAFA] disabled:opacity-60 disabled:cursor-not-allowed border border-[#E5E5E5] text-[#0A0A0A] font-medium py-2.5 px-4 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
                 >
-                  Try with demo
+                  <Sparkles className="h-4 w-4 text-[#E94E1B]" />
+                  Try with a demo account
                 </button>
 
-                <div className="text-center text-[#5B5B5B] text-sm">
+                <div className="text-center text-[#5B5B5B] text-sm mt-1">
                   {copy.switchPrompt}{' '}
                   <Link
                     href={copy.switchHref}
-                    className="text-[#0A0A0A] font-medium underline underline-offset-2 hover:text-[#E94E1B]"
+                    className="text-[#0A0A0A] font-semibold hover:text-[#E94E1B] transition-colors"
                   >
                     {copy.switchLink}
                   </Link>
                 </div>
               </form>
+
+              <div className="mt-auto pt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-[#9A9A9A]">
+                <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3 w-3" /> 256-bit SSL</span>
+                <span className="inline-flex items-center gap-1"><Lock className="h-3 w-3" /> GDPR compliant</span>
+                <span className="inline-flex items-center gap-1"><Globe2 className="h-3 w-3" /> Global coverage</span>
+              </div>
             </>
           )}
 
@@ -445,39 +552,33 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
                 type="button"
                 onClick={cancelPendingRegistration}
                 aria-label="Close verification — use a different email"
-                className="absolute top-4 right-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#5B5B5B] hover:text-[#0A0A0A] hover:bg-[#F0F0F0] transition-colors"
+                className="absolute top-4 right-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#5B5B5B] hover:text-[#0A0A0A] hover:bg-[#F4F4F4] transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="mb-8">
-                <p className="text-sm uppercase tracking-wider text-[#E94E1B] font-semibold mb-3">
+              <div className="mb-7">
+                <p className="text-xs uppercase tracking-[0.14em] text-[#E94E1B] font-semibold mb-2.5">
                   Verify your email
                 </p>
-                <h2 className="text-3xl font-medium mb-2 tracking-tight">Enter the code</h2>
-                <p className="text-[#5B5B5B]">
-                  We sent a 6-digit code to <span className="font-medium text-[#0A0A0A]">{email}</span>.
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">Enter the code</h2>
+                <p className="mt-2 text-sm text-[#5B5B5B]">
+                  We sent a 6-digit code to{' '}
+                  <span className="font-medium text-[#0A0A0A]">{email}</span>.
                 </p>
               </div>
 
-              <form className="flex flex-col gap-4" onSubmit={submitOtp} noValidate>
-                <Field
-                  id="otp"
-                  label="Verification code"
-                  type="text"
-                  autoComplete="one-time-code"
-                  inputMode="numeric"
-                  placeholder="123456"
+              <form className="flex flex-col gap-5" onSubmit={submitOtp} noValidate>
+                <OtpBoxes
                   value={otp}
                   onChange={(v) => setOtp(v.replace(/\D/g, '').slice(0, 6))}
                   error={errors.otp}
-                  maxLength={6}
                 />
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full bg-[#E94E1B] hover:bg-[#C73E11] disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium py-2.5 px-4 rounded-lg transition-colors inline-flex items-center justify-center gap-2 mt-2"
+                  className="w-full bg-[#E94E1B] hover:bg-[#C73E11] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 px-4 rounded-xl transition-all inline-flex items-center justify-center gap-2 shadow-[0_8px_24px_-8px_rgba(233,78,27,0.5)]"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   {submitting ? 'Verifying…' : 'Verify and continue'}
@@ -487,14 +588,15 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
                   <button
                     type="button"
                     onClick={cancelPendingRegistration}
-                    className="text-[#5B5B5B] hover:text-[#0A0A0A] transition-colors"
+                    className="text-[#5B5B5B] hover:text-[#0A0A0A] transition-colors inline-flex items-center gap-1"
                   >
-                    ← Use a different email
+                    <ChevronLeft className="h-4 w-4" /> Use a different email
                   </button>
                   <button
                     type="button"
                     onClick={resendOtp}
-                    className="text-[#0A0A0A] font-medium hover:text-[#E94E1B] transition-colors"
+                    disabled={submitting}
+                    className="text-[#0A0A0A] font-semibold hover:text-[#E94E1B] disabled:text-[#9A9A9A] transition-colors"
                   >
                     Resend code
                   </button>
@@ -521,28 +623,38 @@ interface FieldProps {
   placeholder?: string;
   value: string;
   onChange: (next: string) => void;
+  onKeyDown?: (e: KeyboardEvent<HTMLInputElement>) => void;
   error?: string;
   rightSlot?: React.ReactNode;
   maxLength?: number;
   /** Password fields: render an eye toggle that reveals/hides the value. */
   revealable?: boolean;
+  /** Optional left-adornment icon component (lucide-react). */
+  icon?: React.ElementType;
 }
 
 function Field({
   id, label, type, autoComplete, inputMode, placeholder,
-  value, onChange, error, rightSlot, maxLength, revealable,
+  value, onChange, onKeyDown, error, rightSlot, maxLength, revealable, icon: Icon,
 }: FieldProps) {
   const [revealed, setRevealed] = useState(false);
   const effectiveType = revealable && revealed ? 'text' : type;
   return (
     <div>
-      <div className="flex items-center justify-between mb-2">
-        <label htmlFor={id} className="block text-sm text-[#0A0A0A]">
+      <div className="flex items-center justify-between mb-1.5">
+        <label htmlFor={id} className="block text-sm font-medium text-[#0A0A0A]">
           {label}
         </label>
         {rightSlot}
       </div>
-      <div className="relative">
+      <div className={`relative flex items-center rounded-xl border bg-white transition-colors focus-within:ring-2 focus-within:ring-[#E94E1B]/15 ${
+        error ? 'border-red-400 focus-within:border-red-500' : 'border-[#E5E5E5] focus-within:border-[#E94E1B]'
+      }`}>
+        {Icon && (
+          <span className="pl-3 pr-1 text-[#9A9A9A]">
+            <Icon className="h-4 w-4" />
+          </span>
+        )}
         <input
           type={effectiveType}
           id={id}
@@ -550,11 +662,12 @@ function Field({
           inputMode={inputMode}
           maxLength={maxLength}
           placeholder={placeholder}
-          className={`text-sm w-full py-2.5 px-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E94E1B]/20 bg-white text-black transition-colors ${
-            revealable ? 'pr-10' : ''
-          } ${error ? 'border-red-500' : 'border-[#E5E5E5] focus:border-[#E94E1B]'}`}
+          className={`text-sm w-full py-3 bg-transparent text-[#0A0A0A] placeholder:text-[#9A9A9A] focus:outline-none ${
+            Icon ? 'pl-2' : 'pl-3.5'
+          } ${revealable ? 'pr-10' : 'pr-3.5'}`}
           value={value}
           onChange={(e) => onChange(e.target.value)}
+          onKeyDown={onKeyDown}
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-error` : undefined}
         />
@@ -571,7 +684,103 @@ function Field({
         )}
       </div>
       {error && (
-        <p id={`${id}-error`} className="text-red-500 text-xs mt-1">
+        <p id={`${id}-error`} className="text-red-500 text-xs mt-1.5 flex items-center gap-1">
+          <AlertCircle className="h-3 w-3" />
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* 6-digit OTP boxes. Visually six squares, but a single underlying value so
+   pasting the whole code works and the server contract is unchanged. */
+function OtpBoxes({
+  value, onChange, error,
+}: {
+  value: string;
+  onChange: (next: string) => void;
+  error?: string;
+}) {
+  const refs = useRef<Array<HTMLInputElement | null>>([]);
+  const digits = value.padEnd(6, ' ').slice(0, 6).split('');
+
+  const focusAt = (idx: number) => {
+    const target = refs.current[Math.max(0, Math.min(5, idx))];
+    target?.focus();
+    target?.select();
+  };
+
+  const handleChange = (idx: number, raw: string) => {
+    const d = raw.replace(/\D/g, '');
+    if (!d) {
+      // Clear this slot
+      const chars = value.split('');
+      chars[idx] = '';
+      onChange(chars.join(''));
+      return;
+    }
+    if (d.length > 1) {
+      // Paste-into-single-box: let the paste handler route it
+      onChange((value + d).replace(/\D/g, '').slice(0, 6));
+      focusAt(Math.min(5, idx + d.length));
+      return;
+    }
+    const chars = value.padEnd(6, ' ').split('');
+    chars[idx] = d;
+    onChange(chars.join('').replace(/ /g, '').slice(0, 6));
+    if (idx < 5) focusAt(idx + 1);
+  };
+
+  const handleKeyDown = (idx: number, e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Backspace' && !(digits[idx] ?? '').trim() && idx > 0) {
+      e.preventDefault();
+      const chars = value.split('');
+      chars.splice(idx - 1, 1);
+      onChange(chars.join(''));
+      focusAt(idx - 1);
+    } else if (e.key === 'ArrowLeft' && idx > 0) {
+      e.preventDefault();
+      focusAt(idx - 1);
+    } else if (e.key === 'ArrowRight' && idx < 5) {
+      e.preventDefault();
+      focusAt(idx + 1);
+    }
+  };
+
+  const handlePaste = (idx: number, e: ClipboardEvent<HTMLInputElement>) => {
+    const txt = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+    if (!txt) return;
+    e.preventDefault();
+    onChange(txt);
+    focusAt(Math.min(5, idx + txt.length - 1));
+  };
+
+  return (
+    <div>
+      <div className="flex gap-2 md:gap-3 justify-between" role="group" aria-label="Verification code">
+        {digits.map((d, i) => (
+          <input
+            key={i}
+            ref={(el) => { refs.current[i] = el; }}
+            inputMode="numeric"
+            autoComplete={i === 0 ? 'one-time-code' : 'off'}
+            maxLength={1}
+            value={d.trim()}
+            onChange={(e) => handleChange(i, e.target.value)}
+            onKeyDown={(e) => handleKeyDown(i, e)}
+            onPaste={(e) => handlePaste(i, e)}
+            aria-label={`Digit ${i + 1} of 6`}
+            aria-invalid={!!error}
+            className={`w-11 h-12 md:w-12 md:h-14 text-center text-lg md:text-xl font-semibold rounded-xl border bg-white text-[#0A0A0A] focus:outline-none transition-colors ${
+              error ? 'border-red-400 focus:border-red-500' : 'border-[#E5E5E5] focus:border-[#E94E1B] focus:ring-2 focus:ring-[#E94E1B]/15'
+            }`}
+          />
+        ))}
+      </div>
+      {error && (
+        <p className="text-red-500 text-xs mt-2 flex items-center gap-1">
+          <AlertCircle className="h-3 w-3" />
           {error}
         </p>
       )}
@@ -596,7 +805,7 @@ function PasswordStrengthMeter({ password }: { password: string }) {
             style={{ backgroundColor: s.score >= seg ? color : '#E5E5E5' }}
           />
         ))}
-        <span className="text-xs ml-1 shrink-0" style={{ color: s.score >= 2 ? color : '#EF4444' }}>
+        <span className="text-xs ml-1 shrink-0 font-medium" style={{ color: s.score >= 2 ? color : '#EF4444' }}>
           {s.label}
         </span>
       </div>
