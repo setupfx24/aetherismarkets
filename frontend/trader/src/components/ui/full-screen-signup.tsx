@@ -68,6 +68,12 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
   const [confirmPassword, setConfirmPassword] = useState('');
   const [otp, setOtp] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Persistent form-level banner shown above the submit button.
+  // Separate from `errors` (which anchors to individual fields) and from the
+  // 2.5 s toast — the user complained that wrong-password / no-account
+  // failures left no visible explanation after the toast cleared. Cleared
+  // when they edit email or password.
+  const [formError, setFormError] = useState<{ msg: string; hint?: 'no_account' | 'oauth_only' } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [step, setStep] = useState<SignupStep>('credentials');
   // IB referral code from the signup link (?ref=CODE). Captured on mount so
@@ -116,6 +122,7 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
     }
 
     setErrors(next);
+    setFormError(null);
     if (Object.keys(next).length > 0) return;
 
     try {
@@ -142,8 +149,28 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
       toast.success('Verification code sent. Check your email.');
       setStep('otp');
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Something went wrong.';
-      toast.error(msg);
+      const raw = err instanceof Error ? err.message : 'Something went wrong.';
+      const status = (err as { status?: number } | null)?.status;
+      // Backend keeps wrong-password and no-such-account indistinguishable
+      // (D5 enumeration guard) — both come back as 401 "Invalid credentials".
+      // Rewrite that into something a user can act on, and surface a
+      // "create one" hint since we can't tell them which it was.
+      if (mode === 'login') {
+        if (status === 401 || /invalid credentials/i.test(raw)) {
+          const msg = 'Incorrect email or password. If you don’t have an account yet, create one below.';
+          setFormError({ msg, hint: 'no_account' });
+          toast.error('Incorrect email or password');
+        } else if (/google sign-in/i.test(raw)) {
+          setFormError({ msg: raw, hint: 'oauth_only' });
+          toast.error(raw);
+        } else {
+          setFormError({ msg: raw });
+          toast.error(raw);
+        }
+      } else {
+        setFormError({ msg: raw });
+        toast.error(raw);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -297,7 +324,7 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
                   autoComplete="email"
                   placeholder="you@example.com"
                   value={email}
-                  onChange={setEmail}
+                  onChange={(v) => { setEmail(v); if (formError) setFormError(null); }}
                   error={errors.email}
                 />
 
@@ -309,7 +336,7 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
                   autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                   placeholder={mode === 'signup' ? 'At least 8 characters' : ''}
                   value={password}
-                  onChange={setPassword}
+                  onChange={(v) => { setPassword(v); if (formError) setFormError(null); }}
                   error={errors.password}
                   rightSlot={
                     mode === 'login' ? (
@@ -324,6 +351,36 @@ export const FullScreenSignup = ({ mode = 'signup' }: FullScreenSignupProps) => 
                 />
 
                 {mode === 'signup' && <PasswordStrengthMeter password={password} />}
+
+                {/* Persistent form-level error banner. Stays visible until
+                    the user edits a field — the toast only shows for 2.5 s,
+                    which is not enough on a bad-password / no-account case. */}
+                {formError && (
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700"
+                  >
+                    <div>{formError.msg}</div>
+                    {formError.hint === 'no_account' && mode === 'login' && (
+                      <div className="mt-1.5">
+                        <Link
+                          href="/auth/register"
+                          className="font-medium text-red-800 underline underline-offset-2 hover:text-red-900"
+                        >
+                          Open an account →
+                        </Link>
+                        <span className="mx-2 text-red-300">|</span>
+                        <Link
+                          href="/auth/reset-password"
+                          className="font-medium text-red-800 underline underline-offset-2 hover:text-red-900"
+                        >
+                          Forgot password?
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {mode === 'signup' && (
                   <Field
