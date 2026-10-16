@@ -46,6 +46,9 @@ depends_on = None
 
 
 def upgrade() -> None:
+    # trade_history has `closed_at` (set at close time), not created_at;
+    # closed_at IS the chronological ordering we want anyway because partial
+    # closes land earlier than the final full close for the same position_id.
     op.execute(
         """
         WITH first_row AS (
@@ -54,7 +57,7 @@ def upgrade() -> None:
                 CASE WHEN lots > 0 THEN commission / lots ELSE 0 END AS rate_per_lot
             FROM trade_history
             WHERE position_id IS NOT NULL
-            ORDER BY position_id, created_at ASC
+            ORDER BY position_id, closed_at ASC
         ),
         multi AS (
             SELECT position_id FROM trade_history
