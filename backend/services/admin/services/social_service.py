@@ -226,9 +226,12 @@ async def distribute_pamm_profit(
             master_acct.equity = master_acct.balance + (master_acct.credit or Decimal("0"))
             master_acct.free_margin = master_acct.equity - (master_acct.margin_used or Decimal("0"))
             db.add(Transaction(
+                # Was `type='ib_commission'` — see migration 0078 note in
+                # the copy_engine fix. PAMM manager fees belong in
+                # performance_fee, not ib_commission.
                 user_id=master.user_id,
                 account_id=master.account_id,
-                type="ib_commission",
+                type="performance_fee",
                 amount=master_cut,
                 balance_after=master_acct.balance,
                 description="PAMM manager performance fee earnings",

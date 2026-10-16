@@ -309,10 +309,13 @@ class StatsEngine:
 
                 await post_ledger_entry(
                     db,
+                    # Was `type='ib_commission'`. The annual PAMM
+                    # management fee belongs under 'management_fee'; see
+                    # migration 0078 for the back-fill.
                     idempotency_key=f"mgmt_fee_master:{alloc.id}:{today}",
                     user_id=master.user_id,
                     account_id=master_account.id,
-                    type="ib_commission",
+                    type="management_fee",
                     amount=master_share,
                     balance_after=master_account.balance,
                     description=f"Management fee earned from investor allocation {alloc.id}",

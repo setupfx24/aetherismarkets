@@ -21,7 +21,7 @@ import {
   X,
 } from 'lucide-react';
 
-type TypeFilter = 'all' | 'deposit' | 'withdrawal' | 'adjustment' | 'credit' | 'ib_commission';
+type TypeFilter = 'all' | 'deposit' | 'withdrawal' | 'adjustment' | 'credit' | 'ib_commission' | 'performance_fee' | 'management_fee' | 'master_commission';
 
 interface TransactionRecord {
   id: string;
@@ -53,6 +53,9 @@ const TYPE_FILTERS: { value: TypeFilter; label: string }[] = [
   { value: 'adjustment', label: 'Fund Add/Deduct' },
   { value: 'credit', label: 'Credit' },
   { value: 'ib_commission', label: 'IB Commission' },
+  { value: 'performance_fee', label: 'Performance Fee (Copy/PAMM)' },
+  { value: 'management_fee', label: 'Management Fee (PAMM)' },
+  { value: 'master_commission', label: 'Master Commission' },
 ];
 
 function typeIcon(type: string) {
@@ -66,6 +69,9 @@ function typeIcon(type: string) {
     case 'credit':
       return <CreditCard size={14} className="text-warning" />;
     case 'ib_commission':
+    case 'performance_fee':
+    case 'management_fee':
+    case 'master_commission':
       return <Receipt size={14} className="text-success" />;
     default:
       return <Receipt size={14} className="text-text-tertiary" />;
@@ -84,6 +90,10 @@ function typeBadge(type: string) {
       return 'bg-warning/15 text-warning';
     case 'ib_commission':
       return 'bg-success/15 text-success';
+    case 'performance_fee':
+    case 'management_fee':
+    case 'master_commission':
+      return 'bg-buy/15 text-buy';
     default:
       return 'bg-text-tertiary/15 text-text-tertiary';
   }
@@ -101,6 +111,12 @@ function typeLabel(type: string) {
       return 'Credit';
     case 'ib_commission':
       return 'IB Commission';
+    case 'performance_fee':
+      return 'Perf. Fee';
+    case 'management_fee':
+      return 'Mgmt. Fee';
+    case 'master_commission':
+      return 'Master Comm.';
     default:
       return type;
   }

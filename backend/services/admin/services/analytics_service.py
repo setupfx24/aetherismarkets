@@ -152,7 +152,10 @@ async def analytics_dashboard(db: AsyncSession) -> dict:
     # Master earnings — performance fees credited to masters (not admin's share)
     copy_perf_fee_q = await db.execute(
         select(func.coalesce(func.sum(Transaction.amount), 0)).where(
-            Transaction.type.in_(["ib_commission", "performance_fee", "master_commission"]),
+            # ib_commission kept here only for legacy rows pre-migration
+            # 0078. Writers now use the specific types below so new rows
+            # with type='ib_commission' are strictly real IB payouts.
+            Transaction.type.in_(["ib_commission", "performance_fee", "master_commission", "management_fee"]),
         )
     )
     master_earnings_total = float(copy_perf_fee_q.scalar() or 0)

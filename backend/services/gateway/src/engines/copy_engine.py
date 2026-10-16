@@ -851,9 +851,12 @@ class CopyTradeEngine:
 
                 db.add(
                     Transaction(
+                        # Was `type='ib_commission'` → mislabelled every
+                        # copy-trade master fee as an IB payout. Fixed as
+                        # part of migration 0078 (ledger reclassify).
                         user_id=master.user_id,
                         account_id=master_account.id,
-                        type="ib_commission",
+                        type="performance_fee",
                         amount=master_share,
                         balance_after=master_account.balance,
                         reference_id=investor_pos.id,
