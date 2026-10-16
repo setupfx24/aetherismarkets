@@ -1121,6 +1121,17 @@ async def close_position(
         partial_swap = (pos.swap or Decimal("0")) * ratio
 
         pos.lots -= close_lots
+        # Attribute the already-charged commission / accrued swap to the
+        # portion being realized vs. the portion that remains. Without this
+        # the row display and later full-close history both carried the
+        # original full-size commission on the shrunken position (observed
+        # end-to-end test 2026-10-16: 0.10 lots × $3.36 open commission,
+        # closed 70%, remaining 0.03 position still displayed $3.36 instead
+        # of the correct $1.01). Pure accounting field — no money moves,
+        # commission was collected once at open.
+        remaining_ratio = Decimal("1") - ratio
+        pos.commission = (pos.commission or Decimal("0")) * remaining_ratio
+        pos.swap = (pos.swap or Decimal("0")) * remaining_ratio
 
         history = TradeHistory(
             position_id=pos.id,

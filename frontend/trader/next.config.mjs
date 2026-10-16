@@ -213,12 +213,17 @@ const nextConfig = {
    * page that now answers their question. Permanent, so search engines drop
    * the old URLs instead of keeping them indexed against us. */
   async redirects() {
-    /* The earlier SetupFX pass retired the broker marketing routes and
-     * redirected them to /platforms. Those routes are now live pages again
-     * (the full site was rebuilt on the new UI, with SetupFX content), and
-     * /platforms is not a page, so redirecting them would break the site.
-     * Nothing to redirect. */
-    return [];
+    /* Label-vs-path redirects. The authenticated nav shows "Funds" /
+     * "Affiliates" / "Crypto" buttons that all point into the app, but
+     * the URL paths behind those labels are /wallet and /business — a
+     * user typing /funds, /affiliates or /crypto into the address bar
+     * previously landed on the 404 page. Permanent redirect because
+     * those are the labels users will keep bookmarking. */
+    return [
+      { source: '/funds', destination: '/wallet', permanent: true },
+      { source: '/affiliates', destination: '/business', permanent: true },
+      { source: '/crypto', destination: '/wallet', permanent: true },
+    ];
   },
 };
 
