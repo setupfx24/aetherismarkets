@@ -22,11 +22,11 @@ import { getErrorMessage } from '@/lib/errors';
 import api from '@/lib/api/client';
 
 
-type TabId = 'ib' | 'sub-broker' | 'network';
+type TabId = 'ib' | 'master-ib' | 'network';
 
 const TABS: { id: TabId; label: string; icon: typeof Users }[] = [
   { id: 'ib', label: 'IB Program', icon: Users },
-  { id: 'sub-broker', label: 'Sub-Broker', icon: Briefcase },
+  { id: 'master-ib', label: 'Master IB', icon: Briefcase },
   { id: 'network', label: 'My Network', icon: Network },
 ];
 
@@ -94,7 +94,7 @@ export default function BusinessPage() {
       <DashboardShell>
         <DemoLockGate
           feature="Affiliates & IB rewards"
-          description="IB commissions, sub-broker partnerships and network payouts require a real trading account. Register a live account to start earning."
+          description="IB commissions, Master IB partnerships and network payouts require a real trading account. Register a live account to start earning."
         >
           <></>
         </DemoLockGate>
@@ -121,7 +121,7 @@ export default function BusinessPage() {
                 Grow with SwissCresta
               </h1>
               <p className="mt-2 text-sm text-[#4B5563] leading-relaxed">
-                Refer traders, build a team, or partner as a sub-broker. Earn revenue share on every trade your network places.
+                Refer traders, build a team, or join the Master IB tier. Earn revenue share on every trade your network places.
               </p>
             </div>
           </div>
@@ -158,7 +158,7 @@ export default function BusinessPage() {
 
           <div key={tab} className="p-4 sm:p-6 animate-wallet-fund-enter-lg min-h-[240px]">
             {tab === 'ib' && <IBTab />}
-            {tab === 'sub-broker' && <SubBrokerTab />}
+            {tab === 'master-ib' && <MasterIBTab />}
             {tab === 'network' && <NetworkTab />}
           </div>
         </div>
@@ -320,7 +320,7 @@ function IBTab() {
 }
 
 
-function SubBrokerTab() {
+function MasterIBTab() {
   const [status, setStatus] = useState<any>(null);
   const [dashboard, setDashboard] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -334,7 +334,7 @@ function SubBrokerTab() {
         setStatus(s);
         if (s.is_ib) {
           try {
-            const d = await api.get<any>('/business/sub-broker/dashboard');
+            const d = await api.get<any>('/business/master-ib/dashboard');
             setDashboard(d);
           } catch {}
         }
@@ -345,8 +345,8 @@ function SubBrokerTab() {
   const handleApply = async () => {
     setApplying(true);
     try {
-      await api.post('/business/apply-sub-broker', { company_name: companyName || undefined });
-      toast.success('Sub-broker application submitted!');
+      await api.post('/business/apply-master-ib', { company_name: companyName || undefined });
+      toast.success('Master IB application submitted!');
       const s = await api.get<any>('/business/status');
       setStatus(s);
     } catch (e: unknown) {
@@ -359,7 +359,7 @@ function SubBrokerTab() {
   if (loading) return <Spinner />;
 
   if (status?.application_status === 'pending') {
-    return <PendingCard message="Your sub-broker application is under review." />;
+    return <PendingCard message="Your Master IB application is under review." />;
   }
 
   if (dashboard) {
@@ -426,16 +426,16 @@ function SubBrokerTab() {
 
   return (
     <CtaCard
-      eyebrow="Sub-Broker"
-      title="Become a Sub-Broker"
-      subtitle="Partner with us as a sub-broker. Get your own referral code, manage clients and earn revenue share on all their trading activity."
+      eyebrow="Master IB"
+      title="Become a Master IB"
+      subtitle="Join the premium IB tier. Get a dedicated referral code, manage clients and sub-IBs, and earn an elevated revenue share on all their trading activity."
       benefits={[
-        'Direct revenue share on every client trade',
-        'Dedicated client management dashboard',
+        'Elevated revenue share on every client trade',
+        'Dedicated client + sub-IB management dashboard',
         'Custom referral code for your business',
         'Priority partner support and reporting',
       ]}
-      cta={applying ? 'Submitting…' : 'Apply as Sub-Broker'}
+      cta={applying ? 'Submitting…' : 'Apply as Master IB'}
       onClick={handleApply}
       disabled={applying}
       extra={(

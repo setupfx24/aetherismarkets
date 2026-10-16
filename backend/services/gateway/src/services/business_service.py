@@ -1,5 +1,18 @@
-"""Business Service — IB/Sub-Broker, referrals, commissions, MLM tree."""
-from decimal import Decimal
+"""Business Service — IB / Master-IB, referrals, commissions, MLM tree.
+
+Terminology:
+  IB         — basic Introducing Broker tier.
+  Master IB  — premium IB tier (bigger revenue share, dedicated support).
+               Database still uses the historical column data; the role is
+               'master_ib' and the IBApplication type is 'master_ib' since
+               migration 0077.
+  Sub-IB     — any IB directly beneath another IB in the referral tree
+               (ib_profiles.parent_ib_id). Not a role, a position.
+  Broker /
+  Sub-broker — white-label tenant hierarchy (users.broker_ancestors,
+               broker.sub_brokers permission). Different system, don't
+               confuse.
+"""
 from uuid import UUID
 
 from fastapi import HTTPException
@@ -7,8 +20,7 @@ from sqlalchemy import select, func, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from packages.common.src.models import (
-    IBProfile, IBApplication, IBCommission, IBCommissionPlan,
-    Referral, User, TradingAccount,
+    IBProfile, IBApplication, IBCommission, Referral, User, TradingAccount,
 )
 
 
@@ -96,7 +108,11 @@ async def apply_ib(user_id: UUID, application_data: dict | None, db: AsyncSessio
     }
 
 
-async def apply_sub_broker(user_id: UUID, application_data: dict | None, db: AsyncSession) -> dict:
+async def apply_master_ib(user_id: UUID, application_data: dict | None, db: AsyncSession) -> dict:
+    """Submit a premium-IB-tier (Master IB) application.
+
+    Previously called apply_sub_broker — see module docstring for the
+    renaming (migration 0077)."""
     existing_app = await db.execute(
         select(IBApplication).where(
             IBApplication.user_id == user_id,
@@ -113,7 +129,7 @@ async def apply_sub_broker(user_id: UUID, application_data: dict | None, db: Asy
         raise HTTPException(status_code=400, detail="You already have a business profile")
 
     data = application_data or {}
-    data["type"] = "sub_broker"
+    data["type"] = "master_ib"
 
     application = IBApplication(
         user_id=user_id,
@@ -127,7 +143,7 @@ async def apply_sub_broker(user_id: UUID, application_data: dict | None, db: Asy
     return {
         "id": str(application.id),
         "status": application.status,
-        "message": "Sub-broker application submitted for review",
+        "message": "Master IB application submitted for review",
     }
 
 
@@ -149,12 +165,8 @@ async def ib_dashboard(user_id: UUID, db: AsyncSession) -> dict:
     )
     total_comm = total_commission.scalar()
 
-    pending_comm = await db.execute(
-        select(func.coalesce(func.sum(IBCommission.amount), 0)).where(
-            IBCommission.ib_id == profile.id, IBCommission.status == "pending",
-        )
-    )
-    pending = pending_comm.scalar()
+    # NOTE: pending commission is read from profile.pending_payout below;
+    # keep this query out of the hot path.
 
     base_url = _get_frontend_url()
 
@@ -399,13 +411,16 @@ async def generate_referral_link(
     return {"referral_link": link, "referral_code": profile.referral_code}
 
 
-async def sub_broker_dashboard(user_id: UUID, db: AsyncSession) -> dict:
+async def master_ib_dashboard(user_id: UUID, db: AsyncSession) -> dict:
+    """Dashboard for a premium-IB-tier (Master IB) user.
+
+    Previously called sub_broker_dashboard — see module docstring."""
     profile_result = await db.execute(
         select(IBProfile).where(IBProfile.user_id == user_id)
     )
     profile = profile_result.scalar_one_or_none()
     if not profile:
-        raise HTTPException(status_code=404, detail="Sub-broker profile not found")
+        raise HTTPException(status_code=404, detail="Master IB profile not found")
 
     direct_referrals = await db.execute(
         select(func.count()).select_from(Referral).where(Referral.ib_profile_id == profile.id)

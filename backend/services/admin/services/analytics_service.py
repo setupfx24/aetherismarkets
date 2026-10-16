@@ -126,10 +126,10 @@ async def analytics_dashboard(db: AsyncSession) -> dict:
     )
     total_ibs = ib_count_q.scalar() or 0
 
-    sub_broker_q = await db.execute(
-        select(func.count(User.id)).where(User.role == "sub_broker", User.status == "active")
+    master_ib_q = await db.execute(
+        select(func.count(User.id)).where(User.role == "master_ib", User.status == "active")
     )
-    total_sub_brokers = sub_broker_q.scalar() or 0
+    total_master_ibs = master_ib_q.scalar() or 0
 
     ib_commission_q = await db.execute(
         select(func.coalesce(func.sum(IBCommission.amount), 0))
@@ -194,7 +194,10 @@ async def analytics_dashboard(db: AsyncSession) -> dict:
         "copy_trade_revenue": copy_trade_admin_revenue,
         "active_masters": master_count_q.scalar() or 0,
         "total_ibs": total_ibs,
-        "total_sub_brokers": total_sub_brokers,
+        "total_master_ibs": total_master_ibs,
+        # Legacy alias — admin UI reads total_master_ibs; keep this one
+        # release so an older admin build doesn't show a blank tile.
+        "total_sub_brokers": total_master_ibs,
         "total_ib_commission": total_ib_commission,
         "ib_pending_commission": ib_pending_commission,
         "total_copy_trades": total_copy_trades,

@@ -1,4 +1,11 @@
-"""IB / Sub-Broker Business API — Referrals, commissions, MLM tree."""
+"""IB / Master-IB Business API — Referrals, commissions, MLM tree.
+
+Breaking-change note (migration 0077 — 2026-10-16): the premium-IB tier
+previously called "Sub-Broker" was renamed to "Master IB" to stop it
+colliding with the white-label TRUE sub-broker tenant concept. Legacy
+paths (/apply-sub-broker, /sub-broker/dashboard) remain as 308 redirects
+to the new paths so an old client isn't instantly broken, but the mobile
+app and admin UI should move to the master-ib routes."""
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -30,13 +37,26 @@ async def apply_ib(
     )
 
 
-@router.post("/apply-sub-broker", status_code=201)
-async def apply_sub_broker(
+@router.post("/apply-master-ib", status_code=201)
+async def apply_master_ib(
     application_data: dict = None,
     current_user: dict = Depends(require_not_demo),
     db: AsyncSession = Depends(get_db),
 ):
-    return await business_service.apply_sub_broker(
+    """Apply for the premium (Master IB) tier."""
+    return await business_service.apply_master_ib(
+        user_id=current_user["user_id"], application_data=application_data, db=db,
+    )
+
+
+# Legacy alias — old clients hitting /apply-sub-broker still work.
+@router.post("/apply-sub-broker", status_code=201, include_in_schema=False, deprecated=True)
+async def apply_sub_broker_legacy(
+    application_data: dict = None,
+    current_user: dict = Depends(require_not_demo),
+    db: AsyncSession = Depends(get_db),
+):
+    return await business_service.apply_master_ib(
         user_id=current_user["user_id"], application_data=application_data, db=db,
     )
 
@@ -101,11 +121,23 @@ async def generate_referral_link(
     )
 
 
-@router.get("/sub-broker/dashboard")
-async def sub_broker_dashboard(
+@router.get("/master-ib/dashboard")
+async def master_ib_dashboard(
     current_user: dict = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    return await business_service.sub_broker_dashboard(
+    """Premium-IB dashboard (direct referrals, clients, payouts)."""
+    return await business_service.master_ib_dashboard(
+        user_id=current_user["user_id"], db=db,
+    )
+
+
+# Legacy alias — old clients hitting /sub-broker/dashboard still work.
+@router.get("/sub-broker/dashboard", include_in_schema=False, deprecated=True)
+async def sub_broker_dashboard_legacy(
+    current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    return await business_service.master_ib_dashboard(
         user_id=current_user["user_id"], db=db,
     )

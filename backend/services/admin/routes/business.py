@@ -294,55 +294,109 @@ async def move_user_to_ib(
     )
 
 
-# ─── Sub-Broker ───────────────────────────────────────────────────────────
+# ─── Master IB (premium-tier IB) ──────────────────────────────────────────
+# Renamed 2026-10-16 from "sub-broker" to stop colliding with the white-label
+# TRUE sub-broker tenant concept. Legacy /sub-broker/* paths kept as hidden
+# aliases so an older admin build doesn't 404 while the UI is still rolling.
 
-@router.get("/sub-broker/applications")
-async def list_sub_broker_applications(
+@router.get("/master-ib/applications")
+async def list_master_ib_applications(
     page: int = Query(1, ge=1),
     per_page: int = Query(20, ge=1, le=100),
     status_filter: str = Query(None, alias="status"),
     admin: User = Depends(require_permission("ib.view")),
     db: AsyncSession = Depends(get_db),
 ):
-    return await business_service.list_sub_broker_applications(
+    return await business_service.list_master_ib_applications(
         page=page, per_page=per_page, status_filter=status_filter, db=db,
     )
 
 
-@router.post("/sub-broker/applications/{app_id}/approve")
-async def approve_sub_broker(
+@router.post("/master-ib/applications/{app_id}/approve")
+async def approve_master_ib(
     app_id: uuid.UUID,
     request: Request,
     admin: User = Depends(require_permission("ib.manage")),
     db: AsyncSession = Depends(get_db),
 ):
-    return await business_service.approve_sub_broker(
+    return await business_service.approve_master_ib(
         app_id=app_id, admin_id=admin.id,
         ip_address=request.client.host if request.client else None, db=db,
     )
 
 
-@router.post("/sub-broker/applications/{app_id}/reject")
-async def reject_sub_broker(
+@router.post("/master-ib/applications/{app_id}/reject")
+async def reject_master_ib(
     app_id: uuid.UUID,
     request: Request,
     admin: User = Depends(require_permission("ib.manage")),
     db: AsyncSession = Depends(get_db),
 ):
-    return await business_service.reject_sub_broker(
+    return await business_service.reject_master_ib(
         app_id=app_id, admin_id=admin.id,
         ip_address=request.client.host if request.client else None, db=db,
     )
 
 
-@router.get("/sub-broker/agents")
-async def list_sub_brokers(
+@router.get("/master-ib/agents")
+async def list_master_ibs(
     page: int = Query(1, ge=1),
     per_page: int = Query(20, ge=1, le=100),
     admin: User = Depends(require_permission("ib.view")),
     db: AsyncSession = Depends(get_db),
 ):
-    return await business_service.list_sub_brokers(page=page, per_page=per_page, db=db)
+    return await business_service.list_master_ibs(page=page, per_page=per_page, db=db)
+
+
+# ─── Legacy /sub-broker/* aliases (deprecated — remove after one release) ─
+
+@router.get("/sub-broker/applications", include_in_schema=False, deprecated=True)
+async def _legacy_list_sub_broker_applications(
+    page: int = Query(1, ge=1),
+    per_page: int = Query(20, ge=1, le=100),
+    status_filter: str = Query(None, alias="status"),
+    admin: User = Depends(require_permission("ib.view")),
+    db: AsyncSession = Depends(get_db),
+):
+    return await business_service.list_master_ib_applications(
+        page=page, per_page=per_page, status_filter=status_filter, db=db,
+    )
+
+
+@router.post("/sub-broker/applications/{app_id}/approve", include_in_schema=False, deprecated=True)
+async def _legacy_approve_sub_broker(
+    app_id: uuid.UUID,
+    request: Request,
+    admin: User = Depends(require_permission("ib.manage")),
+    db: AsyncSession = Depends(get_db),
+):
+    return await business_service.approve_master_ib(
+        app_id=app_id, admin_id=admin.id,
+        ip_address=request.client.host if request.client else None, db=db,
+    )
+
+
+@router.post("/sub-broker/applications/{app_id}/reject", include_in_schema=False, deprecated=True)
+async def _legacy_reject_sub_broker(
+    app_id: uuid.UUID,
+    request: Request,
+    admin: User = Depends(require_permission("ib.manage")),
+    db: AsyncSession = Depends(get_db),
+):
+    return await business_service.reject_master_ib(
+        app_id=app_id, admin_id=admin.id,
+        ip_address=request.client.host if request.client else None, db=db,
+    )
+
+
+@router.get("/sub-broker/agents", include_in_schema=False, deprecated=True)
+async def _legacy_list_sub_brokers(
+    page: int = Query(1, ge=1),
+    per_page: int = Query(20, ge=1, le=100),
+    admin: User = Depends(require_permission("ib.view")),
+    db: AsyncSession = Depends(get_db),
+):
+    return await business_service.list_master_ibs(page=page, per_page=per_page, db=db)
 
 
 # ─── Copy-Trade Master Management ──────────────────────────────

@@ -1,6 +1,6 @@
 'use client';
 
-/** Earnings tab — IB / sub-broker commissions and copy-trading master
+/** Earnings tab — IB / Master IB commissions and copy-trading master
  *  earnings, shown only for the roles the user actually holds. */
 import { useEffect, useState } from 'react';
 import Link from 'next/link';

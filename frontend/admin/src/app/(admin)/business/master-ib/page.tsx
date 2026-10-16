@@ -1,12 +1,24 @@
 'use client';
 
+/**
+ * Master IB admin page — manage premium-tier IB applications and the
+ * approved Master IB roster.
+ *
+ * Renamed 2026-10-16 from "Sub-Broker". The admin UI label collided with
+ * the WHITE-LABEL sub-broker tenant concept (which lives at /brokers and
+ * is a completely different system — see broker_service / broker_tenancy).
+ * Now:
+ *   • "Master IB"  — premium IB tier (this page).
+ *   • "Sub-broker" — white-label broker tenant (unchanged, /brokers).
+ */
+
 import { useEffect, useState, useCallback } from 'react';
 import { adminApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { Loader2, CheckCircle, XCircle, GitBranch, RefreshCw } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-interface SubBrokerApplication {
+interface MasterIBApplication {
   id: string;
   user_id: string;
   user_name: string;
@@ -16,7 +28,7 @@ interface SubBrokerApplication {
   created_at: string;
 }
 
-interface SubBroker {
+interface MasterIB {
   id: string;
   user_id: string;
   user_name: string;
@@ -33,13 +45,13 @@ function formatMoney(n: number) {
   return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-export default function SubBrokerPage() {
+export default function MasterIBPage() {
   const [tab, setTab] = useState<Tab>('applications');
-  const [applications, setApplications] = useState<SubBrokerApplication[]>([]);
-  const [brokers, setBrokers] = useState<SubBroker[]>([]);
+  const [applications, setApplications] = useState<MasterIBApplication[]>([]);
+  const [agents, setAgents] = useState<MasterIB[]>([]);
   const [loading, setLoading] = useState(true);
-  const [approveModal, setApproveModal] = useState<SubBrokerApplication | null>(null);
-  const [rejectModal, setRejectModal] = useState<SubBrokerApplication | null>(null);
+  const [approveModal, setApproveModal] = useState<MasterIBApplication | null>(null);
+  const [rejectModal, setRejectModal] = useState<MasterIBApplication | null>(null);
   const [payoutStructure, setPayoutStructure] = useState('revenue_share');
   const [revSharePct, setRevSharePct] = useState('');
   const [rejectReason, setRejectReason] = useState('');
@@ -49,14 +61,15 @@ export default function SubBrokerPage() {
     setLoading(true);
     try {
       if (tab === 'applications') {
-        const res = await adminApi.get<{ items: SubBrokerApplication[] }>('/business/sub-broker/applications', { status: 'pending' });
+        const res = await adminApi.get<{ items: MasterIBApplication[] }>('/business/master-ib/applications', { status: 'pending' });
         setApplications(res.items || []);
       } else {
-        const res = await adminApi.get<{ items: SubBroker[] }>('/business/sub-broker/agents');
-        setBrokers(res.items || []);
+        const res = await adminApi.get<{ items: MasterIB[] }>('/business/master-ib/agents');
+        setAgents(res.items || []);
       }
-    } catch (e: any) {
-      toast.error(e.message || 'Failed to load data');
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : 'Failed to load data';
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -68,17 +81,18 @@ export default function SubBrokerPage() {
     if (!approveModal) return;
     setSubmitting(true);
     try {
-      await adminApi.post(`/business/sub-broker/applications/${approveModal.id}/approve`, {
+      await adminApi.post(`/business/master-ib/applications/${approveModal.id}/approve`, {
         payout_structure: payoutStructure,
         revenue_share_pct: revSharePct ? parseFloat(revSharePct) : undefined,
       });
-      toast.success('Sub-broker approved');
+      toast.success('Master IB approved');
       setApproveModal(null);
       setPayoutStructure('revenue_share');
       setRevSharePct('');
       fetchData();
-    } catch (e: any) {
-      toast.error(e.message || 'Failed to approve');
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : 'Failed to approve';
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -88,13 +102,14 @@ export default function SubBrokerPage() {
     if (!rejectModal) return;
     setSubmitting(true);
     try {
-      await adminApi.post(`/business/sub-broker/applications/${rejectModal.id}/reject`, { reason: rejectReason });
+      await adminApi.post(`/business/master-ib/applications/${rejectModal.id}/reject`, { reason: rejectReason });
       toast.success('Application rejected');
       setRejectModal(null);
       setRejectReason('');
       fetchData();
-    } catch (e: any) {
-      toast.error(e.message || 'Failed to reject');
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : 'Failed to reject';
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -105,8 +120,8 @@ export default function SubBrokerPage() {
       <div className="p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-lg font-semibold text-text-primary">Sub-Broker Management</h1>
-            <p className="text-xxs text-text-tertiary mt-0.5">Manage sub-broker partnerships and payouts</p>
+            <h1 className="text-lg font-semibold text-text-primary">Master IB Management</h1>
+            <p className="text-xxs text-text-tertiary mt-0.5">Approve premium-tier IB partners and manage their payouts.</p>
           </div>
           <button onClick={fetchData} className="p-1.5 rounded-md border border-border-primary text-text-secondary hover:bg-bg-hover transition-fast">
             <RefreshCw size={14} />
@@ -115,7 +130,7 @@ export default function SubBrokerPage() {
 
         <div className="bg-bg-secondary border border-border-primary rounded-md">
           <div className="flex gap-1 p-1 border-b border-border-primary">
-            {([['applications', 'Applications'], ['active', 'Active Sub-Brokers']] as const).map(([id, label]) => (
+            {([['applications', 'Applications'], ['active', 'Active Master IBs']] as const).map(([id, label]) => (
               <button
                 key={id}
                 onClick={() => setTab(id)}
@@ -176,8 +191,8 @@ export default function SubBrokerPage() {
                   </div>
                 </div>
               )
-            ) : brokers.length === 0 ? (
-              <div className="text-center text-xs text-text-tertiary py-12">No active sub-brokers</div>
+            ) : agents.length === 0 ? (
+              <div className="text-center text-xs text-text-tertiary py-12">No active Master IBs</div>
             ) : (
               <div className="border border-border-primary rounded-md overflow-hidden">
                 <div className="overflow-x-auto">
@@ -192,7 +207,7 @@ export default function SubBrokerPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {brokers.map((b) => (
+                      {agents.map((b) => (
                         <tr key={b.id} className="border-b border-border-primary/50 transition-fast hover:bg-bg-hover">
                           <td className="px-4 py-2.5">
                             <div className="flex items-center gap-1.5">
@@ -220,7 +235,7 @@ export default function SubBrokerPage() {
         <div className="fixed inset-0 z-50 bg-bg-base/70 flex items-center justify-center p-4" onClick={() => setApproveModal(null)}>
           <div className="bg-bg-secondary border border-border-primary rounded-md shadow-modal w-full max-w-md" onClick={(e) => e.stopPropagation()}>
             <div className="px-5 py-4 border-b border-border-primary">
-              <h3 className="text-sm font-semibold text-text-primary">Approve Sub-Broker</h3>
+              <h3 className="text-sm font-semibold text-text-primary">Approve Master IB</h3>
               <p className="text-xxs text-text-tertiary mt-0.5">{approveModal.user_name} — {approveModal.company_name || approveModal.user_email}</p>
             </div>
             <div className="px-5 py-4 space-y-3">

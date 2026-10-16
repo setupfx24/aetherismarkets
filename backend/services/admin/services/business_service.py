@@ -1,4 +1,13 @@
-"""Admin Business Service — IB applications, agents, commission plans, MLM config, sub-brokers."""
+"""Admin Business Service — IB applications, agents, commission plans, MLM config, Master IBs.
+
+Terminology (post-migration 0077):
+  IB         — basic Introducing Broker tier (role='ib').
+  Master IB  — premium IB tier (role='master_ib'). Historically called
+               "sub_broker" — the admin UI, routes and functions were
+               renamed to end the collision with the white-label TRUE
+               sub-broker tenant concept, which lives in broker_service /
+               /brokers / broker.sub_brokers permission (unchanged).
+"""
 import uuid
 import secrets
 import string
@@ -413,11 +422,12 @@ async def update_mlm_config(
     return {"message": "MLM config updated"}
 
 
-async def list_sub_broker_applications(
+async def list_master_ib_applications(
     page: int, per_page: int, status_filter: str | None, db: AsyncSession,
 ):
+    """List pending/approved/rejected Master IB (premium-tier) applications."""
     query = select(IBApplication).where(
-        IBApplication.application_data["type"].as_string() == "sub_broker"
+        IBApplication.application_data["type"].as_string() == "master_ib"
     )
     if status_filter:
         query = query.where(IBApplication.status == status_filter)
@@ -446,9 +456,10 @@ async def list_sub_broker_applications(
     return PaginatedResponse(items=items, total=total, page=page, per_page=per_page)
 
 
-async def approve_sub_broker(
+async def approve_master_ib(
     app_id: uuid.UUID, admin_id: uuid.UUID, ip_address: str | None, db: AsyncSession,
 ) -> dict:
+    """Approve a Master IB (premium-tier) application."""
     result = await db.execute(select(IBApplication).where(IBApplication.id == app_id))
     app = result.scalar_one_or_none()
     if not app:
@@ -463,11 +474,11 @@ async def approve_sub_broker(
     user_q = await db.execute(select(User).where(User.id == app.user_id))
     user = user_q.scalar_one_or_none()
     if user:
-        user.role = "sub_broker"
+        user.role = "master_ib"
 
     # Auto-detect parent IB — same as approve_ib_application. Without this a
-    # sub-broker who was themselves referred by an IB became a root node, so
-    # their referrer earned no upline commission and the sub-broker never
+    # Master IB who was themselves referred by an IB became a root node, so
+    # their referrer earned no upline commission and the Master IB never
     # appeared in the referrer's tree. Link them into the chain.
     parent_ib_id = None
     parent_level = 0
@@ -484,7 +495,7 @@ async def approve_sub_broker(
             parent_ib_id = parent_ib.id
             parent_level = parent_ib.level or 1
 
-    referral_code = "SB" + "".join(secrets.choice(string.ascii_uppercase + string.digits) for _ in range(8))
+    referral_code = "MI" + "".join(secrets.choice(string.ascii_uppercase + string.digits) for _ in range(8))
     profile = IBProfile(
         user_id=app.user_id,
         referral_code=referral_code,
@@ -494,17 +505,18 @@ async def approve_sub_broker(
     db.add(profile)
 
     await write_audit_log(
-        db, admin_id, "approve_sub_broker", "ib_application", app_id,
+        db, admin_id, "approve_master_ib", "ib_application", app_id,
         new_values={"status": "approved", "referral_code": referral_code},
         ip_address=ip_address,
     )
     await db.commit()
-    return {"message": "Sub-broker approved", "referral_code": referral_code}
+    return {"message": "Master IB approved", "referral_code": referral_code}
 
 
-async def reject_sub_broker(
+async def reject_master_ib(
     app_id: uuid.UUID, admin_id: uuid.UUID, ip_address: str | None, db: AsyncSession,
 ) -> dict:
+    """Reject a Master IB (premium-tier) application."""
     result = await db.execute(select(IBApplication).where(IBApplication.id == app_id))
     app = result.scalar_one_or_none()
     if not app:
@@ -517,16 +529,17 @@ async def reject_sub_broker(
     app.approved_at = datetime.utcnow()
 
     await write_audit_log(
-        db, admin_id, "reject_sub_broker", "ib_application", app_id,
+        db, admin_id, "reject_master_ib", "ib_application", app_id,
         new_values={"status": "rejected"},
         ip_address=ip_address,
     )
     await db.commit()
-    return {"message": "Sub-broker rejected"}
+    return {"message": "Master IB rejected"}
 
 
-async def list_sub_brokers(page: int, per_page: int, db: AsyncSession):
-    query = select(User).where(User.role == "sub_broker", User.status == "active")
+async def list_master_ibs(page: int, per_page: int, db: AsyncSession):
+    """List all active Master IB users."""
+    query = select(User).where(User.role == "master_ib", User.status == "active")
     count_q = select(func.count()).select_from(query.subquery())
     total = (await db.execute(count_q)).scalar() or 0
 
@@ -672,7 +685,7 @@ async def get_unassigned_users(page: int, per_page: int, db: AsyncSession) -> di
     from sqlalchemy import not_
     subq = select(Referral.referred_id).where(Referral.ib_profile_id.isnot(None)).scalar_subquery()
     query = select(User).where(
-        User.role.notin_(["ib", "sub_broker", "admin", "super_admin", "employee"]),
+        User.role.notin_(["ib", "master_ib", "admin", "super_admin", "employee"]),
         not_(User.id.in_(subq)),
     )
     total = (await db.execute(select(func.count()).select_from(query.subquery()))).scalar() or 0

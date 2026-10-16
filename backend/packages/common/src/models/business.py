@@ -1,4 +1,12 @@
-"""IB / sub-broker / referrals + master accounts + investor allocations + copy trades."""
+"""IB / Master IB / referrals + master accounts + investor allocations + copy trades.
+
+The IB vs Master IB tiers are stored on users.role ('ib' and 'master_ib').
+Both share this ib_profiles table; parent_ib_id makes any IB directly below
+another IB a "Sub-IB" (that's a position in the tree, not a role).
+
+Note: this file has nothing to do with the WHITE-LABEL "sub-broker" concept
+(users.broker_ancestors, broker.sub_brokers permission), which lives in the
+broker tenant admin section (/brokers) and the broker_service module."""
 import uuid
 from datetime import datetime
 
