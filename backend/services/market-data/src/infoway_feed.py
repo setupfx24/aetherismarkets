@@ -69,6 +69,16 @@ def _trace() -> str:
 # frequency, so the usual "try again in 2s" makes the outage last longer.
 RATE_LIMIT_BACKOFF_SEC = 180.0
 
+# When the 429s keep coming, the upstream is treating us as abusive — more
+# retries only reinforce the block. After this many consecutive 429s with no
+# successful connection in between, back off for an hour instead of 3 min so
+# an unbanning / subscription renewal has room to actually take effect.
+# Observed 2026-10-16: a 14-day watchdog retry loop (every 90s) got the IP
+# permanently rate-limited at the vendor; every subsequent retry refreshed
+# the ban. Operator must now contact Infoway to clear it.
+RATE_LIMIT_HARD_THRESHOLD = 3
+RATE_LIMIT_HARD_BACKOFF_SEC = 3600.0
+
 
 def _is_rate_limited(exc: Exception) -> bool:
     """True when the upstream rejected us with HTTP 429.
@@ -340,6 +350,7 @@ class InfowayFeed:
         url = self._ws_url(business)
 
         # Exponential reconnect backoff: 2 → 4 → 8 → 16 → 32 → 60 (cap)
+        rate_limit_streak = 0
         # seconds. Counter resets to 0 on a successful subscribe so transient
         # blips don't pile up into a long sleep. Cap prevents the gateway
         # waiting forever; CRITICAL log every 5 attempts so operators know.
@@ -433,13 +444,29 @@ class InfowayFeed:
                 # live price" while crypto (a separate socket) traded fine.
                 # Back off hard instead, and let the caller know why.
                 if _is_rate_limited(exc):
-                    delay = max(delay, RATE_LIMIT_BACKOFF_SEC)
+                    rate_limit_streak += 1
+                    # 3rd 429 in a row = the vendor has blocked us; retries
+                    # just refresh the ban. Hold off for an hour so an
+                    # unbanning / subscription renewal has room to take.
+                    if rate_limit_streak >= RATE_LIMIT_HARD_THRESHOLD:
+                        delay = max(delay, RATE_LIMIT_HARD_BACKOFF_SEC)
+                        logger.error(
+                            "Infoway [%s] RATE LIMITED (429) × %d — vendor has "
+                            "blocked this IP. Pausing %.0fs. Operator action: "
+                            "verify INFOWAY_API_KEY subscription is active and "
+                            "ask Infoway support to unblock this IP.",
+                            business, rate_limit_streak, delay,
+                        )
+                    else:
+                        delay = max(delay, RATE_LIMIT_BACKOFF_SEC)
+                        logger.warning(
+                            "Infoway [%s] RATE LIMITED (429) — backing off %.0fs "
+                            "instead of retrying immediately",
+                            business, delay,
+                        )
                     self._rate_limited_until = time.monotonic() + delay
-                    logger.warning(
-                        "Infoway [%s] RATE LIMITED (429) — backing off %.0fs "
-                        "instead of retrying immediately",
-                        business, delay,
-                    )
+                else:
+                    rate_limit_streak = 0
                 if reconnect_attempts % 5 == 0:
                     logger.error(
                         "Infoway [%s] still down after %d attempts: %s",
