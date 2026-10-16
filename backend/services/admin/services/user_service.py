@@ -112,15 +112,14 @@ async def list_users(
     group_id: str | None, db: AsyncSession,
     user_ids: list | None = None,
 ) -> dict:
-    # Hide users who have not verified their email yet. An email/password
-    # signup sits at email_verified=False until they complete the post-signup
-    # OTP, so half-finished registrations never clutter the admin list.
-    # Google/OAuth signups are stamped email_verified=True at sign-in, so
-    # legitimate users are unaffected.
-    # White-label broker rows are admin-tier accounts, not trading users —
-    # they're managed on the Brokers page, so hide them here like admins.
+    # Real-trader filter — kept IN SYNC with dashboard_service.total_users
+    # so the dashboard tile and this page header never disagree. Exclude
+    # every staff / white-label role, exclude the shared demo user, require
+    # email-verified signups. OAuth signups are stamped email_verified=True
+    # at sign-in, so legitimate users are unaffected.
     query = select(User).where(
-        User.role.notin_(["admin", "super_admin", "broker"]),
+        User.role.notin_(["admin", "super_admin", "employee", "manager", "support", "broker"]),
+        User.is_demo == False,  # noqa: E712 — SQLAlchemy needs literal False
         User.email_verified.is_(True),
     )
 

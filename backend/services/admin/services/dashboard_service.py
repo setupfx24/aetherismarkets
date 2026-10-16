@@ -16,14 +16,18 @@ async def get_dashboard_stats(db: AsyncSession) -> DashboardStats:
     today_start = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
     from packages.common.src.models import TradingAccount
 
-    # Total Users: real trader accounts only. Exclude every staff role
-    # (admin / super_admin / employee / manager / support) AND the shared
-    # demo user — those shouldn't inflate the customer count on the
-    # dashboard.
+    # Total Users: real trader accounts only. Must match the same filter
+    # the Users page uses (user_service.list_users) so the dashboard tile
+    # and the page header never disagree. The semantics are:
+    #   - Not a staff / white-label role.
+    #   - Not the shared demo user.
+    #   - Signed up through to email-verification (unverified rows are
+    #     stale half-registrations that shouldn't inflate the count).
     total_users_q = await db.execute(
         select(func.count(User.id)).where(
-            User.role.notin_(["admin", "super_admin", "employee", "manager", "support"]),
+            User.role.notin_(["admin", "super_admin", "employee", "manager", "support", "broker"]),
             User.is_demo == False,  # noqa: E712 — SQLAlchemy needs literal False
+            User.email_verified.is_(True),
         )
     )
     total_users = total_users_q.scalar() or 0

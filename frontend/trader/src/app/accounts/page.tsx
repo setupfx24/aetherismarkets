@@ -661,7 +661,12 @@ function AccountCard({
 
   const balance = Number.isFinite(row.balance) ? row.balance : 0;
   const credit = Number.isFinite(row.credit) ? row.credit : 0;
-  const hasNumbers = balance > 0 || credit > 0;
+  // Treat an account with a KNOWN zero balance as a real $0.00, not as
+  // "unknown" (previously showed '--' because the check demanded a
+  // non-zero number — confusing on a legitimately empty account). Only
+  // fall back to '--' when the API genuinely didn't return numeric
+  // fields.
+  const hasNumbers = Number.isFinite(row.balance) || Number.isFinite(row.credit);
 
   const confirmCloseAccount = async () => {
     setDeleting(true);

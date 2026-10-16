@@ -55,9 +55,26 @@ async def ib_status(user_id: UUID, db: AsyncSession) -> dict:
     )
     application = app_result.scalars().first()
 
+    # is_master_ib + the most-recent master-IB application status drive the
+    # trader /business "Master IB" tab UX. Without these, a plain IB saw the
+    # Master IB dashboard with their regular IB numbers (confusing — they
+    # had never applied for the premium tier). Added 2026-10-16.
+    user_row = await db.get(User, user_id)
+    is_master_ib = bool(user_row and user_row.role == "master_ib")
+
+    master_ib_app_result = await db.execute(
+        select(IBApplication).where(IBApplication.user_id == user_id)
+        .where(IBApplication.application_data["type"].as_string() == "master_ib")
+        .order_by(IBApplication.created_at.desc())
+    )
+    master_ib_app = master_ib_app_result.scalars().first()
+    master_ib_app_status = master_ib_app.status if master_ib_app else None
+
     if profile:
         return {
             "is_ib": True,
+            "is_master_ib": is_master_ib,
+            "master_ib_application_status": master_ib_app_status,
             "referral_code": profile.referral_code,
             "level": profile.level,
             "total_earned": float(profile.total_earned),
@@ -69,11 +86,18 @@ async def ib_status(user_id: UUID, db: AsyncSession) -> dict:
     if application:
         return {
             "is_ib": False,
+            "is_master_ib": is_master_ib,
+            "master_ib_application_status": master_ib_app_status,
             "application_status": application.status,
             "applied_at": application.created_at.isoformat() if application.created_at else None,
         }
 
-    return {"is_ib": False, "application_status": None}
+    return {
+        "is_ib": False,
+        "is_master_ib": is_master_ib,
+        "master_ib_application_status": master_ib_app_status,
+        "application_status": None,
+    }
 
 
 async def apply_ib(user_id: UUID, application_data: dict | None, db: AsyncSession) -> dict:
@@ -414,7 +438,14 @@ async def generate_referral_link(
 async def master_ib_dashboard(user_id: UUID, db: AsyncSession) -> dict:
     """Dashboard for a premium-IB-tier (Master IB) user.
 
-    Previously called sub_broker_dashboard — see module docstring."""
+    Previously called sub_broker_dashboard — see module docstring.
+    A plain IB (role='ib') now gets 404 so the trader UI falls through
+    to the "Apply as Master IB" CTA instead of silently showing them the
+    premium-tier dashboard with their regular IB numbers."""
+    user_row = await db.get(User, user_id)
+    if not user_row or user_row.role != "master_ib":
+        raise HTTPException(status_code=404, detail="Master IB profile not found")
+
     profile_result = await db.execute(
         select(IBProfile).where(IBProfile.user_id == user_id)
     )

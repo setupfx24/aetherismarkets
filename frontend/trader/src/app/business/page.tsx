@@ -332,7 +332,11 @@ function MasterIBTab() {
       try {
         const s = await api.get<any>('/business/status');
         setStatus(s);
-        if (s.is_ib) {
+        // Only fetch the premium-tier dashboard for ACTUAL master IBs.
+        // The old `if (s.is_ib)` check made every plain IB see this
+        // dashboard with their regular IB numbers — confusing, since
+        // they never applied for the premium tier.
+        if (s.is_master_ib) {
           try {
             const d = await api.get<any>('/business/master-ib/dashboard');
             setDashboard(d);
@@ -358,7 +362,8 @@ function MasterIBTab() {
 
   if (loading) return <Spinner />;
 
-  if (status?.application_status === 'pending') {
+  // Pending MASTER-IB-tier application (not the base IB application).
+  if (status?.master_ib_application_status === 'pending') {
     return <PendingCard message="Your Master IB application is under review." />;
   }
 
