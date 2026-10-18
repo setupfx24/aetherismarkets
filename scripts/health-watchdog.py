@@ -118,6 +118,20 @@ def check_http(url: str, name: str) -> tuple[bool, str]:
     return False, f"{name} unreachable (HTTP {status})"
 
 
+# One-shot services that are EXPECTED to be exited after they finish. The
+# `migrate` container runs alembic once at deploy time and exits with code 0 —
+# don't flag it as broken, and don't 'self-heal' it on a loop (that would
+# re-run alembic every 5 minutes forever).
+ONE_SHOT_SERVICES = frozenset({"migrate"})
+
+
+def _service_from_container(name: str) -> str:
+    """`swisscresta-postgres-1` -> `postgres`. Docker Compose names
+    containers `<project>-<service>-<n>`; the middle piece is the service."""
+    segs = name.split("-")
+    return "-".join(segs[1:-1]) if len(segs) >= 3 else name
+
+
 def check_containers() -> tuple[bool, str]:
     # `--all` surfaces stopped / exited containers too. Without it an
     # explicit `docker compose stop <svc>` leaves the service invisible to
@@ -129,8 +143,12 @@ def check_containers() -> tuple[bool, str]:
     )
     if code != 0:
         return False, f"docker compose ps failed: {out.strip()[:200]}"
-    bad = [ln for ln in out.strip().splitlines()
-           if ln.strip() and not ln.strip().endswith("running")]
+    lines = [ln for ln in out.strip().splitlines() if ln.strip()]
+    bad = [
+        ln for ln in lines
+        if not ln.strip().endswith("running")
+        and _service_from_container(ln.strip().split(None, 1)[0]) not in ONE_SHOT_SERVICES
+    ]
     if bad:
         # Self-heal attempt before alerting: a well-defined service that is
         # stopped / exited gets one `up -d` nudge. docker-compose.prod.yml
@@ -140,12 +158,9 @@ def check_containers() -> tuple[bool, str]:
         for ln in bad:
             parts = ln.strip().split(None, 1)
             if parts:
-                # Container name is "<project>-<service>-<n>"; the service
-                # is the middle piece.
-                name = parts[0]
-                segs = name.split("-")
-                if len(segs) >= 3:
-                    bad_services.append("-".join(segs[1:-1]))
+                svc = _service_from_container(parts[0])
+                if svc and svc not in ONE_SHOT_SERVICES:
+                    bad_services.append(svc)
         unique_services = list({s for s in bad_services if s})
         healed: list[str] = []
         for svc in unique_services:
@@ -176,11 +191,38 @@ def check_containers() -> tuple[bool, str]:
     return True, f"all {n} containers running"
 
 
+def _redis_auth_args() -> list[str]:
+    """redis-cli args to authenticate against a password-protected Redis.
+
+    Reads REDIS_PASSWORD from the repo .env (loaded by docker compose).
+    Returns [] when the password is unset so the dev / unprotected setup
+    still works. Observed 2026-10-18 — prod Redis sprouted a password and
+    every tick-age GET returned NOAUTH, so the watchdog alerted
+    'BTCUSD has no tick at all' while prices were in fact flowing fine."""
+    env = REPO_DIR / ".env"
+    if not env.is_file():
+        return []
+    try:
+        for line in env.read_text().splitlines():
+            line = line.strip()
+            if line.startswith("REDIS_PASSWORD="):
+                pw = line.split("=", 1)[1].strip().strip('"').strip("'")
+                if pw:
+                    return ["-a", pw, "--no-auth-warning"]
+                return []
+    except Exception:
+        pass
+    return []
+
+
 def _tick_age(symbol: str) -> float | None:
     """Seconds since the last published tick for `symbol`, or None when the
     key is missing/unparseable."""
-    code, out = run(COMPOSE + ["exec", "-T", "redis", "redis-cli", "GET",
-                               f"tick:{symbol}"], timeout=45)
+    code, out = run(
+        COMPOSE + ["exec", "-T", "redis", "redis-cli", *_redis_auth_args(),
+                   "GET", f"tick:{symbol}"],
+        timeout=45,
+    )
     if code != 0 or not out.strip():
         return None
     m = re.search(r'"?ts_ms"?\s*:\s*(\d+)', out)
