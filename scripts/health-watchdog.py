@@ -119,12 +119,58 @@ def check_http(url: str, name: str) -> tuple[bool, str]:
 
 
 def check_containers() -> tuple[bool, str]:
-    code, out = run(COMPOSE + ["ps", "--format", "{{.Name}} {{.State}}"], timeout=60)
+    # `--all` surfaces stopped / exited containers too. Without it an
+    # explicit `docker compose stop <svc>` leaves the service invisible to
+    # the watchdog — observed 2026-10-18 when postgres was stopped manually
+    # and the whole DB was down for 36 h without an alert.
+    code, out = run(
+        COMPOSE + ["ps", "--all", "--format", "{{.Name}} {{.State}}"],
+        timeout=60,
+    )
     if code != 0:
         return False, f"docker compose ps failed: {out.strip()[:200]}"
     bad = [ln for ln in out.strip().splitlines()
            if ln.strip() and not ln.strip().endswith("running")]
     if bad:
+        # Self-heal attempt before alerting: a well-defined service that is
+        # stopped / exited gets one `up -d` nudge. docker-compose.prod.yml
+        # sets restart:always so Docker already handles crashes — this
+        # path covers manual stops / failed starts after a reboot.
+        bad_services: list[str] = []
+        for ln in bad:
+            parts = ln.strip().split(None, 1)
+            if parts:
+                # Container name is "<project>-<service>-<n>"; the service
+                # is the middle piece.
+                name = parts[0]
+                segs = name.split("-")
+                if len(segs) >= 3:
+                    bad_services.append("-".join(segs[1:-1]))
+        unique_services = list({s for s in bad_services if s})
+        healed: list[str] = []
+        for svc in unique_services:
+            rc, _ = run(COMPOSE + ["up", "-d", svc], timeout=120)
+            if rc == 0:
+                healed.append(svc)
+        # Re-check after the nudge.
+        code2, out2 = run(
+            COMPOSE + ["ps", "--all", "--format", "{{.Name}} {{.State}}"],
+            timeout=60,
+        )
+        if code2 == 0:
+            still_bad = [ln for ln in out2.strip().splitlines()
+                         if ln.strip() and not ln.strip().endswith("running")]
+            if not still_bad:
+                return True, (
+                    f"all containers running after auto-restart "
+                    f"({', '.join(healed) or 'no changes'})"
+                )
+            # Still broken — alert with both the original and remaining lists.
+            return False, (
+                "containers not running: "
+                + "; ".join(b.strip() for b in still_bad)
+                + f" (auto-restart tried for: {', '.join(unique_services) or 'none'})"
+            )
         return False, "containers not running: " + "; ".join(b.strip() for b in bad)
     n = len([ln for ln in out.strip().splitlines() if ln.strip()])
     return True, f"all {n} containers running"
