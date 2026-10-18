@@ -3,7 +3,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
-    Column, String, Boolean, Integer, DateTime, ForeignKey, Text, Numeric,
+    Column, String, Boolean, DateTime, ForeignKey, Text, Numeric,
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 

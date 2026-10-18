@@ -17,7 +17,6 @@ One row per users row with role='broker'. Holds:
     record-keeping for the platform owner, plus a suspension switch that
     freezes the whole tenant.
 """
-import uuid
 from datetime import datetime
 
 from sqlalchemy import (

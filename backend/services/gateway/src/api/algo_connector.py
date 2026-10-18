@@ -17,7 +17,6 @@ the canonical functions, never as a parallel implementation.
 """
 import hashlib
 import hmac
-import json
 import logging
 from datetime import datetime, timezone
 from decimal import Decimal

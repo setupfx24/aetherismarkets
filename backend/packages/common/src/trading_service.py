@@ -13,8 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from .models import (
-    Instrument, InstrumentConfig, Order, OrderSide, OrderStatus,
-    Position, PositionStatus, TradingAccount,
+    Instrument, InstrumentConfig, OrderSide, Position, PositionStatus, TradingAccount,
 )
 from .redis_client import redis_client, PriceChannel, is_tick_stale
 

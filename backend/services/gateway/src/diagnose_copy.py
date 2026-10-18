@@ -23,7 +23,6 @@ Nothing is deleted. The only write is followers_count = <real active count>.
 """
 import asyncio
 import logging
-from decimal import Decimal
 
 from sqlalchemy import select, func
 

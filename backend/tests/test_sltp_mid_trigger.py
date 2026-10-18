@@ -7,9 +7,7 @@ the level. Regression guard for the "admin set a big spread and the trade
 auto-closed" report.
 """
 import asyncio
-import json
 import unittest
-from datetime import datetime, timezone
 from decimal import Decimal
 from types import SimpleNamespace
 from uuid import uuid4

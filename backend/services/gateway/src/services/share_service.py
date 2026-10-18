@@ -3,7 +3,6 @@ import json
 import secrets
 import string
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal
 from uuid import UUID
 
 from fastapi import HTTPException
@@ -11,10 +10,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from packages.common.src.models import (
-    SharedTrade, Position, TradingAccount, User, Instrument, PositionStatus,
+    SharedTrade, Position, TradingAccount, Instrument, PositionStatus,
     TradeHistory,
 )
-from packages.common.src.redis_client import redis_client, PriceChannel
 from packages.common.src.price_cache import price_cache
 
 SHARE_TTL_DAYS = 7

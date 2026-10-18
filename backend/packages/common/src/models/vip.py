@@ -9,7 +9,7 @@ import uuid
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import Column, String, Boolean, Integer, DateTime, ForeignKey, Numeric
+from sqlalchemy import Column, Boolean, Integer, DateTime, ForeignKey, Numeric
 from sqlalchemy.dialects.postgresql import UUID
 
 from ..database import Base
