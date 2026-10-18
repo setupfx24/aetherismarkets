@@ -98,10 +98,16 @@ WebChartWidget::WebChartWidget(ApiClient* api, PriceStream* stream, QWidget* par
     });
 
     // Allow the local index.html to load its sibling JS/vendor assets.
+    // RemoteUrls is INTENTIONALLY false — every chart asset ships inside the
+    // app's web/ directory (qwebchannel, charting_library, sc_datafeed, …).
+    // If a future compromise swapped index.html for an attacker page, we
+    // don't want it reaching out to attacker-controlled HTTPS endpoints.
     auto* s = m_view->settings();
     s->setAttribute(QWebEngineSettings::LocalContentCanAccessFileUrls, true);
-    s->setAttribute(QWebEngineSettings::LocalContentCanAccessRemoteUrls, true);
+    s->setAttribute(QWebEngineSettings::LocalContentCanAccessRemoteUrls, false);
     s->setAttribute(QWebEngineSettings::JavascriptEnabled, true);
+    s->setAttribute(QWebEngineSettings::JavascriptCanOpenWindows, false);
+    s->setAttribute(QWebEngineSettings::JavascriptCanAccessClipboard, false);
 
     // Boot the page in the active theme — app.js reads `sc.theme` on startup.
     m_bridge->setTheme(Theme::name());
