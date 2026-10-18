@@ -6,6 +6,7 @@ from uuid import UUID
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from ..password_policy import validate_password_strength
+from .profile import _reject_html_chars  # H1: same no-HTML rule as profile edits
 
 
 class RegisterRequest(BaseModel):
@@ -21,6 +22,11 @@ class RegisterRequest(BaseModel):
     @classmethod
     def _strong_password(cls, v: str) -> str:
         return validate_password_strength(v)
+
+    @field_validator("first_name", "last_name", "phone", "country")
+    @classmethod
+    def _no_html(cls, v: str | None, info) -> str | None:
+        return _reject_html_chars(info.field_name.replace("_", " ").title(), v)
 
 
 class LoginRequest(BaseModel):

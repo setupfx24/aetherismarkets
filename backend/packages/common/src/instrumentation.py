@@ -675,7 +675,137 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
 # ---------------------------------------------------------------------------
 # Convenience: add the full middleware stack at once
 # ---------------------------------------------------------------------------
-def add_middleware_stack(app, *, include_rate_limit: bool = False):
+# ---------------------------------------------------------------------------
+# Origin / Referer enforcement — defense-in-depth CSRF guard on state-changing
+# requests. Browsers do send cookies cross-site when SameSite=Lax lets them
+# (top-level GETs) or when future releases loosen the default; without a
+# server-side origin check an attacker-controlled page could still issue a
+# POST that money-moving routes would process. Pentest 2026-10-18 confirmed
+# the gap: /api/v1/orders accepted Origin: evil.com and reached business
+# logic. CORS merely stops the attacker from reading the response; it does
+# nothing to prevent the SIDE EFFECT.
+# ---------------------------------------------------------------------------
+
+
+def _normalize_origin_url(s: str) -> str:
+    s = (s or "").strip().rstrip("/")
+    return s.lower()
+
+
+class OriginEnforcementMiddleware(BaseHTTPMiddleware):
+    """Reject state-changing requests whose Origin / Referer is not on our
+    allow-list.
+
+    Exempted paths:
+      - Safe HTTP methods (GET / HEAD / OPTIONS)
+      - Webhooks under /api/v1/webhooks/* (razorpay, oxapay) — third-party
+        servers never send a browser Origin header.
+      - LP receiver under /api/lp/* — pushed by the LP, not a browser.
+      - /health, /metrics — infra pings.
+
+    Non-browser callers (mobile app, curl, scripts) typically send neither
+    Origin nor Referer — those are allowed through, their JWT remains the
+    authentication layer. The guard specifically kicks in when Origin IS set
+    but points at an off-list domain, which is exactly the browser-driven
+    CSRF shape.
+    """
+
+    _EXEMPT_PREFIXES = (
+        "/api/v1/webhooks/",
+        "/api/lp/",
+        "/health",
+        "/metrics",
+    )
+
+    def __init__(self, app, allowed_origins: set[str]):
+        super().__init__(app)
+        self._allowed = {_normalize_origin_url(o) for o in allowed_origins if o}
+        # Lazy-filled on first use; refreshed every N requests.
+        self._tenant_hosts_cache: set[str] = set()
+        self._tenant_hosts_last_refresh = 0.0
+        self._tenant_hosts_ttl = 60.0  # seconds
+
+    async def _tenant_hosts(self) -> set[str]:
+        """Hosts of ACTIVE white-label tenants, cached to 60 s. Returns an
+        empty set when branding is off or the lookup fails — fail CLOSED
+        is undesirable here (would block all state changes), so we fail
+        OPEN after the primary static whitelist already denied."""
+        try:
+            if not get_settings().BRANDING_ENABLED:
+                return set()
+            now = time.monotonic()
+            if now - self._tenant_hosts_last_refresh > self._tenant_hosts_ttl:
+                from packages.common.src import broker_tenancy
+                from packages.common.src.database import AsyncSessionLocal
+                async with AsyncSessionLocal() as db:
+                    hosts = await broker_tenancy.active_tenant_hosts(db)
+                self._tenant_hosts_cache = {str(h).strip().lower() for h in hosts}
+                self._tenant_hosts_last_refresh = now
+        except Exception:
+            # Don't blow up state-changing traffic over a tenant lookup hiccup;
+            # just reuse whatever we last had cached.
+            logger.warning("origin-enforce: tenant host lookup failed", exc_info=True)
+        return self._tenant_hosts_cache
+
+    async def dispatch(self, request: Request, call_next):
+        method = request.method.upper()
+        if method in ("GET", "HEAD", "OPTIONS"):
+            return await call_next(request)
+        path = request.url.path
+        for p in self._EXEMPT_PREFIXES:
+            if path.startswith(p):
+                return await call_next(request)
+
+        origin = _normalize_origin_url(request.headers.get("origin") or "")
+        referer = (request.headers.get("referer") or "").strip()
+
+        # No Origin AND no Referer → non-browser caller (mobile app, curl,
+        # script). JWT still authenticates. Pass through.
+        if not origin and not referer:
+            return await call_next(request)
+
+        if origin and origin in self._allowed:
+            return await call_next(request)
+
+        # Referer prefix match against any allowed origin.
+        if referer:
+            for ao in self._allowed:
+                if referer.lower().startswith(ao + "/") or referer.lower() == ao:
+                    return await call_next(request)
+
+        # White-label tenant hosts (dynamic).
+        tenant_hosts = await self._tenant_hosts()
+        if tenant_hosts:
+            if origin:
+                try:
+                    from urllib.parse import urlparse
+                    o_host = (urlparse(origin).netloc or "").lower()
+                    if o_host and o_host in tenant_hosts:
+                        return await call_next(request)
+                except Exception:
+                    pass
+            if referer:
+                try:
+                    from urllib.parse import urlparse
+                    r_host = (urlparse(referer).netloc or "").lower()
+                    if r_host and r_host in tenant_hosts:
+                        return await call_next(request)
+                except Exception:
+                    pass
+
+        # Rejected — log the attempt (one line, no body) so operators can see
+        # scanning / CSRF probes and tune the list if a legit origin is missed.
+        logger.warning(
+            "origin-enforce: 403 method=%s path=%s origin=%r referer=%r",
+            method, path, origin or "-", (referer[:120] + "…") if len(referer) > 120 else referer or "-",
+        )
+        return JSONResponse(
+            status_code=403,
+            content={"detail": "Origin not allowed"},
+        )
+
+
+def add_middleware_stack(app, *, include_rate_limit: bool = False, origin_allowed: set[str] | None = None):
     """Add all production middleware to a FastAPI app.
 
     Call AFTER app creation, BEFORE including routers.
@@ -685,11 +815,18 @@ def add_middleware_stack(app, *, include_rate_limit: bool = False):
     caused 429s on legitimate authenticated traffic (shared NAT IPs, CDN
     fan-out). Pass include_rate_limit=True to re-enable; individual endpoints
     still have per-bucket rate_limit_http() guards where needed.
+
+    origin_allowed: optional set of origin URLs to enforce on all state-
+    changing requests (POST/PUT/PATCH/DELETE). None skips the guard, which
+    is the correct choice on APIs that only serve same-origin webhooks
+    without any browser traffic. Pass the same list CORSMiddleware uses.
     """
     app.add_middleware(RequestLoggingMiddleware)
     app.add_middleware(SecurityHeadersMiddleware)
     app.add_middleware(PrometheusMiddleware)
     app.add_middleware(RequestSizeLimitMiddleware)
+    if origin_allowed:
+        app.add_middleware(OriginEnforcementMiddleware, allowed_origins=origin_allowed)
     # Outermost: installs the asyncio exception handler on lifespan startup
     # so background-task failures reach Sentry. Pass-through for HTTP/WS.
     app.add_middleware(BackgroundErrorReportingMiddleware)

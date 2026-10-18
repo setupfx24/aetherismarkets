@@ -160,17 +160,26 @@ async def verify_totp_once(
 
 # ─── Enumeration resistance ──────────────────────────────────────────────
 
-_DUMMY_HASH: Optional[str] = None
+# L1 (pentest 2026-10-18): the previous lazy-init approach called
+# `hash_password()` on the FIRST unknown-email login per process, which added
+# ~250 ms (a fresh bcrypt hashpw) to that one request and leaked the "user
+# doesn't exist" signal via timing until the process got its first miss.
+# Pre-computed hash eliminates that first-call bump: every call does exactly
+# one bcrypt.checkpw, matching the real path's cost.
+#
+# Hash was generated once offline with:
+#   python -c "import bcrypt; print(bcrypt.hashpw(b'dummy-password-for-timing-only',
+#              bcrypt.gensalt(rounds=12)).decode())"
+# Rounds=12 matches bcrypt.gensalt() default so the work factor is identical
+# to a real stored hash.
+_DUMMY_HASH: str = "$2b$12$tqJPfwp4y14rc/.FSlYNZuvGWoPHLEuksPhc6bXJI1O5s.lT3JUGy"
 
 
 def dummy_password_check(password: str) -> None:
     """Spend the same bcrypt work as a real verification so a missing
     account is not distinguishable by response time."""
-    global _DUMMY_HASH
-    from .auth import hash_password, verify_password
+    from .auth import verify_password
     try:
-        if _DUMMY_HASH is None:
-            _DUMMY_HASH = hash_password("dummy-password-for-timing-only")
         verify_password(password or "", _DUMMY_HASH)
     except Exception:
         pass

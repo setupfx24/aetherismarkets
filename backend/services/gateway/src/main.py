@@ -242,7 +242,7 @@ app.add_middleware(
     max_age=86400,  # Cache preflight for 24h — avoids OPTIONS request before every POST
 )
 
-add_middleware_stack(app)
+add_middleware_stack(app, origin_allowed=set(_api_cors_origins))
 
 # REST API Routes
 #

@@ -574,10 +574,20 @@ async def login_user(
     db: AsyncSession,
 ) -> JSONResponse:
     await assert_same_origin_or_tenant(request, db)
-    rate_limit_http(request, "login", 40, 60.0)
+    # M2 (pentest 2026-10-18): the old per-IP budget was 40 attempts / 60 s
+    # — 57 600 attempts/day/IP, feasible credential stuffing with a password
+    # dictionary. Tightened to 10 / 60 s per IP AND a per-email lockout at
+    # 10 failed attempts per 15 min so a stuffing bot behind proxies that
+    # evades the IP limit still can't grind through one account.
+    rate_limit_http(request, "login", 10, 60.0)
+    email_lower = email.lower()
+    await redis_cap(
+        f"login_attempts_email:{_email_key(email_lower)}",
+        10, 900, fail_closed=False, client=redis_client,
+    )
     # Case-insensitive email lookup so users who registered with mixed case can still
     # sign in. The unique index on lower(email) (migration 0018) enforces uniqueness.
-    result = await db.execute(select(User).where(func.lower(User.email) == email.lower()))
+    result = await db.execute(select(User).where(func.lower(User.email) == email_lower))
     user = result.scalar_one_or_none()
 
     # OAuth-only accounts (Google sign-in) have no password_hash. Reject the password

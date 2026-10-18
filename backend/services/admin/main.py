@@ -74,7 +74,7 @@ app.add_middleware(
     allow_headers=_cors_headers,
 )
 
-add_middleware_stack(app)
+add_middleware_stack(app, origin_allowed=set(_cors_origins))
 
 
 @app.exception_handler(Exception)
