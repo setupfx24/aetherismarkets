@@ -76,13 +76,22 @@ const NAV_SECTIONS: NavSection[] = [
     items: [
       { label: 'Social', href: '/social', icon: Share2, perm: 'social.view' },
       {
+        // Children reorder — grouped by business line, labels self-describe
+        // the workflow instead of the data table name:
+        //   Dashboard
+        //   ┌ IB line (two tiers + the knobs that pay them)
+        //   │   Introducing Brokers         IB applications / payouts / tree
+        //   │   Master IBs                  premium IB applications + roster
+        //   │   Commission Plans            per-lot / MLM levels / CPA knobs
+        //   └ Copy-trading line
+        //       Copy Trading Masters        Signal Providers + PAMM approvals
         label: 'Business', icon: Network, perm: 'ib.view',
         children: [
           { label: 'Overview', href: '/business' },
-          { label: 'IB Program', href: '/business/ib' },
-          { label: 'Master IB', href: '/business/master-ib' },
-          { label: 'Copy Masters', href: '/business/masters' },
-          { label: 'MLM Config', href: '/business/mlm' },
+          { label: 'Introducing Brokers', href: '/business/ib' },
+          { label: 'Master IBs', href: '/business/master-ib' },
+          { label: 'Commission Plans', href: '/business/mlm' },
+          { label: 'Copy Trading Masters', href: '/business/masters' },
         ],
       },
       { label: 'Brokers', href: '/brokers', icon: Building2, perm: 'sub_brokers.view' },
