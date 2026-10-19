@@ -23,51 +23,96 @@ interface NavItem {
   children?: { label: string; href: string; perm?: string }[];
 }
 
-const NAV_ITEMS: NavItem[] = [
-  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { label: 'Users', href: '/users', icon: Users, perm: 'users.view' },
+interface NavSection {
+  heading: string;
+  items: NavItem[];
+}
+
+// Grouped navigation — the admin console grew into 23 flat rows which
+// made it hard to scan ("which section is this item in?"). Items are now
+// organised by what the operator is doing: watching the business
+// (Overview), looking after users, running trading ops, moving money,
+// handling the partner / IB programme, configuring the platform, or
+// doing privileged system work.
+//
+// The ORDER inside each section matters too — most-used first, admin-
+// only / rarely-touched last. The whole list is identical to the old
+// flat NAV_ITEMS; only the ordering + the headings are new.
+const NAV_SECTIONS: NavSection[] = [
   {
-    label: 'Identity verification',
-    href: '/kyc',
-    icon: ShieldCheck,
-    perm: 'kyc.view',
-  },
-  { label: 'Trades', href: '/trades', icon: CandlestickChart, perm: 'trades.view' },
-  { label: 'Book Management', href: '/book', icon: BookOpen, perm: '_platform:trades.view' },
-  { label: 'Deposits', href: '/deposits', icon: Wallet, perm: 'deposits.view' },
-  { label: 'Transactions', href: '/transactions', icon: Receipt, perm: 'deposits.view' },
-  { label: 'Banks', href: '/banks', icon: Landmark, perm: 'banks.view' },
-  { label: 'Account types', href: '/account-types', icon: Layers, perm: 'config.view' },
-  {
-    label: 'Config', icon: Sliders, perm: 'config.view',
-    children: [
-      { label: 'Overview', href: '/config' },
-      { label: 'Charges', href: '/config/charges' },
-      { label: 'Spreads', href: '/config/spreads' },
-      { label: 'Swaps', href: '/config/swaps' },
+    heading: 'Overview',
+    items: [
+      { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+      { label: 'Analytics', href: '/analytics', icon: BarChart3, perm: 'analytics.view' },
     ],
   },
-  { label: 'Social', href: '/social', icon: Share2, perm: 'social.view' },
   {
-    label: 'Business', icon: Network, perm: 'ib.view',
-    children: [
-      { label: 'Overview', href: '/business' },
-      { label: 'IB Program', href: '/business/ib' },
-      { label: 'Master IB', href: '/business/master-ib' },
-      { label: 'Copy Masters', href: '/business/masters' },
-      { label: 'MLM Config', href: '/business/mlm' },
+    heading: 'Users & Compliance',
+    items: [
+      { label: 'Users', href: '/users', icon: Users, perm: 'users.view' },
+      { label: 'Identity verification', href: '/kyc', icon: ShieldCheck, perm: 'kyc.view' },
+      { label: 'Support', href: '/support', icon: HeadphonesIcon, perm: 'tickets.view' },
     ],
   },
-  { label: 'Analytics', href: '/analytics', icon: BarChart3, perm: 'analytics.view' },
-  { label: 'Audit logs', href: '/audit-logs', icon: ScrollText, perm: 'audit_logs.view' },
-  { label: 'Admin audit logs', href: '/admin-audit-logs', icon: ScrollText, perm: 'audit_logs.view' },
-  { label: 'Bonus', href: '/bonus', icon: Gift, perm: 'bonus.view' },
-  { label: 'Banners', href: '/banners', icon: Image, perm: 'banners.view' },
-  { label: 'Support', href: '/support', icon: HeadphonesIcon, perm: 'tickets.view' },
-  { label: 'Brokers', href: '/brokers', icon: Building2, perm: 'sub_brokers.view' },
-  { label: 'Branding', href: '/branding', icon: Palette, perm: '_broker' },
-  { label: 'Employees', href: '/employees', icon: UserCog, perm: '_super_admin' },
-  { label: 'Settings', href: '/settings', icon: Settings, perm: '_super_admin' },
+  {
+    heading: 'Trading',
+    items: [
+      { label: 'Trades', href: '/trades', icon: CandlestickChart, perm: 'trades.view' },
+      { label: 'Book Management', href: '/book', icon: BookOpen, perm: '_platform:trades.view' },
+    ],
+  },
+  {
+    heading: 'Money',
+    items: [
+      { label: 'Deposits', href: '/deposits', icon: Wallet, perm: 'deposits.view' },
+      { label: 'Transactions', href: '/transactions', icon: Receipt, perm: 'deposits.view' },
+      { label: 'Banks', href: '/banks', icon: Landmark, perm: 'banks.view' },
+      { label: 'Bonus', href: '/bonus', icon: Gift, perm: 'bonus.view' },
+    ],
+  },
+  {
+    heading: 'Partners',
+    items: [
+      { label: 'Social', href: '/social', icon: Share2, perm: 'social.view' },
+      {
+        label: 'Business', icon: Network, perm: 'ib.view',
+        children: [
+          { label: 'Overview', href: '/business' },
+          { label: 'IB Program', href: '/business/ib' },
+          { label: 'Master IB', href: '/business/master-ib' },
+          { label: 'Copy Masters', href: '/business/masters' },
+          { label: 'MLM Config', href: '/business/mlm' },
+        ],
+      },
+      { label: 'Brokers', href: '/brokers', icon: Building2, perm: 'sub_brokers.view' },
+    ],
+  },
+  {
+    heading: 'Configuration',
+    items: [
+      { label: 'Account types', href: '/account-types', icon: Layers, perm: 'config.view' },
+      {
+        label: 'Config', icon: Sliders, perm: 'config.view',
+        children: [
+          { label: 'Overview', href: '/config' },
+          { label: 'Charges', href: '/config/charges' },
+          { label: 'Spreads', href: '/config/spreads' },
+          { label: 'Swaps', href: '/config/swaps' },
+        ],
+      },
+      { label: 'Branding', href: '/branding', icon: Palette, perm: '_broker' },
+      { label: 'Banners', href: '/banners', icon: Image, perm: 'banners.view' },
+    ],
+  },
+  {
+    heading: 'System',
+    items: [
+      { label: 'Employees', href: '/employees', icon: UserCog, perm: '_super_admin' },
+      { label: 'Settings', href: '/settings', icon: Settings, perm: '_super_admin' },
+      { label: 'Audit logs', href: '/audit-logs', icon: ScrollText, perm: 'audit_logs.view' },
+      { label: 'Admin audit logs', href: '/admin-audit-logs', icon: ScrollText, perm: 'audit_logs.view' },
+    ],
+  },
 ];
 
 export default function AdminSidebar({
@@ -157,7 +202,13 @@ export default function AdminSidebar({
 
   const isActive = (href?: string) => href && pathname === href;
 
-  const visibleItems = NAV_ITEMS.filter(item => hasAccess(item.perm));
+  // For each section, drop items the viewer can't access; then drop any
+  // section that ends up empty. Keeps a broker-only sidebar from showing
+  // an empty "System" heading, and keeps the Partners section hidden for
+  // a role with no partner permissions.
+  const visibleSections = NAV_SECTIONS
+    .map((s) => ({ ...s, items: s.items.filter((i) => hasAccess(i.perm)) }))
+    .filter((s) => s.items.length > 0);
 
   return (
     <div className={cn(
@@ -215,8 +266,13 @@ export default function AdminSidebar({
 
       {/* Nav */}
       <nav className="flex-1 overflow-y-auto py-2">
-        {visibleItems.map((item) => {
-          if (item.children) {
+        {visibleSections.map((section, sIdx) => {
+          // The item renderer is identical to the pre-grouping render — just
+          // wrapped per section with a heading on top (collapsed sidebar
+          // skips the heading and inserts a small divider rule instead so
+          // the icons still read as groups).
+          const items = section.items.map((item) => {
+            if (item.children) {
             const isExpanded = expandedGroups.includes(item.label);
             const hasActiveChild = item.children.some((c) => pathname?.startsWith(c.href));
             return (
@@ -258,29 +314,44 @@ export default function AdminSidebar({
             );
           }
 
+            return (
+              <Link
+                key={item.label}
+                href={item.href!}
+                className={cn(
+                  'flex items-center gap-2 px-3 py-2 text-xs font-medium transition-fast relative rounded-md mx-1',
+                  isActive(item.href)
+                    ? 'nav-active'
+                    : 'text-text-secondary hover:text-text-primary hover:bg-bg-hover',
+                )}
+              >
+                <item.icon size={16} />
+                {showLabels && (
+                  <>
+                    <span>{item.label}</span>
+                    {item.badge && item.badge > 0 && (
+                      <span className="ml-auto px-1.5 py-0.5 text-xxs bg-sell/20 text-sell rounded-sm tabular-nums">
+                        {item.badge}
+                      </span>
+                    )}
+                  </>
+                )}
+              </Link>
+            );
+          });
+
           return (
-            <Link
-              key={item.label}
-              href={item.href!}
-              className={cn(
-                'flex items-center gap-2 px-3 py-2 text-xs font-medium transition-fast relative rounded-md mx-1',
-                isActive(item.href)
-                  ? 'nav-active'
-                  : 'text-text-secondary hover:text-text-primary hover:bg-bg-hover',
+            <div key={section.heading} className={sIdx > 0 ? 'mt-3' : ''}>
+              {showLabels ? (
+                <div className="px-4 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-text-tertiary/80">
+                  {section.heading}
+                </div>
+              ) : (
+                // Collapsed: thin divider keeps the visual grouping without eating space.
+                sIdx > 0 && <div className="mx-2 my-1 h-px bg-border-primary/60" aria-hidden />
               )}
-            >
-              <item.icon size={16} />
-              {showLabels && (
-                <>
-                  <span>{item.label}</span>
-                  {item.badge && item.badge > 0 && (
-                    <span className="ml-auto px-1.5 py-0.5 text-xxs bg-sell/20 text-sell rounded-sm tabular-nums">
-                      {item.badge}
-                    </span>
-                  )}
-                </>
-              )}
-            </Link>
+              {items}
+            </div>
           );
         })}
       </nav>
