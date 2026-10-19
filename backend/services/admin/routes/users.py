@@ -32,6 +32,26 @@ async def list_users(
     )
 
 
+# NOTE: /deleted/ MUST be declared before the /{user_id} routes below —
+# otherwise FastAPI resolves /users/deleted to /users/{user_id} and tries
+# to parse "deleted" as a UUID (422).
+@router.get("/deleted/")
+async def list_deleted_users(
+    request: Request,
+    page: int = 1,
+    per_page: int = 20,
+    search: str | None = None,
+    admin: User = Depends(require_permission("users.view")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Admin page: list every soft-deleted user, newest-deleted first."""
+    _ = request  # audited at the middleware level
+    _ = admin
+    return await user_service.list_deleted_users(
+        page=page, per_page=per_page, search=search, db=db,
+    )
+
+
 @router.get("/{user_id}")
 async def get_user_detail(
     user_id: uuid.UUID,
@@ -202,23 +222,6 @@ async def delete_user(
     return await user_service.delete_user(
         user_id=user_id, admin_id=admin.id,
         ip_address=request.client.host if request.client else None, db=db,
-    )
-
-
-@router.get("/deleted/")
-async def list_deleted_users(
-    request: Request,
-    page: int = 1,
-    per_page: int = 20,
-    search: str | None = None,
-    admin: User = Depends(require_permission("users.view")),
-    db: AsyncSession = Depends(get_db),
-):
-    """Admin page: list every soft-deleted user, newest-deleted first."""
-    _ = request  # audited at the middleware level
-    _ = admin
-    return await user_service.list_deleted_users(
-        page=page, per_page=per_page, search=search, db=db,
     )
 
 
