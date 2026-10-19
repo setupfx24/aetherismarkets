@@ -527,9 +527,13 @@ export default function UsersPage() {
               )}
             />
           </div>
-          <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-4">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-4">
+            {/* Status dropdown dropped — the quick-filter chips above cover
+                the same six choices (All / Active / Suspended / Banned /
+                Pending / Kill switch) in one click, so a second control
+                for the same filter was redundant. KYC + Group stay because
+                they're independent dimensions. */}
             {([
-              { label: 'Status', value: statusFilter, onChange: (v: string) => { setStatusFilter(v); setPage(1); }, options: [{ v: '', t: 'All statuses' }, { v: 'active', t: 'Active' }, { v: 'suspended', t: 'Suspended' }, { v: 'banned', t: 'Banned' }, { v: 'pending', t: 'Pending' }, { v: 'kill_switch', t: 'Kill switch active' }] },
               { label: 'KYC', value: kycFilter, onChange: (v: string) => { setKycFilter(v); setPage(1); }, options: [{ v: '', t: 'All KYC' }, { v: 'verified', t: 'Verified' }, { v: 'pending', t: 'Pending' }, { v: 'rejected', t: 'Rejected' }] },
               { label: 'Group', value: groupFilter, onChange: setGroupFilter, options: [{ v: '', t: 'All groups' }, { v: 'Retail', t: 'Retail' }, { v: 'IB', t: 'IB' }, { v: 'VIP', t: 'VIP' }] },
             ] as const).map(f => (
