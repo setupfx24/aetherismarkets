@@ -74,7 +74,6 @@ const NAV_SECTIONS: NavSection[] = [
   {
     heading: 'Partners',
     items: [
-      { label: 'Social', href: '/social', icon: Share2, perm: 'social.view' },
       {
         // Children reorder — grouped by business line, labels self-describe
         // the workflow instead of the data table name:
@@ -84,7 +83,12 @@ const NAV_SECTIONS: NavSection[] = [
         //   │   Master IBs                  premium IB applications + roster
         //   │   Commission Plans            per-lot / MLM levels / CPA knobs
         //   └ Copy-trading line
-        //       Copy Trading Masters        Signal Providers + PAMM approvals
+        //       Copy Trading Masters        read-only directory + drill-down
+        //       Approvals & Actions         pending approvals, edit/delete,
+        //                                   PAMM distribute (was standalone
+        //                                   top-level "Social" — nested here
+        //                                   so the ops surface sits with the
+        //                                   directory it manages).
         label: 'Business', icon: Network, perm: 'ib.view',
         children: [
           { label: 'Overview', href: '/business' },
@@ -92,6 +96,7 @@ const NAV_SECTIONS: NavSection[] = [
           { label: 'Master IBs', href: '/business/master-ib' },
           { label: 'Commission Plans', href: '/business/mlm' },
           { label: 'Copy Trading Masters', href: '/business/masters' },
+          { label: 'Approvals & Actions', href: '/social', perm: 'social.view' },
         ],
       },
       { label: 'Brokers', href: '/brokers', icon: Building2, perm: 'sub_brokers.view' },

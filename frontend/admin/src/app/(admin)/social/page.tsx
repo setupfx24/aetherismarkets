@@ -178,8 +178,8 @@ export default function SocialPage() {
     <>
       <div className="p-6 space-y-4">
         <div>
-          <h1 className="text-lg font-semibold text-text-primary">Social Trading Management</h1>
-          <p className="text-xxs text-text-tertiary mt-0.5">Trade Master, PAMM, and Copy Trader management</p>
+          <h1 className="text-lg font-semibold text-text-primary">Approvals & Actions</h1>
+          <p className="text-xxs text-text-tertiary mt-0.5">Pending Copy Trader / PAMM requests, active master edits, and PAMM profit distribution</p>
         </div>
 
         {/* Summary cards */}
