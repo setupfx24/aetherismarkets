@@ -32,10 +32,12 @@ async def list_users(
     )
 
 
-# NOTE: /deleted/ MUST be declared before the /{user_id} routes below —
+# NOTE: /deleted MUST be declared before the /{user_id} routes below —
 # otherwise FastAPI resolves /users/deleted to /users/{user_id} and tries
-# to parse "deleted" as a UUID (422).
-@router.get("/deleted/")
+# to parse "deleted" as a UUID (422). Registered WITHOUT the trailing
+# slash so Starlette's redirect-slashes doesn't bounce the client back
+# to /users/deleted which then takes the UUID path.
+@router.get("/deleted")
 async def list_deleted_users(
     request: Request,
     page: int = 1,

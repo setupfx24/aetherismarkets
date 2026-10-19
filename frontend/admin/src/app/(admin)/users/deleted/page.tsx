@@ -70,7 +70,7 @@ export default function DeletedUsersPage() {
       const params = new URLSearchParams({ page: String(page), per_page: String(perPage) });
       if (search.trim()) params.set('search', search.trim());
       const res = await adminApi.get<{ items: DeletedUser[]; total: number }>(
-        `/users/deleted/?${params.toString()}`,
+        `/users/deleted?${params.toString()}`,
       );
       setItems(res.items || []);
       setTotal(res.total || 0);
