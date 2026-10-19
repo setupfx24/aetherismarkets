@@ -168,6 +168,11 @@ export default function TradesPage() {
   // Centered book filter above the open-positions table: show all, only
   // A-book, or only B-book trades. Clicking the active one clears it.
   const [bookFilter, setBookFilter] = useState<'all' | 'A' | 'B'>('all');
+  // Side filter shared across all three tabs. Starts at 'all' so default
+  // behavior matches pre-filter; chips also show live counts.
+  const [sideFilter, setSideFilter] = useState<'all' | 'buy' | 'sell'>('all');
+  // P/L filter — only meaningful on Open / History; "all" everywhere else.
+  const [pnlFilter, setPnlFilter] = useState<'all' | 'profit' | 'loss'>('all');
 
   const [positions, setPositions] = useState<Position[]>([]);
   const [posPage, setPosPage] = useState(1);
@@ -803,13 +808,98 @@ export default function TradesPage() {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="relative max-w-xs">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary" />
             <input type="search" value={searchFilter} onChange={e => setSearchFilter(e.target.value)} placeholder="Filter by user..." className="w-full pl-9 pr-3 py-1.5 text-xs bg-bg-input border border-border-primary rounded-md placeholder:text-text-tertiary focus:border-buy transition-fast" />
           </div>
           <input type="text" value={symbolFilter} onChange={e => setSymbolFilter(e.target.value)} placeholder="Symbol..." className="w-28 px-3 py-1.5 text-xs bg-bg-input border border-border-primary rounded-md placeholder:text-text-tertiary focus:border-buy transition-fast uppercase" />
+          {/* Side filter chips — shared across Open / Pending / History */}
+          <div className="inline-flex rounded-md border border-border-primary overflow-hidden">
+            {(['all', 'buy', 'sell'] as const).map(s => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setSideFilter(s)}
+                className={cn(
+                  'px-3 py-1.5 text-xxs font-bold uppercase tracking-wide transition-fast',
+                  s !== 'all' && 'border-l border-border-primary',
+                  sideFilter === s
+                    ? s === 'buy' ? 'bg-buy/15 text-buy'
+                    : s === 'sell' ? 'bg-sell/15 text-sell'
+                    : 'bg-bg-hover text-text-primary'
+                    : 'text-text-tertiary hover:text-text-primary hover:bg-bg-hover',
+                )}
+              >
+                {s === 'all' ? 'All sides' : s}
+              </button>
+            ))}
+          </div>
+          {/* P/L chips (Open + History only — the backend of Pending has no P/L yet) */}
+          {(activeTab === 'open' || activeTab === 'history') && (
+            <div className="inline-flex rounded-md border border-border-primary overflow-hidden">
+              {(['all', 'profit', 'loss'] as const).map(p => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => setPnlFilter(p)}
+                  className={cn(
+                    'px-3 py-1.5 text-xxs font-bold uppercase tracking-wide transition-fast',
+                    p !== 'all' && 'border-l border-border-primary',
+                    pnlFilter === p
+                      ? p === 'profit' ? 'bg-success/15 text-success'
+                      : p === 'loss' ? 'bg-danger/15 text-danger'
+                      : 'bg-bg-hover text-text-primary'
+                      : 'text-text-tertiary hover:text-text-primary hover:bg-bg-hover',
+                  )}
+                >
+                  {p === 'all' ? 'All P/L' : p === 'profit' ? 'Profit' : 'Loss'}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
+
+        {/* Live counts for the currently-active tab's underlying list.
+            The breakdown respects searchFilter/symbolFilter/bookFilter so
+            the chip numbers always equal what the table body is showing. */}
+        {(() => {
+          const src =
+            activeTab === 'open' ? positions
+            : activeTab === 'pending' ? orders
+            : history;
+          const base = src.filter((row: any) => {
+            if (searchFilter && !`${row.user_email || ''} ${row.account_number || ''}`.toLowerCase().includes(searchFilter.toLowerCase())) return false;
+            if (symbolFilter && !row.instrument_symbol?.toLowerCase().includes(symbolFilter.toLowerCase())) return false;
+            if (activeTab === 'open' && bookFilter !== 'all' && (row.book_type || 'B').toUpperCase() !== bookFilter) return false;
+            return true;
+          });
+          const buys = base.filter((r: any) => (r.side || '').toLowerCase() === 'buy').length;
+          const sells = base.filter((r: any) => (r.side || '').toLowerCase() === 'sell').length;
+          let profitN = 0, lossN = 0, netPnl = 0;
+          if (activeTab === 'open' || activeTab === 'history') {
+            for (const r of base as any[]) {
+              const pnl = Number(r.profit || 0);
+              netPnl += pnl;
+              if (pnl > 0) profitN += 1; else if (pnl < 0) lossN += 1;
+            }
+          }
+          const money = (n: number) => (n >= 0 ? '+' : '') + '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          return (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xxs text-text-tertiary">
+              <span>Total: <span className="text-text-primary font-mono tabular-nums">{base.length}</span></span>
+              <span>Buy: <span className="text-buy font-mono tabular-nums">{buys}</span></span>
+              <span>Sell: <span className="text-sell font-mono tabular-nums">{sells}</span></span>
+              {(activeTab === 'open' || activeTab === 'history') && (
+                <>
+                  <span>Profit: <span className="text-success font-mono tabular-nums">{profitN}</span></span>
+                  <span>Loss: <span className="text-danger font-mono tabular-nums">{lossN}</span></span>
+                  <span>Net P&amp;L: <span className={cn('font-mono tabular-nums', netPnl >= 0 ? 'text-success' : 'text-danger')}>{money(netPnl)}</span></span>
+                </>
+              )}
+            </div>
+          );
+        })()}
 
         {/* Tabs & Tables */}
         <div className="bg-bg-secondary border border-border-primary rounded-md">
@@ -882,6 +972,12 @@ export default function TradesPage() {
                         if (searchFilter && !`${p.user_email || ''} ${p.account_number || ''}`.toLowerCase().includes(searchFilter.toLowerCase())) return false;
                         if (symbolFilter && !p.instrument_symbol?.toLowerCase().includes(symbolFilter.toLowerCase())) return false;
                         if (bookFilter !== 'all' && (p.book_type || 'B').toUpperCase() !== bookFilter) return false;
+                        if (sideFilter !== 'all' && (p.side || '').toLowerCase() !== sideFilter) return false;
+                        if (pnlFilter !== 'all') {
+                          const pnl = Number(p.profit || 0);
+                          if (pnlFilter === 'profit' && pnl <= 0) return false;
+                          if (pnlFilter === 'loss' && pnl >= 0) return false;
+                        }
                         return true;
                       })
                       .map(p => {
@@ -1013,6 +1109,7 @@ export default function TradesPage() {
                       .filter(o => {
                         if (searchFilter && !`${o.user_email || ''} ${o.account_number || ''}`.toLowerCase().includes(searchFilter.toLowerCase())) return false;
                         if (symbolFilter && !o.instrument_symbol?.toLowerCase().includes(symbolFilter.toLowerCase())) return false;
+                        if (sideFilter !== 'all' && (o.side || '').toLowerCase() !== sideFilter) return false;
                         return true;
                       })
                       .map(o => (
@@ -1056,6 +1153,12 @@ export default function TradesPage() {
                       .filter(t => {
                         if (searchFilter && !`${t.user_email || ''} ${t.account_number || ''}`.toLowerCase().includes(searchFilter.toLowerCase())) return false;
                         if (symbolFilter && !t.instrument_symbol?.toLowerCase().includes(symbolFilter.toLowerCase())) return false;
+                        if (sideFilter !== 'all' && (t.side || '').toLowerCase() !== sideFilter) return false;
+                        if (pnlFilter !== 'all') {
+                          const pnl = Number(t.profit || 0);
+                          if (pnlFilter === 'profit' && pnl <= 0) return false;
+                          if (pnlFilter === 'loss' && pnl >= 0) return false;
+                        }
                         return true;
                       })
                       .map(t => {
