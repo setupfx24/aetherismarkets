@@ -32,7 +32,7 @@ from packages.common.src.instrumentation import init_sentry, add_middleware_stac
 from .api import (
     auth, orders, positions, accounts, instruments, deposits, webhooks,
     websocket_manager, social, business, portfolio, profile, support,
-    notifications, banners, trading_catalog, followers, lp_receiver,
+    notifications, banners, trading_catalog, followers,
     share, algo_connector, algo_keys, algo_market_data, ai_strategies,
     branding,
 )
@@ -276,9 +276,8 @@ app.include_router(banners.media_router, prefix="/api/v1/banners", tags=["Banner
 app.include_router(banners.router, prefix="/api/v1/banners", tags=["Banners"])
 app.include_router(followers.router, prefix="/api/v1/followers", tags=["Followers"])
 app.include_router(webhooks.router, prefix="/api/v1/webhooks", tags=["Webhooks"])
-# Corecen LP price push receiver — HMAC-secured, public (no JWT). Path mirrors
-# Corecen's sender (axios POST baseURL + '/api/lp/prices/batch').
-app.include_router(lp_receiver.router, prefix="/api/lp", tags=["LP Receiver"])
+# (Removed 2026-10-19) /api/lp price-push receiver dropped along with the
+# rest of the Corecen LP integration — reinstate here when wiring a new LP.
 app.include_router(share.router, prefix="/api/v1", tags=["Share Trade"])
 app.include_router(share.public_router, prefix="/api/v1/public", tags=["Public Share"])
 # Algo Connector. Key management is JWT/cookie-auth and rides the /api/v1 proxy;

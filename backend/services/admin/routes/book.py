@@ -19,13 +19,6 @@ class BulkChangeBookTypeBody(BaseModel):
     book_type: str = Field(..., pattern="^[AB]$")
 
 
-class LPSettingsBody(BaseModel):
-    api_url: str = ""
-    ws_url: str = ""
-    api_key: str = ""
-    api_secret: str = ""
-
-
 # ── Stats ──
 
 @router.get("/stats")
@@ -71,43 +64,6 @@ async def change_book_type(
 ):
     ip = request.headers.get("x-forwarded-for") or request.client.host if request.client else None
     return await book_service.change_user_book_type(user_id, body.book_type, admin.id, ip, db)
-
-
-# ── LP Settings ──
-
-@router.get("/lp-status")
-async def lp_status(
-    admin: User = Depends(require_platform_permission("trades.view")),
-    db: AsyncSession = Depends(get_db),
-):
-    return await book_service.get_lp_status(db)
-
-
-@router.get("/lp-settings")
-async def lp_settings(
-    admin: User = Depends(require_platform_permission("trades.manage")),
-    db: AsyncSession = Depends(get_db),
-):
-    return await book_service.get_lp_settings(db)
-
-
-@router.put("/lp-settings")
-async def save_lp_settings(
-    body: LPSettingsBody,
-    request: Request,
-    admin: User = Depends(require_platform_permission("trades.manage")),
-    db: AsyncSession = Depends(get_db),
-):
-    ip = request.headers.get("x-forwarded-for") or request.client.host if request.client else None
-    return await book_service.save_lp_settings(body.api_url, body.ws_url, body.api_key, body.api_secret, admin.id, ip, db)
-
-
-@router.post("/test-lp")
-async def test_lp(
-    admin: User = Depends(require_platform_permission("trades.manage")),
-    db: AsyncSession = Depends(get_db),
-):
-    return await book_service.test_lp_connection(db)
 
 
 # ── A-Book Trades ──

@@ -21,7 +21,6 @@ from packages.common.src.kafka_client import close_producer
 from .feed_handler import FeedSimulator, INSTRUMENTS, LIVE_CRYPTO_SYMBOLS
 from .infoway_config import usable_infoway_api_key
 from .infoway_feed import InfowayFeed
-from .corecen_lp_feed import CorecenLPFeed
 from .bar_aggregator import BarAggregator
 from .seed_bars import seed as seed_bars
 from .spread_cache import StreamSpreadCache, RELOAD_INTERVAL_SEC
@@ -77,15 +76,10 @@ class MarketDataService:
         raw_key = (settings.INFOWAY_API_KEY or "").strip()
         self._tick_count = 0
         self._infoway_watchdog_armed = False
-        if getattr(settings, "CORECEN_LP_ENABLED", False):
-            if not settings.CORECEN_LP_API_KEY or not settings.CORECEN_LP_API_SECRET:
-                logger.error(
-                    "CORECEN_LP_ENABLED=true but CORECEN_LP_API_KEY / CORECEN_LP_API_SECRET "
-                    "are not set — gateway will reject LP pushes and no ticks will arrive."
-                )
-            self.feed = CorecenLPFeed()
-            logger.info("Price feed: Corecen LP (receiving pushes on /api/lp/prices/batch)")
-        elif usable_infoway_api_key(raw_key):
+        # (2026-10-19) Corecen LP branch removed — infoway is the only
+        # primary feed path we ship. When an LP integration is wanted
+        # again, add it here alongside Infoway.
+        if usable_infoway_api_key(raw_key):
             self.feed = InfowayFeed(raw_key, _primary_feed_instruments())
             self._infoway_watchdog_armed = True
             logger.info("Price feed: Infoway WebSocket (depth)")
@@ -95,7 +89,7 @@ class MarketDataService:
             # price simulation has been removed, so no fake prices are served.
             self.feed = FeedSimulator(tick_rate_multiplier=1.0)
             logger.warning(
-                "No Corecen/Infoway feed — running LIVE crypto (Binance) only; "
+                "No Infoway feed — running LIVE crypto (Binance) only; "
                 "forex/indices/metals/shares are unquoted (show '-') until a real feed is set."
             )
         self.aggregator = BarAggregator()

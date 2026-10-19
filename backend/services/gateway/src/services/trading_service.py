@@ -26,7 +26,6 @@ from packages.common.src.price_cache import price_cache
 from packages.common.src.kafka_client import produce_event, KafkaTopics
 from packages.common.src.notify import create_notification
 from packages.common.src.market_hours import is_market_open
-from packages.common.src import corecen_trade_client
 
 from packages.common.src.email_branding import apply_email_brand
 logger = logging.getLogger("trading_service")
@@ -582,40 +581,12 @@ async def place_order(
         _fill_price = float(fill_price)
         _sl = float(req.stop_loss) if req.stop_loss else None
         _tp = float(req.take_profit) if req.take_profit else None
-        _leverage = account.leverage
-        _contract_size = float(instrument.contract_size or 100000)
-        _acct_id_str = str(account.id)
-        _is_demo = bool(account.is_demo)
-
-        async def _maybe_forward_to_corecen():
-            # Demo account trades are always B-book — never forward to LP,
-            # regardless of the user's A/B book_type flag.
-            if _is_demo:
-                return
-            try:
-                async with AsyncSessionLocal() as bg_db:
-                    u = (await bg_db.execute(select(User).where(User.id == user_id))).scalar_one_or_none()
-                    if u and (u.book_type or "B") == "A":
-                        user_name = " ".join(filter(None, [u.first_name, u.last_name])) or ""
-                        await corecen_trade_client.forward_trade_open(
-                            position_id=_pos_id_for_lp,
-                            user_id=_user_id_str,
-                            user_email=u.email,
-                            user_name=user_name,
-                            symbol=_symbol,
-                            side=_side,
-                            volume=_lots,
-                            open_price=_fill_price,
-                            sl=_sl,
-                            tp=_tp,
-                            leverage=_leverage,
-                            contract_size=_contract_size,
-                            trading_account_id=_acct_id_str,
-                        )
-            except Exception as e:
-                logger.error("[A-BOOK] Failed to forward trade open to Corecen: %s", e)
-
-        asyncio.create_task(_maybe_forward_to_corecen())
+        # NOTE (2026-10-19): the per-trade A-book → Corecen LP forward was
+        # removed. A/B book is still tagged on every user; the engine routes
+        # by that flag. If a real LP integration is picked up again later
+        # it should be re-added here (open + sltp/risk-engine close +
+        # trading_service.modify_sltp). Keeping the old scaffolding would
+        # just confuse the next person maintaining this flow.
 
         async def _post_order_tasks():
             async with AsyncSessionLocal() as bg_db:
@@ -948,28 +919,10 @@ async def modify_position(position_id: UUID, req, user_id: UUID, db: AsyncSessio
         except Exception as _pub_exc:
             logger.debug("position_updated publish failed: %s", _pub_exc)
 
-        # ── A-Book: forward SL/TP update to Corecen LP ──────────────────
-        _pos_id_str = str(position_id)
-        _new_sl = float(pos.stop_loss) if pos.stop_loss else None
-        _new_tp = float(pos.take_profit) if pos.take_profit else None
-        _is_demo = bool(acct_row.is_demo)
-
-        async def _maybe_forward_update_to_corecen():
-            if _is_demo:
-                return
-            try:
-                async with AsyncSessionLocal() as bg_db:
-                    u = (await bg_db.execute(select(User).where(User.id == user_id))).scalar_one_or_none()
-                    if u and (u.book_type or "B") == "A":
-                        await corecen_trade_client.forward_trade_update(
-                            position_id=_pos_id_str,
-                            sl=_new_sl,
-                            tp=_new_tp,
-                        )
-            except Exception as e:
-                logger.error("[A-BOOK] Failed to forward SL/TP update to Corecen: %s", e)
-
-        asyncio.create_task(_maybe_forward_update_to_corecen())
+        # (Removed 2026-10-19) The A-book Corecen LP SL/TP forward lived
+        # here. See the open-trade note in trading_service for the full
+        # story — if an LP integration comes back later it should mirror
+        # the pattern that was here, dispatched off the user's book_type.
 
     return {
         "message": "Position modified",
@@ -1276,29 +1229,7 @@ async def close_position(
         "partial": is_partial,
     }))
 
-    # ── A-Book: forward close to Corecen LP ──────────────────────────
-    _close_price_f = float(close_price)
-    _result_profit_f = float(result_profit)
-    _close_reason = detected_reason.upper() if detected_reason != "manual" else "USER"
-    _is_demo = bool(account.is_demo)
-
-    async def _maybe_forward_close_to_corecen():
-        if _is_demo:
-            return
-        try:
-            async with AsyncSessionLocal() as bg_db:
-                u = (await bg_db.execute(select(User).where(User.id == user_id))).scalar_one_or_none()
-                if u and (u.book_type or "B") == "A":
-                    await corecen_trade_client.forward_trade_close(
-                        position_id=_pos_id,
-                        close_price=_close_price_f,
-                        pnl=_result_profit_f,
-                        closed_by=_close_reason,
-                    )
-        except Exception as e:
-            logger.error("[A-BOOK] Failed to forward trade close to Corecen: %s", e)
-
-    asyncio.create_task(_maybe_forward_close_to_corecen())
+    # (Removed 2026-10-19) A-book Corecen LP close forward lived here.
 
     return {
         "message": result_msg,

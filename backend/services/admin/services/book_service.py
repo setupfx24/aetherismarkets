@@ -1,28 +1,19 @@
-"""Admin Book Management Service — A-Book / B-Book user assignment, LP settings, stats."""
+"""Admin Book Management Service — A-Book / B-Book user assignment + stats."""
 import json
 import os
-from datetime import datetime
 
 import redis.asyncio as aioredis
 from fastapi import HTTPException
 from sqlalchemy import select, func, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from packages.common.src.config import get_settings
 from packages.common.src.models import (
-    User, TradingAccount, Position, TradeHistory, SystemSetting,
+    User, TradingAccount, Position, TradeHistory,
 )
 from dependencies import write_audit_log
 
 _redis_url = os.getenv("REDIS_URL", "redis://redis:6379/0")
-_redis = aioredis.from_url(_redis_url, decode_responses=True)
 _redis_prices = aioredis.from_url(_redis_url.rsplit("/", 1)[0] + "/0", decode_responses=True)
-
-# Keys populated by the gateway LP receiver (see api/lp_receiver.py).
-# When Corecen is pushing prices these get updated on every batch.
-LP_HEARTBEAT_KEY = "lp:last_batch_at"      # unix ms of the last accepted batch
-LP_QUEUE_KEY = "lp:incoming_ticks"         # queue drained by market-data service
-LP_FRESH_WINDOW_MS = 10_000                # consider LP "connected" for 10s after last push
 
 
 async def get_book_stats(db: AsyncSession) -> dict:
@@ -164,142 +155,12 @@ async def bulk_change_book_type(
     return {"modified_count": len(user_ids), "book_type": book_type}
 
 
-async def get_lp_status(db: AsyncSession) -> dict:
-    """Report live LP connection state based on the gateway's LP receiver heartbeat.
-
-    Corecen pushes price batches to `/api/lp/prices/batch`; every accepted batch
-    sets a Redis key with `int(time.time() * 1000)`. If the most recent batch is
-    within LP_FRESH_WINDOW_MS, report CONNECTED so the Book Management badge
-    reflects reality instead of the previous stub.
-    """
-    settings = get_settings()
-    lp_enabled = bool(getattr(settings, "CORECEN_LP_ENABLED", False))
-    now_ms = int(datetime.utcnow().timestamp() * 1000)
-
-    last_batch_at: int | None = None
-    queue_size: int = 0
-    try:
-        # Gateway writes LP heartbeat to Redis DB 0; admin service may use DB 1,
-        # so always query _redis_prices which is pinned to DB 0.
-        raw = await _redis_prices.get(LP_HEARTBEAT_KEY)
-        if raw is not None:
-            try:
-                last_batch_at = int(raw)
-            except (TypeError, ValueError):
-                last_batch_at = None
-        queue_size = int(await _redis_prices.llen(LP_QUEUE_KEY) or 0)
-    except Exception:
-        # Redis unreachable — treat as disconnected but don't 500.
-        pass
-
-    age_ms = (now_ms - last_batch_at) if last_batch_at else None
-    connected = bool(lp_enabled and age_ms is not None and age_ms <= LP_FRESH_WINDOW_MS)
-
-    if not lp_enabled:
-        message = "CORECEN_LP_ENABLED is false — SwissCresta is not configured to receive LP prices"
-    elif last_batch_at is None:
-        message = "Waiting for Corecen to push the first price batch (check SWISSCRESTA_API_URL + HMAC keys on the Corecen side)"
-    elif connected:
-        message = f"Receiving prices from Corecen ({age_ms} ms since last batch)"
-    else:
-        message = f"Stale — last batch {age_ms} ms ago (threshold {LP_FRESH_WINDOW_MS} ms)"
-
-    return {
-        "connected": connected,
-        "lp_enabled": lp_enabled,
-        "last_batch_at_ms": last_batch_at,
-        "last_batch_age_ms": age_ms,
-        "queue_size": queue_size,
-        "message": message,
-        "last_checked": datetime.utcnow().isoformat(),
-    }
-
-
-async def get_lp_settings(db: AsyncSession) -> dict:
-    """Read LP settings from system_settings table."""
-    keys = ["lp_api_url", "lp_ws_url", "lp_api_key", "lp_api_secret"]
-    settings: dict = {}
-    for key in keys:
-        try:
-            result = await db.execute(select(SystemSetting).where(SystemSetting.key == key))
-            row = result.scalar_one_or_none()
-        except Exception:
-            # Table missing or read error — return empty values rather than 500.
-            settings[key] = ""
-            continue
-        if not row:
-            settings[key] = ""
-            continue
-        raw = row.value
-        val = raw if isinstance(raw, str) else (json.dumps(raw) if raw is not None else "")
-        # H-FE-ADMIN-2: never return the real secret. Expose only a masked
-        # preview plus a boolean the form uses to show "key set" without ever
-        # holding the value; the save path ignores the masked sentinel so a
-        # no-edit submit can't overwrite the stored secret with dots.
-        if key in ("lp_api_key", "lp_api_secret"):
-            settings[f"has_{key}"] = bool(val)
-            val = ("●" * (len(val) - 4) + val[-4:]) if val and len(val) > 4 else ("●●●●" if val else "")
-        settings[key] = val
-    return settings
-
-
-def _is_masked_or_empty(value: str) -> bool:
-    """A submitted secret that is blank or still the masked preview means the
-    user did not type a new value — leave the stored secret untouched."""
-    v = (value or "").strip()
-    return (not v) or ("●" in v)
-
-
-async def save_lp_settings(
-    api_url: str, ws_url: str, api_key: str, api_secret: str,
-    admin_id, ip: str | None, db: AsyncSession,
-) -> dict:
-    """Save LP connection settings to system_settings."""
-    pairs = {
-        "lp_api_url": api_url,
-        "lp_ws_url": ws_url,
-        "lp_api_key": api_key,
-        "lp_api_secret": api_secret,
-    }
-    for key, value in pairs.items():
-        # H-FE-ADMIN-2: a blank or still-masked secret submission means "unchanged"
-        # — skip it so the real stored secret is preserved.
-        if key in ("lp_api_key", "lp_api_secret") and _is_masked_or_empty(value):
-            continue
-        result = await db.execute(select(SystemSetting).where(SystemSetting.key == key))
-        row = result.scalar_one_or_none()
-        # JSONB column: store as a JSON string value so reads round-trip to Python str.
-        json_value = value if isinstance(value, str) else json.dumps(value)
-        if row:
-            row.value = json_value
-            row.updated_by = admin_id
-            row.updated_at = datetime.utcnow()
-        else:
-            db.add(SystemSetting(key=key, value=json_value, updated_by=admin_id))
-    await db.commit()
-
-    try:
-        await write_audit_log(
-            db, admin_id, "LP_SETTINGS_UPDATED", "system_setting", None,
-            new_values={"lp_api_url": api_url, "lp_ws_url": ws_url},
-            ip_address=ip,
-        )
-        await db.commit()
-    except Exception:
-        # Audit log is best-effort — don't 500 the save if it fails.
-        await db.rollback()
-
-    return {"success": True, "message": "LP settings saved"}
-
-
-async def test_lp_connection(db: AsyncSession) -> dict:
-    """Report whether Corecen LP is actively pushing price batches."""
-    status = await get_lp_status(db)
-    return {
-        "success": bool(status.get("connected")),
-        "message": status.get("message") or "Unknown LP state",
-        **status,
-    }
+# (Removed 2026-10-19) The LP integration — get_lp_status / get_lp_settings
+# / save_lp_settings / test_lp_connection, their Redis heartbeat keys and
+# the lp_api_* system_settings — was dropped. The Book Management page kept
+# only its A/B book routing responsibilities. When a liquidity provider is
+# plugged back in, add the status + settings here and the panel back to
+# the admin page.
 
 
 async def get_abook_positions(page: int, per_page: int, db: AsyncSession) -> dict:

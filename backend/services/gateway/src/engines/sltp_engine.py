@@ -17,10 +17,9 @@ from packages.common.src.instrumentation import spawn
 from packages.common.src.database import AsyncSessionLocal
 from packages.common.src.redis_client import redis_client, is_tick_stale, get_latest_ticks
 from packages.common.src.models import (
-    Position, Transaction, TradeHistory, User,
+    Position, Transaction, TradeHistory,
 )
 from packages.common.src.notify import create_notification
-from packages.common.src import corecen_trade_client
 from packages.common.src.engine_lock import engine_lock
 from packages.common.src.row_locks import lock_account
 from ..services import wallet_service
@@ -318,31 +317,8 @@ class SLTPEngine:
             reason.upper(), symbol, side, pos.lots, close_price, profit
         )
 
-        # ── A-Book: forward SL/TP close to Corecen LP ────────────────────
-        _pos_id = str(pos.id)
-        _cp = float(close_price)
-        _pnl = float(profit)
-        _reason_upper = reason.upper()
-        _user_id = account.user_id if account else None
-        _is_demo = bool(account.is_demo) if account else True
-
-        async def _forward_sltp_close():
-            try:
-                if not _user_id or _is_demo:
-                    return
-                async with AsyncSessionLocal() as bg_db:
-                    u = (await bg_db.execute(select(User).where(User.id == _user_id))).scalar_one_or_none()
-                    if u and (u.book_type or "B") == "A":
-                        await corecen_trade_client.forward_trade_close(
-                            position_id=_pos_id,
-                            close_price=_cp,
-                            pnl=_pnl,
-                            closed_by=_reason_upper,
-                        )
-            except Exception as exc:
-                logger.error("[A-BOOK] SL/TP close forward failed: %s", exc)
-
-        spawn(_forward_sltp_close(), name="sltp_abook_forward")
+        # (Removed 2026-10-19) A-book Corecen LP SL/TP close forward lived
+        # here. See trading_service.open_order for the full story.
 
 
 sltp_engine = SLTPEngine()

@@ -6,8 +6,7 @@ import { adminApi } from '@/lib/api';
 import toast from 'react-hot-toast';
 import {
   BookOpen, Users, TrendingUp, Search, ChevronLeft, ChevronRight,
-  Loader2, Wifi, WifiOff, Save, Zap, Info, Check, X,
-  ArrowLeftRight, Eye, EyeOff, Settings, BarChart3,
+  Loader2, Info, ArrowLeftRight, BarChart3,
 } from 'lucide-react';
 
 /* ─── Types ─── */
@@ -68,7 +67,7 @@ export default function BookManagementPage() {
         <BookOpen size={20} className="text-accent" />
         <div>
           <h1 className="text-lg font-bold text-text-primary">Book Management</h1>
-          <p className="text-xxs text-text-tertiary">Manage A-Book / B-Book assignments and LP connection</p>
+          <p className="text-xxs text-text-tertiary">Manage A-Book / B-Book assignments</p>
         </div>
       </div>
 
@@ -111,15 +110,6 @@ function BookTab() {
   const [bookFilter, setBookFilter] = useState('');
   const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [lpConnected, setLpConnected] = useState(false);
-  const [lpChecking, setLpChecking] = useState(false);
-  const [lpMessage, setLpMessage] = useState<string>('');
-  const [lpAgeMs, setLpAgeMs] = useState<number | null>(null);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [lpSettings, setLpSettings] = useState({ api_url: '', ws_url: '', api_key: '', api_secret: '' });
-  const [showSecret, setShowSecret] = useState(false);
-  const [savingSettings, setSavingSettings] = useState(false);
-  const [testingLp, setTestingLp] = useState(false);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [bulkLoading, setBulkLoading] = useState(false);
 
@@ -147,38 +137,7 @@ function BookTab() {
     }
   }, [page, search, bookFilter]);
 
-  const checkLpStatus = useCallback(async () => {
-    setLpChecking(true);
-    try {
-      const data = await adminApi.get<{
-        connected: boolean;
-        message?: string;
-        last_batch_age_ms?: number | null;
-      }>('/book/lp-status');
-      setLpConnected(data.connected);
-      setLpMessage(data.message || '');
-      setLpAgeMs(typeof data.last_batch_age_ms === 'number' ? data.last_batch_age_ms : null);
-    } catch {
-      setLpConnected(false);
-      setLpMessage('Failed to reach admin API');
-      setLpAgeMs(null);
-    }
-    finally { setLpChecking(false); }
-  }, []);
-
-  const loadLpSettings = useCallback(async () => {
-    try {
-      const data = await adminApi.get<Record<string, string>>('/book/lp-settings');
-      setLpSettings({
-        api_url: data.lp_api_url || '',
-        ws_url: data.lp_ws_url || '',
-        api_key: data.lp_api_key || '',
-        api_secret: data.lp_api_secret || '',
-      });
-    } catch { /* ignore */ }
-  }, []);
-
-  useEffect(() => { fetchStats(); checkLpStatus(); loadLpSettings(); }, [fetchStats, checkLpStatus, loadLpSettings]);
+  useEffect(() => { fetchStats(); }, [fetchStats]);
   useEffect(() => { fetchUsers(); }, [fetchUsers]);
 
   // Debounce search
@@ -219,35 +178,6 @@ function BookTab() {
     }
   };
 
-  const handleSaveSettings = async () => {
-    setSavingSettings(true);
-    try {
-      await adminApi.put('/book/lp-settings', lpSettings);
-      toast.success('LP settings saved');
-    } catch (e: any) {
-      toast.error(e.message || 'Save failed');
-    } finally {
-      setSavingSettings(false);
-    }
-  };
-
-  const handleTestLp = async () => {
-    setTestingLp(true);
-    try {
-      const data = await adminApi.post<{ success: boolean; message: string }>('/book/test-lp', {});
-      if (data.success) {
-        toast.success('LP connection successful');
-        setLpConnected(true);
-      } else {
-        toast.error(data.message || 'Connection failed');
-      }
-    } catch (e: any) {
-      toast.error(e.message || 'Test failed');
-    } finally {
-      setTestingLp(false);
-    }
-  };
-
   const selectAll = () => {
     if (selected.size === users.length) setSelected(new Set());
     else setSelected(new Set(users.map((u) => u.id)));
@@ -255,117 +185,11 @@ function BookTab() {
 
   return (
     <div className="space-y-4">
-      {/* LP Connection Banner */}
-      <div
-        className={cn(
-          'flex flex-col gap-1 px-4 py-2.5 rounded-md border text-xs',
-          lpConnected
-            ? 'bg-buy/10 border-buy/30 text-buy'
-            : 'bg-sell/10 border-sell/30 text-sell',
-        )}
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            {lpConnected ? <Wifi size={14} /> : <WifiOff size={14} />}
-            <span className="font-medium">
-              LP Connection: {lpChecking ? 'Checking...' : lpConnected ? 'Connected' : 'Disconnected'}
-            </span>
-            {lpAgeMs !== null && (
-              <span className="opacity-70">· last push {Math.max(0, Math.round(lpAgeMs / 1000))}s ago</span>
-            )}
-          </div>
-          <button onClick={checkLpStatus} disabled={lpChecking} className="text-xxs underline hover:no-underline">
-            {lpChecking ? <Loader2 size={12} className="animate-spin" /> : 'Refresh'}
-          </button>
-        </div>
-        {lpMessage && <div className="opacity-80 text-[11px]">{lpMessage}</div>}
-      </div>
-
-      {/* LP Settings (collapsible) */}
-      <div className="border border-border-primary rounded-md overflow-hidden">
-        <button
-          onClick={() => setSettingsOpen(!settingsOpen)}
-          className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-medium text-text-secondary hover:bg-bg-hover transition-fast"
-        >
-          <div className="flex items-center gap-2">
-            <Settings size={14} />
-            LP Connection Settings
-          </div>
-          <ChevronRight size={14} className={cn('transition-transform', settingsOpen && 'rotate-90')} />
-        </button>
-        {settingsOpen && (
-          <div className="px-4 pb-4 pt-2 space-y-3 border-t border-border-primary">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xxs text-text-tertiary font-medium mb-1 block">LP API URL</label>
-                <input
-                  value={lpSettings.api_url}
-                  onChange={(e) => setLpSettings((s) => ({ ...s, api_url: e.target.value }))}
-                  placeholder="https://api.lp-provider.com"
-                  className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md text-text-primary"
-                />
-              </div>
-              <div>
-                <label className="text-xxs text-text-tertiary font-medium mb-1 block">WebSocket URL</label>
-                <input
-                  value={lpSettings.ws_url}
-                  onChange={(e) => setLpSettings((s) => ({ ...s, ws_url: e.target.value }))}
-                  placeholder="wss://api.lp-provider.com"
-                  className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md text-text-primary"
-                />
-              </div>
-              <div>
-                <label className="text-xxs text-text-tertiary font-medium mb-1 block">API Key</label>
-                <input
-                  value={lpSettings.api_key}
-                  onChange={(e) => setLpSettings((s) => ({ ...s, api_key: e.target.value }))}
-                  placeholder="ck_..."
-                  className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md text-text-primary font-mono"
-                />
-              </div>
-              <div>
-                <label className="text-xxs text-text-tertiary font-medium mb-1 block">API Secret</label>
-                <div className="relative">
-                  <input
-                    type={showSecret ? 'text' : 'password'}
-                    value={lpSettings.api_secret}
-                    onChange={(e) => setLpSettings((s) => ({ ...s, api_secret: e.target.value }))}
-                    placeholder="cs_..."
-                    className="w-full text-xs py-1.5 px-2 pr-8 bg-bg-input border border-border-primary rounded-md text-text-primary font-mono"
-                  />
-                  <button onClick={() => setShowSecret(!showSecret)} className="absolute right-2 top-1/2 -translate-y-1/2 text-text-tertiary hover:text-text-primary">
-                    {showSecret ? <EyeOff size={12} /> : <Eye size={12} />}
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              <button
-                onClick={handleTestLp}
-                disabled={testingLp}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xxs font-medium rounded-md border border-border-primary text-text-secondary hover:bg-bg-hover transition-fast disabled:opacity-50"
-              >
-                {testingLp ? <Loader2 size={12} className="animate-spin" /> : <Zap size={12} />}
-                Test Connection
-              </button>
-              <button
-                onClick={handleSaveSettings}
-                disabled={savingSettings}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xxs font-medium rounded-md bg-accent text-black hover:bg-accent-light transition-fast disabled:opacity-50"
-              >
-                {savingSettings ? <Loader2 size={12} className="animate-spin" /> : <Save size={12} />}
-                Save Settings
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-
       {/* Info Box */}
       <div className="flex items-start gap-3 px-4 py-3 rounded-md bg-accent/5 border border-accent/20 text-xs text-text-secondary">
         <Info size={16} className="text-accent shrink-0 mt-0.5" />
         <div>
-          <strong className="text-text-primary">A-Book</strong> — Trades routed to LP. Platform earns from spreads/commission only.
+          <strong className="text-text-primary">A-Book</strong> — Trades flagged for external hedging. Platform earns from spreads/commission only.
           <span className="mx-2 text-text-tertiary">|</span>
           <strong className="text-text-primary">B-Book</strong> — Trades processed internally. Platform takes the opposite side.
         </div>

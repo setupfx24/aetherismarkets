@@ -177,7 +177,6 @@ def _scrub_url(url):
 _SENSITIVE_URL_PREFIXES = (
     "/api/v1/webhooks/",   # Razorpay / OxaPay / on-chain IPNs
     "/api/v1/auth/",       # passwords, OAuth tokens, 2FA codes
-    "/api/lp/",            # Corecen LP push (HMAC-signed prices)
     "/api/v1/wallet/",     # deposit/withdraw bodies, bank / UPI details
     "/api/v1/admin/",      # admin actions (login-as codes etc.)
     "/api/v1/profile",     # KYC, bank, PAN

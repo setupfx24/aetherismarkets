@@ -151,23 +151,11 @@ class Settings(BaseSettings):
     # non-tiered accounts; full per-account floating valuation is a follow-up.)
     USER_SPREAD_AT_EXECUTION: bool = False
 
-    # Corecen LP (primary market data source). When CORECEN_LP_ENABLED=true the
-    # market-data service stops running its own Infoway / simulator feed and
-    # consumes ticks pushed from Corecen via POST /api/lp/prices/batch (HMAC).
-    CORECEN_LP_ENABLED: bool = False
-    # HMAC credentials — must match SWISSCRESTA_API_KEY / SWISSCRESTA_API_SECRET in the Corecen .env.
-    CORECEN_LP_API_KEY: str = ""
-    CORECEN_LP_API_SECRET: str = ""
-    # Reject pushes older than this many ms (same tolerance as Corecen's HMAC middleware).
-    CORECEN_LP_TIMESTAMP_TOLERANCE_MS: int = 60_000
-
-    # Corecen Broker API (A-Book trade forwarding). When an A-Book user opens/closes
-    # a position, SwissCresta pushes the trade to Corecen's broker API for LP routing.
-    # These credentials are the API key/secret registered in Corecen's admin panel
-    # for the SwissCresta broker account.
-    CORECEN_BROKER_API_URL: str = ""       # e.g. https://api.corecen.com
-    CORECEN_BROKER_API_KEY: str = ""       # ck_... from Corecen broker API keys
-    CORECEN_BROKER_API_SECRET: str = ""    # cs_... from Corecen broker API keys
+    # (Removed 2026-10-19) Corecen LP + Corecen Broker-API settings were
+    # dropped along with the inbound /api/lp/prices/batch receiver and the
+    # outbound A-book trade forward. When a liquidity provider is wired up
+    # again, add the config here (URL + key + secret + ms-tolerance) and
+    # mirror the pattern in market_data/main.py + corecen_trade_client.
 
     MARGIN_CALL_LEVEL: float = 80.0
     STOP_OUT_LEVEL: float = 50.0

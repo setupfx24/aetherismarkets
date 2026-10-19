@@ -29,7 +29,6 @@ from packages.common.src.models import (
 from packages.common.src.redis_client import redis_client, PriceChannel, is_tick_stale
 from packages.common.src.row_locks import lock_account
 from packages.common.src.config import get_settings
-from packages.common.src import corecen_trade_client
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-5s [%(name)s] %(message)s")
 logger = logging.getLogger("risk-engine")
@@ -329,32 +328,8 @@ class RiskEngine:
 
             logger.info(f"Stop-out closed {pos.instrument.symbol} {pos.side.value}, profit: {profit}")
 
-            # ── A-Book: forward stop-out close to Corecen LP ─────────────
-            # Decimal preserved — corecen_trade_client stringifies it
-            # exactly, so the LP's record matches ours digit-for-digit.
-            _pos_id = str(pos.id)
-            _cp = close_price
-            _pnl = profit
-            _is_demo = bool(account.is_demo)
-
-            async def _forward_stopout(pid=_pos_id, cp=_cp, pnl=_pnl, is_demo=_is_demo):
-                # Demo account stop-outs never hit LP.
-                if is_demo:
-                    return
-                try:
-                    async with AsyncSessionLocal() as bg_db:
-                        u = (await bg_db.execute(
-                            select(User).where(User.id == account.user_id)
-                        )).scalar_one_or_none()
-                        if u and (u.book_type or "B") == "A":
-                            await corecen_trade_client.forward_trade_close(
-                                position_id=pid, close_price=cp,
-                                pnl=pnl, closed_by="STOP_OUT",
-                            )
-                except Exception as exc:
-                    logger.error("[A-BOOK] Stop-out close forward failed: %s", exc)
-
-            asyncio.create_task(_forward_stopout())
+            # (Removed 2026-10-19) A-book Corecen LP stop-out close forward
+            # lived here.
 
             margin_level = (account.equity / account.margin_used * 100) if account.margin_used > 0 else Decimal("9999")
             from packages.common.src.settings_store import get_float_setting as _gfs
