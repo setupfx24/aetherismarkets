@@ -95,9 +95,10 @@ const NAV_SECTIONS: NavSection[] = [
           { label: 'Introducing Brokers', href: '/business/ib' },
           { label: 'Master IBs', href: '/business/master-ib' },
           { label: 'Commission Plans', href: '/business/mlm' },
+          // Approvals / reject actions now live inline on these two pages
+          // for pending rows — no separate "Approvals & Actions" entry.
           { label: 'Copy Traders', href: '/business/masters?type=signal_provider' },
           { label: 'PAMM Masters', href: '/business/masters?type=pamm' },
-          { label: 'Approvals & Actions', href: '/social', perm: 'social.view' },
         ],
       },
       { label: 'Brokers', href: '/brokers', icon: Building2, perm: 'sub_brokers.view' },
