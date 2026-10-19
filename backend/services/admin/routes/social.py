@@ -22,6 +22,12 @@ class ApproveRequest(BaseModel):
     admin_commission_pct: Optional[float] = Field(default=None, ge=0, le=50)
     max_investors: Optional[int] = Field(default=None, ge=0)
     master_type: Optional[str] = None
+    # Admin-tunable per-master fees (added for the detail-page Edit modal).
+    # performance_fee_pct caps at 50 to mirror the trader-side limit; mgmt
+    # at 10 — anything over that is practically a stealth withdrawal.
+    performance_fee_pct: Optional[float] = Field(default=None, ge=0, le=50)
+    management_fee_pct: Optional[float] = Field(default=None, ge=0, le=10)
+    min_investment: Optional[float] = Field(default=None, ge=0)
 
 
 class RejectRequest(BaseModel):
@@ -93,6 +99,9 @@ async def update_master_settings(
         master_id=master_id,
         admin_commission_pct=body.admin_commission_pct,
         max_investors=body.max_investors,
+        performance_fee_pct=body.performance_fee_pct,
+        management_fee_pct=body.management_fee_pct,
+        min_investment=body.min_investment,
         admin_id=admin.id,
         ip_address=request.client.host if request.client else None, db=db,
     )

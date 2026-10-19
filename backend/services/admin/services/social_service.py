@@ -522,6 +522,9 @@ async def update_master_settings(
     admin_id: uuid.UUID,
     ip_address: str | None,
     db: AsyncSession,
+    performance_fee_pct: float | None = None,
+    management_fee_pct: float | None = None,
+    min_investment: float | None = None,
 ) -> dict:
     result = await db.execute(select(MasterAccount).where(MasterAccount.id == master_id))
     master = result.scalar_one_or_none()
@@ -532,10 +535,22 @@ async def update_master_settings(
         master.admin_commission_pct = Decimal(str(admin_commission_pct))
     if max_investors is not None:
         master.max_investors = max_investors
+    if performance_fee_pct is not None:
+        master.performance_fee_pct = Decimal(str(performance_fee_pct))
+    if management_fee_pct is not None:
+        master.management_fee_pct = Decimal(str(management_fee_pct))
+    if min_investment is not None:
+        master.min_investment = Decimal(str(min_investment))
 
     await write_audit_log(
         db, admin_id, "update_master_settings", "master_account", master_id,
-        new_values={"admin_commission_pct": float(master.admin_commission_pct or 0), "max_investors": master.max_investors},
+        new_values={
+            "admin_commission_pct": float(master.admin_commission_pct or 0),
+            "performance_fee_pct": float(master.performance_fee_pct or 0),
+            "management_fee_pct": float(master.management_fee_pct or 0),
+            "min_investment": float(master.min_investment or 0),
+            "max_investors": master.max_investors,
+        },
         ip_address=ip_address,
     )
     await db.commit()

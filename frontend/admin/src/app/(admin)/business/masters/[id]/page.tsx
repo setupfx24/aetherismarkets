@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 import toast from 'react-hot-toast';
 import {
   ArrowLeft, Loader2, RefreshCw, Users, TrendingUp, DollarSign, Receipt,
-  ChevronLeft, ChevronRight, Activity, Wallet, Percent, Calendar,
+  ChevronLeft, ChevronRight, Activity, Wallet, Percent, Calendar, Edit3, Save, X,
 } from 'lucide-react';
 
 const PAGE_SIZE = 25;
@@ -151,6 +151,14 @@ export default function MasterDetailPage() {
   const [tab, setTab] = useState<TabKey>('trades');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
+  // Edit-fees modal state
+  const [editing, setEditing] = useState(false);
+  const [editSaving, setEditSaving] = useState(false);
+  const [editPerf, setEditPerf] = useState('');
+  const [editMgmt, setEditMgmt] = useState('');
+  const [editAdmin, setEditAdmin] = useState('');
+  const [editMin, setEditMin] = useState('');
+  const [editMax, setEditMax] = useState('');
 
   const fetchOverview = useCallback(async () => {
     if (!masterId) return;
@@ -166,6 +174,37 @@ export default function MasterDetailPage() {
   }, [masterId]);
 
   useEffect(() => { fetchOverview(); }, [fetchOverview]);
+
+  const openEdit = () => {
+    if (!overview) return;
+    setEditPerf(String(overview.master.performance_fee_pct ?? ''));
+    setEditMgmt(String(overview.master.management_fee_pct ?? ''));
+    setEditAdmin(String(overview.master.admin_commission_pct ?? ''));
+    setEditMin(String(overview.master.min_investment ?? ''));
+    setEditMax(String(overview.master.max_investors ?? ''));
+    setEditing(true);
+  };
+
+  const saveEdit = async () => {
+    if (!masterId) return;
+    setEditSaving(true);
+    try {
+      const body: Record<string, number> = {};
+      const perf = parseFloat(editPerf); if (!Number.isNaN(perf)) body.performance_fee_pct = perf;
+      const mgmt = parseFloat(editMgmt); if (!Number.isNaN(mgmt)) body.management_fee_pct = mgmt;
+      const adm  = parseFloat(editAdmin); if (!Number.isNaN(adm)) body.admin_commission_pct = adm;
+      const mn   = parseFloat(editMin);   if (!Number.isNaN(mn))  body.min_investment = mn;
+      const mx   = parseInt(editMax, 10); if (!Number.isNaN(mx))  body.max_investors = mx;
+      await adminApi.put(`/social/masters/${masterId}`, body);
+      toast.success('Fees updated');
+      setEditing(false);
+      await fetchOverview();
+    } catch (e: any) {
+      toast.error(e.message || 'Save failed');
+    } finally {
+      setEditSaving(false);
+    }
+  };
 
   const clearDates = () => { setDateFrom(''); setDateTo(''); };
   const quickRange = (days: number) => {
@@ -252,6 +291,12 @@ export default function MasterDetailPage() {
             <span className="inline-flex items-center gap-1"><Percent size={11}/> Mgmt {master.management_fee_pct}%</span>
             <span className="inline-flex items-center gap-1"><Percent size={11}/> Platform {master.admin_commission_pct}%</span>
             <span className="inline-flex items-center gap-1"><DollarSign size={11}/> Min ${fmtMoney(master.min_investment)}</span>
+            <button
+              onClick={openEdit}
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-xxs rounded border border-border-primary text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-fast"
+            >
+              <Edit3 size={11} /> Edit fees
+            </button>
           </div>
         </div>
       </div>
@@ -342,6 +387,104 @@ export default function MasterDetailPage() {
           {tab === 'followers' && masterId && <FollowersTab masterId={masterId} />}
         </div>
       </div>
+
+      {editing && (
+        <div
+          className="fixed inset-0 z-[1000] bg-bg-base/75 flex items-center justify-center p-4"
+          onClick={() => !editSaving && setEditing(false)}
+        >
+          <div
+            className="bg-bg-secondary border border-border-primary rounded-md shadow-modal w-full max-w-md"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-4 border-b border-border-primary flex items-start justify-between">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0">
+                  <Edit3 size={16} className="text-accent" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-text-primary">Edit fees & limits</h3>
+                  <p className="text-xxs text-text-tertiary mt-0.5">
+                    {master.provider_name} · {typeLabel}
+                  </p>
+                </div>
+              </div>
+              <button onClick={() => !editSaving && setEditing(false)} className="text-text-tertiary hover:text-text-primary">
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="px-5 py-4 space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xxs font-medium text-text-tertiary mb-1">Performance fee %</label>
+                  <input
+                    type="number" min="0" max="50" step="0.5"
+                    value={editPerf} onChange={(e) => setEditPerf(e.target.value)}
+                    className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md text-text-primary"
+                  />
+                  <p className="text-xxs text-text-tertiary mt-1">Charged on follower profit above HWM.</p>
+                </div>
+                <div>
+                  <label className="block text-xxs font-medium text-text-tertiary mb-1">Management fee % <span className="opacity-70">(annual)</span></label>
+                  <input
+                    type="number" min="0" max="10" step="0.1"
+                    value={editMgmt} onChange={(e) => setEditMgmt(e.target.value)}
+                    className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md text-text-primary"
+                  />
+                  <p className="text-xxs text-text-tertiary mt-1">Pro-rated daily on AUM.</p>
+                </div>
+                <div>
+                  <label className="block text-xxs font-medium text-text-tertiary mb-1">Platform commission %</label>
+                  <input
+                    type="number" min="0" max="50" step="0.5"
+                    value={editAdmin} onChange={(e) => setEditAdmin(e.target.value)}
+                    className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md text-text-primary"
+                  />
+                  <p className="text-xxs text-text-tertiary mt-1">Platform's slice of the performance fee.</p>
+                </div>
+                <div>
+                  <label className="block text-xxs font-medium text-text-tertiary mb-1">Min investment ($)</label>
+                  <input
+                    type="number" min="0" step="1"
+                    value={editMin} onChange={(e) => setEditMin(e.target.value)}
+                    className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md text-text-primary"
+                  />
+                </div>
+                <div className="col-span-2">
+                  <label className="block text-xxs font-medium text-text-tertiary mb-1">Max investors</label>
+                  <input
+                    type="number" min="1" step="1"
+                    value={editMax} onChange={(e) => setEditMax(e.target.value)}
+                    className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md text-text-primary"
+                  />
+                </div>
+              </div>
+              <p className="text-xxs text-warning/90 bg-warning/5 border border-warning/20 rounded px-2 py-1.5">
+                New rates apply to the next closed trade — existing fee ledger rows are not re-priced.
+              </p>
+            </div>
+
+            <div className="px-5 py-3 border-t border-border-primary flex justify-end gap-2">
+              <button
+                onClick={() => setEditing(false)}
+                disabled={editSaving}
+                className="px-3 py-1.5 rounded-md text-xs text-text-secondary border border-border-primary hover:bg-bg-hover disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={saveEdit}
+                disabled={editSaving}
+                className="px-3 py-1.5 rounded-md text-xs font-medium bg-accent/15 text-accent border border-accent/30 hover:bg-accent/25 disabled:opacity-50 inline-flex items-center gap-1.5"
+              >
+                {editSaving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
+                {editSaving ? 'Saving…' : 'Save'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
