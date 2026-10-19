@@ -188,21 +188,70 @@ async def login_as_user(
 async def delete_user(
     user_id: uuid.UUID,
     request: Request,
-    # Hard-delete of a user (closes positions, wipes deposits/withdrawals,
-    # destroys transaction history) is the single most destructive admin
-    # operation. It must NOT be reachable via the financial "add funds"
-    # permission. Restricted to super_admin only — `require_permission`
-    # already lets super_admin through; for every other role we require
-    # the explicit `users.delete` grant.
+    # Soft-delete (migration 0083): the row and all its history stay in the
+    # database but are hidden from the Users page, the Dashboard count and
+    # login. Users move to the Deleted Users admin page where super_admin
+    # can either Restore or Permanently Delete. Needs the `users.delete`
+    # permission (super_admin always has it).
     admin: User = Depends(require_permission("users.delete")),
     db: AsyncSession = Depends(get_db),
 ):
-    """Permanently delete a user. Closes all open positions/orders, deletes
-    trading accounts, copy-trade allocations, copy trades, deposits, withdrawals,
-    transactions, referrals, IB profile, and finally the user row. Cannot be
-    undone."""
+    """SOFT-delete: stamps deleted_at and kills live sessions. Reversible
+    from the Deleted Users admin page."""
     await assert_broker_scope(admin, user_id, db)
     return await user_service.delete_user(
+        user_id=user_id, admin_id=admin.id,
+        ip_address=request.client.host if request.client else None, db=db,
+    )
+
+
+@router.get("/deleted/")
+async def list_deleted_users(
+    request: Request,
+    page: int = 1,
+    per_page: int = 20,
+    search: str | None = None,
+    admin: User = Depends(require_permission("users.view")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Admin page: list every soft-deleted user, newest-deleted first."""
+    _ = request  # audited at the middleware level
+    _ = admin
+    return await user_service.list_deleted_users(
+        page=page, per_page=per_page, search=search, db=db,
+    )
+
+
+@router.post("/{user_id}/restore")
+async def restore_user(
+    user_id: uuid.UUID,
+    request: Request,
+    admin: User = Depends(require_permission("users.delete")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Opposite of delete_user: clears deleted_at so the user is active again."""
+    await assert_broker_scope(admin, user_id, db)
+    return await user_service.restore_user(
+        user_id=user_id, admin_id=admin.id,
+        ip_address=request.client.host if request.client else None, db=db,
+    )
+
+
+@router.delete("/{user_id}/permanent")
+async def permanent_delete_user(
+    user_id: uuid.UUID,
+    request: Request,
+    # Permanent delete is nuclear: closes all open positions/orders, deletes
+    # trading accounts, copy-trade allocations, copy trades, deposits,
+    # withdrawals, transactions, referrals, IB profile, and finally the user
+    # row. Cannot be undone. User must already be SOFT-deleted first — that
+    # two-step confirmation is the design, not a bug.
+    admin: User = Depends(require_permission("users.delete")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Permanently delete a soft-deleted user. Must be soft-deleted first."""
+    await assert_broker_scope(admin, user_id, db)
+    return await user_service.permanent_delete_user(
         user_id=user_id, admin_id=admin.id,
         ip_address=request.client.host if request.client else None, db=db,
     )

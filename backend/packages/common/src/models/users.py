@@ -116,6 +116,13 @@ class User(Base):
     created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
     updated_at = Column(DateTime(timezone=True), default=datetime.utcnow, onupdate=datetime.utcnow)
 
+    # Soft-delete marker (migration 0083). NULL = active, non-NULL = the
+    # row has been "deleted" by an admin but is kept for audit / undo. The
+    # Users page, Dashboard counts and login check filter deleted_at IS
+    # NULL; a separate /users/deleted admin page shows the soft-deleted
+    # roster with Restore + Permanently Delete actions.
+    deleted_at = Column(DateTime(timezone=True), nullable=True)
+
     # NOTE (Section F): users.last_statement_month (VARCHAR(7), migration
     # 0076) is the monthly-statement engine's durable per-user claim. It is
     # deliberately NOT mapped here — only that engine touches it, via raw

@@ -606,6 +606,10 @@ async def login_user(
     if not verify_password(password, user.password_hash):
         raise AuthServiceError("Invalid credentials", 401)
 
+    # Soft-deleted (migration 0083): treated as "no such account" so
+    # enumeration oracles don't tell an attacker "this email was deleted".
+    if user.deleted_at is not None:
+        raise AuthServiceError("Invalid credentials", 401)
     if user.status == "banned":
         raise AuthServiceError("Account has been banned", 403)
     if user.status in ("blocked", "suspended"):

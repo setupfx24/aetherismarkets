@@ -10,7 +10,7 @@ import {
   Settings, Sliders, BarChart3, Gift, Image, HeadphonesIcon,
   UserCog, ChevronDown, ChevronRight, Network, Share2,
   DollarSign, Percent, ArrowLeftRight, PanelLeftClose, PanelLeft,
-  Receipt, Layers, ShieldCheck, ScrollText, BookOpen, X,
+  Receipt, Layers, ShieldCheck, ScrollText, BookOpen, X, Trash2,
   Building2, Palette,
 } from 'lucide-react';
 
@@ -50,6 +50,7 @@ const NAV_SECTIONS: NavSection[] = [
     heading: 'Users & Compliance',
     items: [
       { label: 'Users', href: '/users', icon: Users, perm: 'users.view' },
+      { label: 'Deleted Users', href: '/users/deleted', icon: Trash2, perm: 'users.view' },
       { label: 'Identity verification', href: '/kyc', icon: ShieldCheck, perm: 'kyc.view' },
       { label: 'Support', href: '/support', icon: HeadphonesIcon, perm: 'tickets.view' },
     ],

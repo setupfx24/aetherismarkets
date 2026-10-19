@@ -115,12 +115,13 @@ async def list_users(
     # Real-trader filter — kept IN SYNC with dashboard_service.total_users
     # so the dashboard tile and this page header never disagree. Exclude
     # every staff / white-label role, exclude the shared demo user, require
-    # email-verified signups. OAuth signups are stamped email_verified=True
-    # at sign-in, so legitimate users are unaffected.
+    # email-verified signups, and exclude soft-deleted rows (migration
+    # 0083). Deleted users live on their own /users/deleted page.
     query = select(User).where(
         User.role.notin_(["admin", "super_admin", "employee", "manager", "support", "broker"]),
         User.is_demo == False,  # noqa: E712 — SQLAlchemy needs literal False
         User.email_verified.is_(True),
+        User.deleted_at.is_(None),
     )
 
     # White-label pool scoping: a broker actor passes the explicit id list
@@ -794,11 +795,120 @@ async def login_as_user(
 async def delete_user(
     user_id: uuid.UUID, admin_id: uuid.UUID, ip_address: str | None, db: AsyncSession,
 ) -> dict:
-    """Permanently delete a user and all their data.
+    """SOFT-delete: stamp deleted_at = now() and revoke live sessions.
+
+    Row + all related history stays in the database. The user is hidden
+    from the Users page, dropped from the Dashboard total, and refused on
+    login. Restorable from the Deleted Users admin page.
+
+    For the old nuclear path (purge every row) call permanent_delete_user()
+    — only exposed to super_admin.
+    """
+    result = await db.execute(select(User).where(User.id == user_id))
+    user = result.scalar_one_or_none()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    await _assert_can_target(db, admin_id, user)
+
+    if user.role in ("super_admin",):
+        raise HTTPException(status_code=403, detail="Cannot delete super_admin user")
+    if user.id == admin_id:
+        raise HTTPException(status_code=400, detail="Cannot delete your own account")
+    if user.deleted_at is not None:
+        raise HTTPException(status_code=400, detail="User is already deleted")
+
+    user_email = user.email
+    user.deleted_at = datetime.utcnow()
+
+    # Kill live sessions so the user is logged out instantly.
+    await db.execute(sql_delete(UserSession).where(UserSession.user_id == user_id))
+    await db.execute(sql_delete(UserRefreshToken).where(UserRefreshToken.user_id == user_id))
+
+    await write_audit_log(
+        db, admin_id, "delete_user", "user", user_id,
+        new_values={"email": user_email, "mode": "soft"},
+        ip_address=ip_address,
+    )
+    await db.commit()
+
+    return {"message": f"User {user_email} deleted (restorable from Deleted Users page)"}
+
+
+async def restore_user(
+    user_id: uuid.UUID, admin_id: uuid.UUID, ip_address: str | None, db: AsyncSession,
+) -> dict:
+    """Clear deleted_at so the user is active again. Opposite of delete_user()."""
+    result = await db.execute(select(User).where(User.id == user_id))
+    user = result.scalar_one_or_none()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    await _assert_can_target(db, admin_id, user)
+
+    if user.deleted_at is None:
+        raise HTTPException(status_code=400, detail="User is not deleted")
+
+    user_email = user.email
+    user.deleted_at = None
+
+    await write_audit_log(
+        db, admin_id, "restore_user", "user", user_id,
+        new_values={"email": user_email},
+        ip_address=ip_address,
+    )
+    await db.commit()
+
+    return {"message": f"User {user_email} restored"}
+
+
+async def list_deleted_users(
+    page: int, per_page: int, search: str | None, db: AsyncSession,
+) -> dict:
+    """The Deleted Users admin page. Shows ONLY soft-deleted rows."""
+    query = select(User).where(User.deleted_at.is_not(None))
+    if search:
+        term = f"%{search}%"
+        query = query.where(
+            or_(
+                User.email.ilike(term),
+                User.first_name.ilike(term),
+                User.last_name.ilike(term),
+                User.phone.ilike(term),
+            )
+        )
+
+    count_q = select(func.count()).select_from(query.subquery())
+    total = (await db.execute(count_q)).scalar() or 0
+
+    query = query.order_by(User.deleted_at.desc()).offset((page - 1) * per_page).limit(per_page)
+    users = (await db.execute(query)).scalars().all()
+
+    items = [
+        {
+            "id": str(u.id),
+            "email": u.email,
+            "name": f"{u.first_name or ''} {u.last_name or ''}".strip() or "—",
+            "phone": u.phone,
+            "role": u.role,
+            "deleted_at": u.deleted_at.isoformat() if u.deleted_at else None,
+            "created_at": u.created_at.isoformat() if u.created_at else None,
+        }
+        for u in users
+    ]
+    return {"items": items, "total": total, "page": page, "per_page": per_page}
+
+
+async def permanent_delete_user(
+    user_id: uuid.UUID, admin_id: uuid.UUID, ip_address: str | None, db: AsyncSession,
+) -> dict:
+    """Permanently delete a user and all their data — the old nuclear path.
 
     Order matters: child rows first, then NULL out admin-reference FKs on
-    OTHER users' rows (reviewed_by, approved_by, etc.), then the user row itself.
-    Admin/super_admin roles cannot be deleted from this endpoint.
+    OTHER users' rows (reviewed_by, approved_by, etc.), then the user row
+    itself. super_admin roles cannot be deleted from this endpoint.
+
+    Only reachable from the Deleted Users admin page (the user must be
+    soft-deleted first). This gives operators a two-step confirmation
+    before anything is permanently lost.
     """
     from sqlalchemy import update
 
@@ -806,12 +916,17 @@ async def delete_user(
     user = result.scalar_one_or_none()
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
-    await _assert_can_target(db, admin_id, user)  # H-ADMIN-2
+    await _assert_can_target(db, admin_id, user)
 
     if user.role in ("super_admin",):
         raise HTTPException(status_code=403, detail="Cannot delete super_admin user")
     if user.id == admin_id:
         raise HTTPException(status_code=400, detail="Cannot delete your own account")
+    if user.deleted_at is None:
+        raise HTTPException(
+            status_code=400,
+            detail="User must be soft-deleted first (hit Delete, then Permanently Delete)",
+        )
 
     user_email = user.email
 
@@ -928,8 +1043,8 @@ async def delete_user(
     await db.execute(sql_delete(User).where(User.id == user_id))
 
     await write_audit_log(
-        db, admin_id, "delete_user", "user", user_id,
-        new_values={"email": user_email},
+        db, admin_id, "permanent_delete_user", "user", user_id,
+        new_values={"email": user_email, "mode": "permanent"},
         ip_address=ip_address,
     )
     await db.commit()

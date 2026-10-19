@@ -28,6 +28,7 @@ async def get_dashboard_stats(db: AsyncSession) -> DashboardStats:
             User.role.notin_(["admin", "super_admin", "employee", "manager", "support", "broker"]),
             User.is_demo == False,  # noqa: E712 — SQLAlchemy needs literal False
             User.email_verified.is_(True),
+            User.deleted_at.is_(None),
         )
     )
     total_users = total_users_q.scalar() or 0

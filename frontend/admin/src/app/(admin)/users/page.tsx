@@ -452,13 +452,25 @@ export default function UsersPage() {
               {loading ? 'Loading...' : `${total} total users`}
             </p>
           </div>
-          <button type="button" onClick={exportCsv} className={cn(
-            'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-border-primary',
-            'bg-bg-secondary text-sm text-text-primary font-medium transition-fast hover:bg-bg-hover',
-          )}>
-            <Download size={16} className="text-text-secondary" />
-            Export CSV
-          </button>
+          <div className="inline-flex items-center gap-2">
+            <Link
+              href="/users/deleted"
+              className={cn(
+                'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-border-primary',
+                'bg-bg-secondary text-sm text-text-primary font-medium transition-fast hover:bg-bg-hover',
+              )}
+            >
+              <Trash2 size={14} className="text-text-tertiary" />
+              Deleted Users
+            </Link>
+            <button type="button" onClick={exportCsv} className={cn(
+              'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-border-primary',
+              'bg-bg-secondary text-sm text-text-primary font-medium transition-fast hover:bg-bg-hover',
+            )}>
+              <Download size={16} className="text-text-secondary" />
+              Export CSV
+            </button>
+          </div>
         </div>
 
         {/* Filters */}
@@ -896,33 +908,37 @@ export default function UsersPage() {
         </div>
       </Modal>
 
-      {/* Delete User Modal */}
+      {/* Delete User Modal — SOFT delete (migration 0083). Data and history
+          stay in the DB; the user is hidden from the Users page and dropped
+          from the dashboard total. Fully restorable from the Deleted Users
+          admin page. The nuclear "wipe every row" button lives there, after
+          a second confirmation. */}
       <Modal open={modalType === 'delete'} onClose={closeModal} title={`Delete ${modalUser?.name}?`}>
         <div className="space-y-4">
-          <div className="p-4 rounded-lg bg-danger/10 border border-danger/20">
+          <div className="p-4 rounded-lg bg-warning/10 border border-warning/20">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-full bg-danger/20 border border-danger/30 flex items-center justify-center shrink-0">
-                <Trash2 size={18} className="text-danger" />
+              <div className="w-10 h-10 rounded-full bg-warning/20 border border-warning/30 flex items-center justify-center shrink-0">
+                <Trash2 size={18} className="text-warning" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-danger">⚠ Permanent delete — cannot be undone</p>
+                <p className="text-sm font-semibold text-warning">Soft delete — restorable</p>
                 <p className="text-xs text-text-secondary mt-1">{modalUser?.email}</p>
               </div>
             </div>
           </div>
           <div className="p-3 rounded-lg bg-bg-tertiary border border-border-primary text-xs text-text-secondary space-y-1.5">
-            <p className="font-semibold text-text-primary">This will permanently delete:</p>
+            <p className="font-semibold text-text-primary">What happens:</p>
             <ul className="list-disc pl-5 space-y-0.5">
-              <li>All trading accounts & their history (trades, orders, positions)</li>
-              <li>Wallet balances, deposits, withdrawals, transactions</li>
-              <li>Copy trade allocations, master accounts, IB profile & commissions</li>
-              <li>KYC documents, support tickets, sessions, notifications</li>
-              <li>The user login itself</li>
+              <li>User can no longer sign in; live sessions are revoked immediately.</li>
+              <li>Hidden from the Users page and dropped from the Dashboard total.</li>
+              <li>All their data — trades, deposits, KYC, IB history, positions — stays untouched.</li>
+              <li>Visible on <strong>Users → Deleted Users</strong> with a <strong>Restore</strong> button.</li>
+              <li>Permanent delete (nuclear purge) is a second step on that page.</li>
             </ul>
           </div>
           <div className="flex justify-end gap-3">
             <button type="button" onClick={closeModal} className="px-5 py-2.5 rounded-lg text-sm font-medium text-text-secondary border border-border-primary hover:bg-bg-hover transition-fast">Cancel</button>
-            <button type="button" onClick={submitDeleteUser} disabled={modalSubmitting} className="px-5 py-2.5 rounded-lg text-sm font-medium bg-danger text-white hover:bg-sell-light disabled:opacity-50 transition-fast inline-flex items-center gap-2">
+            <button type="button" onClick={submitDeleteUser} disabled={modalSubmitting} className="px-5 py-2.5 rounded-lg text-sm font-medium bg-warning text-white hover:opacity-90 disabled:opacity-50 transition-fast inline-flex items-center gap-2">
               {modalSubmitting ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
               Delete User
             </button>
