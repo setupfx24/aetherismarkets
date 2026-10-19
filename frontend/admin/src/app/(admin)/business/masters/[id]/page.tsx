@@ -132,6 +132,13 @@ function fmtDateTime(s: string | null) {
   return new Date(s).toLocaleString();
 }
 
+function masterTypeLabel(t: string) {
+  if (t === 'signal_provider') return 'Copy Trader';
+  if (t === 'pamm') return 'PAMM';
+  if (t === 'mamm') return 'MAM';
+  return t.replace('_', ' ');
+}
+
 type TabKey = 'trades' | 'commissions' | 'followers';
 
 export default function MasterDetailPage() {
@@ -189,7 +196,7 @@ export default function MasterDetailPage() {
   }
 
   const { master, account, stats } = overview;
-  const typeLabel = master.master_type.replace('_', ' ');
+  const typeLabel = masterTypeLabel(master.master_type);
 
   return (
     <div className="p-6 space-y-4">
@@ -216,7 +223,7 @@ export default function MasterDetailPage() {
             <div className="flex items-center gap-2 flex-wrap">
               <Users size={16} className="text-accent" />
               <h1 className="text-base font-semibold text-text-primary">{master.provider_name}</h1>
-              <span className="text-xxs px-1.5 py-0.5 rounded-sm bg-primary/15 text-primary font-medium capitalize">
+              <span className="text-xxs px-1.5 py-0.5 rounded-sm bg-primary/15 text-primary font-medium">
                 {typeLabel}
               </span>
               <span

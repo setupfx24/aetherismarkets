@@ -26,6 +26,13 @@ function fmtMoney(n: number) {
   return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function masterTypeLabel(t: string) {
+  if (t === 'signal_provider') return 'Copy Trader';
+  if (t === 'pamm') return 'PAMM';
+  if (t === 'mamm') return 'MAM';
+  return t.replace('_', ' ');
+}
+
 export default function MastersPage() {
   const router = useRouter();
   const [masters, setMasters] = useState<Master[]>([]);
@@ -77,7 +84,7 @@ export default function MastersPage() {
           <div>
             <h1 className="text-lg font-semibold text-text-primary">Copy-Trade Masters</h1>
             <p className="text-xxs text-text-tertiary mt-0.5">
-              Manage signal providers, PAMM & Trade Masters. Deleting a master closes all follower copies and refunds their allocations.
+              Manage Copy Traders & PAMM pools. Deleting a master closes all follower copies and refunds their allocations.
             </p>
           </div>
           <button
@@ -130,8 +137,8 @@ export default function MastersPage() {
                         <p className="text-xxs text-text-tertiary mt-0.5">{m.email}</p>
                       </td>
                       <td className="px-4 py-2.5">
-                        <span className="text-xxs px-1.5 py-0.5 rounded-sm bg-primary/15 text-primary font-medium capitalize">
-                          {m.master_type.replace('_', ' ')}
+                        <span className="text-xxs px-1.5 py-0.5 rounded-sm bg-primary/15 text-primary font-medium">
+                          {masterTypeLabel(m.master_type)}
                         </span>
                       </td>
                       <td className="px-4 py-2.5">
@@ -205,7 +212,7 @@ export default function MastersPage() {
                 </div>
                 <div className="flex items-center justify-between text-xxs">
                   <span className="text-text-tertiary">Master Type</span>
-                  <span className="font-semibold text-text-primary capitalize">{deleteTarget.master_type.replace('_', ' ')}</span>
+                  <span className="font-semibold text-text-primary">{masterTypeLabel(deleteTarget.master_type)}</span>
                 </div>
               </div>
 

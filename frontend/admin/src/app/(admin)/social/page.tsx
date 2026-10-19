@@ -42,6 +42,13 @@ interface PammAnalytics {
 
 function fmt(n: number) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function fmtDate(d: string) { return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+function masterTypeLabel(t: string | undefined | null) {
+  if (!t) return '';
+  if (t === 'signal_provider') return 'Copy Trader';
+  if (t === 'pamm') return 'PAMM';
+  if (t === 'mamm') return 'MAM';
+  return t.replace('_', ' ');
+}
 
 export default function SocialPage() {
   const [tab, setTab] = useState<Tab>('requests');
@@ -172,7 +179,7 @@ export default function SocialPage() {
       <div className="p-6 space-y-4">
         <div>
           <h1 className="text-lg font-semibold text-text-primary">Social Trading Management</h1>
-          <p className="text-xxs text-text-tertiary mt-0.5">Trade Master, PAMM, and Signal Provider management</p>
+          <p className="text-xxs text-text-tertiary mt-0.5">Trade Master, PAMM, and Copy Trader management</p>
         </div>
 
         {/* Summary cards */}
@@ -231,7 +238,7 @@ export default function SocialPage() {
                         <td className="px-3 py-2"><p className="text-xs text-text-primary">{r.user_name}</p><p className="text-xxs text-text-tertiary">{r.user_email}</p></td>
                         <td className="px-3 py-2 text-xs text-text-secondary font-mono">{r.account_number}</td>
                         <td className="px-3 py-2 text-xs text-text-primary font-mono tabular-nums">${fmt(r.account_balance)}</td>
-                        <td className="px-3 py-2"><span className="text-xxs px-1.5 py-0.5 rounded-sm bg-buy/15 text-buy font-medium capitalize">{r.master_type?.replace('_', ' ')}</span></td>
+                        <td className="px-3 py-2"><span className="text-xxs px-1.5 py-0.5 rounded-sm bg-buy/15 text-buy font-medium">{masterTypeLabel(r.master_type)}</span></td>
                         <td className="px-3 py-2 text-xs text-text-secondary">{r.performance_fee_pct}%</td>
                         <td className="px-3 py-2 text-xs text-text-secondary font-mono">${fmt(r.min_investment)}</td>
                         <td className="px-3 py-2 text-xxs text-text-tertiary">{r.created_at ? fmtDate(r.created_at) : '—'}</td>
@@ -264,7 +271,7 @@ export default function SocialPage() {
                       return (
                       <tr key={m.id} className="border-b border-border-primary/50 hover:bg-bg-hover transition-fast">
                         <td className="px-2 py-2"><p className="text-xs text-text-primary">{m.user_name}</p><p className="text-xxs text-text-tertiary">{m.user_email}</p></td>
-                        <td className="px-2 py-2"><span className="text-xxs px-1.5 py-0.5 rounded-sm bg-buy/15 text-buy font-medium capitalize">{m.master_type?.replace('_', ' ')}</span></td>
+                        <td className="px-2 py-2"><span className="text-xxs px-1.5 py-0.5 rounded-sm bg-buy/15 text-buy font-medium">{masterTypeLabel(m.master_type)}</span></td>
                         <td className="px-2 py-2 text-xs text-text-primary font-mono">{m.active_investors}<span className="text-text-tertiary">/{m.max_investors}</span></td>
                         <td className="px-2 py-2 text-xs text-right font-mono tabular-nums text-success">${fmt(m.aum)}</td>
                         <td className="px-2 py-2 text-xs text-text-primary font-mono tabular-nums">{ma.total_master_trades || 0}</td>
@@ -441,7 +448,7 @@ export default function SocialPage() {
               <div>
                 <label className="block text-xxs text-text-tertiary mb-1">Master Type</label>
                 <select value={approveType} onChange={e => setApproveType(e.target.value)} className="w-full text-xs py-2 pl-3 pr-8 appearance-none bg-bg-input border border-border-primary rounded-md text-text-primary">
-                  <option value="signal_provider">Signal Provider (Copy Trading)</option>
+                  <option value="signal_provider">Copy Trader (follower-mirrored)</option>
                   <option value="pamm">PAMM (Proportional Allocation)</option>
                   <option value="mamm">Trade Master (Multi-Account)</option>
                 </select>
@@ -492,7 +499,7 @@ export default function SocialPage() {
               <div className="p-3 rounded-md bg-bg-tertiary border border-border-primary">
                 <p className="text-xs text-text-primary font-medium">{deleteModal.user_name}</p>
                 <p className="text-xxs text-text-tertiary">{deleteModal.user_email} · {deleteModal.account_number}</p>
-                <p className="text-xxs text-text-tertiary mt-1">Type: {deleteModal.master_type?.replace('_', ' ')} · Followers: {deleteModal.active_investors}/{deleteModal.max_investors}</p>
+                <p className="text-xxs text-text-tertiary mt-1">Type: {masterTypeLabel(deleteModal.master_type)} · Followers: {deleteModal.active_investors}/{deleteModal.max_investors}</p>
                 {deleteModal.active_investors > 0 && (
                   <p className="text-xxs text-warning mt-2 font-medium">ℹ️ {deleteModal.active_investors} active investor(s) will be refunded automatically.</p>
                 )}
@@ -521,7 +528,7 @@ export default function SocialPage() {
               <div className="p-3 rounded-md bg-bg-tertiary border border-border-primary">
                 <p className="text-xs text-text-primary font-medium">{editModal.user_name}</p>
                 <p className="text-xxs text-text-tertiary">{editModal.user_email} · {editModal.account_number}</p>
-                <p className="text-xxs text-text-tertiary mt-1">Type: {editModal.master_type?.replace('_', ' ')} · Perf Fee: {editModal.performance_fee_pct}%</p>
+                <p className="text-xxs text-text-tertiary mt-1">Type: {masterTypeLabel(editModal.master_type)} · Perf Fee: {editModal.performance_fee_pct}%</p>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
