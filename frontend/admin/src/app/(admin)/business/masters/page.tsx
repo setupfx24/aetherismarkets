@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { adminApi } from '@/lib/api';
 import toast from 'react-hot-toast';
@@ -35,6 +35,14 @@ function masterTypeLabel(t: string) {
 
 export default function MastersPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  // The sidebar sends ?type=signal_provider for "Copy Traders" and
+  // ?type=pamm for "PAMM Masters". Everything else (none, "all", unknown)
+  // falls through to the mixed view used before the split.
+  const typeFilter = useMemo(() => {
+    const t = (searchParams?.get('type') || '').toLowerCase();
+    return t === 'signal_provider' || t === 'pamm' || t === 'mamm' ? t : '';
+  }, [searchParams]);
   const [masters, setMasters] = useState<Master[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleteTarget, setDeleteTarget] = useState<Master | null>(null);
@@ -77,15 +85,28 @@ export default function MastersPage() {
     }
   };
 
+  const filteredMasters = typeFilter
+    ? masters.filter((m) => (m.master_type || '').toLowerCase() === typeFilter)
+    : masters;
+
+  const headingLabel = typeFilter === 'pamm'
+    ? 'PAMM Masters'
+    : typeFilter === 'signal_provider'
+      ? 'Copy Traders'
+      : 'Copy-Trade Masters';
+  const headingSub = typeFilter === 'pamm'
+    ? 'Pool-based PAMM managers only. Deleting a master closes all follower copies and refunds their allocations.'
+    : typeFilter === 'signal_provider'
+      ? 'Mirror-copy traders only. Deleting a master closes all follower copies and refunds their allocations.'
+      : 'Manage Copy Traders & PAMM pools. Deleting a master closes all follower copies and refunds their allocations.';
+
   return (
     <>
       <div className="p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-lg font-semibold text-text-primary">Copy-Trade Masters</h1>
-            <p className="text-xxs text-text-tertiary mt-0.5">
-              Manage Copy Traders & PAMM pools. Deleting a master closes all follower copies and refunds their allocations.
-            </p>
+            <h1 className="text-lg font-semibold text-text-primary">{headingLabel}</h1>
+            <p className="text-xxs text-text-tertiary mt-0.5">{headingSub}</p>
           </div>
           <button
             onClick={fetchData}
@@ -100,8 +121,12 @@ export default function MastersPage() {
             <div className="flex items-center justify-center py-16">
               <Loader2 size={20} className="animate-spin text-text-tertiary" />
             </div>
-          ) : masters.length === 0 ? (
-            <div className="text-center py-16 text-xs text-text-tertiary">No masters found</div>
+          ) : filteredMasters.length === 0 ? (
+            <div className="text-center py-16 text-xs text-text-tertiary">
+              {typeFilter === 'pamm' ? 'No PAMM masters yet'
+                : typeFilter === 'signal_provider' ? 'No Copy Traders yet'
+                : 'No masters found'}
+            </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[960px]">
@@ -122,7 +147,7 @@ export default function MastersPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {masters.map((m) => (
+                  {filteredMasters.map((m) => (
                     <tr
                       key={m.id}
                       onClick={() => router.push(`/business/masters/${m.id}`)}

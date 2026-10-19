@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { adminApi } from '@/lib/api';
 import {
@@ -95,7 +95,8 @@ const NAV_SECTIONS: NavSection[] = [
           { label: 'Introducing Brokers', href: '/business/ib' },
           { label: 'Master IBs', href: '/business/master-ib' },
           { label: 'Commission Plans', href: '/business/mlm' },
-          { label: 'Copy Trading Masters', href: '/business/masters' },
+          { label: 'Copy Traders', href: '/business/masters?type=signal_provider' },
+          { label: 'PAMM Masters', href: '/business/masters?type=pamm' },
           { label: 'Approvals & Actions', href: '/social', perm: 'social.view' },
         ],
       },
@@ -138,6 +139,7 @@ export default function AdminSidebar({
   onClose?: () => void;
 } = {}) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [collapsed, setCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState<string[]>(['Config', 'Business']);
@@ -215,7 +217,19 @@ export default function AdminSidebar({
     );
   };
 
-  const isActive = (href?: string) => href && pathname === href;
+  // Compare the full link (path + query) so sibling children that share a
+  // pathname but differ by ?type=… don't both light up at once.
+  const isActive = (href?: string) => {
+    if (!href) return false;
+    const [hPath, hQuery = ''] = href.split('?');
+    if (pathname !== hPath) return false;
+    if (!hQuery) return !(searchParams?.toString());
+    const want = new URLSearchParams(hQuery);
+    for (const [k, v] of want.entries()) {
+      if (searchParams?.get(k) !== v) return false;
+    }
+    return true;
+  };
 
   // For each section, drop items the viewer can't access; then drop any
   // section that ends up empty. Keeps a broker-only sidebar from showing
@@ -289,7 +303,9 @@ export default function AdminSidebar({
           const items = section.items.map((item) => {
             if (item.children) {
             const isExpanded = expandedGroups.includes(item.label);
-            const hasActiveChild = item.children.some((c) => pathname?.startsWith(c.href));
+            // Strip any ?query from children when checking "is my parent active"
+            // so a ?type=… child still highlights its Business parent.
+            const hasActiveChild = item.children.some((c) => pathname?.startsWith(c.href.split('?')[0]));
             return (
               <div key={item.label}>
                 <button
