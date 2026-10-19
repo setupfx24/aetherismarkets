@@ -475,6 +475,45 @@ export default function UsersPage() {
 
         {/* Filters */}
         <div className="bg-bg-secondary border border-border-primary rounded-lg p-3 sm:p-5 space-y-3 sm:space-y-4">
+          {/* Quick-filter chips — one-click shortcuts for the common user states.
+              Chip highlights when its status is the selected one. "Deleted"
+              navigates to the dedicated page because that view carries
+              different actions (Restore / Permanently Delete). */}
+          <div className="flex flex-wrap gap-2">
+            {([
+              { label: 'All', value: '' },
+              { label: 'Active', value: 'active' },
+              { label: 'Suspended', value: 'suspended' },
+              { label: 'Banned', value: 'banned' },
+              { label: 'Pending', value: 'pending' },
+              { label: 'Kill switch', value: 'kill_switch' },
+            ] as const).map((chip) => (
+              <button
+                key={chip.value || 'all'}
+                type="button"
+                onClick={() => { setStatusFilter(chip.value); setPage(1); }}
+                className={cn(
+                  'px-3 py-1 rounded-full text-xs font-medium border transition-fast',
+                  statusFilter === chip.value
+                    ? 'bg-accent text-white border-accent'
+                    : 'bg-bg-input text-text-secondary border-border-primary hover:bg-bg-hover hover:text-text-primary',
+                )}
+              >
+                {chip.label}
+              </button>
+            ))}
+            <Link
+              href="/users/deleted"
+              className={cn(
+                'px-3 py-1 rounded-full text-xs font-medium border transition-fast',
+                'bg-bg-input text-text-secondary border-border-primary hover:bg-bg-hover hover:text-text-primary',
+                'inline-flex items-center gap-1',
+              )}
+            >
+              <Trash2 size={11} /> Deleted
+            </Link>
+          </div>
+
           <div className="relative max-w-lg">
             <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-tertiary" />
             <input
@@ -490,7 +529,7 @@ export default function UsersPage() {
           </div>
           <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-4">
             {([
-              { label: 'Status', value: statusFilter, onChange: (v: string) => { setStatusFilter(v); setPage(1); }, options: [{ v: '', t: 'All statuses' }, { v: 'active', t: 'Active' }, { v: 'suspended', t: 'Suspended' }, { v: 'banned', t: 'Banned' }, { v: 'pending', t: 'Pending' }] },
+              { label: 'Status', value: statusFilter, onChange: (v: string) => { setStatusFilter(v); setPage(1); }, options: [{ v: '', t: 'All statuses' }, { v: 'active', t: 'Active' }, { v: 'suspended', t: 'Suspended' }, { v: 'banned', t: 'Banned' }, { v: 'pending', t: 'Pending' }, { v: 'kill_switch', t: 'Kill switch active' }] },
               { label: 'KYC', value: kycFilter, onChange: (v: string) => { setKycFilter(v); setPage(1); }, options: [{ v: '', t: 'All KYC' }, { v: 'verified', t: 'Verified' }, { v: 'pending', t: 'Pending' }, { v: 'rejected', t: 'Rejected' }] },
               { label: 'Group', value: groupFilter, onChange: setGroupFilter, options: [{ v: '', t: 'All groups' }, { v: 'Retail', t: 'Retail' }, { v: 'IB', t: 'IB' }, { v: 'VIP', t: 'VIP' }] },
             ] as const).map(f => (

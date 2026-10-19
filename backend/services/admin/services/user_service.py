@@ -140,7 +140,14 @@ async def list_users(
             )
         )
     if status_filter:
-        query = query.where(User.status == status_filter)
+        # Sentinel: 'kill_switch' isn't a real users.status value — it's the
+        # state where trading_blocked_until is set to a far-future date by the
+        # Kill Switch admin action. Translate it to the correct column filter.
+        if status_filter == "kill_switch":
+            far_cutoff = datetime.utcnow() + timedelta(days=365)
+            query = query.where(User.trading_blocked_until > far_cutoff)
+        else:
+            query = query.where(User.status == status_filter)
     if kyc_filter:
         query = query.where(User.kyc_status == kyc_filter)
 
