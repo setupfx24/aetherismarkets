@@ -426,3 +426,64 @@ async def delete_master(
         master_id=master_id, admin_id=admin.id,
         ip_address=request.client.host if request.client else None, db=db,
     )
+
+
+@router.get("/masters/{master_id}")
+async def get_master_detail(
+    master_id: uuid.UUID,
+    admin: User = Depends(require_permission("ib.view")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Overview — identity, trading account snapshot, lifetime stats."""
+    return await business_service.get_master_detail(master_id=master_id, db=db)
+
+
+@router.get("/masters/{master_id}/trades")
+async def get_master_trades(
+    master_id: uuid.UUID,
+    from_: str | None = Query(None, alias="from"),
+    to: str | None = Query(None),
+    page: int = Query(1, ge=1),
+    per_page: int = Query(50, ge=1, le=200),
+    admin: User = Depends(require_permission("ib.view")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Master's closed trade history, optionally bounded by a date range."""
+    return await business_service.get_master_trades(
+        master_id=master_id, from_=from_, to=to,
+        page=page, per_page=per_page, db=db,
+    )
+
+
+@router.get("/masters/{master_id}/commissions")
+async def get_master_commissions(
+    master_id: uuid.UUID,
+    from_: str | None = Query(None, alias="from"),
+    to: str | None = Query(None),
+    fee_type: str | None = Query(None, alias="type"),
+    page: int = Query(1, ge=1),
+    per_page: int = Query(50, ge=1, le=200),
+    admin: User = Depends(require_permission("ib.view")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Performance + management fee ledger for the master, with date / type filters."""
+    return await business_service.get_master_commissions(
+        master_id=master_id, from_=from_, to=to, fee_type=fee_type,
+        page=page, per_page=per_page, db=db,
+    )
+
+
+@router.get("/masters/{master_id}/followers")
+async def get_master_followers(
+    master_id: uuid.UUID,
+    status_filter: str | None = Query(None, alias="status"),
+    page: int = Query(1, ge=1),
+    per_page: int = Query(50, ge=1, le=200),
+    admin: User = Depends(require_permission("ib.view")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Allocations/followers for one master (all statuses by default)."""
+    return await business_service.get_master_followers(
+        master_id=master_id, status_filter=status_filter,
+        page=page, per_page=per_page, db=db,
+    )

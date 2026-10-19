@@ -1,10 +1,11 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { adminApi } from '@/lib/api';
 import toast from 'react-hot-toast';
-import { Loader2, RefreshCw, Trash2, Users, DollarSign, AlertTriangle, X } from 'lucide-react';
+import { Loader2, RefreshCw, Trash2, Users, DollarSign, AlertTriangle, X, ChevronRight } from 'lucide-react';
 
 interface Master {
   id: string;
@@ -26,6 +27,7 @@ function fmtMoney(n: number) {
 }
 
 export default function MastersPage() {
+  const router = useRouter();
   const [masters, setMasters] = useState<Master[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleteTarget, setDeleteTarget] = useState<Master | null>(null);
@@ -114,11 +116,16 @@ export default function MastersPage() {
                 </thead>
                 <tbody>
                   {masters.map((m) => (
-                    <tr key={m.id} className="border-b border-border-primary/50 hover:bg-bg-hover transition-fast">
+                    <tr
+                      key={m.id}
+                      onClick={() => router.push(`/business/masters/${m.id}`)}
+                      className="border-b border-border-primary/50 hover:bg-bg-hover transition-fast cursor-pointer"
+                    >
                       <td className="px-4 py-2.5">
                         <div className="flex items-center gap-1.5">
                           <Users size={12} className="text-text-tertiary" />
                           <span className="text-xs text-text-primary font-medium">{m.provider_name}</span>
+                          <ChevronRight size={11} className="text-text-tertiary opacity-60" />
                         </div>
                         <p className="text-xxs text-text-tertiary mt-0.5">{m.email}</p>
                       </td>
@@ -152,7 +159,7 @@ export default function MastersPage() {
                       </td>
                       <td className="px-4 py-2.5 text-right">
                         <button
-                          onClick={() => setDeleteTarget(m)}
+                          onClick={(e) => { e.stopPropagation(); setDeleteTarget(m); }}
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xxs font-medium bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25 transition-fast"
                         >
                           <Trash2 size={12} /> Delete
