@@ -364,16 +364,16 @@ export default function BonusPage() {
               <div>
                 <label className="block text-xxs text-text-tertiary mb-1">Bonus Type</label>
                 <select value={form.bonus_type} onChange={(e) => updateForm('bonus_type', e.target.value)} className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md">
-                  <option value="deposit">Deposit Bonus — % or fixed on every deposit meeting Min Deposit</option>
-                  <option value="welcome">Welcome Bonus — % or fixed on first deposit (same engine as Deposit)</option>
-                  <option value="no_deposit">No Deposit — fixed grant on email-verified signup (no deposit needed)</option>
-                  <option value="cashback">Cashback — fixed $/lot rebated on every closed trade</option>
+                  <option value="deposit">Deposit Bonus — % match or fixed credit on each eligible deposit</option>
+                  <option value="welcome">Welcome Bonus — % match or fixed credit on the first deposit only</option>
+                  <option value="no_deposit">No Deposit — fixed credit when a new user verifies their email</option>
+                  <option value="cashback">Cashback — fixed $ back per lot on every closed trade</option>
                 </select>
                 <p className="text-[10px] text-text-tertiary mt-1">
-                  {form.bonus_type === 'deposit' && 'Fires on every deposit from this user that meets Min Deposit. Stops after first grant per offer.'}
-                  {form.bonus_type === 'welcome' && 'Same engine as Deposit Bonus. The one-grant-per-offer rule naturally makes it a first-deposit-only bonus.'}
-                  {form.bonus_type === 'no_deposit' && 'Fires once when the user verifies their email (first verification only). Uses the Fixed Amount; Percentage is ignored.'}
-                  {form.bonus_type === 'cashback' && 'Fires on every closed trade. Fixed Amount = $/lot. Credited immediately with no wagering requirement.'}
+                  {form.bonus_type === 'deposit' && 'The user gets this bonus every time they deposit at least the Min Deposit amount. Each user receives it one time only.'}
+                  {form.bonus_type === 'welcome' && 'The user gets this bonus only on their first deposit. Each user receives it one time only.'}
+                  {form.bonus_type === 'no_deposit' && 'The user gets this bonus the moment they verify their email — no deposit needed. Uses only the Fixed Amount (Percentage is not used).'}
+                  {form.bonus_type === 'cashback' && 'The user gets money back after every trade they close. Fixed Amount = the $ returned per lot traded. Money is available to withdraw straight away.'}
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -391,7 +391,7 @@ export default function BonusPage() {
                 </div>
               </div>
               <p className="text-[10px] text-text-tertiary -mt-2">
-                Deposit / Welcome: use % OR fixed. No-Deposit: fixed only. Cashback: fixed = $/lot (e.g. 0.50 = $0.50 per lot closed).
+                Deposit / Welcome: use Percentage OR Fixed Amount. No-Deposit: Fixed Amount only. Cashback: Fixed Amount is the $ per lot (e.g. 0.50 = 50¢ back for every 1 lot traded).
               </p>
               <div className="grid grid-cols-2 gap-3">
                 <div>
