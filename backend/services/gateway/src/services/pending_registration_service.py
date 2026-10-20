@@ -385,6 +385,18 @@ async def complete_pending_registration(
     db.add(user)
     await db.flush()
 
+    # Grant any active 'no_deposit' / signup bonuses the moment the brand-
+    # new user row exists with email_verified=True. Idempotent on
+    # (user_id, offer_id); errors swallowed so a bonus bug can never block
+    # a signup. The sister hook in email_otp_service.verify_email_otp
+    # handles existing passwordless users who verify later; this one
+    # covers the primary signup path.
+    try:
+        from packages.common.src.bonus_service import apply_signup_bonus
+        await apply_signup_bonus(db, user)
+    except Exception as _bonus_exc:
+        logger.warning("signup bonus grant failed for user=%s: %s", user.id, _bonus_exc)
+
     referral_code = payload.get("referral_code")
     if referral_code:
         from .auth_service import _consume_referral
