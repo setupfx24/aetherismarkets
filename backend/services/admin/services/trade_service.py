@@ -83,6 +83,7 @@ async def list_positions(
     page: int, per_page: int, status_filter: str, db: AsyncSession,
     user_id: uuid.UUID | None = None,
     user_ids: list | None = None,
+    account_id: uuid.UUID | None = None,
 ):
     # Exclude demo-account activity from admin views (demo trades are practice-only).
     query = (
@@ -95,6 +96,10 @@ async def list_positions(
     # directly) so this picks up every account the user owns.
     if user_id is not None:
         query = query.where(TradingAccount.user_id == user_id)
+    # Narrows further to one of that user's accounts for the per-account
+    # drill-down on the user-detail page (CT vs PM vs CF etc.).
+    if account_id is not None:
+        query = query.where(Position.account_id == account_id)
     # White-label pool scoping (broker actors); None = unscoped.
     if user_ids is not None:
         query = query.where(TradingAccount.user_id.in_(user_ids))
@@ -253,6 +258,7 @@ async def list_trade_history(
     page: int, per_page: int, db: AsyncSession,
     user_id: uuid.UUID | None = None,
     user_ids: list | None = None,
+    account_id: uuid.UUID | None = None,
 ):
     query = (
         select(TradeHistory)
@@ -261,6 +267,8 @@ async def list_trade_history(
     )
     if user_id is not None:
         query = query.where(TradingAccount.user_id == user_id)
+    if account_id is not None:
+        query = query.where(TradeHistory.account_id == account_id)
     if user_ids is not None:
         query = query.where(TradingAccount.user_id.in_(user_ids))
     count_q = select(func.count()).select_from(query.subquery())

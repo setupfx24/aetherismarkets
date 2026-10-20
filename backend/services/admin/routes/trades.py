@@ -72,13 +72,16 @@ async def list_positions(
     # Optional per-user filter for the user-detail ledger page.
     # When omitted, the existing global list is returned.
     user_id: uuid.UUID | None = Query(None),
+    # Narrows to a single trading account (CT/PM/CF…). Admin picks it from
+    # the account dropdown on the user-detail trades tab.
+    account_id: uuid.UUID | None = Query(None),
     admin: User = Depends(require_permission("trades.view")),
     db: AsyncSession = Depends(get_db),
 ):
     scope_ids = await broker_scope_ids(admin, db)
     return await trade_service.list_positions(
         page=page, per_page=per_page, status_filter=status_filter,
-        user_id=user_id, db=db, user_ids=scope_ids,
+        user_id=user_id, account_id=account_id, db=db, user_ids=scope_ids,
     )
 
 
@@ -102,13 +105,14 @@ async def list_trade_history(
     page: int = Query(1, ge=1),
     per_page: int = Query(50, ge=1, le=200),
     user_id: uuid.UUID | None = Query(None),
+    account_id: uuid.UUID | None = Query(None),
     admin: User = Depends(require_permission("trades.view")),
     db: AsyncSession = Depends(get_db),
 ):
     scope_ids = await broker_scope_ids(admin, db)
     return await trade_service.list_trade_history(
-        page=page, per_page=per_page, user_id=user_id, db=db,
-        user_ids=scope_ids,
+        page=page, per_page=per_page, user_id=user_id,
+        account_id=account_id, db=db, user_ids=scope_ids,
     )
 
 

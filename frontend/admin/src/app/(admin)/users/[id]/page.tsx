@@ -192,6 +192,10 @@ export default function UserDetailPage() {
   const [posLoading, setPosLoading] = useState(false);
   const [trades, setTrades] = useState<TradeHistoryRow[]>([]);
   const [tradesLoading, setTradesLoading] = useState(false);
+  // Admin's account picker on the Positions / Trade History tabs.
+  // Empty string = all of this user's accounts (default). Any selected
+  // value is the TradingAccount.id, passed to the backend via ?account_id=.
+  const [accountFilter, setAccountFilter] = useState<string>('');
   const [transactions, setTransactions] = useState<TxRow[]>([]);
   const [txLoading, setTxLoading] = useState(false);
   const [deposits, setDeposits] = useState<DepositRow[]>([]);
@@ -217,18 +221,22 @@ export default function UserDetailPage() {
   const fetchPositions = useCallback(async () => {
     setPosLoading(true);
     try {
-      const res = await adminApi.get<any>('/trades/positions', { user_id: userId, status: 'open', per_page: '100' });
+      const params: Record<string, string> = { user_id: userId, status: 'open', per_page: '100' };
+      if (accountFilter) params.account_id = accountFilter;
+      const res = await adminApi.get<any>('/trades/positions', params);
       setPositions(res.items || res.positions || []);
     } catch { setPositions([]); } finally { setPosLoading(false); }
-  }, [userId]);
+  }, [userId, accountFilter]);
 
   const fetchTrades = useCallback(async () => {
     setTradesLoading(true);
     try {
-      const res = await adminApi.get<any>('/trades/history', { user_id: userId, per_page: '100' });
+      const params: Record<string, string> = { user_id: userId, per_page: '100' };
+      if (accountFilter) params.account_id = accountFilter;
+      const res = await adminApi.get<any>('/trades/history', params);
       setTrades(res.items || res.trades || []);
     } catch { setTrades([]); } finally { setTradesLoading(false); }
-  }, [userId]);
+  }, [userId, accountFilter]);
 
   const fetchTransactions = useCallback(async () => {
     setTxLoading(true);
@@ -456,6 +464,8 @@ export default function UserDetailPage() {
 
       {/* ─── OPEN POSITIONS TAB ─── */}
       {activeTab === 'positions' && (
+        <>
+          <AccountChips accounts={accounts} value={accountFilter} onChange={setAccountFilter} />
         <TableSection
           loading={posLoading}
           empty={positions.length === 0}
@@ -475,11 +485,13 @@ export default function UserDetailPage() {
             <span className="text-text-tertiary text-xxs">{formatDate(p.created_at)}</span>,
           ])}
         />
+        </>
       )}
 
       {/* ─── TRADE HISTORY TAB ─── */}
       {activeTab === 'trades' && (
         <>
+          <AccountChips accounts={accounts} value={accountFilter} onChange={setAccountFilter} />
           {/* P&L summary across all closed trades */}
           {trades.length > 0 && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -577,6 +589,50 @@ export default function UserDetailPage() {
 }
 
 // ─── Small helper components kept inline to avoid extra files ───
+
+function AccountChips({ accounts, value, onChange }: {
+  accounts: UserDetail['accounts'];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  // Hide the whole row when the user has only one real account — the picker
+  // would just be two chips with nothing meaningful to pick between.
+  const real = (accounts || []).filter((a) => !a.is_demo);
+  if (real.length <= 1) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="text-xxs text-text-tertiary uppercase tracking-wide mr-1">Account:</span>
+      <button
+        onClick={() => onChange('')}
+        className={cn(
+          'px-2.5 py-1 rounded-md text-xxs font-medium border transition-fast',
+          value === ''
+            ? 'bg-accent/15 text-accent border-accent/30'
+            : 'bg-bg-secondary text-text-tertiary border-border-primary hover:text-text-primary hover:bg-bg-hover',
+        )}
+      >
+        All accounts
+      </button>
+      {real.map((a) => (
+        <button
+          key={a.id}
+          onClick={() => onChange(a.id)}
+          className={cn(
+            'px-2.5 py-1 rounded-md text-xxs font-mono border transition-fast',
+            value === a.id
+              ? 'bg-accent/15 text-accent border-accent/30'
+              : 'bg-bg-secondary text-text-tertiary border-border-primary hover:text-text-primary hover:bg-bg-hover',
+            !a.is_active && 'opacity-60',
+          )}
+          title={`Balance $${a.balance.toFixed(2)} · ${a.currency || 'USD'} · ${a.is_active ? 'Active' : 'Inactive'}`}
+        >
+          {a.account_number}
+          {!a.is_active && <span className="ml-1 text-text-tertiary normal-case">(inactive)</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function StatCard({ label, value, icon: Icon, color, hint }: {
   label: string; value: string; icon: typeof UserRound; color: string; hint?: string;
