@@ -595,41 +595,36 @@ function AccountChips({ accounts, value, onChange }: {
   value: string;
   onChange: (v: string) => void;
 }) {
-  // Hide the whole row when the user has only one real account — the picker
-  // would just be two chips with nothing meaningful to pick between.
+  // Hide entirely when there's only one real account — nothing to pick.
   const real = (accounts || []).filter((a) => !a.is_demo);
   if (real.length <= 1) return null;
+  // Native select scales to any number of accounts (users with many
+  // live/PAMM/copy accounts filled the chip row and wrapped awkwardly).
+  // Each option shows "AccountNumber · $balance (inactive)" so the admin
+  // can tell them apart at a glance.
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="text-xxs text-text-tertiary uppercase tracking-wide mr-1">Account:</span>
-      <button
-        onClick={() => onChange('')}
-        className={cn(
-          'px-2.5 py-1 rounded-md text-xxs font-medium border transition-fast',
-          value === ''
-            ? 'bg-accent/15 text-accent border-accent/30'
-            : 'bg-bg-secondary text-text-tertiary border-border-primary hover:text-text-primary hover:bg-bg-hover',
-        )}
+    <div className="flex flex-wrap items-center gap-2">
+      <label className="text-xxs text-text-tertiary uppercase tracking-wide">Account:</label>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="h-8 min-w-[220px] px-2 text-xs bg-bg-input border border-border-primary rounded-md text-text-primary font-mono focus:border-accent focus:outline-none"
       >
-        All accounts
-      </button>
-      {real.map((a) => (
+        <option value="">All accounts ({real.length})</option>
+        {real.map((a) => (
+          <option key={a.id} value={a.id}>
+            {a.account_number} · ${a.balance.toFixed(2)}{a.is_active ? '' : ' (inactive)'}
+          </option>
+        ))}
+      </select>
+      {value && (
         <button
-          key={a.id}
-          onClick={() => onChange(a.id)}
-          className={cn(
-            'px-2.5 py-1 rounded-md text-xxs font-mono border transition-fast',
-            value === a.id
-              ? 'bg-accent/15 text-accent border-accent/30'
-              : 'bg-bg-secondary text-text-tertiary border-border-primary hover:text-text-primary hover:bg-bg-hover',
-            !a.is_active && 'opacity-60',
-          )}
-          title={`Balance $${a.balance.toFixed(2)} · ${a.currency || 'USD'} · ${a.is_active ? 'Active' : 'Inactive'}`}
+          onClick={() => onChange('')}
+          className="text-xxs text-text-tertiary hover:text-text-primary underline"
         >
-          {a.account_number}
-          {!a.is_active && <span className="ml-1 text-text-tertiary normal-case">(inactive)</span>}
+          clear
         </button>
-      ))}
+      )}
     </div>
   );
 }
