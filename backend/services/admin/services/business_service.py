@@ -20,7 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from packages.common.src.models import (
     User, IBApplication, IBProfile, IBCommission, Referral,
-    IBCommissionPlan, SystemSetting,
+    IBCommissionPlan,
     MasterAccount, InvestorAllocation, CopyTrade,
     TradingAccount, Position, PositionStatus, TradeHistory, Transaction,
     Instrument,
@@ -365,57 +365,60 @@ async def delete_commission_plan(
 
 
 async def get_mlm_config(db: AsyncSession):
-    levels_q = await db.execute(
-        select(SystemSetting).where(SystemSetting.key == "mlm_levels")
-    )
-    levels_setting = levels_q.scalar_one_or_none()
+    """Returns the DEFAULT commission plan's MLM distribution.
 
-    dist_q = await db.execute(
-        select(SystemSetting).where(SystemSetting.key == "mlm_distribution")
+    Migrated 2026-10-20 (migration 0084) from the old SystemSetting-based
+    global config into a per-plan model (industry standard: one plan owns
+    rates + MLM + CPA together). The API shape is unchanged so the Plans
+    manager page's "default" view still works; callers just see the
+    default plan's list now.
+    """
+    plan_q = await db.execute(
+        select(IBCommissionPlan).where(IBCommissionPlan.is_default == True)
     )
-    dist_setting = dist_q.scalar_one_or_none()
-
-    return MLMConfigOut(
-        mlm_levels=int(levels_setting.value) if levels_setting else 5,
-        mlm_distribution=dist_setting.value if dist_setting else [40, 25, 15, 10, 10],
-    )
+    plan = plan_q.scalar_one_or_none()
+    if plan and plan.mlm_distribution:
+        raw = plan.mlm_distribution
+        try:
+            dist = [int(x) for x in raw] if isinstance(raw, list) else [40, 25, 15, 10, 10]
+        except (TypeError, ValueError):
+            dist = [40, 25, 15, 10, 10]
+    else:
+        dist = [40, 25, 15, 10, 10]
+    return MLMConfigOut(mlm_levels=len(dist), mlm_distribution=dist)
 
 
 async def update_mlm_config(
     body: MLMConfigIn, admin_id: uuid.UUID, ip_address: str | None, db: AsyncSession,
 ) -> dict:
-    levels_q = await db.execute(
-        select(SystemSetting).where(SystemSetting.key == "mlm_levels")
-    )
-    levels_setting = levels_q.scalar_one_or_none()
-    if levels_setting:
-        levels_setting.value = body.mlm_levels
-        levels_setting.updated_by = admin_id
-        levels_setting.updated_at = datetime.utcnow()
-    else:
-        db.add(SystemSetting(
-            key="mlm_levels", value=body.mlm_levels,
-            description="Number of MLM levels for IB",
-            updated_by=admin_id,
-        ))
+    """Updates the DEFAULT commission plan's MLM distribution.
 
-    dist_q = await db.execute(
-        select(SystemSetting).where(SystemSetting.key == "mlm_distribution")
+    If no default plan exists yet, create one so legacy callers of this
+    endpoint still succeed on a fresh install.
+    """
+    plan_q = await db.execute(
+        select(IBCommissionPlan).where(IBCommissionPlan.is_default == True)
     )
-    dist_setting = dist_q.scalar_one_or_none()
-    if dist_setting:
-        dist_setting.value = body.mlm_distribution
-        dist_setting.updated_by = admin_id
-        dist_setting.updated_at = datetime.utcnow()
+    plan = plan_q.scalar_one_or_none()
+    if plan is None:
+        plan = IBCommissionPlan(
+            name="Default Plan",
+            is_default=True,
+            commission_per_lot=0,
+            commission_per_trade=0,
+            spread_share_pct=0,
+            cpa_per_deposit=0,
+            mlm_levels=body.mlm_levels,
+            mlm_distribution=body.mlm_distribution,
+        )
+        db.add(plan)
     else:
-        db.add(SystemSetting(
-            key="mlm_distribution", value=body.mlm_distribution,
-            description="MLM distribution per level (%)",
-            updated_by=admin_id,
-        ))
+        plan.mlm_levels = body.mlm_levels
+        plan.mlm_distribution = body.mlm_distribution
 
     await write_audit_log(
-        db, admin_id, "update_mlm_config", "system_setting", None,
+        db, admin_id, "update_default_plan_mlm", "ib_commission_plan",
+        plan.id if plan.id else None,
         new_values={"mlm_levels": body.mlm_levels, "mlm_distribution": body.mlm_distribution},
         ip_address=ip_address,
     )

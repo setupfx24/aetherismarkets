@@ -135,7 +135,10 @@ async def distribute_ib_commission(
     if total_commission <= 0:
         return
 
-    # Prefer plan's MLM distribution; fall back to global SystemSetting; then default.
+    # The plan owns MLM distribution (migration 0084 — consolidated the
+    # old global SystemSetting("mlm_distribution") into the default
+    # plan's own field). If the plan's list is missing / malformed we
+    # fall straight to the hardcoded default; no SystemSetting lookup.
     mlm_dist: list[int] | None = None
     if plan and plan.mlm_distribution:
         raw = plan.mlm_distribution
@@ -147,7 +150,7 @@ async def distribute_ib_commission(
         if isinstance(raw, list) and raw:
             mlm_dist = [int(x) for x in raw]
     if mlm_dist is None:
-        mlm_dist = await get_mlm_distribution(db)
+        mlm_dist = list(DEFAULT_MLM_DISTRIBUTION)
 
     current_ib = direct_ib
     for level, pct in enumerate(mlm_dist, start=1):

@@ -95,6 +95,7 @@ const NAV_SECTIONS: NavSection[] = [
           { label: 'Introducing Brokers', href: '/business/ib' },
           { label: 'Master IBs', href: '/business/master-ib' },
           { label: 'Commission Plans', href: '/business/mlm' },
+          { label: 'IB Logic (docs)', href: '/business/docs' },
           // Approvals / reject actions now live inline on these two pages
           // for pending rows — no separate "Approvals & Actions" entry.
           { label: 'Copy Traders', href: '/business/masters?type=signal_provider' },

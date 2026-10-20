@@ -413,10 +413,10 @@ export default function IBPage() {
             <p className="text-xxs text-text-tertiary mt-0.5">Manage Introducing Broker applications and active agents</p>
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={() => setCommissionPlansModal(true)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-border-primary text-text-secondary hover:bg-bg-hover transition-fast">
-              <Settings size={14} />
-              Commission Plans
-            </button>
+            {/* Plans manager moved to the dedicated sidebar entry
+                "Commission Plans" (/business/mlm) so there's one source of
+                truth. The old inline modal is retained in this file but
+                no longer surfaced in the UI. */}
             <button onClick={fetchData} className="p-1.5 rounded-md border border-border-primary text-text-secondary hover:bg-bg-hover transition-fast">
               <RefreshCw size={14} />
             </button>
