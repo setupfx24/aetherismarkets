@@ -11,6 +11,7 @@ import {
   ArrowLeft, ArrowDownCircle, ArrowUpCircle, CreditCard, DollarSign,
   Loader2, Mail, MapPin, Phone, Shield, UserRound, Wallet, Activity,
   TrendingUp, TrendingDown, History as HistoryIcon, Receipt, FileText,
+  ChevronLeft, ChevronRight,
 } from 'lucide-react';
 
 // Per-user comprehensive ledger view. The page is tabbed so the load
@@ -196,6 +197,18 @@ export default function UserDetailPage() {
   // Empty string = all of this user's accounts (default). Any selected
   // value is the TradingAccount.id, passed to the backend via ?account_id=.
   const [accountFilter, setAccountFilter] = useState<string>('');
+  // Per-tab pagination. Each tab tracks its own page + total so switching
+  // tabs doesn't reset the others' state.
+  const PER_PAGE = 25;
+  const [posPage, setPosPage] = useState(1); const [posTotal, setPosTotal] = useState(0);
+  const [tradesPage, setTradesPage] = useState(1); const [tradesTotal, setTradesTotal] = useState(0);
+  const [txPage, setTxPage] = useState(1); const [txTotal, setTxTotal] = useState(0);
+  const [depPage, setDepPage] = useState(1); const [depTotal, setDepTotal] = useState(0);
+  const [wdPage, setWdPage] = useState(1); const [wdTotal, setWdTotal] = useState(0);
+  // Reset to page 1 whenever the account filter changes — the current
+  // page number from the all-accounts view is likely out of range for a
+  // narrowed single-account query.
+  useEffect(() => { setPosPage(1); setTradesPage(1); setTxPage(1); }, [accountFilter]);
   const [transactions, setTransactions] = useState<TxRow[]>([]);
   const [txLoading, setTxLoading] = useState(false);
   const [deposits, setDeposits] = useState<DepositRow[]>([]);
@@ -221,22 +234,24 @@ export default function UserDetailPage() {
   const fetchPositions = useCallback(async () => {
     setPosLoading(true);
     try {
-      const params: Record<string, string> = { user_id: userId, status: 'open', per_page: '100' };
+      const params: Record<string, string> = { user_id: userId, status: 'open', per_page: String(PER_PAGE), page: String(posPage) };
       if (accountFilter) params.account_id = accountFilter;
       const res = await adminApi.get<any>('/trades/positions', params);
       setPositions(res.items || res.positions || []);
-    } catch { setPositions([]); } finally { setPosLoading(false); }
-  }, [userId, accountFilter]);
+      setPosTotal(res.total || 0);
+    } catch { setPositions([]); setPosTotal(0); } finally { setPosLoading(false); }
+  }, [userId, accountFilter, posPage]);
 
   const fetchTrades = useCallback(async () => {
     setTradesLoading(true);
     try {
-      const params: Record<string, string> = { user_id: userId, per_page: '100' };
+      const params: Record<string, string> = { user_id: userId, per_page: String(PER_PAGE), page: String(tradesPage) };
       if (accountFilter) params.account_id = accountFilter;
       const res = await adminApi.get<any>('/trades/history', params);
       setTrades(res.items || res.trades || []);
-    } catch { setTrades([]); } finally { setTradesLoading(false); }
-  }, [userId, accountFilter]);
+      setTradesTotal(res.total || 0);
+    } catch { setTrades([]); setTradesTotal(0); } finally { setTradesLoading(false); }
+  }, [userId, accountFilter, tradesPage]);
 
   const fetchTransactions = useCallback(async () => {
     setTxLoading(true);
@@ -245,26 +260,29 @@ export default function UserDetailPage() {
       // EVERYTHING (deposits + withdrawals + transfers + profits +
       // losses + adjustments). The global Transactions tab still
       // hides profit/loss by default.
-      const res = await adminApi.get<any>('/transactions', { user_id: userId, include_trade_pnl: 'true', per_page: '100' });
+      const res = await adminApi.get<any>('/transactions', { user_id: userId, include_trade_pnl: 'true', per_page: String(PER_PAGE), page: String(txPage) });
       setTransactions(res.items || res.transactions || []);
-    } catch { setTransactions([]); } finally { setTxLoading(false); }
-  }, [userId]);
+      setTxTotal(res.total || 0);
+    } catch { setTransactions([]); setTxTotal(0); } finally { setTxLoading(false); }
+  }, [userId, txPage]);
 
   const fetchDeposits = useCallback(async () => {
     setDepLoading(true);
     try {
-      const res = await adminApi.get<any>('/finance/deposits', { user_id: userId, per_page: '100' });
+      const res = await adminApi.get<any>('/finance/deposits', { user_id: userId, per_page: String(PER_PAGE), page: String(depPage) });
       setDeposits(res.items || res.deposits || []);
-    } catch { setDeposits([]); } finally { setDepLoading(false); }
-  }, [userId]);
+      setDepTotal(res.total || 0);
+    } catch { setDeposits([]); setDepTotal(0); } finally { setDepLoading(false); }
+  }, [userId, depPage]);
 
   const fetchWithdrawals = useCallback(async () => {
     setWdLoading(true);
     try {
-      const res = await adminApi.get<any>('/finance/withdrawals', { user_id: userId, per_page: '100' });
+      const res = await adminApi.get<any>('/finance/withdrawals', { user_id: userId, per_page: String(PER_PAGE), page: String(wdPage) });
       setWithdrawals(res.items || res.withdrawals || []);
-    } catch { setWithdrawals([]); } finally { setWdLoading(false); }
-  }, [userId]);
+      setWdTotal(res.total || 0);
+    } catch { setWithdrawals([]); setWdTotal(0); } finally { setWdLoading(false); }
+  }, [userId, wdPage]);
 
   useEffect(() => {
     if (activeTab === 'positions') void fetchPositions();
@@ -485,6 +503,7 @@ export default function UserDetailPage() {
             <span className="text-text-tertiary text-xxs">{formatDate(p.created_at)}</span>,
           ])}
         />
+        <Pager page={posPage} perPage={PER_PAGE} total={posTotal} onChange={setPosPage} />
         </>
       )}
 
@@ -523,11 +542,13 @@ export default function UserDetailPage() {
               <span className={cn('inline-flex px-2 py-0.5 rounded text-xxs font-semibold', CLOSE_REASON_CLASS[closeReasonInfo(t.close_reason).tone])}>{closeReasonInfo(t.close_reason).label}</span>,
             ])}
           />
+          <Pager page={tradesPage} perPage={PER_PAGE} total={tradesTotal} onChange={setTradesPage} />
         </>
       )}
 
       {/* ─── TRANSACTIONS TAB ─── */}
       {activeTab === 'transactions' && (
+        <>
         <TableSection
           loading={txLoading}
           empty={transactions.length === 0}
@@ -544,10 +565,13 @@ export default function UserDetailPage() {
             <span className="text-text-tertiary text-xxs font-mono">{formatDate(t.created_at)}</span>,
           ])}
         />
+        <Pager page={txPage} perPage={PER_PAGE} total={txTotal} onChange={setTxPage} />
+        </>
       )}
 
       {/* ─── DEPOSITS TAB ─── */}
       {activeTab === 'deposits' && (
+        <>
         <TableSection
           loading={depLoading}
           empty={deposits.length === 0}
@@ -563,10 +587,13 @@ export default function UserDetailPage() {
             <span className="text-text-tertiary text-xxs font-mono">{formatDate(d.created_at)}</span>,
           ])}
         />
+        <Pager page={depPage} perPage={PER_PAGE} total={depTotal} onChange={setDepPage} />
+        </>
       )}
 
       {/* ─── WITHDRAWALS TAB ─── */}
       {activeTab === 'withdrawals' && (
+        <>
         <TableSection
           loading={wdLoading}
           empty={withdrawals.length === 0}
@@ -583,12 +610,43 @@ export default function UserDetailPage() {
             <span className="text-text-tertiary text-xxs font-mono">{formatDate(w.created_at)}</span>,
           ])}
         />
+        <Pager page={wdPage} perPage={PER_PAGE} total={wdTotal} onChange={setWdPage} />
+        </>
       )}
     </div>
   );
 }
 
 // ─── Small helper components kept inline to avoid extra files ───
+
+function Pager({ page, perPage, total, onChange }: {
+  page: number; perPage: number; total: number; onChange: (p: number) => void;
+}) {
+  const pages = Math.max(1, Math.ceil(total / perPage));
+  if (total === 0) return null;
+  const from = (page - 1) * perPage + 1;
+  const to = Math.min(page * perPage, total);
+  return (
+    <div className="flex items-center justify-between gap-3 pt-2 text-xxs text-text-tertiary">
+      <span>Showing <span className="text-text-primary font-mono">{from}–{to}</span> of <span className="text-text-primary font-mono">{total}</span></span>
+      {pages > 1 && (
+        <div className="flex items-center gap-2">
+          <button
+            disabled={page <= 1}
+            onClick={() => onChange(page - 1)}
+            className="p-1 rounded-md border border-border-primary disabled:opacity-30 hover:bg-bg-hover"
+          ><ChevronLeft size={14} /></button>
+          <span className="font-mono tabular-nums">Page {page} / {pages}</span>
+          <button
+            disabled={page >= pages}
+            onClick={() => onChange(page + 1)}
+            className="p-1 rounded-md border border-border-primary disabled:opacity-30 hover:bg-bg-hover"
+          ><ChevronRight size={14} /></button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function AccountChips({ accounts, value, onChange }: {
   accounts: UserDetail['accounts'];
