@@ -1177,6 +1177,7 @@ async def close_position(
             traded_lots=Decimal(str(close_lots)),
             is_demo_account=bool(account.is_demo),
             db=db,
+            position_id=pos.id,
         )
     except Exception as _bonus_exc:
         logger.debug("bonus release after close failed: %s", _bonus_exc)

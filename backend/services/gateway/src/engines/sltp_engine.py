@@ -283,6 +283,7 @@ class SLTPEngine:
                     traded_lots=Decimal(str(pos.lots)),
                     is_demo_account=bool(account.is_demo),
                     db=db,
+                    position_id=pos.id,
                 )
             except Exception as _bonus_exc:
                 logger.debug("bonus release after SL/TP close failed: %s", _bonus_exc)

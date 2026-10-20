@@ -1551,6 +1551,7 @@ async def release_bonuses_after_trade(
     traded_lots: Decimal,
     is_demo_account: bool,
     db: AsyncSession,
+    position_id: UUID | None = None,
 ) -> None:
     """Apply newly-traded lots toward each active user_bonus and release
     those that meet their wagering requirement.
@@ -1634,6 +1635,24 @@ async def release_bonuses_after_trade(
                     f"${Decimal(str(bonus.amount or 0)):.2f} is now withdrawable"
                 ),
             )
+
+    # Cashback — per-trade rebate for every active 'cashback' offer. Only
+    # fires when we were given the closed position id (so the per-position
+    # idempotency key can prevent double-grant on retries / partial closes).
+    if position_id is not None:
+        try:
+            from packages.common.src.bonus_service import apply_cashback_bonus
+            user_row = (await db.execute(
+                for_update(select(User).where(User.id == user_id))
+            )).scalar_one_or_none()
+            if user_row is not None:
+                await apply_cashback_bonus(
+                    db, user_row,
+                    position_id=position_id,
+                    lots_closed=Decimal(str(traded_lots)),
+                )
+        except Exception as _cb_exc:
+            logger.debug("cashback after close failed: %s", _cb_exc)
     await db.flush()
 
 

@@ -143,3 +143,34 @@ async def list_user_bonuses(
         ))
 
     return PaginatedResponse(items=items, total=total, page=page, per_page=per_page)
+
+
+async def delete_bonus_offer(
+    offer_id: uuid.UUID, admin_id, ip_address: str | None, db: AsyncSession,
+) -> dict:
+    """Delete a bonus offer. Blocks when any UserBonus still references it so
+    historical grants stay auditable — admin should mark it inactive instead."""
+    offer = (await db.execute(select(BonusOffer).where(BonusOffer.id == offer_id))).scalar_one_or_none()
+    if not offer:
+        raise HTTPException(status_code=404, detail="Bonus offer not found")
+
+    granted = (await db.execute(
+        select(func.count(UserBonus.id)).where(UserBonus.offer_id == offer_id)
+    )).scalar() or 0
+    if granted > 0:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Can't delete — {granted} user bonus grant(s) still reference this offer. "
+                "Mark it inactive via Edit so new grants stop; existing grants stay in the ledger."
+            ),
+        )
+
+    name = offer.name
+    await db.delete(offer)
+    await write_audit_log(
+        db, admin_id, "delete_bonus_offer", "bonus_offer", offer_id,
+        new_values={"name": name}, ip_address=ip_address,
+    )
+    await db.commit()
+    return {"message": f"'{name}' deleted"}

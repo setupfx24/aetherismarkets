@@ -284,6 +284,17 @@ async def verify_otp(
     user.email_verified_at = now
     row.consumed_at = now
 
+    # First verification only — grant any active no_deposit / signup bonuses.
+    # Idempotent inside apply_signup_bonus: (user, offer) unique index backs
+    # the app-level check, so a double-fire can't double-grant.
+    if not is_change:
+        try:
+            from packages.common.src.bonus_service import apply_signup_bonus
+            await apply_signup_bonus(db, user)
+        except Exception as e:
+            # Never block email verification over a bonus-grant failure.
+            logger.warning("signup bonus grant failed for user=%s: %s", user_id, e)
+
     # Audit trail: distinguish first-verification from change-of-record.
     audit_action = "EMAIL_CHANGED" if is_change else "EMAIL_VERIFIED"
     db.add(UserAuditLog(

@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { adminApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
-import { Loader2, Plus, Pencil, RefreshCw, Gift } from 'lucide-react';
+import { Loader2, Plus, Pencil, RefreshCw, Gift, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 interface BonusOffer {
@@ -132,6 +132,17 @@ export default function BonusPage() {
     setShowModal(true);
   };
 
+  const handleDelete = async (offer: BonusOffer) => {
+    if (!window.confirm(`Delete "${offer.name}"?\n\nUse Edit → Active=off to stop granting instead; deletion only works when no user has received this bonus yet.`)) return;
+    try {
+      await adminApi.delete(`/bonus/offers/${offer.id}`);
+      toast.success(`"${offer.name}" deleted`);
+      fetchData();
+    } catch (e: any) {
+      toast.error(e.message || 'Delete failed');
+    }
+  };
+
   const handleSubmit = async () => {
     if (!form.name.trim()) { toast.error('Name is required'); return; }
     setSubmitting(true);
@@ -258,9 +269,18 @@ export default function BonusPage() {
                                 </span>
                               </td>
                               <td className="px-4 py-2.5 text-right">
-                                <button onClick={() => openEdit(offer)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xxs font-medium text-text-secondary border border-border-primary hover:bg-bg-hover transition-fast">
-                                  <Pencil size={12} /> Edit
-                                </button>
+                                <div className="inline-flex items-center gap-1.5">
+                                  <button onClick={() => openEdit(offer)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xxs font-medium text-text-secondary border border-border-primary hover:bg-bg-hover transition-fast">
+                                    <Pencil size={12} /> Edit
+                                  </button>
+                                  <button
+                                    onClick={() => handleDelete(offer)}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xxs font-medium bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25 transition-fast"
+                                    title="Delete — only if no user has received this bonus yet"
+                                  >
+                                    <Trash2 size={12} /> Delete
+                                  </button>
+                                </div>
                               </td>
                             </tr>
                           );
@@ -344,22 +364,35 @@ export default function BonusPage() {
               <div>
                 <label className="block text-xxs text-text-tertiary mb-1">Bonus Type</label>
                 <select value={form.bonus_type} onChange={(e) => updateForm('bonus_type', e.target.value)} className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md">
-                  <option value="deposit">Deposit Bonus</option>
-                  <option value="no_deposit">No Deposit</option>
-                  <option value="cashback">Cashback</option>
+                  <option value="deposit">Deposit Bonus — % or fixed on every deposit meeting Min Deposit</option>
+                  <option value="welcome">Welcome Bonus — % or fixed on first deposit (same engine as Deposit)</option>
+                  <option value="no_deposit">No Deposit — fixed grant on email-verified signup (no deposit needed)</option>
+                  <option value="cashback">Cashback — fixed $/lot rebated on every closed trade</option>
                 </select>
+                <p className="text-[10px] text-text-tertiary mt-1">
+                  {form.bonus_type === 'deposit' && 'Fires on every deposit from this user that meets Min Deposit. Stops after first grant per offer.'}
+                  {form.bonus_type === 'welcome' && 'Same engine as Deposit Bonus. The one-grant-per-offer rule naturally makes it a first-deposit-only bonus.'}
+                  {form.bonus_type === 'no_deposit' && 'Fires once when the user verifies their email (first verification only). Uses the Fixed Amount; Percentage is ignored.'}
+                  {form.bonus_type === 'cashback' && 'Fires on every closed trade. Fixed Amount = $/lot. Credited immediately with no wagering requirement.'}
+                </p>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xxs text-text-tertiary mb-1">Percentage (%)</label>
+                  <label className="block text-xxs text-text-tertiary mb-1">
+                    Percentage (%){form.bonus_type !== 'deposit' && form.bonus_type !== 'welcome' && <span className="text-text-tertiary"> (unused)</span>}
+                  </label>
                   <input type="number" step="0.01" value={form.percentage} onChange={(e) => updateForm('percentage', e.target.value)} className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md" placeholder="e.g. 50" />
                 </div>
                 <div>
-                  <label className="block text-xxs text-text-tertiary mb-1">Fixed Amount ($)</label>
+                  <label className="block text-xxs text-text-tertiary mb-1">
+                    Fixed Amount ($){form.bonus_type === 'cashback' && <span className="text-text-tertiary"> = per lot</span>}
+                  </label>
                   <input type="number" step="0.01" value={form.fixed_amount} onChange={(e) => updateForm('fixed_amount', e.target.value)} className="w-full text-xs py-1.5 px-2 bg-bg-input border border-border-primary rounded-md" placeholder="e.g. 100" />
                 </div>
               </div>
-              <p className="text-[10px] text-text-tertiary -mt-2">Use one or the other — percentage applies to the deposit, fixed amount is a flat grant.</p>
+              <p className="text-[10px] text-text-tertiary -mt-2">
+                Deposit / Welcome: use % OR fixed. No-Deposit: fixed only. Cashback: fixed = $/lot (e.g. 0.50 = $0.50 per lot closed).
+              </p>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xxs text-text-tertiary mb-1">Min Deposit ($)</label>
