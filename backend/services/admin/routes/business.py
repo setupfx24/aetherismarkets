@@ -256,12 +256,14 @@ async def get_ib_commissions(
     # one shot" call. Pages of 20 are still the default for the on-screen table.
     per_page: int = Query(50, ge=1, le=2000),
     status_filter: str | None = Query(None, alias="status"),
+    from_: str | None = Query(None, alias="from"),
+    to: str | None = Query(None),
     admin: User = Depends(require_permission("ib.view")),
     db: AsyncSession = Depends(get_db),
 ):
     return await business_service.get_ib_commissions(
         ib_id=agent_id, page=page, per_page=per_page,
-        status_filter=status_filter, db=db,
+        status_filter=status_filter, from_=from_, to=to, db=db,
     )
 
 

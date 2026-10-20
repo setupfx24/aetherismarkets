@@ -563,6 +563,10 @@ async def list_master_ibs(page: int, per_page: int, db: AsyncSession):
         items.append({
             "id": str(u.id),
             "user_id": str(u.id),
+            # IBProfile id so the frontend can link straight to the per-IB
+            # commission endpoint (/business/ib/agents/{profile_id}/commissions)
+            # which is keyed on IBProfile.id, not User.id.
+            "profile_id": str(profile.id) if profile else None,
             "user_name": f"{u.first_name or ''} {u.last_name or ''}".strip(),
             "user_email": u.email,
             "referral_code": profile.referral_code if profile else "—",
@@ -738,12 +742,33 @@ async def get_ib_referrals(ib_id: uuid.UUID, page: int, per_page: int, db: Async
 
 async def get_ib_commissions(
     ib_id: uuid.UUID, page: int, per_page: int, status_filter: str | None, db: AsyncSession,
+    from_: str | None = None, to: str | None = None,
 ) -> dict:
     """Per-IB commission history. Each row is one IBCommission payout (one MLM-level slice
-    of one trade). Joined with the source trader's email so admins can see who generated it."""
+    of one trade). Joined with the source trader's email so admins can see who generated it.
+
+    `from_` / `to` are ISO date (YYYY-MM-DD) or datetime strings; they bound
+    IBCommission.created_at so admin can pull a report for one month,
+    quarter etc. Blank or malformed values are ignored so the page never
+    500s on a bad query param — same tolerance pattern used elsewhere."""
     query = select(IBCommission).where(IBCommission.ib_id == ib_id)
     if status_filter:
         query = query.where(IBCommission.status == status_filter)
+
+    def _parse_bound(ts):
+        if not ts:
+            return None
+        try:
+            return datetime.fromisoformat(ts + "T00:00:00") if len(ts) == 10 else datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        except (ValueError, TypeError):
+            return None
+
+    start = _parse_bound(from_)
+    end = _parse_bound(to)
+    if start:
+        query = query.where(IBCommission.created_at >= start)
+    if end:
+        query = query.where(IBCommission.created_at <= end)
 
     total = (await db.execute(
         select(func.count()).select_from(query.subquery())

@@ -13,9 +13,10 @@
  */
 
 import { useEffect, useState, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import { adminApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
-import { Loader2, CheckCircle, XCircle, GitBranch, RefreshCw } from 'lucide-react';
+import { Loader2, CheckCircle, XCircle, GitBranch, RefreshCw, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 interface MasterIBApplication {
@@ -31,6 +32,7 @@ interface MasterIBApplication {
 interface MasterIB {
   id: string;
   user_id: string;
+  profile_id: string | null;
   user_name: string;
   user_email: string;
   referral_code: string;
@@ -46,6 +48,7 @@ function formatMoney(n: number) {
 }
 
 export default function MasterIBPage() {
+  const router = useRouter();
   const [tab, setTab] = useState<Tab>('applications');
   const [applications, setApplications] = useState<MasterIBApplication[]>([]);
   const [agents, setAgents] = useState<MasterIB[]>([]);
@@ -207,12 +210,27 @@ export default function MasterIBPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {agents.map((b) => (
-                        <tr key={b.id} className="border-b border-border-primary/50 transition-fast hover:bg-bg-hover">
+                      {agents.map((b) => {
+                        // Master IB commissions share the IBCommission ledger
+                        // and the IB detail page already knows how to render
+                        // them (per-source-user, status filter, date range,
+                        // PDF download). Link to it when a profile_id exists.
+                        const clickable = !!b.profile_id;
+                        return (
+                        <tr
+                          key={b.id}
+                          onClick={clickable ? () => router.push(`/business/ib/${b.profile_id}`) : undefined}
+                          className={cn(
+                            'border-b border-border-primary/50 transition-fast hover:bg-bg-hover',
+                            clickable && 'cursor-pointer',
+                          )}
+                          title={clickable ? 'Open full commission history + PDF' : 'No IB profile yet'}
+                        >
                           <td className="px-4 py-2.5">
                             <div className="flex items-center gap-1.5">
                               <GitBranch size={12} className="text-text-tertiary" />
                               <span className="text-xs text-text-primary">{b.user_name}</span>
+                              {clickable && <ChevronRight size={11} className="text-text-tertiary opacity-60" />}
                             </div>
                             <p className="text-xxs text-text-tertiary mt-0.5">{b.user_email}</p>
                           </td>
@@ -221,7 +239,8 @@ export default function MasterIBPage() {
                           <td className="px-4 py-2.5 text-xs text-success text-right font-mono tabular-nums">${formatMoney(b.total_earned || 0)}</td>
                           <td className="px-4 py-2.5 text-xs text-text-tertiary">{b.created_at ? new Date(b.created_at).toLocaleDateString() : '—'}</td>
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

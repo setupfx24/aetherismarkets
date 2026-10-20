@@ -63,6 +63,8 @@ export default function IBDetailPage() {
   const [data, setData] = useState<CommissionsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<'all' | 'paid' | 'pending'>('all');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
   const [page, setPage] = useState(1);
   const [pdfGenerating, setPdfGenerating] = useState(false);
 
@@ -72,6 +74,8 @@ export default function IBDetailPage() {
     try {
       const q: Record<string, string> = { per_page: String(PAGE_SIZE), page: String(page) };
       if (statusFilter !== 'all') q.status = statusFilter;
+      if (dateFrom) q.from = dateFrom;
+      if (dateTo) q.to = dateTo;
       const res = await adminApi.get<CommissionsResponse>(`/business/ib/agents/${ibId}/commissions`, q);
       setData(res);
     } catch (e: any) {
@@ -79,13 +83,22 @@ export default function IBDetailPage() {
     } finally {
       setLoading(false);
     }
-  }, [ibId, statusFilter, page]);
+  }, [ibId, statusFilter, dateFrom, dateTo, page]);
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
   // Filter changes reset us to page 1 so the user doesn't get stuck on
   // page 5 of a 1-page result set.
-  useEffect(() => { setPage(1); }, [statusFilter]);
+  useEffect(() => { setPage(1); }, [statusFilter, dateFrom, dateTo]);
+
+  const quickRange = (days: number) => {
+    const to = new Date();
+    const from = new Date();
+    from.setDate(from.getDate() - days);
+    setDateFrom(from.toISOString().slice(0, 10));
+    setDateTo(to.toISOString().slice(0, 10));
+  };
+  const clearDates = () => { setDateFrom(''); setDateTo(''); };
 
   // PDF export — pulls EVERY commission row (not just the current page) so the
   // downloaded report is a complete ledger, not whatever happened to be on screen.
@@ -103,6 +116,8 @@ export default function IBDetailPage() {
       // Pull all rows for this filter (cap at 1000 — enough for any realistic IB)
       const q: Record<string, string> = { per_page: '1000', page: '1' };
       if (statusFilter !== 'all') q.status = statusFilter;
+      if (dateFrom) q.from = dateFrom;
+      if (dateTo) q.to = dateTo;
       const full = await adminApi.get<CommissionsResponse>(`/business/ib/agents/${ibId}/commissions`, q);
       const allRows = full.items || [];
 
@@ -152,7 +167,11 @@ export default function IBDetailPage() {
       doc.text(`Email: ${ib.user_email}`,             40, infoStartY + 15);
       doc.text(`Referral Code: ${ib.referral_code}`,  40, infoStartY + 30);
       doc.text(`Filter: ${statusFilter === 'all' ? 'All statuses' : statusFilter}`, 40, infoStartY + 45);
-      doc.text(`Generated: ${stamp}`,                 40, infoStartY + 60);
+      const rangeLine = (dateFrom || dateTo)
+        ? `Period: ${dateFrom || '…'} to ${dateTo || '…'}`
+        : `Period: All time`;
+      doc.text(rangeLine, 40, infoStartY + 60);
+      doc.text(`Generated: ${stamp}`, 40, infoStartY + 75);
 
       // Totals (right-aligned, parallel column)
       const paidSum = allRows.filter(r => r.status === 'paid').reduce((s, r) => s + r.amount, 0);
@@ -305,11 +324,39 @@ export default function IBDetailPage() {
                   <option value="paid">Paid</option>
                   <option value="pending">Pending</option>
                 </select>
+                <input
+                  type="date"
+                  value={dateFrom}
+                  onChange={(e) => setDateFrom(e.target.value)}
+                  className="h-7 px-2 text-xs bg-bg-input border border-border-primary rounded-md text-text-primary"
+                  title="From date"
+                />
+                <span className="text-xxs text-text-tertiary">to</span>
+                <input
+                  type="date"
+                  value={dateTo}
+                  onChange={(e) => setDateTo(e.target.value)}
+                  className="h-7 px-2 text-xs bg-bg-input border border-border-primary rounded-md text-text-primary"
+                  title="To date"
+                />
+                {[7, 30, 90].map(d => (
+                  <button
+                    key={d}
+                    onClick={() => quickRange(d)}
+                    className="h-7 px-2 text-xxs rounded-md border border-border-primary text-text-tertiary hover:text-text-primary hover:bg-bg-hover"
+                  >{d}d</button>
+                ))}
+                {(dateFrom || dateTo) && (
+                  <button
+                    onClick={clearDates}
+                    className="h-7 px-2 text-xxs rounded-md border border-border-primary text-text-tertiary hover:text-danger"
+                  >clear</button>
+                )}
                 <button
                   onClick={handleDownloadPdf}
                   disabled={pdfGenerating || rows.length === 0}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-accent/15 text-accent border border-accent/40 hover:bg-accent/25 transition-fast disabled:opacity-50 disabled:cursor-not-allowed"
-                  title="Download full commission history as PDF (respects current status filter)"
+                  title="Download full commission history as PDF (respects current status + date filters)"
                 >
                   {pdfGenerating ? <Loader2 size={12} className="animate-spin" /> : <Download size={12} />}
                   {pdfGenerating ? 'Generating…' : 'Download PDF'}
