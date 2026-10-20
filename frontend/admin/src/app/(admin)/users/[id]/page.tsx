@@ -511,13 +511,15 @@ export default function UserDetailPage() {
       {activeTab === 'trades' && (
         <>
           <AccountChips accounts={accounts} value={accountFilter} onChange={setAccountFilter} />
-          {/* P&L summary across all closed trades */}
+          {/* P&L summary — count is full-dataset (from server total); the
+              three P&L cards are page-scoped since we don't fetch all
+              trades at once anymore. Label clarifies that. */}
           {trades.length > 0 && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <StatCard label="Total Closed Trades" value={trades.length.toString()} icon={HistoryIcon} color="text-text-primary" />
-              <StatCard label="Gross Profit" value={`$${fmt(trades.filter(t => t.profit > 0).reduce((s, t) => s + t.profit, 0))}`} icon={TrendingUp} color="text-emerald-400" />
-              <StatCard label="Gross Loss" value={`$${fmt(trades.filter(t => t.profit < 0).reduce((s, t) => s + t.profit, 0))}`} icon={TrendingDown} color="text-rose-400" />
-              <StatCard label="Net P&L" value={`${trades.reduce((s, t) => s + t.profit, 0) >= 0 ? '+' : ''}$${fmt(trades.reduce((s, t) => s + t.profit, 0))}`} icon={trades.reduce((s, t) => s + t.profit, 0) >= 0 ? TrendingUp : TrendingDown} color={trades.reduce((s, t) => s + t.profit, 0) >= 0 ? 'text-success' : 'text-danger'} />
+              <StatCard label="Total Closed Trades" value={tradesTotal.toString()} icon={HistoryIcon} color="text-text-primary" />
+              <StatCard label="Gross Profit (page)" value={`$${fmt(trades.filter(t => t.profit > 0).reduce((s, t) => s + t.profit, 0))}`} icon={TrendingUp} color="text-emerald-400" />
+              <StatCard label="Gross Loss (page)" value={`$${fmt(trades.filter(t => t.profit < 0).reduce((s, t) => s + t.profit, 0))}`} icon={TrendingDown} color="text-rose-400" />
+              <StatCard label="Net P&L (page)" value={`${trades.reduce((s, t) => s + t.profit, 0) >= 0 ? '+' : ''}$${fmt(trades.reduce((s, t) => s + t.profit, 0))}`} icon={trades.reduce((s, t) => s + t.profit, 0) >= 0 ? TrendingUp : TrendingDown} color={trades.reduce((s, t) => s + t.profit, 0) >= 0 ? 'text-success' : 'text-danger'} />
             </div>
           )}
           <TableSection
