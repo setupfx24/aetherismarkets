@@ -68,13 +68,15 @@ services:
       # swisscresta.com to trade.swisscresta.com so the apex no longer
       # needs gateway access). Until that's done we keep parity with
       # the pre-audit allow-list.
-      CORS_ORIGINS: https://swisscresta.com,https://trade.swisscresta.com,https://admin.swisscresta.com
-      # C1 fix: credentialed cross-origin REST (CORSMiddleware) is limited to the
-      # app hosts. CORS_ORIGINS above still drives the login CSRF Origin check and
-      # the WS allow-list, so apex login + apex live prices keep working, but the
-      # marketing apex can no longer READ credentialed gateway responses
-      # cross-origin. Browsers use the same-origin /api/v1 proxy anyway.
-      API_CORS_ORIGINS: https://trade.swisscresta.com,https://admin.swisscresta.com
+      CORS_ORIGINS: https://swisscresta.com,https://www.swisscresta.com,https://trade.swisscresta.com,https://admin.swisscresta.com
+      # The marketing apex serves the trader portal's /auth/login + /auth/register
+      # today (same Next.js app, host-split via middleware). Its /api/v1 proxy
+      # forwards the browser's Origin to the gateway, so the apex must be on
+      # the OriginEnforcement allowlist too — otherwise every apex sign-in
+      # POST 403s. Keep CORSMiddleware's allow_origins tight (apex users use
+      # the same-origin proxy, no credentialed cross-origin READ needed), but
+      # the Origin-header CSRF check does need to accept them.
+      API_CORS_ORIGINS: https://swisscresta.com,https://www.swisscresta.com,https://trade.swisscresta.com,https://admin.swisscresta.com
       COOKIE_DOMAIN: .swisscresta.com
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       # Fills use the same per-user spread the /ws/prices stream shows.
