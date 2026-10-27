@@ -31,10 +31,13 @@ class _DB:
 
 class PoolNavFloatingTests(unittest.TestCase):
     def setUp(self):
-        self._orig = ss._live_open_pnl
+        # _pool_value_with_floating resolves _live_open_pnl in the _helpers
+        # module namespace (both live there after the 2026-10-27 split), so
+        # the stub must be installed on ss._helpers, not the package facade.
+        self._orig = ss._helpers._live_open_pnl
 
     def tearDown(self):
-        ss._live_open_pnl = self._orig
+        ss._helpers._live_open_pnl = self._orig
 
     def test_includes_floating_pnl(self):
         pool = SimpleNamespace(id=uuid4(), balance=Decimal("1000"))
@@ -42,7 +45,7 @@ class PoolNavFloatingTests(unittest.TestCase):
 
         async def _pnl(p, inst):
             return 50.0
-        ss._live_open_pnl = _pnl
+        ss._helpers._live_open_pnl = _pnl
 
         val = asyncio.run(ss._pool_value_with_floating(_DB([pos]), pool))
         self.assertEqual(val, Decimal("1050"))
@@ -58,7 +61,7 @@ class PoolNavFloatingTests(unittest.TestCase):
 
         async def _pnl(p, inst):
             return -120.0
-        ss._live_open_pnl = _pnl
+        ss._helpers._live_open_pnl = _pnl
 
         val = asyncio.run(ss._pool_value_with_floating(_DB([pos]), pool))
         self.assertEqual(val, Decimal("880"))
