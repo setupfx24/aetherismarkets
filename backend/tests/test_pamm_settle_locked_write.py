@@ -15,9 +15,14 @@ def _load_admin_social():
     admin_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "services", "admin"))
     if admin_dir not in sys.path:
         sys.path.append(admin_dir)
-    path = os.path.join(admin_dir, "services", "social_service.py")
-    spec = importlib.util.spec_from_file_location("admin_social_service", path)
+    # social_service is now a package; load its __init__ by path under an
+    # isolated name with submodule_search_locations so relative imports resolve.
+    base = os.path.join(admin_dir, "services", "social_service")
+    path = os.path.join(base, "__init__.py")
+    spec = importlib.util.spec_from_file_location(
+        "admin_social_service", path, submodule_search_locations=[base])
     mod = importlib.util.module_from_spec(spec)
+    sys.modules["admin_social_service"] = mod
     spec.loader.exec_module(mod)
     return mod
 
