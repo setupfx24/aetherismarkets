@@ -32,7 +32,8 @@ def test_session_token_never_accepted_as_handoff():
 
 
 def test_admin_mints_short_typed_handoff_token():
-    path = os.path.join(os.path.dirname(__file__), "..", "services", "admin", "services", "user_service.py")
+    # login_as_user now lives in the user_service package's lifecycle module.
+    path = os.path.join(os.path.dirname(__file__), "..", "services", "admin", "services", "user_service", "lifecycle.py")
     src = open(path, encoding="utf-8").read()
     block = src[src.index("async def login_as_user"):]
     block = block[: block.index("jwt.encode")]

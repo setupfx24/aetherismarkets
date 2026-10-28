@@ -16,9 +16,14 @@ def _load_user_service():
     admin_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "services", "admin"))
     if admin_dir not in sys.path:
         sys.path.append(admin_dir)
-    path = os.path.join(admin_dir, "services", "user_service.py")
-    spec = importlib.util.spec_from_file_location("admin_user_service", path)
+    # user_service is now a package; load its __init__ by path under an isolated
+    # name with submodule_search_locations so its relative imports resolve.
+    pkg = os.path.join(admin_dir, "services", "user_service", "__init__.py")
+    spec = importlib.util.spec_from_file_location(
+        "admin_user_service", pkg,
+        submodule_search_locations=[os.path.dirname(pkg)])
     mod = importlib.util.module_from_spec(spec)
+    sys.modules["admin_user_service"] = mod
     spec.loader.exec_module(mod)
     return mod
 
