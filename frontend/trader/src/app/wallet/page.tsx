@@ -48,6 +48,9 @@ import { DepositTab } from './DepositTab';
 import { WithdrawalTab } from './WithdrawalTab';
 import { TransferTab } from './TransferTab';
 import { HistoryTab } from './HistoryTab';
+import { useWalletData } from './hooks/useWalletData';
+import { useWalletHistory } from './hooks/useWalletHistory';
+import { useTransfer } from './hooks/useTransfer';
 
 
 function WalletPageContent() {
@@ -68,16 +71,11 @@ function WalletPageContent() {
   const accountFromUrl = searchParams.get('account');
   const withdrawDeepLinkHandled = useRef(false);
 
-  const [wallet, setWallet] = useState<WalletData | null>(null);
-  const [liveAccounts, setLiveAccounts] = useState<LiveAccountRow[]>([]);
-  /** True when user has accounts but none are live (all demo). */
-  const [demoFundingBlocked, setDemoFundingBlocked] = useState(false);
-  const [selectedAccountId, setSelectedAccountId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const {
+    wallet, liveAccounts, demoFundingBlocked, loading, refreshing, loadError,
+    fetchData, fmt,
+  } = useWalletData(accountFromUrl);
 
-  const loadGen = useRef(0);
 
   /** Top-level Vantage-style tab bar. */
   const [tab, setTab] = useState<FundsTab>('deposit');
@@ -165,10 +163,10 @@ function WalletPageContent() {
   // Transfer-between-accounts form (replaces the old card-level "balanceTransfer"
   // modal). Source / destination can be the synthetic main wallet (id =
   // MAIN_WALLET_OPTION_ID) or a real trading-account id.
-  const [transferSourceId, setTransferSourceId] = useState<string>('');
-  const [transferDestinationId, setTransferDestinationId] = useState<string>('');
-  const [transferAmount, setTransferAmount] = useState('');
-  const [transferSubmitting, setTransferSubmitting] = useState(false);
+  const {
+    transferSourceId, setTransferSourceId, transferDestinationId, setTransferDestinationId,
+    transferAmount, setTransferAmount, transferSubmitting, submitTransfer, transferCanContinue,
+  } = useTransfer({ wallet, liveAccounts, accountFromUrl, demoFundingBlocked, fetchData });
 
   // Local-banking pending requests shown inline on the Deposit tab — gives
   // the user a place to find the admin-issued payment link once it's been
@@ -184,144 +182,9 @@ function WalletPageContent() {
   const [confirmSubmitting, setConfirmSubmitting] = useState(false);
 
   // History tab — recent ledger items rendered as a compact table.
-  const [historyItems, setHistoryItems] = useState<WalletListItem[]>([]);
-  const historyPager = usePagination(historyItems, 10);
-  const [historyLoading, setHistoryLoading] = useState(false);
+  const { historyItems, historyLoading, historyPager } = useWalletHistory(tab);
 
-  const fetchData = useCallback(
-    async (isRefresh = false) => {
-      const id = ++loadGen.current;
-      if (isRefresh) setRefreshing(true);
-      else setLoading(true);
-      setLoadError(null);
 
-      try {
-        const [summaryRes, wdRes, accountsRes] = await Promise.allSettled([
-          api.get<WalletSummaryResponse>('/wallet/summary'),
-          api.get<{ items?: WalletListItem[] }>('/wallet/withdrawals'),
-          api.get<{ items?: AccountItem[] }>('/accounts'),
-        ]);
-
-        if (id !== loadGen.current) return;
-
-        let currency = 'USD';
-        let balance = 0;
-        let mainWalletBalance = 0;
-        let bonusBalance = 0;
-        let totalDeposited = 0;
-        let totalWithdrawn = 0;
-        let totalLiveBalance: number | undefined;
-
-        if (summaryRes.status === 'fulfilled' && summaryRes.value) {
-          const s = summaryRes.value as WalletSummaryResponse & { bonus_balance?: number };
-          const live = s.live_accounts || [];
-          setLiveAccounts(live);
-          mainWalletBalance = Number(s.main_wallet_balance) || 0;
-          bonusBalance = Number(s.bonus_balance) || 0;
-          totalDeposited = Number(s.total_deposited) || 0;
-          totalWithdrawn = Number(s.total_withdrawn) || 0;
-          totalLiveBalance =
-            typeof s.total_live_balance === 'number' ? s.total_live_balance : undefined;
-
-          let targetId = selectedAccountId;
-          if (!targetId || !live.some((a) => a.id === targetId)) {
-            targetId =
-              accountFromUrl && live.some((a) => a.id === accountFromUrl)
-                ? accountFromUrl
-                : live[0]?.id ?? null;
-          }
-          setSelectedAccountId(targetId);
-
-          const sel = live.find((a) => a.id === targetId);
-          balance = sel ? Number(sel.balance) || 0 : Number(s.balance) || 0;
-          if (sel?.currency) currency = sel.currency;
-        } else if (accountsRes.status === 'fulfilled') {
-          const items = accountsRes.value?.items || [];
-          const live = items.find((a) => a.is_demo === false) || items[0];
-          if (live && typeof live.balance === 'number') balance = live.balance;
-          if (summaryRes.status === 'rejected') {
-            setLoadError('Wallet summary unavailable — balance from account only.');
-            toast.error('Could not load wallet summary (totals may be incomplete).');
-          }
-        } else {
-          const msg =
-            summaryRes.status === 'rejected' && summaryRes.reason instanceof Error
-              ? summaryRes.reason.message
-              : 'Failed to load wallet';
-          setLoadError(msg);
-          toast.error(msg);
-        }
-
-        const wdItems =
-          wdRes.status === 'fulfilled' ? wdRes.value?.items || [] : [];
-
-        setDemoFundingBlocked(false);
-
-        if (wdRes.status === 'rejected') {
-          toast.error('Could not load pending withdrawal count.');
-        }
-
-        const pendingWd = wdItems.filter(
-          (w) => (w.status || '').toLowerCase() === 'pending',
-        ).length;
-
-        const accountItems =
-          accountsRes.status === 'fulfilled' ? accountsRes.value?.items || [] : [];
-        const walletAcc = accountItems.find(
-          (a) => Boolean(a.is_wallet_account) && a.is_active !== false,
-        );
-        const walletAccount = walletAcc
-          ? {
-              id: walletAcc.id,
-              account_number: walletAcc.account_number || '',
-              balance: Number(walletAcc.balance) || 0,
-            }
-          : null;
-
-        setWallet({
-          balance,
-          currency,
-          main_wallet_balance: mainWalletBalance,
-          bonus_balance: bonusBalance,
-          total_deposited: totalDeposited,
-          total_withdrawn: totalWithdrawn,
-          pending_withdrawals: pendingWd,
-          total_live_balance: totalLiveBalance,
-          wallet_account: walletAccount,
-        });
-      } catch (err) {
-        if (id !== loadGen.current) return;
-        const message = err instanceof Error ? err.message : 'Failed to load wallet';
-        setLoadError(message);
-        toast.error(message);
-        setDemoFundingBlocked(false);
-        setWallet({
-          balance: 0,
-          currency: 'USD',
-          main_wallet_balance: 0,
-          bonus_balance: 0,
-          total_deposited: 0,
-          total_withdrawn: 0,
-          pending_withdrawals: 0,
-        });
-      } finally {
-        if (id === loadGen.current) {
-          setLoading(false);
-          setRefreshing(false);
-        }
-      }
-    },
-    [selectedAccountId, accountFromUrl],
-  );
-
-  useEffect(() => {
-    void fetchData();
-  }, [fetchData]);
-
-  const fmt = useCallback(
-    (n: number) => formatCurrency(n, wallet?.currency || 'USD'),
-    [wallet?.currency],
-  );
 
   // Withdraw still uses the legacy `crypto / manual` FundingChannel; deposit
   // branches directly on depositUiSection now (no more depositChannel).
@@ -346,26 +209,6 @@ function WalletPageContent() {
     setWithdrawAccountId((cur) => cur && liveAccounts.some((a) => a.id === cur) ? cur : defaultId);
   }, [liveAccounts, wallet?.wallet_account?.id]);
 
-  // Default transfer pickers: source = main wallet (or wallet account if
-  // migrated), destination = first non-source trading account.
-  useEffect(() => {
-    if (liveAccounts.length === 0) return;
-    setTransferSourceId((cur) => {
-      if (cur) return cur;
-      return wallet?.wallet_account?.id ?? MAIN_WALLET_OPTION_ID;
-    });
-    setTransferDestinationId((cur) => {
-      if (cur) return cur;
-      // Deep-link from a trading account's Deposit/Transfer button
-      // (?tab=transfer&account=X): preselect that account as the destination
-      // so the user lands on main wallet → X and only has to type an amount.
-      if (accountFromUrl && liveAccounts.some((a) => a.id === accountFromUrl)) {
-        return accountFromUrl;
-      }
-      const first = liveAccounts.find((a) => a.id !== wallet?.wallet_account?.id);
-      return first?.id ?? '';
-    });
-  }, [liveAccounts, wallet?.wallet_account?.id, accountFromUrl]);
 
   // Sync fundTargetPreference from the picked deposit/withdraw account so
   // the legacy submit handlers continue to tag the request correctly.
@@ -652,57 +495,6 @@ function WalletPageContent() {
     }
   }, [searchParams]);
 
-  // Lazy-load history items when the user lands on the History tab.
-  const loadHistory = useCallback(async () => {
-    setHistoryLoading(true);
-    try {
-      const [dep, wd, txn] = await Promise.allSettled([
-        api.get<{ items?: WalletListItem[] }>('/wallet/deposits'),
-        api.get<{ items?: WalletListItem[] }>('/wallet/withdrawals'),
-        api.get<{ items?: (WalletListItem & { description?: string })[] }>('/wallet/transactions'),
-      ]);
-      const depItems = dep.status === 'fulfilled' ? dep.value?.items || [] : [];
-      const wdItems = wd.status === 'fulfilled' ? wd.value?.items || [] : [];
-      const txnItems = txn.status === 'fulfilled' ? txn.value?.items || [] : [];
-      // Transaction History should only surface SETTLED activity. A
-      // Razorpay popup that was opened and closed without paying, or
-      // an LB request still awaiting admin review, are in-progress
-      // states — they belong in the Deposit tab's "Your requests"
-      // panel, not here.
-      const SETTLED_STATUSES = new Set([
-        'approved', 'auto_approved', 'completed', 'paid',
-        'rejected', 'failed', 'cancelled',
-      ]);
-      const settledDeposits = depItems.filter((d) =>
-        SETTLED_STATUSES.has(String(d.status || '').toLowerCase()),
-      );
-      const settledWithdrawals = wdItems.filter((w) =>
-        SETTLED_STATUSES.has(String(w.status || '').toLowerCase()),
-      );
-      // Internal transfer legs (trading ↔ main wallet). Deposits/withdrawals
-      // are already fetched above, so we pull only the 'transfer' rows here to
-      // avoid double-listing. Each transfer surfaces both legs (out of one
-      // bucket, into the other) with its own descriptive label.
-      const transferItems: WalletListItem[] = txnItems
-        .filter((t) => (t.type || '').toLowerCase() === 'transfer')
-        .map((t) => ({ ...t, method: t.description || t.method }));
-      const merged = [...settledDeposits, ...settledWithdrawals, ...transferItems].sort((a, b) => {
-        const ad = a.created_at ? Date.parse(a.created_at) : 0;
-        const bd = b.created_at ? Date.parse(b.created_at) : 0;
-        return bd - ad;
-      });
-      setHistoryItems(merged);
-    } catch {
-      setHistoryItems([]);
-    } finally {
-      setHistoryLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (tab !== 'history') return;
-    void loadHistory();
-  }, [tab, loadHistory]);
 
   const submitWithdraw = async (stepUpChallengeId?: string) => {
     if (demoFundingBlocked) {
@@ -1022,63 +814,6 @@ function WalletPageContent() {
     }
   };
 
-  /**
-   * Submit a transfer between two accounts. The backend only exposes
-   * main↔trading transfers, so this resolves the picked source/destination
-   * pair into one of those two endpoints. trading↔trading transfers aren't
-   * supported on the backend yet — surfaced as an inline toast.
-   */
-  const submitTransfer = async () => {
-    if (demoFundingBlocked) {
-      toast.error(DEMO_FUNDING_MSG);
-      return;
-    }
-    if (!transferSourceId || !transferDestinationId) {
-      toast.error('Pick a source and destination account');
-      return;
-    }
-    if (transferSourceId === transferDestinationId) {
-      toast.error('Source and destination must be different');
-      return;
-    }
-    const amt = parseFloat(transferAmount);
-    if (!amt || amt <= 0) {
-      toast.error('Enter a valid amount');
-      return;
-    }
-
-    const srcIsMain = transferSourceId === MAIN_WALLET_OPTION_ID;
-    const destIsMain = transferDestinationId === MAIN_WALLET_OPTION_ID;
-
-    if (!srcIsMain && !destIsMain) {
-      toast.error('Transfers between two trading accounts are not yet supported — route via main wallet.');
-      return;
-    }
-
-    setTransferSubmitting(true);
-    try {
-      if (srcIsMain) {
-        await api.post('/wallet/transfer-main-to-trading', {
-          to_account_id: transferDestinationId,
-          amount: amt,
-        });
-        const num = liveAccounts.find((a) => a.id === transferDestinationId)?.account_number ?? '';
-        toast.success(`$${amt.toLocaleString()} sent to ${num || 'trading account'}`);
-      } else {
-        await api.post('/wallet/transfer-trading-to-main', {
-          from_account_id: transferSourceId,
-          amount: amt,
-        });
-        toast.success(`$${amt.toLocaleString()} moved to main wallet`);
-      }
-      setTransferAmount('');
-      void fetchData(true);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Transfer failed');
-    } finally {
-      setTransferSubmitting(false);
-    }
-  };
 
   // Validation flags ------------------------------------------------------
 
@@ -1116,15 +851,6 @@ function WalletPageContent() {
     withdrawAmountValid &&
     withdrawAddrValid;
 
-  const transferAmountNumber = parseFloat(transferAmount);
-  const transferAmountValid = !Number.isNaN(transferAmountNumber) && transferAmountNumber > 0;
-  const transferCanContinue =
-    !demoFundingBlocked &&
-    !transferSubmitting &&
-    !!transferSourceId &&
-    !!transferDestinationId &&
-    transferSourceId !== transferDestinationId &&
-    transferAmountValid;
 
   if (loading) {
     return (
