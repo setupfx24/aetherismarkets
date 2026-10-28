@@ -18,148 +18,15 @@ import {
   X,
 } from 'lucide-react';
 
-interface Position {
-  id: string;
-  account_id: string;
-  instrument_symbol: string;
-  side: string;
-  status: string;
-  lots: number;
-  open_price: number;
-  close_price?: number;
-  stop_loss?: number;
-  take_profit?: number;
-  swap: number;
-  commission: number;
-  profit: number;
-  /** Instrument contract_size from DB (units per 1 lot). When present
-   *  this is the authoritative multiplier for live-P&L calculations;
-   *  the per-symbol hardcoded fallbacks below are only used when this
-   *  field is missing (legacy data / API rollback). */
-  contract_size?: number;
-  /** Instrument pip_size + digits from DB — used to show the spread in points
-   *  and the price at the right precision, matching the trader terminal. */
-  pip_size?: number;
-  digits?: number;
-  /** Temporary per-trade spread override (points). Null = none (config spread). */
-  spread_override?: number | null;
-  spread_override_type?: string | null;
-  comment?: string;
-  is_admin_modified: boolean;
-  created_at: string;
-  user_email?: string;
-  user_id?: string;
-  account_number?: string;
-  book_type?: string;
-  is_demo?: boolean;
-  is_lp_forwarded?: boolean;
-}
 
-interface PendingOrder {
-  id: string;
-  account_id: string;
-  instrument_symbol: string;
-  order_type: string;
-  side: string;
-  status: string;
-  lots: number;
-  price?: number;
-  stop_loss?: number;
-  take_profit?: number;
-  filled_price?: number;
-  commission: number;
-  swap: number;
-  comment?: string;
-  is_admin_created: boolean;
-  created_at: string;
-  user_email?: string;
-  account_number?: string;
-}
-
-interface ClosedTrade {
-  id: string;
-  account_id?: string;
-  user_email: string;
-  account_number: string;
-  instrument_symbol: string;
-  side: string;
-  lots: number;
-  open_price: number;
-  close_price: number;
-  /** SL / TP that were configured on the underlying Position when it
-   * closed. Null when no limit was set. Backed by the join in
-   * admin_trade_service.list_trade_history. */
-  stop_loss?: number | null;
-  take_profit?: number | null;
-  /** Commission and swap booked against the position at close. Both
-   * already deducted from `profit`. Surfaced separately on the detail
-   * modal so support can answer "why is the net different from price
-   * × lots × contract?". */
-  commission?: number;
-  swap?: number;
-  profit: number;
-  close_reason: string;
-  is_ai?: boolean;
-  opened_at?: string | null;
-  closed_at: string;
-}
-
-type TabId = 'open' | 'pending' | 'history';
-type ModalType = 'modify' | 'close' | 'create' | null;
-
-const TABS: { id: TabId; label: string }[] = [
-  { id: 'open', label: 'Open Positions' },
-  { id: 'pending', label: 'Pending Orders' },
-  { id: 'history', label: 'Trade History' },
-];
-
-function formatMoney(n: number | undefined | null) {
-  if (n == null) return '0.00';
-  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function formatDate(d: string | undefined | null) {
-  if (!d) return '—';
-  try { return new Date(d).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }); } catch { return d; }
-}
-
-function Modal({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; wide?: boolean }) {
-  if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center animate-fade-in p-4 overflow-y-auto">
-      <div className="absolute inset-0 bg-bg-base/75 backdrop-blur-sm" onClick={onClose} />
-      <div
-        className={cn(
-          'relative bg-bg-secondary border border-border-primary rounded-md shadow-modal p-5 animate-slide-down w-full my-auto',
-          'max-h-[calc(100vh-2rem)] overflow-y-auto',
-          wide ? 'max-w-xl' : 'max-w-md',
-        )}
-      >
-        <div className="flex items-center justify-between mb-4 sticky top-0 bg-bg-secondary -mx-5 -mt-5 px-5 pt-5 pb-2 z-10">
-          <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
-          <button onClick={onClose} className="p-1 rounded-md hover:bg-bg-hover transition-fast text-text-tertiary hover:text-text-primary"><X size={14} /></button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function TableSkeleton({ cols }: { cols: number }) {
-  return (
-    <div className="animate-pulse">
-      {Array.from({ length: 8 }).map((_, i) => (
-        <div key={i} className="flex items-center gap-4 px-4 py-3 border-b border-border-primary/30">
-          {Array.from({ length: cols }).map((_, j) => (
-            <div key={j} className="h-3 bg-bg-hover rounded" style={{ width: `${60 + Math.random() * 40}px` }} />
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-type Tick = { bid: number; ask: number };
+import {
+  Position, PendingOrder, ClosedTrade, TabId, ModalType, Tick,
+  TABS, formatMoney, formatDate,
+} from './_shared';
+import { Modal, TableSkeleton } from './_components';
+import { OpenPositionsTab } from './OpenPositionsTab';
+import { PendingOrdersTab } from './PendingOrdersTab';
+import { TradeHistoryTab } from './TradeHistoryTab';
 
 export default function TradesPage() {
   const [activeTab, setActiveTab] = useState<TabId>('open');
@@ -753,35 +620,6 @@ export default function TradesPage() {
     }
   };
 
-  const Pagination = ({ page, pages: totalPages, total, onPageChange }: { page: number; pages: number; total: number; onPageChange: (p: number) => void }) => {
-    if (totalPages <= 1) return null;
-    return (
-      <div className="flex items-center justify-between px-4 py-3 border-t border-border-primary">
-        <p className="text-xxs text-text-tertiary">Page {page} of {totalPages} &middot; {total} records</p>
-        <div className="flex items-center gap-1">
-          <button disabled={page <= 1} onClick={() => onPageChange(page - 1)} className={cn('p-1.5 rounded-md border border-border-primary text-text-secondary transition-fast', page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-bg-hover')}>
-            <ChevronLeft size={14} />
-          </button>
-          {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
-            let p: number;
-            if (totalPages <= 5) p = i + 1;
-            else if (page <= 3) p = i + 1;
-            else if (page >= totalPages - 2) p = totalPages - 4 + i;
-            else p = page - 2 + i;
-            return (
-              <button key={p} onClick={() => onPageChange(p)} className={cn('min-w-[28px] h-7 px-1 rounded-md text-xs font-medium transition-fast', page === p ? 'bg-buy/15 text-buy border border-buy/30' : 'text-text-secondary hover:bg-bg-hover')}>
-                {p}
-              </button>
-            );
-          })}
-          <button disabled={page >= totalPages} onClick={() => onPageChange(page + 1)} className={cn('p-1.5 rounded-md border border-border-primary text-text-secondary transition-fast', page >= totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-bg-hover')}>
-            <ChevronRight size={14} />
-          </button>
-        </div>
-      </div>
-    );
-  };
-
   return (
     <>
       <div className="p-6 space-y-4">
@@ -918,314 +756,54 @@ export default function TradesPage() {
 
           {/* Open Positions */}
           {activeTab === 'open' && (
-            <div>
-              {/* Centered A-Book / B-Book view filter. Sits above the table
-                  in addition to the per-row A/B toggle. Filters the open
-                  positions to one book; clicking the active button clears it. */}
-              <div className="flex justify-center py-3 border-b border-border-primary">
-                <div className="inline-flex rounded-lg border border-border-primary overflow-hidden">
-                  <button
-                    onClick={() => setBookFilter('A')}
-                    className={cn(
-                      'px-4 py-1.5 text-xs font-bold uppercase tracking-wide transition-fast border-r border-border-primary',
-                      bookFilter === 'A'
-                        ? 'text-info bg-info/15'
-                        : 'text-text-secondary bg-bg-hover hover:text-text-primary hover:bg-bg-active',
-                    )}
-                  >
-                    A-Book Trades
-                  </button>
-                  <button
-                    onClick={() => setBookFilter('B')}
-                    className={cn(
-                      'px-4 py-1.5 text-xs font-bold uppercase tracking-wide transition-fast',
-                      bookFilter === 'B'
-                        ? 'text-warning bg-warning/15'
-                        : 'text-text-secondary bg-bg-hover hover:text-text-primary hover:bg-bg-active',
-                    )}
-                  >
-                    B-Book Trades
-                  </button>
-                </div>
-                {bookFilter !== 'all' && (
-                  <button
-                    onClick={() => setBookFilter('all')}
-                    className="ml-2 px-3 py-1.5 text-xs font-medium text-text-tertiary hover:text-text-primary transition-fast"
-                    title="Show all trades"
-                  >
-                    Show all
-                  </button>
-                )}
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead>
-                    <tr className="border-b border-border-primary bg-bg-tertiary/40">
-                      {['User', 'Symbol', 'Side', 'Lots', 'Open', 'Current', 'Spread', 'P&L', 'Comm.', 'SL', 'TP', 'Opened', ''].map(c => (
-                        <th key={c} className="text-left px-3 py-2 text-xxs font-medium text-text-tertiary uppercase tracking-wide whitespace-nowrap">{c}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {!posLoading && positions
-                      .filter(p => {
-                        if (searchFilter && !`${p.user_email || ''} ${p.account_number || ''}`.toLowerCase().includes(searchFilter.toLowerCase())) return false;
-                        if (symbolFilter && !p.instrument_symbol?.toLowerCase().includes(symbolFilter.toLowerCase())) return false;
-                        if (bookFilter !== 'all' && (p.book_type || 'B').toUpperCase() !== bookFilter) return false;
-                        if (sideFilter !== 'all' && (p.side || '').toLowerCase() !== sideFilter) return false;
-                        if (pnlFilter !== 'all') {
-                          const pnl = Number(p.profit || 0);
-                          if (pnlFilter === 'profit' && pnl <= 0) return false;
-                          if (pnlFilter === 'loss' && pnl >= 0) return false;
-                        }
-                        return true;
-                      })
-                      .map(p => {
-                      const tick = p.instrument_symbol ? pricesRef.current[p.instrument_symbol] : null;
-                      const isBuy = p.side?.toLowerCase() === 'buy';
-                      const currentPrice = tick ? (isBuy ? tick.bid : tick.ask) : null;
-                      // Spread in POINTS + price precision from the instrument's
-                      // own pip_size/digits (surfaced by the API), matching the
-                      // trader terminal. The old ×100000 / toFixed(5) assumed a
-                      // 5-digit FX pair, so it inflated gold's spread 1000×
-                      // (XAUUSD 150 pts shown as 150000) and over-padded price.
-                      const digits = p.digits ?? 5;
-                      const pipSize = p.pip_size ?? (digits >= 4 ? 0.0001 : 0.01);
-                      const spread = tick ? Math.round((tick.ask - tick.bid) / pipSize).toString() : '—';
-                      // Authoritative value from the API (admin's
-                      // trade_service.list_positions surfaces the DB
-                      // contract_size). Fallback table is for legacy
-                      // rows where the instrument was deleted —
-                      // silver fixed from 50 → 5000 to match the
-                      // standard XAG/USD contract.
-                      const contractSize = p.contract_size
-                        ?? (p.instrument_symbol?.match(/BTC|ETH/) ? 1
-                          : p.instrument_symbol?.match(/XAU/) ? 100
-                          : p.instrument_symbol?.match(/XAG/) ? 5000
-                          : p.instrument_symbol?.match(/OIL/) ? 1000
-                          : p.instrument_symbol?.match(/US30|US500|NAS/) ? 1
-                          : 100000);
-                      const livePnl = currentPrice
-                        ? (isBuy ? (currentPrice - p.open_price) : (p.open_price - currentPrice)) * p.lots * contractSize
-                        : p.profit || 0;
-                      return (
-                      <tr key={p.id} className={cn('border-b border-border-primary/50 transition-fast hover:bg-bg-hover', livePnl > 0 && 'bg-success/[0.03]', livePnl < 0 && 'bg-danger/[0.03]')}>
-                        <td className="px-3 py-2 text-xs text-text-primary truncate max-w-[160px]" title={p.user_email || ''}>{p.user_email || p.account_number || '—'}</td>
-                        <td className="px-3 py-2 text-xs text-text-primary font-semibold">{p.instrument_symbol}</td>
-                        <td className="px-3 py-2"><span className={cn('text-xs font-bold', isBuy ? 'text-buy' : 'text-sell')}>{p.side?.toUpperCase()}</span></td>
-                        <td className="px-3 py-2 text-xs text-text-primary font-mono tabular-nums">{p.lots}</td>
-                        <td className="px-3 py-2 text-xs text-text-secondary font-mono tabular-nums">{p.open_price}</td>
-                        <td className="px-3 py-2 text-xs text-text-primary font-mono tabular-nums font-medium">{currentPrice != null ? currentPrice.toFixed(digits) : '—'}</td>
-                        <td className="px-3 py-2 text-xxs text-text-tertiary font-mono tabular-nums">{spread}</td>
-                        <td className={cn('px-3 py-2 text-xs font-mono tabular-nums font-bold', livePnl >= 0 ? 'text-success' : 'text-danger')}>
-                          {livePnl >= 0 ? '+' : ''}{formatMoney(livePnl)}
-                        </td>
-                        <td className="px-3 py-2 text-xxs text-text-tertiary font-mono tabular-nums">{p.commission ? formatMoney(p.commission) : '0'}</td>
-                        <td className="px-3 py-2 text-xs text-sell font-mono tabular-nums">{p.stop_loss != null ? p.stop_loss : '—'}</td>
-                        <td className="px-3 py-2 text-xs text-buy font-mono tabular-nums">{p.take_profit != null ? p.take_profit : '—'}</td>
-                        <td className="px-3 py-2 text-xxs text-text-tertiary whitespace-nowrap">{formatDate(p.created_at)}</td>
-                        <td className="px-3 py-2 whitespace-nowrap">
-                          <div className="flex items-center justify-center gap-1">
-                            {/* A / B book toggle straight from the trade row — two
-                                explicit buttons instead of one flip. The active book
-                                is highlighted; clicking the other routes the owner's
-                                whole book (per-user) after a confirm. */}
-                            {p.user_id && !p.is_demo && (
-                              <div
-                                className="inline-flex rounded border border-border-primary overflow-hidden shrink-0"
-                                title="Route this user's trades (per-user — moves ALL of their trades)"
-                              >
-                                {(['A', 'B'] as const).map((bk) => {
-                                  const active = (p.book_type || 'B').toUpperCase() === bk;
-                                  return (
-                                    <button
-                                      key={bk}
-                                      onClick={() => setBook(p, bk)}
-                                      disabled={bookFlipping === p.id}
-                                      title={active ? `Currently ${bk}-Book` : `Move this user to ${bk}-Book`}
-                                      className={cn(
-                                        'px-2.5 py-1 text-xxs font-bold uppercase tracking-wide transition-fast disabled:opacity-50',
-                                        bk === 'A' && 'border-r border-border-primary',
-                                        active
-                                          ? (bk === 'A'
-                                              ? 'text-info bg-info/15'
-                                              : 'text-warning bg-warning/15')
-                                          : 'text-text-tertiary bg-bg-hover hover:text-text-secondary hover:bg-bg-active',
-                                      )}
-                                    >
-                                      {bookFlipping === p.id && active
-                                        ? <Loader2 size={11} className="inline animate-spin" />
-                                        : `${bk} Book`}
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            )}
-                            {p.is_lp_forwarded ? (
-                              <span
-                                className="px-2 py-1 text-xxs font-bold uppercase tracking-wide text-info bg-info/10 border border-info/30 rounded"
-                                title="A-book trade — forwarded to LP, admin cannot edit"
-                              >
-                                LP
-                              </span>
-                            ) : (
-                              <button onClick={() => openModifyModal(p)} className="px-2 py-1 text-xxs font-medium text-text-secondary bg-bg-hover border border-border-primary rounded hover:text-buy hover:border-buy/30 transition-fast" title="Edit Trade">
-                                <Edit3 size={11} className="inline mr-0.5" />Edit
-                              </button>
-                            )}
-                            <button onClick={() => openCloseModal(p)} className="px-2 py-1 text-xxs font-medium text-sell bg-sell/10 border border-sell/20 rounded hover:bg-sell/20 transition-fast" title="Close Position">
-                              <Trash2 size={11} className="inline mr-0.5" />Close
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-              {posLoading && <TableSkeleton cols={13} />}
-              {!posLoading && positions.length === 0 && (
-                <div className="px-4 py-12 text-center text-xs text-text-tertiary">No open positions</div>
-              )}
-              <Pagination page={posPage} pages={posPages} total={posTotal} onPageChange={setPosPage} />
-            </div>
+            <OpenPositionsTab
+              bookFilter={bookFilter}
+              bookFlipping={bookFlipping}
+              openCloseModal={openCloseModal}
+              openModifyModal={openModifyModal}
+              pnlFilter={pnlFilter}
+              posLoading={posLoading}
+              posPage={posPage}
+              posPages={posPages}
+              posTotal={posTotal}
+              positions={positions}
+              pricesRef={pricesRef}
+              searchFilter={searchFilter}
+              setBook={setBook}
+              setBookFilter={setBookFilter}
+              setPosPage={setPosPage}
+              sideFilter={sideFilter}
+              symbolFilter={symbolFilter}
+            />
           )}
 
           {/* Pending Orders */}
           {activeTab === 'pending' && (
-            <div>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[900px]">
-                  <thead>
-                    <tr className="border-b border-border-primary bg-bg-tertiary/40">
-                      {['ID', 'User', 'Symbol', 'Side', 'Type', 'Lots', 'Price', 'Trigger', 'Status', 'Created'].map(c => (
-                        <th key={c} className={cn('text-left px-4 py-2.5 text-xxs font-medium text-text-tertiary uppercase tracking-wide', ['Lots', 'Price', 'Trigger'].includes(c) && 'text-right')}>{c}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {!ordersLoading && orders
-                      .filter(o => {
-                        if (searchFilter && !`${o.user_email || ''} ${o.account_number || ''}`.toLowerCase().includes(searchFilter.toLowerCase())) return false;
-                        if (symbolFilter && !o.instrument_symbol?.toLowerCase().includes(symbolFilter.toLowerCase())) return false;
-                        if (sideFilter !== 'all' && (o.side || '').toLowerCase() !== sideFilter) return false;
-                        return true;
-                      })
-                      .map(o => (
-                      <tr key={o.id} className="border-b border-border-primary/50 transition-fast hover:bg-bg-hover">
-                        <td className="px-4 py-2.5 text-xxs text-text-tertiary font-mono tabular-nums">{o.id.slice(0, 8)}</td>
-                        <td className="px-4 py-2.5 text-xs text-text-primary">{o.user_email || o.account_number || '—'}</td>
-                        <td className="px-4 py-2.5 text-xs text-text-primary font-medium">{o.instrument_symbol}</td>
-                        <td className="px-4 py-2.5"><span className={cn('text-xs font-medium', o.side?.toLowerCase() === 'buy' ? 'text-buy' : 'text-sell')}>{o.side?.toUpperCase()}</span></td>
-                        <td className="px-4 py-2.5 text-xs text-text-secondary capitalize">{o.order_type?.replace('_', ' ')}</td>
-                        <td className="px-4 py-2.5 text-xs text-text-primary text-right font-mono tabular-nums">{o.lots}</td>
-                        <td className="px-4 py-2.5 text-xs text-text-secondary text-right font-mono tabular-nums">{o.price || '—'}</td>
-                        <td className="px-4 py-2.5 text-xs text-text-secondary text-right font-mono tabular-nums">{o.filled_price || '—'}</td>
-                        <td className="px-4 py-2.5"><span className={cn('inline-flex px-1.5 py-0.5 rounded-sm text-xxs font-medium bg-warning/15 text-warning')}>{o.status}</span></td>
-                        <td className="px-4 py-2.5 text-xxs text-text-tertiary font-mono tabular-nums">{formatDate(o.created_at)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              {ordersLoading && <TableSkeleton cols={10} />}
-              {!ordersLoading && orders.length === 0 && (
-                <div className="px-4 py-12 text-center text-xs text-text-tertiary">No pending orders</div>
-              )}
-            </div>
+            <PendingOrdersTab
+              orders={orders}
+              ordersLoading={ordersLoading}
+              searchFilter={searchFilter}
+              sideFilter={sideFilter}
+              symbolFilter={symbolFilter}
+            />
           )}
 
           {/* Trade History */}
           {activeTab === 'history' && (
-            <div>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[1040px]">
-                  <thead>
-                    <tr className="border-b border-border-primary bg-bg-tertiary/40">
-                      {['Closed', 'User', 'Symbol', 'Side', 'Lots', 'Open', 'Close', 'SL', 'TP', 'P&L', 'Reason', ''].map((c, ci) => (
-                        <th key={c || `act${ci}`} className={cn('text-left px-4 py-2.5 text-xxs font-medium text-text-tertiary uppercase tracking-wide', ['Lots', 'Open', 'Close', 'SL', 'TP', 'P&L'].includes(c) && 'text-right')}>{c}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {!histLoading && history
-                      .filter(t => {
-                        if (searchFilter && !`${t.user_email || ''} ${t.account_number || ''}`.toLowerCase().includes(searchFilter.toLowerCase())) return false;
-                        if (symbolFilter && !t.instrument_symbol?.toLowerCase().includes(symbolFilter.toLowerCase())) return false;
-                        if (sideFilter !== 'all' && (t.side || '').toLowerCase() !== sideFilter) return false;
-                        if (pnlFilter !== 'all') {
-                          const pnl = Number(t.profit || 0);
-                          if (pnlFilter === 'profit' && pnl <= 0) return false;
-                          if (pnlFilter === 'loss' && pnl >= 0) return false;
-                        }
-                        return true;
-                      })
-                      .map(t => {
-                      // Shared mapping — the old ternary here reported
-                      // ai_strategy / algo_close / stop_out as "Manual".
-                      const reasonInfo = closeReasonInfo(t.close_reason);
-                      const reasonLabel = reasonInfo.short;
-                      const reasonColor = CLOSE_REASON_CLASS[reasonInfo.tone];
-                      // SL/TP cells: dim em-dash when not set, sell color
-                      // for SL, buy color for TP — visually mirrors the
-                      // Open Positions tab so admins read both views the
-                      // same way.
-                      const slDisplay = t.stop_loss != null ? t.stop_loss : '—';
-                      const tpDisplay = t.take_profit != null ? t.take_profit : '—';
-                      return (
-                      <tr
-                        key={t.id}
-                        onClick={() => setSelectedTrade(t)}
-                        className="border-b border-border-primary/50 transition-fast hover:bg-bg-hover cursor-pointer"
-                        title="Click to see full trade details"
-                      >
-                        <td className="px-4 py-2.5 text-xxs text-text-tertiary font-mono tabular-nums">{formatDate(t.closed_at)}</td>
-                        <td className="px-4 py-2.5 text-xs text-text-primary">{t.user_email || t.account_number || '—'}</td>
-                        <td className="px-4 py-2.5 text-xs text-text-primary font-medium">
-                          <span className="inline-flex items-center gap-1.5">
-                            {t.instrument_symbol}
-                            {/* Origin tag: without it a strategy's trade was
-                                indistinguishable from a hand-placed one once
-                                closed. Backed by the ai_strategy_trades join. */}
-                            {t.is_ai && (
-                              <span className="rounded px-1 text-xxs font-semibold bg-violet-500/15 text-violet-500 leading-4">AI</span>
-                            )}
-                          </span>
-                        </td>
-                        <td className="px-4 py-2.5"><span className={cn('text-xs font-medium', t.side?.toLowerCase() === 'buy' ? 'text-buy' : 'text-sell')}>{t.side?.toUpperCase()}</span></td>
-                        <td className="px-4 py-2.5 text-xs text-text-primary text-right font-mono tabular-nums">{t.lots}</td>
-                        <td className="px-4 py-2.5 text-xs text-text-secondary text-right font-mono tabular-nums">{t.open_price}</td>
-                        <td className="px-4 py-2.5 text-xs text-text-secondary text-right font-mono tabular-nums">{t.close_price}</td>
-                        <td className={cn('px-4 py-2.5 text-xs text-right font-mono tabular-nums', t.stop_loss != null ? 'text-sell' : 'text-text-tertiary')}>{slDisplay}</td>
-                        <td className={cn('px-4 py-2.5 text-xs text-right font-mono tabular-nums', t.take_profit != null ? 'text-buy' : 'text-text-tertiary')}>{tpDisplay}</td>
-                        <td className={cn('px-4 py-2.5 text-xs text-right font-mono tabular-nums font-medium', (t.profit || 0) >= 0 ? 'text-success' : 'text-danger')}>
-                          {(t.profit || 0) >= 0 ? '+' : ''}{formatMoney(t.profit)}
-                        </td>
-                        <td className="px-4 py-2.5">
-                          <span className={cn('inline-flex px-2 py-0.5 rounded text-xxs font-semibold', reasonColor)}>{reasonLabel}</span>
-                        </td>
-                        <td className="px-4 py-2.5 text-right whitespace-nowrap">
-                          <button
-                            onClick={(e) => { e.stopPropagation(); openEditHistory(t); }}
-                            className="px-2 py-1 text-xxs font-medium text-text-secondary bg-bg-hover border border-border-primary rounded hover:text-buy hover:border-buy/30 transition-fast"
-                            title="Edit closed trade"
-                          >
-                            <Edit3 size={11} className="inline mr-0.5" />Edit
-                          </button>
-                        </td>
-                      </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-              {histLoading && <TableSkeleton cols={12} />}
-              {!histLoading && history.length === 0 && (
-                <div className="px-4 py-12 text-center text-xs text-text-tertiary">No closed trades</div>
-              )}
-              <Pagination page={histPage} pages={histPages} total={histTotal} onPageChange={setHistPage} />
-            </div>
+            <TradeHistoryTab
+              histLoading={histLoading}
+              histPage={histPage}
+              histPages={histPages}
+              histTotal={histTotal}
+              history={history}
+              openEditHistory={openEditHistory}
+              pnlFilter={pnlFilter}
+              searchFilter={searchFilter}
+              setHistPage={setHistPage}
+              setSelectedTrade={setSelectedTrade}
+              sideFilter={sideFilter}
+              symbolFilter={symbolFilter}
+            />
           )}
         </div>
       </div>
