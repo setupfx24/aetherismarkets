@@ -21,9 +21,20 @@ def _load_admin(name):
     admin_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "services", "admin"))
     if admin_dir not in sys.path:
         sys.path.append(admin_dir)
-    path = os.path.join(admin_dir, "services", f"{name}.py")
-    spec = importlib.util.spec_from_file_location(f"a_admin_{name}", path)
+    # Some admin services are now packages (a directory) rather than a single
+    # .py file. Load the package __init__ by path under an isolated name (with
+    # submodule_search_locations so its relative imports resolve); fall back to
+    # the flat module for services that are still single files.
+    base = os.path.join(admin_dir, "services", name)
+    if os.path.isdir(base):
+        path = os.path.join(base, "__init__.py")
+        spec = importlib.util.spec_from_file_location(
+            f"a_admin_{name}", path, submodule_search_locations=[base])
+    else:
+        path = base + ".py"
+        spec = importlib.util.spec_from_file_location(f"a_admin_{name}", path)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[f"a_admin_{name}"] = mod
     spec.loader.exec_module(mod)
     return mod
 
