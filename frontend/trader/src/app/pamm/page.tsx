@@ -14,163 +14,16 @@ import {
   Wallet, Clock, CheckCircle, Info,
 } from 'lucide-react';
 
-// ─── Types ─────────────────────────────────────────────────────────────────────
 
-interface MammPammAccount {
-  id: string;
-  manager_name: string;
-  master_type: string;
-  total_return_pct: number;
-  max_drawdown_pct: number;
-  performance_fee_pct: number;
-  min_investment: number;
-  active_investors: number;
-  slots_available: number;
-  aum: number;
-  win_rate: number;
-  total_trades: number;
-  description: string;
-}
-
-interface MyAllocation {
-  id: string;
-  master_id: string;
-  manager_name: string;
-  master_type: string;
-  allocation_amount: number;
-  current_value: number;
-  realized_pnl: number;
-  unrealized_pnl: number;
-  total_pnl: number;
-  pnl_pct: number;
-  performance_fee_pct: number;
-  joined_at: string;
-  status: string;
-}
-
-interface AllocationSummary {
-  total_invested: number;
-  total_current_value: number;
-  total_pnl: number;
-  overall_pnl_pct: number;
-}
-
-interface MasterInvestor {
-  id: string;
-  user_name: string;
-  user_email: string;
-  account_number: string;
-  allocated: number;
-  pnl: number;
-  pnl_pct: number;
-  share_pct: number;
-  copy_type: string;
-  joined_at: string;
-}
-
-interface MonthlyRow {
-  month: string;
-  profit: number;
-  cumulative: number;
-}
-
-interface MasterPerformance {
-  id: string;
-  status: string;
-  master_type: string;
-  total_aum: number;
-  total_investors: number;
-  fee_earnings: number;
-  total_return_pct: number;
-  max_drawdown_pct: number;
-  sharpe_ratio: number;
-  performance_fee_pct: number;
-  management_fee_pct: number;
-  admin_commission_pct: number;
-  min_investment: number;
-  max_investors: number;
-  description: string | null;
-  monthly_breakdown: MonthlyRow[];
-}
-
-interface MyProvider {
-  id: string;
-  status: string;
-  master_type: string;
-  performance_fee_pct: number;
-  management_fee_pct: number;
-  min_investment: number;
-  max_investors: number;
-}
-
-interface TradingAccount {
-  id: string;
-  account_number: string;
-  balance: number;
-  is_demo: boolean;
-  currency: string;
-}
-
-type Tab = 'browse' | 'investments' | 'apply' | 'dashboard';
-
-// ─── Shared helpers ─────────────────────────────────────────────────────────────
-// `fmt` re-exported from the shared formatter module so PAMM stays
-// consistent with the rest of the trader app.
-
-function TypeBadge({ type }: { type: string }) {
-  return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#E94E1B]/10 border border-[#E94E1B]/20 text-[#E94E1B] text-[10px] font-bold uppercase tracking-wide">
-      {type}
-    </span>
-  );
-}
-
-function PnlText({ value, suffix = '' }: { value: number; suffix?: string }) {
-  return (
-    <span className={value >= 0 ? 'text-[#E94E1B]' : 'text-red-400'}>
-      {value >= 0 ? '+' : ''}{fmt(value)}{suffix}
-    </span>
-  );
-}
-
-function Spinner() {
-  return <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E94E1B] border-t-transparent" />;
-}
-
-function TradeRow({ t }: { t: { symbol: string; side: string; lots: number; open_price: number; close_price?: number; master_pnl: number; your_share: number; status: string; opened_at?: string; closed_at?: string } }) {
-  const isBuy = t.side?.toLowerCase() === 'buy';
-  const pnlColor = t.master_pnl >= 0 ? 'text-[#E94E1B]' : 'text-red-400';
-  return (
-    <div className="rounded-lg bg-bg-secondary border border-border-primary px-3 py-2">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className={clsx('text-[9px] font-bold uppercase px-1.5 py-0.5 rounded', isBuy ? 'bg-buy/15 text-buy' : 'bg-sell/15 text-sell')}>
-            {t.side}
-          </span>
-          <span className="text-xs font-semibold text-text-primary">{t.symbol}</span>
-          <span className="text-[10px] text-text-tertiary">{t.lots} lots</span>
-          {t.status === 'open' && <span className="text-[9px] font-bold uppercase px-1 py-0.5 rounded bg-warning/15 text-warning">Live</span>}
-        </div>
-        <span className={clsx('text-xs font-bold tabular-nums', pnlColor)}>
-          {t.master_pnl >= 0 ? '+' : ''}${fmt(t.master_pnl)}
-        </span>
-      </div>
-      <div className="flex items-center justify-between mt-1.5 text-[10px] text-text-tertiary">
-        <span className="font-mono">
-          {t.open_price.toFixed(5)}
-          {t.close_price != null && ` → ${t.close_price.toFixed(5)}`}
-        </span>
-        <span>
-          Your share: <span className={clsx('font-mono font-semibold', t.your_share >= 0 ? 'text-[#E94E1B]' : 'text-red-400')}>
-            {t.your_share >= 0 ? '+' : ''}${fmt(t.your_share)}
-          </span>
-        </span>
-      </div>
-    </div>
-  );
-}
-
-// ─── Page ───────────────────────────────────────────────────────────────────────
+import {
+  MammPammAccount, MyAllocation, AllocationSummary, MasterInvestor,
+  MonthlyRow, MasterPerformance, MyProvider, TradingAccount, Tab,
+} from './_shared';
+import { TypeBadge, PnlText, Spinner, TradeRow } from './_components';
+import { BrowseTab } from './BrowseTab';
+import { InvestmentsTab } from './InvestmentsTab';
+import { ApplyTab } from './ApplyTab';
+import { DashboardTab } from './DashboardTab';
 
 export default function PammPage() {
   const isDemo = useAuthStore((s) => s.user?.is_demo);
@@ -692,484 +545,63 @@ export default function PammPage() {
 
         {/* ── Browse ── */}
         {activeTab === 'browse' && (
-          <>
-            {browseLoading && (
-              <div className="flex items-center justify-center py-20"><Spinner /></div>
-            )}
-            {!browseLoading && browseError && (
-              <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
-                <div className="flex items-center gap-2"><AlertCircle size={14} /> {browseError}</div>
-                <button type="button" onClick={fetchBrowse} className="text-xs px-3 py-1 rounded-lg border border-red-500/30 hover:bg-red-500/10 transition-colors">Retry</button>
-              </div>
-            )}
-            {!browseLoading && !browseError && accounts.length === 0 && (
-              <div className="flex flex-col items-center justify-center py-24 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-bg-secondary border border-border-primary flex items-center justify-center mb-4">
-                  <TrendingUp size={24} className="text-text-tertiary" />
-                </div>
-                <p className="text-text-primary font-medium">No managed accounts available</p>
-                <p className="text-sm text-text-tertiary mt-1">PAMM managers will appear here once approved</p>
-              </div>
-            )}
-            {!browseLoading && !browseError && accounts.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {accounts.map((a) => (
-                  <div key={a.id} className="bg-card border border-border-primary rounded-xl p-5 flex flex-col hover:border-accent/30 shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-colors">
-                    <div className="flex items-start justify-between gap-2 mb-4">
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-text-primary truncate">{a.manager_name}</p>
-                        <div className="mt-1"><TypeBadge type={a.master_type} /></div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => openInvest(a)}
-                        className="shrink-0 px-3 py-1.5 text-xs font-bold rounded-lg bg-[#E94E1B] hover:bg-[#C73E11] text-white transition-colors"
-                      >
-                        Invest
-                      </button>
-                    </div>
-                    <div className="mb-4">
-                      <p className="text-[10px] text-text-tertiary uppercase tracking-wide mb-0.5">Total ROI</p>
-                      <p className={clsx('text-2xl font-bold font-mono tabular-nums', a.total_return_pct >= 0 ? 'text-[#E94E1B]' : 'text-red-400')}>
-                        {a.total_return_pct >= 0 ? '+' : ''}{a.total_return_pct.toFixed(2)}%
-                      </p>
-                    </div>
-                    {a.description && <p className="text-[11px] text-text-tertiary mb-4 line-clamp-2">{a.description}</p>}
-                    <div className="grid grid-cols-3 gap-2 pt-3 border-t border-border-primary mt-auto">
-                      <div>
-                        <p className="text-[10px] text-text-tertiary">Drawdown</p>
-                        <p className="text-xs font-semibold tabular-nums text-red-400">{a.max_drawdown_pct.toFixed(2)}%</p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] text-text-tertiary">Investors</p>
-                        <p className="text-xs font-semibold tabular-nums text-text-primary">{a.active_investors}</p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] text-text-tertiary">Slots</p>
-                        <p className="text-xs font-semibold tabular-nums text-text-primary">{a.slots_available}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between mt-3 text-[10px] text-text-tertiary">
-                      <span className="flex items-center gap-1"><TrendingUp size={10} /> Fee: {a.performance_fee_pct}%</span>
-                      <span className="flex items-center gap-1"><DollarSign size={10} /> Min: ${a.min_investment.toLocaleString()}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </>
+          <BrowseTab
+            accounts={accounts}
+            browseError={browseError}
+            browseLoading={browseLoading}
+            fetchBrowse={fetchBrowse}
+            openInvest={openInvest}
+          />
         )}
 
         {/* ── My Investments ── */}
         {activeTab === 'investments' && (
-          <>
-            {allocLoading && <div className="flex items-center justify-center py-20"><Spinner /></div>}
-            {!allocLoading && (
-              <>
-                {summary && allocations.length > 0 && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    {[
-                      { label: 'Total Invested', value: `$${fmt(summary.total_invested)}`, color: undefined },
-                      { label: 'Current Value', value: `$${fmt(summary.total_current_value)}`, color: undefined },
-                      { label: 'Total P&L', value: `${summary.total_pnl >= 0 ? '+' : ''}$${fmt(summary.total_pnl)}`, color: summary.total_pnl >= 0 ? 'text-[#E94E1B]' : 'text-red-400' },
-                      { label: 'P&L %', value: `${summary.overall_pnl_pct >= 0 ? '+' : ''}${summary.overall_pnl_pct.toFixed(2)}%`, color: summary.overall_pnl_pct >= 0 ? 'text-[#E94E1B]' : 'text-red-400' },
-                    ].map((s) => (
-                      <div key={s.label} className="bg-card border border-border-primary rounded-xl px-4 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-                        <p className="text-[10px] text-text-tertiary mb-1">{s.label}</p>
-                        <p className={clsx('text-sm font-bold tabular-nums', s.color ?? 'text-text-primary')}>{s.value}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {allocations.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center py-24 text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-bg-secondary border border-border-primary flex items-center justify-center mb-4">
-                      <Wallet size={24} className="text-text-tertiary" />
-                    </div>
-                    <p className="text-text-primary font-medium">No active investments</p>
-                    <p className="text-sm text-text-tertiary mt-1">Browse managers and invest to get started</p>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('browse')}
-                      className="mt-4 px-4 py-2 rounded-lg bg-[#E94E1B] text-white text-xs font-bold hover:bg-[#C73E11] transition-colors"
-                    >
-                      Browse Managers
-                    </button>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {allocations.map((a) => (
-                      <div key={a.id} className="bg-card border border-border-primary rounded-xl p-5 flex flex-col hover:border-accent/20 shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-colors">
-                        <div className="flex items-start justify-between gap-2 mb-3">
-                          <div className="min-w-0">
-                            <p className="text-sm font-semibold text-text-primary truncate">{a.manager_name}</p>
-                            <div className="mt-1"><TypeBadge type={a.master_type} /></div>
-                          </div>
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            {a.status === 'active' && (
-                              <button
-                                type="button"
-                                onClick={() => openRefill(a)}
-                                className="px-2.5 py-1 text-xs font-medium rounded-lg border border-[#E94E1B]/40 text-[#E94E1B] hover:bg-[#E94E1B]/10 transition-colors"
-                              >
-                                + Refill
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => setWithdrawTarget(a)}
-                              className="px-2.5 py-1 text-xs font-medium rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors"
-                            >
-                              Withdraw
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="space-y-2 text-xs">
-                          <div className="flex items-center justify-between">
-                            <span className="text-text-tertiary">Invested</span>
-                            <span className="text-text-primary font-semibold tabular-nums">${fmt(a.allocation_amount)}</span>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-text-tertiary">Current Value</span>
-                            <span className="text-text-primary font-semibold tabular-nums">${fmt(a.current_value)}</span>
-                          </div>
-                          <div className="flex items-center justify-between pt-2 border-t border-border-primary">
-                            <span className="text-text-tertiary">Total P&L</span>
-                            <div className="text-right">
-                              <p className="font-bold tabular-nums"><PnlText value={a.total_pnl} /></p>
-                              <p className="text-[10px] tabular-nums"><PnlText value={a.pnl_pct} suffix="%" /></p>
-                            </div>
-                          </div>
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-text-tertiary">Realized</span>
-                            <span className={a.realized_pnl >= 0 ? 'text-[#E94E1B]/70' : 'text-red-400/70'}>${fmt(Math.abs(a.realized_pnl))}</span>
-                          </div>
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-text-tertiary">Unrealized</span>
-                            <span className={a.unrealized_pnl >= 0 ? 'text-[#E94E1B]/70' : 'text-red-400/70'}>${fmt(Math.abs(a.unrealized_pnl))}</span>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-between mt-3 pt-3 border-t border-border-primary text-[10px] text-text-tertiary">
-                          <span>Fee: {a.performance_fee_pct}%</span>
-                          <span>Joined {new Date(a.joined_at).toLocaleDateString()}</span>
-                        </div>
-
-                        {a.master_type === 'pamm' && (
-                          <button
-                            type="button"
-                            onClick={() => void toggleAllocTrades(a)}
-                            className="mt-3 w-full text-center text-xs font-semibold text-[#E94E1B] hover:bg-[#E94E1B]/10 rounded-lg py-2 transition-colors"
-                          >
-                            {expandedAlloc === a.id ? 'Hide Master Trades' : 'View Master Trades'}
-                          </button>
-                        )}
-
-                        {expandedAlloc === a.id && a.master_type === 'pamm' && (
-                          <div className="mt-3 pt-3 border-t border-border-primary max-h-64 overflow-y-auto">
-                            {tradesLoading === a.id ? (
-                              <div className="flex justify-center py-4"><Spinner /></div>
-                            ) : allocTrades[a.id] ? (
-                              (() => {
-                                /* Extract once so TS narrows the Record access. */
-                                const alloc = allocTrades[a.id]!;
-                                return (
-                                  <div className="space-y-2">
-                                    <p className="text-[10px] text-text-tertiary mb-1">
-                                      Your pool share: <span className="font-mono text-text-primary">{alloc.your_ratio_pct.toFixed(2)}%</span>
-                                    </p>
-                                    {[...alloc.open_trades, ...alloc.closed_trades].length === 0 ? (
-                                      <p className="text-[11px] text-text-tertiary text-center py-3">Master has no trades yet</p>
-                                    ) : (
-                                      <>
-                                        {alloc.open_trades.map((t: any) => (
-                                          <TradeRow key={t.id} t={t} />
-                                        ))}
-                                        {alloc.closed_trades.map((t: any) => (
-                                          <TradeRow key={t.id} t={t} />
-                                        ))}
-                                      </>
-                                    )}
-                                  </div>
-                                );
-                              })()
-                            ) : (
-                              <p className="text-[11px] text-text-tertiary text-center py-3">No data</p>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </>
-            )}
-          </>
+          <InvestmentsTab
+            allocLoading={allocLoading}
+            allocTrades={allocTrades}
+            allocations={allocations}
+            expandedAlloc={expandedAlloc}
+            openRefill={openRefill}
+            setActiveTab={setActiveTab}
+            setWithdrawTarget={setWithdrawTarget}
+            summary={summary}
+            toggleAllocTrades={toggleAllocTrades}
+            tradesLoading={tradesLoading}
+          />
         )}
 
         {/* ── Become Manager ── */}
         {activeTab === 'apply' && (
-          <>
-            {!providerChecked ? (
-              <div className="flex items-center justify-center py-20"><Spinner /></div>
-            ) : myProvider ? (
-              myProvider.status === 'pending' ? (
-                <div className="flex flex-col items-center justify-center py-24 text-center">
-                  <div className="w-16 h-16 rounded-2xl bg-[#E94E1B]/10 border border-[#E94E1B]/20 flex items-center justify-center mb-4">
-                    <Clock size={24} className="text-[#E94E1B]" />
-                  </div>
-                  <p className="text-text-primary font-semibold text-lg">Application Under Review</p>
-                  <p className="text-sm text-text-tertiary mt-2 max-w-sm">Your PAMM manager application has been submitted. Our team will review it shortly.</p>
-                </div>
-              ) : myProvider.status === 'approved' && ['pamm', 'mamm'].includes(myProvider.master_type) ? (
-                <div className="flex flex-col items-center justify-center py-24 text-center">
-                  <div className="w-16 h-16 rounded-2xl bg-[#E94E1B]/10 border border-[#E94E1B]/20 flex items-center justify-center mb-4">
-                    <CheckCircle size={24} className="text-[#E94E1B]" />
-                  </div>
-                  <p className="text-text-primary font-semibold text-lg">You&apos;re an Approved Manager</p>
-                  <p className="text-sm text-text-tertiary mt-2">View your investor stats and performance data</p>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('dashboard')}
-                    className="mt-4 px-4 py-2 rounded-lg bg-[#E94E1B] text-white text-xs font-bold hover:bg-[#C73E11] transition-colors"
-                  >
-                    View Dashboard
-                  </button>
-                </div>
-              ) : (
-                <div className="flex flex-col items-center justify-center py-24 text-center">
-                  <div className="w-16 h-16 rounded-2xl bg-bg-secondary border border-border-primary flex items-center justify-center mb-4">
-                    <Info size={24} className="text-text-tertiary" />
-                  </div>
-                  <p className="text-text-primary font-medium">Application {myProvider.status}</p>
-                  <p className="text-sm text-text-tertiary mt-1">Contact support if you have questions</p>
-                </div>
-              )
-            ) : (
-              <div className="max-w-lg mx-auto bg-card border border-border-primary rounded-xl p-6 space-y-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-                <div>
-                  <h2 className="text-base font-bold text-text-primary">Apply as PAMM Manager</h2>
-                  <p className="text-xs text-text-tertiary mt-1">Submit your application for admin review</p>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="rounded-lg border border-border-primary bg-bg-secondary/50 px-3 py-2.5 text-xs text-text-secondary">
-                    A new dedicated <span className="font-semibold text-text-primary">{applyType.toUpperCase()}</span> trading account will be created automatically with $0 balance when you submit.
-                  </div>
-
-                  <div>
-                    <label className="block text-xs text-text-secondary mb-1.5">Manager Type</label>
-                    <div className="py-2.5 rounded-lg border border-[#E94E1B]/40 bg-[#E94E1B]/10 text-[#E94E1B] text-sm font-semibold text-center">
-                      PAMM
-                    </div>
-                    <p className="text-[10px] text-text-tertiary mt-1.5">
-                      Pooled fund — proportional profit distribution per cycle
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs text-text-secondary mb-1.5">Performance Fee %</label>
-                      <input
-                        type="number" min="0" max="50" step="0.5"
-                        value={applyFee}
-                        onChange={(e) => setApplyFee(e.target.value)}
-                        className="w-full bg-bg-secondary border border-border-primary rounded-lg px-3 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent/50"
-                      />
-                      <p className="text-[10px] text-text-tertiary mt-1">0–50% of investor profit</p>
-                    </div>
-                    <div>
-                      <label className="block text-xs text-text-secondary mb-1.5">Management Fee %</label>
-                      <input
-                        type="number" min="0" max="10" step="0.1"
-                        value={applyMgmtFee}
-                        onChange={(e) => setApplyMgmtFee(e.target.value)}
-                        className="w-full bg-bg-secondary border border-border-primary rounded-lg px-3 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent/50"
-                      />
-                      <p className="text-[10px] text-text-tertiary mt-1">0–10% per year, on invested capital</p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs text-text-secondary mb-1.5">Min Investment ($)</label>
-                      <input
-                        type="number" min="1"
-                        value={applyMinInv}
-                        onChange={(e) => setApplyMinInv(e.target.value)}
-                        className="w-full bg-bg-secondary border border-border-primary rounded-lg px-3 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent/50"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs text-text-secondary mb-1.5">Max Investors</label>
-                      <input
-                        type="number" min="1" max="1000"
-                        value={applyMaxInv}
-                        onChange={(e) => setApplyMaxInv(e.target.value)}
-                        className="w-full bg-bg-secondary border border-border-primary rounded-lg px-3 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent/50"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs text-text-secondary mb-1.5">Description (optional)</label>
-                    <textarea
-                      rows={3}
-                      value={applyDesc}
-                      onChange={(e) => setApplyDesc(e.target.value)}
-                      placeholder="Describe your trading strategy..."
-                      className="w-full bg-bg-secondary border border-border-primary rounded-lg px-3 py-2.5 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent/50 resize-none"
-                    />
-                  </div>
-
-                  <button
-                    type="button"
-                    disabled={applying || liveAccounts.length === 0}
-                    onClick={submitApply}
-                    className="w-full py-3 rounded-lg bg-[#E94E1B] text-white font-bold text-sm hover:bg-[#C73E11] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                  >
-                    {applying ? 'Submitting…' : 'Submit Application'}
-                  </button>
-                </div>
-              </div>
-            )}
-          </>
+          <ApplyTab
+            applyDesc={applyDesc}
+            applyFee={applyFee}
+            applyMaxInv={applyMaxInv}
+            applyMgmtFee={applyMgmtFee}
+            applyMinInv={applyMinInv}
+            applyType={applyType}
+            applying={applying}
+            liveAccounts={liveAccounts}
+            myProvider={myProvider}
+            performance={performance}
+            providerChecked={providerChecked}
+            setActiveTab={setActiveTab}
+            setApplyDesc={setApplyDesc}
+            setApplyFee={setApplyFee}
+            setApplyMaxInv={setApplyMaxInv}
+            setApplyMgmtFee={setApplyMgmtFee}
+            setApplyMinInv={setApplyMinInv}
+            submitApply={submitApply}
+          />
         )}
 
         {/* ── My Dashboard ── */}
         {activeTab === 'dashboard' && (
-          <>
-            {dashLoading && <div className="flex items-center justify-center py-20"><Spinner /></div>}
-            {!dashLoading && !performance && (
-              <div className="flex flex-col items-center justify-center py-24 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-bg-secondary border border-border-primary flex items-center justify-center mb-4">
-                  <BarChart2 size={24} className="text-text-tertiary" />
-                </div>
-                <p className="text-text-primary font-medium">No manager dashboard available</p>
-                <p className="text-sm text-text-tertiary mt-1">Apply as a PAMM manager to access this tab</p>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('apply')}
-                  className="mt-4 px-4 py-2 rounded-lg bg-[#E94E1B] text-white text-xs font-bold hover:bg-[#C73E11] transition-colors"
-                >
-                  Apply Now
-                </button>
-              </div>
-            )}
-            {!dashLoading && performance && (
-              <div className="space-y-6">
-                {/* Stats */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {[
-                    { label: 'Total AUM', value: `$${fmt(performance.total_aum)}`, color: undefined },
-                    { label: 'Investors', value: `${performance.total_investors} / ${performance.max_investors}`, color: undefined },
-                    { label: 'Fee Earnings', value: `$${fmt(performance.fee_earnings)}`, color: 'text-[#E94E1B]' },
-                    { label: 'Total ROI', value: `${performance.total_return_pct >= 0 ? '+' : ''}${performance.total_return_pct.toFixed(2)}%`, color: performance.total_return_pct >= 0 ? 'text-[#E94E1B]' : 'text-red-400' },
-                  ].map((s) => (
-                    <div key={s.label} className="bg-card border border-border-primary rounded-xl px-4 py-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-                      <p className="text-[10px] text-text-tertiary mb-1">{s.label}</p>
-                      <p className={clsx('text-base font-bold tabular-nums', s.color ?? 'text-text-primary')}>{s.value}</p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Investor list */}
-                <div className="bg-card border border-border-primary rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-                  <div className="px-4 py-3 border-b border-border-primary">
-                    <p className="text-sm font-semibold text-text-primary">Investors ({investors.length})</p>
-                  </div>
-                  {investors.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-12">
-                      <Users size={20} className="text-text-tertiary mb-2" />
-                      <p className="text-sm text-text-tertiary">No investors yet</p>
-                    </div>
-                  ) : (
-                    <>
-                      {/* Desktop table */}
-                      <div className="hidden sm:block overflow-x-auto">
-                        <table className="w-full text-xs">
-                          <thead>
-                            <tr className="border-b border-border-primary text-text-tertiary text-left">
-                              <th className="px-4 py-2.5 font-medium">Investor</th>
-                              <th className="px-4 py-2.5 font-medium text-right">Invested</th>
-                              <th className="px-4 py-2.5 font-medium text-right">P&L</th>
-                              <th className="px-4 py-2.5 font-medium text-right">Share %</th>
-                              <th className="px-4 py-2.5 font-medium">Type</th>
-                              <th className="px-4 py-2.5 font-medium">Joined</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {investors.map((inv) => (
-                              <tr key={inv.id} className="border-b border-border-primary last:border-0 hover:bg-bg-hover">
-                                <td className="px-4 py-3">
-                                  <p className="text-text-primary font-medium">{inv.user_name}</p>
-                                  <p className="text-text-tertiary text-[10px]">{inv.account_number}</p>
-                                </td>
-                                <td className="px-4 py-3 text-right text-text-primary tabular-nums">${fmt(inv.allocated)}</td>
-                                <td className="px-4 py-3 text-right tabular-nums">
-                                  <PnlText value={inv.pnl} />
-                                  <p className="text-[10px]"><PnlText value={inv.pnl_pct} suffix="%" /></p>
-                                </td>
-                                <td className="px-4 py-3 text-right text-text-primary tabular-nums">{inv.share_pct.toFixed(1)}%</td>
-                                <td className="px-4 py-3"><TypeBadge type={inv.copy_type} /></td>
-                                <td className="px-4 py-3 text-text-tertiary">{new Date(inv.joined_at).toLocaleDateString()}</td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                      {/* Mobile cards */}
-                      <div className="sm:hidden divide-y divide-border-primary">
-                        {investors.map((inv) => (
-                          <div key={inv.id} className="px-4 py-3 flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="text-sm text-text-primary font-medium truncate">{inv.user_name}</p>
-                              <p className="text-[10px] text-text-tertiary">{inv.account_number} · {new Date(inv.joined_at).toLocaleDateString()}</p>
-                            </div>
-                            <div className="text-right shrink-0">
-                              <p className="text-xs font-semibold text-text-primary">${fmt(inv.allocated)}</p>
-                              <p className="text-[11px]"><PnlText value={inv.pnl} /></p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-
-                {/* Monthly breakdown */}
-                {performance.monthly_breakdown.length > 0 && (
-                  <div className="bg-card border border-border-primary rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-                    <div className="px-4 py-3 border-b border-border-primary">
-                      <p className="text-sm font-semibold text-text-primary">Monthly Performance</p>
-                    </div>
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-xs">
-                        <thead>
-                          <tr className="border-b border-border-primary text-text-tertiary text-left">
-                            <th className="px-4 py-2.5 font-medium">Month</th>
-                            <th className="px-4 py-2.5 font-medium text-right">Profit</th>
-                            <th className="px-4 py-2.5 font-medium text-right">Cumulative</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {performance.monthly_breakdown.map((row) => (
-                            <tr key={row.month} className="border-b border-border-primary last:border-0 hover:bg-bg-hover">
-                              <td className="px-4 py-3 text-text-primary">{row.month}</td>
-                              <td className="px-4 py-3 text-right tabular-nums"><PnlText value={row.profit} /></td>
-                              <td className="px-4 py-3 text-right tabular-nums text-text-secondary">${fmt(row.cumulative)}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </>
+          <DashboardTab
+            dashLoading={dashLoading}
+            investors={investors}
+            performance={performance}
+            setActiveTab={setActiveTab}
+          />
         )}
 
       </div>
