@@ -18,7 +18,6 @@ Vocabulary:
 """
 import re
 import uuid
-from typing import Optional
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -187,7 +186,7 @@ def broker_permission_level(profile: BrokerProfile | None, section: str) -> str:
 
 # ── Creator chain / pool stamping ────────────────────────────────────────
 
-def resolve_creator_chain(creator: User) -> tuple[Optional[uuid.UUID], list[uuid.UUID]]:
+def resolve_creator_chain(creator: User) -> tuple[uuid.UUID | None, list[uuid.UUID]]:
     """(assigned_broker_id, broker_ancestry) for a NEW broker minted by
     `creator`. Platform admins mint top-level brokers; a broker mints a
     sub-broker nested under itself."""

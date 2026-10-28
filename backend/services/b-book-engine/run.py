@@ -1,9 +1,10 @@
 """Run the b-book matching engine directly."""
 import sys
-import os
+from pathlib import Path
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
-sys.path.insert(0, os.path.dirname(__file__))
+_here = Path(__file__).resolve().parent
+sys.path.insert(0, str(_here.parent.parent))
+sys.path.insert(0, str(_here))
 
 import asyncio
 from src.main import main

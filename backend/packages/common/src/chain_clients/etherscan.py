@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import logging
 from decimal import Decimal
-from typing import Optional
 
 import httpx
 
@@ -29,7 +28,7 @@ def _strip_0x(s: str) -> str:
     return s[2:] if s.startswith("0x") else s
 
 
-def _decode_transfer(input_data: str) -> Optional[tuple[str, int]]:
+def _decode_transfer(input_data: str) -> tuple[str, int] | None:
     """Decode `transfer(to, value)` calldata. Returns (to_address, value_uint)
     or None if the input doesn't look like a transfer call."""
     if not input_data or not input_data.startswith(TRANSFER_SELECTOR):
@@ -45,7 +44,7 @@ def _decode_transfer(input_data: str) -> Optional[tuple[str, int]]:
     return to_hex.lower(), value
 
 
-async def _fetch_tx(client: httpx.AsyncClient, tx_hash: str, api_key: str) -> Optional[dict]:
+async def _fetch_tx(client: httpx.AsyncClient, tx_hash: str, api_key: str) -> dict | None:
     params = {
         "module": "proxy",
         "action": "eth_getTransactionByHash",
@@ -59,7 +58,7 @@ async def _fetch_tx(client: httpx.AsyncClient, tx_hash: str, api_key: str) -> Op
     return body.get("result")
 
 
-async def _fetch_receipt(client: httpx.AsyncClient, tx_hash: str, api_key: str) -> Optional[dict]:
+async def _fetch_receipt(client: httpx.AsyncClient, tx_hash: str, api_key: str) -> dict | None:
     params = {
         "module": "proxy",
         "action": "eth_getTransactionReceipt",
@@ -72,7 +71,7 @@ async def _fetch_receipt(client: httpx.AsyncClient, tx_hash: str, api_key: str) 
     return r.json().get("result")
 
 
-async def _fetch_head_block(client: httpx.AsyncClient, api_key: str) -> Optional[int]:
+async def _fetch_head_block(client: httpx.AsyncClient, api_key: str) -> int | None:
     s = get_settings()
     rpc_url = (s.ALCHEMY_API_URL or "").strip()
     if rpc_url:

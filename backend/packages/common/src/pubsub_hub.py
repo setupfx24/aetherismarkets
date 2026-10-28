@@ -29,11 +29,12 @@ import contextlib
 import itertools
 import json
 import logging
-from typing import Any, Callable, Optional
+from typing import Any
+from collections.abc import Callable
 
 logger = logging.getLogger("pubsub_hub")
 
-Callback = Callable[[str, Any, Optional[dict]], None]
+Callback = Callable[[str, Any, dict | None], None]
 
 _READ_TIMEOUT = 0.25
 
@@ -41,7 +42,7 @@ _READ_TIMEOUT = 0.25
 class Subscription:
     __slots__ = ("hub", "channels", "callback", "id")
 
-    def __init__(self, hub: "PubSubHub", channels: tuple[str, ...], callback: Callback, sid: int):
+    def __init__(self, hub: PubSubHub, channels: tuple[str, ...], callback: Callback, sid: int):
         self.hub = hub
         self.channels = channels
         self.callback = callback

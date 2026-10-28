@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Optional
 
 from .strategy_dsl import Bars, StrategyDSL, entry_signal, exit_signal
 
@@ -68,7 +67,7 @@ def run_backtest(
     balance = initial_balance
     equity_curve: list[dict] = []
     trades: list[BacktestTrade] = []
-    open_trade: Optional[BacktestTrade] = None
+    open_trade: BacktestTrade | None = None
     sl_price = tp_price = None
     trades_today = 0
     current_day = None
@@ -86,7 +85,7 @@ def run_backtest(
         open_trade = None
         sl_price = tp_price = None
 
-    pending_side: Optional[str] = None
+    pending_side: str | None = None
 
     for i in range(warmup, n):
         ts = bars.ts[i]

@@ -21,7 +21,6 @@ import hashlib
 import json
 import logging
 from datetime import datetime, timezone
-from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Header, Query, WebSocket
 from sqlalchemy import select
@@ -169,7 +168,7 @@ async def algo_price(
 
 @router.get("/prices")
 async def algo_prices(
-    symbols: Optional[str] = Query(
+    symbols: str | None = Query(
         default=None,
         description="Comma-separated list, e.g. 'XAUUSD,EURUSD,BTCUSD'. Omit to fetch all active instruments.",
     ),

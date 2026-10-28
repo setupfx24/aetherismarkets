@@ -11,7 +11,6 @@ import socket
 import time
 import urllib.parse
 from datetime import datetime, timezone
-from typing import Dict, List, Optional
 
 import websockets
 
@@ -29,7 +28,7 @@ DATA_SILENCE_SEC = 900.0
 DATA_WATCHDOG_POLL_SEC = 60.0
 
 # Platform symbol -> Infoway product code (crypto uses *USDT on Infoway).
-CRYPTO_INFOWAY_CODES: Dict[str, str] = {
+CRYPTO_INFOWAY_CODES: dict[str, str] = {
     "BTCUSD": "BTCUSDT",
     "ETHUSD": "ETHUSDT",
     "LTCUSD": "LTCUSDT",
@@ -38,7 +37,7 @@ CRYPTO_INFOWAY_CODES: Dict[str, str] = {
 }
 
 # Infoway may use alternate product codes vs our DB symbols.
-INFOWAY_SYMBOL_ALIASES: Dict[str, str] = {
+INFOWAY_SYMBOL_ALIASES: dict[str, str] = {
     # WTI / crude aliases → our USOIL instrument
     "XTIUSD": "USOIL",
     "WTIUSD": "USOIL",
@@ -47,8 +46,8 @@ INFOWAY_SYMBOL_ALIASES: Dict[str, str] = {
 
 
 # Infoway push symbol -> platform symbol (handles USDT pairs and aliases).
-def _build_infoway_to_platform(instruments: Dict[str, dict]) -> Dict[str, str]:
-    m: Dict[str, str] = {}
+def _build_infoway_to_platform(instruments: dict[str, dict]) -> dict[str, str]:
+    m: dict[str, str] = {}
     for plat, _info in instruments.items():
         code = CRYPTO_INFOWAY_CODES.get(plat, plat)
         m[code.upper()] = plat
@@ -101,7 +100,7 @@ class InfowayFeed:
         """Seconds still to wait before the upstream will accept us, 0 if none."""
         return max(0.0, self._rate_limited_until - time.monotonic())
 
-    def __init__(self, api_key: str, instruments: Dict[str, dict]):
+    def __init__(self, api_key: str, instruments: dict[str, dict]):
         self._api_key = api_key.strip()
         self._instruments = instruments
         self._infoway_to_platform = _build_infoway_to_platform(instruments)
@@ -112,19 +111,19 @@ class InfowayFeed:
         # probe in main.py reads it so it does not spawn a fresh connection
         # attempt straight into a rate limit we are already serving.
         self._rate_limited_until: float = 0.0
-        self._tasks: List[asyncio.Task] = []
+        self._tasks: list[asyncio.Task] = []
         # Monotonic timestamp of the last REAL data frame per socket. Set ONLY
         # on code-10005 depth frames — never on heartbeats/acks — so the
         # watchdog measures the provider's push liveness, not the TCP link's.
-        self._last_data_mono: Dict[str, float] = {}
+        self._last_data_mono: dict[str, float] = {}
         # Half of the most recent REAL depth spread per symbol. Trade
         # pushes carry only a last price — we rebuild their quote as
         # mid ± this half-spread so a trade tick never publishes a
         # zero-width quote even when no admin spread is configured.
-        self._last_half: Dict[str, float] = {}
+        self._last_half: dict[str, float] = {}
 
     @property
-    def current_prices(self) -> Dict[str, float]:
+    def current_prices(self) -> dict[str, float]:
         return {}
 
     async def start(self) -> None:
@@ -175,7 +174,7 @@ class InfowayFeed:
         self._tasks.clear()
         logger.info("Infoway feed stopped")
 
-    async def get_tick(self) -> Optional[dict]:
+    async def get_tick(self) -> dict | None:
         try:
             return self._tick_queue.get_nowait()
         except asyncio.QueueEmpty:
@@ -195,7 +194,7 @@ class InfowayFeed:
                 pass
             self._tick_queue.put_nowait(tick)
 
-    def _platform_symbol(self, raw: str) -> Optional[str]:
+    def _platform_symbol(self, raw: str) -> str | None:
         if not raw:
             return None
         key = raw.strip().upper()
@@ -342,7 +341,7 @@ class InfowayFeed:
                 logger.debug("Infoway heartbeat send failed: %s", exc)
                 break
 
-    async def _run_socket(self, business: str, codes: List[str]) -> None:
+    async def _run_socket(self, business: str, codes: list[str]) -> None:
         if not codes:
             return
         # One depth subscription per connection; comma-separated codes.
@@ -357,8 +356,8 @@ class InfowayFeed:
         reconnect_attempts = 0
 
         while self._running:
-            hb_task: Optional[asyncio.Task] = None
-            wd_task: Optional[asyncio.Task] = None
+            hb_task: asyncio.Task | None = None
+            wd_task: asyncio.Task | None = None
             try:
                 logger.info("Infoway [%s] connecting…", business)
                 async with websockets.connect(

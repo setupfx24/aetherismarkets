@@ -29,7 +29,6 @@ import logging
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
-from typing import Optional
 
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -107,7 +106,7 @@ async def _due_candidates(
 
 
 async def run_overnight_fees(
-    now: Optional[datetime] = None, *, batch_size: int = BATCH_SIZE, lease=None,
+    now: datetime | None = None, *, batch_size: int = BATCH_SIZE, lease=None,
 ) -> int:
     """Charge every due position in keyset batches, one session per batch."""
     now = now or datetime.now(timezone.utc)
@@ -130,7 +129,7 @@ async def run_overnight_fees(
     return total
 
 
-async def charge_due_positions(db: AsyncSession, now: Optional[datetime] = None) -> int:
+async def charge_due_positions(db: AsyncSession, now: datetime | None = None) -> int:
     """Back-compat single-session entry point: charge every due position using
     the caller's session (caller commits). Same locking as the batch runner."""
     now = now or datetime.now(timezone.utc)

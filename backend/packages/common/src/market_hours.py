@@ -10,7 +10,6 @@ Usage:
 from __future__ import annotations
 
 from datetime import datetime, time, timezone
-from typing import Optional
 
 UTC = timezone.utc
 
@@ -59,8 +58,8 @@ INDEX_SEGMENTS = {"indices", "index", "equities"}
 
 def is_market_open(
     symbol: str,
-    segment_name: Optional[str],
-    trading_hours_json: Optional[dict] = None,
+    segment_name: str | None,
+    trading_hours_json: dict | None = None,
 ) -> tuple[bool, str]:
     """Return (is_open, closed_reason).
 
@@ -100,8 +99,8 @@ def is_market_open(
 
 def market_status_dict(
     symbol: str,
-    segment_name: Optional[str],
-    trading_hours_json: Optional[dict] = None,
+    segment_name: str | None,
+    trading_hours_json: dict | None = None,
 ) -> dict:
     """Convenience wrapper that returns a JSON-serialisable dict."""
     is_open, reason = is_market_open(symbol, segment_name, trading_hours_json)
@@ -166,7 +165,7 @@ def _fixed_session(
     return False, f"{market_name} is currently closed. Trading hours: {hours_str} Mon–Fri."
 
 
-def _check_custom_hours(hours: dict) -> Optional[tuple[bool, str]]:
+def _check_custom_hours(hours: dict) -> tuple[bool, str] | None:
     """Parse optional DB-stored trading_hours JSONB override."""
     if hours.get("always_open"):
         return True, ""
@@ -180,7 +179,7 @@ def _is_index_symbol(sym: str) -> bool:
     return sym in US_INDEX_SYMBOLS or sym in EU_INDEX_SYMBOLS or sym in ASIAN_INDEX_SYMBOLS
 
 
-def _describe_session(symbol: str, segment: Optional[str]) -> str:
+def _describe_session(symbol: str, segment: str | None) -> str:
     sym = symbol.upper()
     seg = (segment or "").lower()
     if seg in CRYPTO_SEGMENTS or sym in CRYPTO_SYMBOLS:

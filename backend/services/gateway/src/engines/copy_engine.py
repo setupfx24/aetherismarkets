@@ -20,7 +20,6 @@ import logging
 from decimal import Decimal
 from datetime import datetime, timezone
 from uuid import UUID
-from typing import Optional, Tuple
 
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -58,13 +57,13 @@ CONSIDERED_KEY_PREFIX = "copy_engine:considered:"
 CONSIDERED_TTL_SEC = 30 * 24 * 3600
 
 
-def _aware(dt: Optional[datetime]) -> Optional[datetime]:
+def _aware(dt: datetime | None) -> datetime | None:
     if dt is not None and dt.tzinfo is None:
         return dt.replace(tzinfo=timezone.utc)
     return dt
 
 
-def is_catch_up(master_pos, allocation, now: Optional[datetime] = None) -> bool:
+def is_catch_up(master_pos, allocation, now: datetime | None = None) -> bool:
     """True when the follower must enter at the CURRENT market price: the
     master position predates the allocation, or is older than the real-time
     mirror window (engine was down / leader changed / follower just joined)."""
@@ -116,7 +115,7 @@ class CopyTradeEngine:
         *,
         total_pool: float,
         copy_type: str,
-    ) -> Tuple[Optional[float], Optional[str]]:
+    ) -> tuple[float | None, str | None]:
         """
         Raw scaled lots for one investor, rounded to 2 decimals.
         Returns (lots, None) or (None, skip_reason).

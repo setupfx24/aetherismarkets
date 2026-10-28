@@ -34,7 +34,8 @@ import logging
 import uuid
 from datetime import datetime
 from decimal import Decimal
-from typing import Any, Awaitable, Callable, Iterable
+from typing import Any
+from collections.abc import Awaitable, Callable, Iterable
 
 from sqlalchemy import text
 from sqlalchemy.dialects.postgresql import insert as pg_insert

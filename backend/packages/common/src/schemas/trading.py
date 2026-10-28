@@ -1,7 +1,6 @@
 """Trading-account + order + position Pydantic schemas."""
 from datetime import datetime
 from decimal import Decimal
-from typing import Optional
 from uuid import UUID
 
 from pydantic import BaseModel, Field
@@ -42,19 +41,19 @@ class PlaceOrderRequest(BaseModel):
     order_type: str = Field(..., pattern="^(market|limit|stop|stop_limit)$")
     side: str = Field(..., pattern="^(buy|sell)$")
     lots: Decimal = Field(gt=0, le=100)
-    price: Optional[Decimal] = None
-    stop_loss: Optional[Decimal] = None
-    take_profit: Optional[Decimal] = None
-    stop_limit_price: Optional[Decimal] = None
-    comment: Optional[str] = None
-    magic_number: Optional[int] = None
+    price: Decimal | None = None
+    stop_loss: Decimal | None = None
+    take_profit: Decimal | None = None
+    stop_limit_price: Decimal | None = None
+    comment: str | None = None
+    magic_number: int | None = None
 
 
 class ModifyOrderRequest(BaseModel):
-    stop_loss: Optional[Decimal] = None
-    take_profit: Optional[Decimal] = None
-    price: Optional[Decimal] = None
-    lots: Optional[Decimal] = Field(None, gt=0, le=100)
+    stop_loss: Decimal | None = None
+    take_profit: Decimal | None = None
+    price: Decimal | None = None
+    lots: Decimal | None = Field(None, gt=0, le=100)
 
 
 class OrderResponse(BaseModel):
@@ -65,13 +64,13 @@ class OrderResponse(BaseModel):
     side: str
     status: str
     lots: Decimal
-    price: Optional[Decimal]
-    stop_loss: Optional[Decimal]
-    take_profit: Optional[Decimal]
-    filled_price: Optional[Decimal]
+    price: Decimal | None
+    stop_loss: Decimal | None
+    take_profit: Decimal | None
+    filled_price: Decimal | None
     commission: Decimal
     swap: Decimal
-    comment: Optional[str]
+    comment: str | None
     created_at: datetime
 
     class Config:
@@ -85,9 +84,9 @@ class PositionResponse(BaseModel):
     side: str
     lots: Decimal
     open_price: Decimal
-    current_price: Optional[Decimal] = None
-    stop_loss: Optional[Decimal]
-    take_profit: Optional[Decimal]
+    current_price: Decimal | None = None
+    stop_loss: Decimal | None
+    take_profit: Decimal | None
     swap: Decimal
     commission: Decimal
     profit: Decimal
@@ -98,9 +97,9 @@ class PositionResponse(BaseModel):
 
 
 class ClosePositionRequest(BaseModel):
-    lots: Optional[Decimal] = Field(None, gt=0, le=100)
+    lots: Decimal | None = Field(None, gt=0, le=100)
 
 
 class ModifyPositionRequest(BaseModel):
-    stop_loss: Optional[Decimal] = None
-    take_profit: Optional[Decimal] = None
+    stop_loss: Decimal | None = None
+    take_profit: Decimal | None = None

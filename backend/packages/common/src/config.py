@@ -1,5 +1,4 @@
 from functools import lru_cache
-from typing import Optional
 
 from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings
@@ -73,7 +72,7 @@ class Settings(BaseSettings):
     # the marketing apex — don't also get credentialed API access. Browsers in
     # prod reach REST via the same-origin /api/v1 proxy, so this can be narrow.
     # None = fall back to CORS_ORIGINS (backward compatible).
-    API_CORS_ORIGINS: Optional[str] = None
+    API_CORS_ORIGINS: str | None = None
     CORS_ALLOW_METHODS: str = "GET,POST,PUT,PATCH,DELETE,OPTIONS"
     CORS_ALLOW_HEADERS: str = "Authorization,Content-Type,X-Requested-With,Accept,X-Api-Key,X-Api-Secret"
 

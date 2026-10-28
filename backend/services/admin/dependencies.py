@@ -1,6 +1,5 @@
 import contextvars
 import uuid
-from typing import Optional
 
 from fastapi import Depends, HTTPException, status, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -77,12 +76,12 @@ RISK_EDIT_EMPLOYEE_ROLES = {"risk_manager"}
 # this so every audit row carries the real IP and `impersonated_by` without
 # threading them through ~90 call sites (which passed the proxy's peer IP or a
 # raw, spoofable X-Forwarded-For).
-_audit_ctx: contextvars.ContextVar[Optional[dict]] = contextvars.ContextVar(
+_audit_ctx: contextvars.ContextVar[dict | None] = contextvars.ContextVar(
     "admin_audit_ctx", default=None
 )
 
 
-def current_audit_context() -> Optional[dict]:
+def current_audit_context() -> dict | None:
     return _audit_ctx.get()
 
 
@@ -91,7 +90,7 @@ ADMIN_COOKIE_NAME = "fx_admin"
 
 async def get_current_admin(
     request: Request,
-    credentials: Optional[HTTPAuthorizationCredentials] = Depends(
+    credentials: HTTPAuthorizationCredentials | None = Depends(
         HTTPBearer(auto_error=False)
     ),
     db: AsyncSession = Depends(get_db),
@@ -172,7 +171,7 @@ async def get_current_admin(
     return admin
 
 
-def _set_audit_context(request: Request, impersonated_by: Optional[str]) -> None:
+def _set_audit_context(request: Request, impersonated_by: str | None) -> None:
     try:
         from packages.common.src.rate_limit import client_ip_for_inet
         ip = client_ip_for_inet(request)
@@ -392,10 +391,10 @@ async def write_audit_log(
     admin_id: uuid.UUID,
     action: str,
     entity_type: str,
-    entity_id: Optional[uuid.UUID] = None,
-    old_values: Optional[dict] = None,
-    new_values: Optional[dict] = None,
-    ip_address: Optional[str] = None,
+    entity_id: uuid.UUID | None = None,
+    old_values: dict | None = None,
+    new_values: dict | None = None,
+    ip_address: str | None = None,
 ):
     """Insert one row into the admin audit log.
 

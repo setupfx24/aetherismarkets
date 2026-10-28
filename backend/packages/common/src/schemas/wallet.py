@@ -1,7 +1,6 @@
 """Deposit / withdrawal / transfer + bank-account Pydantic schemas."""
 from datetime import datetime
 from decimal import Decimal
-from typing import Optional
 from uuid import UUID
 
 from pydantic import BaseModel, Field
@@ -44,14 +43,14 @@ def validate_money_amount(value, *, allow_zero: bool = False) -> Decimal:
 
 class DepositRequest(BaseModel):
     """account_id is optional — approved deposits credit main_wallet_balance regardless."""
-    account_id: Optional[UUID] = None
+    account_id: UUID | None = None
     amount: Decimal = MoneyAmount()
     method: str
-    transaction_id: Optional[str] = None
-    screenshot_url: Optional[str] = None
-    crypto_tx_hash: Optional[str] = None
-    crypto_address: Optional[str] = None
-    crypto_currency: Optional[str] = None  # BTC | ETH | USDT_TRC — used for OxaPay payment creation
+    transaction_id: str | None = None
+    screenshot_url: str | None = None
+    crypto_tx_hash: str | None = None
+    crypto_address: str | None = None
+    crypto_currency: str | None = None  # BTC | ETH | USDT_TRC — used for OxaPay payment creation
 
 
 class WithdrawalRequest(BaseModel):
@@ -68,11 +67,11 @@ class WithdrawalRequest(BaseModel):
 
     amount: Decimal = MoneyAmount()
     method: str
-    bank_details: Optional[dict] = None
-    crypto_address: Optional[str] = None
-    source: Optional[str] = None
+    bank_details: dict | None = None
+    crypto_address: str | None = None
+    source: str | None = None
     # D3 withdrawal step-up (see OnchainWithdrawRequest).
-    step_up_challenge_id: Optional[str] = None
+    step_up_challenge_id: str | None = None
 
 
 class TransferTradingToMainRequest(BaseModel):
@@ -103,7 +102,7 @@ class DepositResponse(BaseModel):
     currency: str
     method: str
     status: str
-    transaction_id: Optional[str]
+    transaction_id: str | None
     created_at: datetime
 
     class Config:
@@ -124,11 +123,11 @@ class WithdrawalResponse(BaseModel):
 
 class BankAccountCreate(BaseModel):
     account_name: str
-    account_number: Optional[str] = None
-    bank_name: Optional[str] = None
-    ifsc_code: Optional[str] = None
-    upi_id: Optional[str] = None
-    qr_code_url: Optional[str] = None
+    account_number: str | None = None
+    bank_name: str | None = None
+    ifsc_code: str | None = None
+    upi_id: str | None = None
+    qr_code_url: str | None = None
     tier: int = 1
     min_amount: Decimal = Decimal("0")
     max_amount: Decimal = Decimal("999999999")
@@ -145,7 +144,7 @@ class RazorpayOrderRequest(BaseModel):
     USD lands when the payment settles.
     """
     amount: Decimal = MoneyAmount()
-    account_target: Optional[str] = None
+    account_target: str | None = None
 
 
 class RazorpayVerifyRequest(BaseModel):
@@ -174,7 +173,7 @@ class OnchainDepositRequest(BaseModel):
     """
     network: str            # eth | bsc | tron
     amount: Decimal = MoneyAmount()
-    target: Optional[str] = None
+    target: str | None = None
 
 
 class OnchainWithdrawRequest(BaseModel):
@@ -186,7 +185,7 @@ class OnchainWithdrawRequest(BaseModel):
     network: str            # eth | bsc | tron
     amount: Decimal = MoneyAmount()
     destination_address: str  # user's own wallet on the picked chain
-    source: Optional[str] = None
+    source: str | None = None
     # D3 withdrawal step-up: id of a verified, single-use challenge. Only
     # enforced when WITHDRAWAL_STEP_UP_REQUIRED is on.
-    step_up_challenge_id: Optional[str] = None
+    step_up_challenge_id: str | None = None

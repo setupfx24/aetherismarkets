@@ -1,5 +1,4 @@
 import uuid
-from typing import Optional
 
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel
@@ -14,7 +13,7 @@ router = APIRouter(prefix="/kyc", tags=["KYC"])
 
 
 class ApproveKYCRequest(BaseModel):
-    reason: Optional[str] = None
+    reason: str | None = None
 
 
 class RejectKYCRequest(BaseModel):

@@ -10,7 +10,6 @@ import math
 import random
 import time
 from datetime import datetime, timezone
-from typing import Dict, List, Optional
 
 import websockets
 
@@ -28,7 +27,7 @@ BINANCE_MAP = {
 }
 LIVE_CRYPTO_SYMBOLS = set(BINANCE_MAP.values())
 
-INSTRUMENTS: Dict[str, dict] = {
+INSTRUMENTS: dict[str, dict] = {
     "EURUSD":  {"base_price": 1.0845,   "category": "forex_major", "pip": 0.0001,  "decimals": 5},
     "GBPUSD":  {"base_price": 1.2650,   "category": "forex_major", "pip": 0.0001,  "decimals": 5},
     "USDJPY":  {"base_price": 149.50,   "category": "forex_major", "pip": 0.01,    "decimals": 3},
@@ -68,7 +67,7 @@ ANNUAL_VOLATILITY = {
     "crypto":      0.50,
 }
 
-SPREAD_RANGE: Dict[str, tuple] = {
+SPREAD_RANGE: dict[str, tuple] = {
     "EURUSD":  (0.00005, 0.00015),
     "GBPUSD":  (0.00005, 0.00015),
     "USDJPY":  (0.005,   0.015),
@@ -100,7 +99,7 @@ SPREAD_RANGE: Dict[str, tuple] = {
     "USDHKD":  (0.0002,  0.0006),
 }
 
-TICK_FREQ: Dict[str, tuple] = {
+TICK_FREQ: dict[str, tuple] = {
     "forex_major": (2, 5),
     "forex_minor": (2, 5),
     "commodity":   (1, 3),
@@ -108,7 +107,7 @@ TICK_FREQ: Dict[str, tuple] = {
     "crypto":      (3, 8),
 }
 
-VOLUME_RANGE: Dict[str, tuple] = {
+VOLUME_RANGE: dict[str, tuple] = {
     "forex_major": (50, 500),
     "forex_minor": (20, 200),
     "commodity":   (10, 150),
@@ -116,7 +115,7 @@ VOLUME_RANGE: Dict[str, tuple] = {
     "crypto":      (1, 50),
 }
 
-CORRELATIONS: List[tuple] = [
+CORRELATIONS: list[tuple] = [
     ("EURUSD", "EURGBP",  0.60),
     ("EURUSD", "EURJPY",  0.70),
     ("EURUSD", "USDCHF", -0.80),
@@ -153,21 +152,21 @@ class FeedSimulator:
 
         self._tick_queue: asyncio.Queue = asyncio.Queue(maxsize=50_000)
         self._running = False
-        self._tasks: List[asyncio.Task] = []
+        self._tasks: list[asyncio.Task] = []
 
-        self._prices: Dict[str, float] = {
+        self._prices: dict[str, float] = {
             sym: info["base_price"] for sym, info in INSTRUMENTS.items()
         }
-        self._last_returns: Dict[str, float] = dict.fromkeys(INSTRUMENTS, 0.0)
-        self._vol_mult: Dict[str, float] = dict.fromkeys(INSTRUMENTS, 1.0)
-        self._burst_until: Dict[str, float] = dict.fromkeys(INSTRUMENTS, 0.0)
+        self._last_returns: dict[str, float] = dict.fromkeys(INSTRUMENTS, 0.0)
+        self._vol_mult: dict[str, float] = dict.fromkeys(INSTRUMENTS, 1.0)
+        self._burst_until: dict[str, float] = dict.fromkeys(INSTRUMENTS, 0.0)
 
-        self._corr_targets: Dict[str, List[tuple]] = {sym: [] for sym in INSTRUMENTS}
+        self._corr_targets: dict[str, list[tuple]] = {sym: [] for sym in INSTRUMENTS}
         for source, target, factor in CORRELATIONS:
             self._corr_targets[target].append((source, factor))
 
     @property
-    def current_prices(self) -> Dict[str, float]:
+    def current_prices(self) -> dict[str, float]:
         return dict(self._prices)
 
     async def start(self):
@@ -194,7 +193,7 @@ class FeedSimulator:
         self._tasks.clear()
         logger.info("Feed simulator stopped")
 
-    async def get_tick(self) -> Optional[dict]:
+    async def get_tick(self) -> dict | None:
         """Non-blocking dequeue of the next tick for downstream consumers."""
         try:
             return self._tick_queue.get_nowait()

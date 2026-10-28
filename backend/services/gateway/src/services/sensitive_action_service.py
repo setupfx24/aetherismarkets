@@ -39,7 +39,7 @@ import hashlib
 import logging
 import secrets
 from datetime import datetime, timedelta, timezone
-from typing import Any, Optional
+from typing import Any
 from uuid import UUID
 
 from fastapi import HTTPException, Request
@@ -99,17 +99,17 @@ def _normalize_address(addr: str) -> str:
     return (addr or "").strip().lower()
 
 
-def _aware(dt: Optional[datetime]) -> Optional[datetime]:
+def _aware(dt: datetime | None) -> datetime | None:
     if dt is None:
         return None
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
-def _is_wallet_placeholder(email: Optional[str]) -> bool:
+def _is_wallet_placeholder(email: str | None) -> bool:
     return (email or "").lower().endswith("@wallet.swisscresta.local")
 
 
-async def _wallet_linked_at(db: AsyncSession, user_id: UUID) -> Optional[datetime]:
+async def _wallet_linked_at(db: AsyncSession, user_id: UUID) -> datetime | None:
     """When the user's CURRENT wallet was linked (latest WALLET_LINKED audit
     row). None when the wallet predates the audit trail (e.g. the account was
     created by wallet sign-in) — such wallets are treated as old."""
@@ -505,7 +505,7 @@ async def verify_challenge(
 
 async def _consume(
     db: AsyncSession, user_id: UUID, challenge_id: UUID, expected_action: str,
-) -> Optional[SensitiveActionChallenge]:
+) -> SensitiveActionChallenge | None:
     """Conditional verified → consumed transition. Returns the row or None."""
     now = datetime.now(timezone.utc)
     res = await db.execute(

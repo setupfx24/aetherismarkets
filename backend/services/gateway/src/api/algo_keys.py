@@ -11,7 +11,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from typing import Optional
 
 from packages.common.src.database import get_db
 from packages.common.src.auth import get_current_user, require_full_session
@@ -35,7 +34,7 @@ def _gen_api_secret() -> str:
 
 class GenerateKeyRequest(BaseModel):
     account_id: UUID
-    label: Optional[str] = ""
+    label: str | None = ""
 
 
 class RevokeKeyRequest(BaseModel):

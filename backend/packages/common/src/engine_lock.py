@@ -55,7 +55,7 @@ import logging
 import os
 import uuid
 from contextlib import asynccontextmanager
-from typing import AsyncIterator
+from collections.abc import AsyncIterator
 
 from . import redis_client as _rc
 

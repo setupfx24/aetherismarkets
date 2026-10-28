@@ -23,9 +23,10 @@ from __future__ import annotations
 import asyncio
 import time
 from collections import OrderedDict
-from typing import Any, Awaitable, Callable, Hashable
+from typing import Any
+from collections.abc import Awaitable, Callable, Hashable
 
-_registry: dict[str, "TTLCache"] = {}
+_registry: dict[str, TTLCache] = {}
 
 
 class _LoadFailed(Exception):
@@ -37,7 +38,7 @@ class TTLCache:
         self.name = name
         self.ttl = float(ttl)
         self.maxsize = int(maxsize)
-        self._data: "OrderedDict[Hashable, tuple[float, Any]]" = OrderedDict()
+        self._data: OrderedDict[Hashable, tuple[float, Any]] = OrderedDict()
         self._inflight: dict[Hashable, asyncio.Future] = {}
         self.hits = 0
         self.misses = 0

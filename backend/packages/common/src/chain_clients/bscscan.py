@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import logging
 from decimal import Decimal
-from typing import Optional
 
 import httpx
 
@@ -54,7 +53,7 @@ def _vault_event_topics() -> tuple[str, str]:
     return deposit, withdraw
 
 
-def _decode_transfer(input_data: str) -> Optional[tuple[str, int]]:
+def _decode_transfer(input_data: str) -> tuple[str, int] | None:
     if not input_data or not input_data.startswith(TRANSFER_SELECTOR):
         return None
     payload = input_data[len(TRANSFER_SELECTOR):]
@@ -68,7 +67,7 @@ def _decode_transfer(input_data: str) -> Optional[tuple[str, int]]:
     return to_hex.lower(), value
 
 
-async def _fetch_tx(client: httpx.AsyncClient, tx_hash: str, api_key: str) -> Optional[dict]:
+async def _fetch_tx(client: httpx.AsyncClient, tx_hash: str, api_key: str) -> dict | None:
     params = {"module": "proxy", "action": "eth_getTransactionByHash", "txhash": tx_hash}
     if api_key:
         params["apikey"] = api_key
@@ -77,7 +76,7 @@ async def _fetch_tx(client: httpx.AsyncClient, tx_hash: str, api_key: str) -> Op
     return r.json().get("result")
 
 
-async def _fetch_receipt(client: httpx.AsyncClient, tx_hash: str, api_key: str) -> Optional[dict]:
+async def _fetch_receipt(client: httpx.AsyncClient, tx_hash: str, api_key: str) -> dict | None:
     params = {"module": "proxy", "action": "eth_getTransactionReceipt", "txhash": tx_hash}
     if api_key:
         params["apikey"] = api_key
@@ -86,7 +85,7 @@ async def _fetch_receipt(client: httpx.AsyncClient, tx_hash: str, api_key: str) 
     return r.json().get("result")
 
 
-async def _fetch_head_block(client: httpx.AsyncClient, api_key: str) -> Optional[int]:
+async def _fetch_head_block(client: httpx.AsyncClient, api_key: str) -> int | None:
     rpc_url = (get_settings().BSC_RPC_URL or "").strip() or PUBLIC_RPC
     try:
         r = await client.post(rpc_url, json={
@@ -306,7 +305,7 @@ async def verify_bsc_vault_deposit(
                     "final_failure": False}
         # Reuse _fetch_head_block but it hardcodes the mainnet RPC; for
         # testnet we hit the testnet RPC directly.
-        head: Optional[int] = None
+        head: int | None = None
         rpc_target = (
             (get_settings().BSC_TESTNET_RPC_URL or "").strip() or rpc_url_default
             if is_testnet else

@@ -39,7 +39,6 @@ import contextlib
 import json
 import logging
 import time
-from typing import Optional
 
 from .redis_client import PriceChannel, redis_client
 
@@ -60,7 +59,7 @@ class PriceCache:
     def __init__(self) -> None:
         # symbol -> (raw JSON, monotonic time it was stored)
         self._entries: dict[str, tuple[str, float]] = {}
-        self._task: Optional[asyncio.Task] = None
+        self._task: asyncio.Task | None = None
         self._hub_sub = None
         self._running = False
 
@@ -104,7 +103,7 @@ class PriceCache:
             return
         self.ingest(str(parsed.get("symbol") or ""), raw)
 
-    async def get(self, symbol: str) -> Optional[str]:
+    async def get(self, symbol: str) -> str | None:
         """Return the JSON tick string for ``symbol``, or None.
 
         Same return shape as ``redis_client.get(PriceChannel.tick_key(s))``.

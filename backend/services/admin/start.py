@@ -1,8 +1,9 @@
 import sys
-import os
+from pathlib import Path
 
-# Add backend root to Python path
-backend_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
+# Add backend root to Python path (…/backend). str() keeps sys.path entries
+# as plain strings, identical to the previous os.path version.
+backend_root = str(Path(__file__).resolve().parents[2])
 sys.path.insert(0, backend_root)
 
 # Now import and run uvicorn

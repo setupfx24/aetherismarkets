@@ -13,7 +13,6 @@ from packages.common.src.schemas import (
     GoogleAuthRequest,
     WalletNonceRequest, WalletNonceResponse, WalletVerifyRequest,
 )
-from typing import Optional
 from packages.common.src.auth import get_current_user, require_full_session
 from ..services.auth_service import (
     AuthServiceError,
@@ -238,7 +237,7 @@ async def wallet_nonce(
 class _WalletLoginRequest(WalletVerifyRequest):
     # D5: 2FA for wallet sign-in. Sent on the retry after a
     # "2FA code required" response (the client re-signs a fresh nonce).
-    totp_code: Optional[str] = None
+    totp_code: str | None = None
 
 
 @router.post("/wallet/verify")

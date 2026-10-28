@@ -14,7 +14,7 @@ call the same evaluate_* functions so backtest and live behavior can't drift.
 from __future__ import annotations
 
 import math
-from typing import Literal, Optional, Union
+from typing import Literal, Union
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -64,8 +64,8 @@ class Condition(BaseModel):
 
 class ConditionGroup(BaseModel):
     """`all` = AND, `any` = OR. Exactly one must be provided."""
-    all: Optional[list[Condition]] = None
-    any: Optional[list[Condition]] = None
+    all: list[Condition] | None = None
+    any: list[Condition] | None = None
 
     @model_validator(mode="after")
     def _exactly_one(self):
@@ -81,8 +81,8 @@ class RiskConfig(BaseModel):
     lots: float = Field(default=0.01, gt=0, le=100)
     # Percent of entry price. Percent (not pips) so the same DSL works across
     # forex, metals, indices, and crypto without per-symbol pip tables.
-    stop_loss_pct: Optional[float] = Field(default=None, gt=0, le=50)
-    take_profit_pct: Optional[float] = Field(default=None, gt=0, le=100)
+    stop_loss_pct: float | None = Field(default=None, gt=0, le=50)
+    take_profit_pct: float | None = Field(default=None, gt=0, le=100)
     max_open_positions: int = Field(default=1, ge=1, le=10)
     max_trades_per_day: int = Field(default=10, ge=1, le=100)
 
@@ -91,10 +91,10 @@ class StrategyDSL(BaseModel):
     symbol: str = Field(min_length=2, max_length=20)
     timeframe: str
     direction: Literal["long", "short", "both"] = "both"
-    entry_long: Optional[ConditionGroup] = None
-    entry_short: Optional[ConditionGroup] = None
-    exit_long: Optional[ConditionGroup] = None
-    exit_short: Optional[ConditionGroup] = None
+    entry_long: ConditionGroup | None = None
+    entry_short: ConditionGroup | None = None
+    exit_long: ConditionGroup | None = None
+    exit_short: ConditionGroup | None = None
     risk: RiskConfig = Field(default_factory=RiskConfig)
 
     @field_validator("symbol")
@@ -257,7 +257,7 @@ class Bars:
     def _source(self, field: str) -> list[float]:
         return getattr(self, field)
 
-    def series(self, operand: Operand) -> Optional[list[float]]:
+    def series(self, operand: Operand) -> list[float] | None:
         """Full series for an operand; None for constants."""
         if isinstance(operand, ConstOperand):
             return None
@@ -319,7 +319,7 @@ def _eval_condition(bars: Bars, cond: Condition, i: int) -> bool:
     return False  # pragma: no cover
 
 
-def eval_group(bars: Bars, group: Optional[ConditionGroup], i: int) -> bool:
+def eval_group(bars: Bars, group: ConditionGroup | None, i: int) -> bool:
     if group is None:
         return False
     if group.all is not None:
@@ -327,7 +327,7 @@ def eval_group(bars: Bars, group: Optional[ConditionGroup], i: int) -> bool:
     return any(_eval_condition(bars, c, i) for c in group.any)
 
 
-def entry_signal(dsl: StrategyDSL, bars: Bars, i: int) -> Optional[str]:
+def entry_signal(dsl: StrategyDSL, bars: Bars, i: int) -> str | None:
     """Returns 'buy', 'sell', or None for the bar at index i (evaluated on close)."""
     if dsl.direction in ("long", "both") and eval_group(bars, dsl.entry_long, i):
         return "buy"

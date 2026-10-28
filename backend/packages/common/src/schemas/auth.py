@@ -1,6 +1,5 @@
 """Auth + user-account Pydantic schemas."""
 from datetime import datetime
-from typing import Optional
 from uuid import UUID
 
 from pydantic import BaseModel, EmailStr, Field, field_validator
@@ -14,9 +13,9 @@ class RegisterRequest(BaseModel):
     password: str = Field(min_length=8, max_length=128)
     first_name: str = Field(min_length=1, max_length=100)
     last_name: str = Field(min_length=1, max_length=100)
-    phone: Optional[str] = None
-    country: Optional[str] = None
-    referral_code: Optional[str] = None
+    phone: str | None = None
+    country: str | None = None
+    referral_code: str | None = None
 
     @field_validator("password")
     @classmethod
@@ -32,7 +31,7 @@ class RegisterRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str
-    totp_code: Optional[str] = None
+    totp_code: str | None = None
 
 
 class ForgotPasswordRequest(BaseModel):
@@ -63,10 +62,10 @@ class GoogleAuthRequest(BaseModel):
     """Sign in or sign up with Google. id_token is the JWT returned by Google Sign-In on the client."""
 
     id_token: str = Field(min_length=20, max_length=8192)
-    referral_code: Optional[str] = None
+    referral_code: str | None = None
     # M: when the account has 2FA enabled, Google sign-in must also present the
     # TOTP / backup code (the client retries with this after a "2FA code required").
-    totp_code: Optional[str] = None
+    totp_code: str | None = None
 
 
 # ─── Wallet (SIWE / EIP-4361) sign-in ────────────────────────────────
@@ -100,15 +99,15 @@ class WalletVerifyRequest(BaseModel):
 
     message: str = Field(..., min_length=20, max_length=4096)
     signature: str = Field(..., pattern=r"^0x[0-9a-fA-F]{130}$")
-    referral_code: Optional[str] = None
+    referral_code: str | None = None
 
 
 class OpenLiveAccountRequest(BaseModel):
     account_group_id: UUID
-    leverage: Optional[int] = Field(default=None, ge=1, le=2000)
+    leverage: int | None = Field(default=None, ge=1, le=2000)
     # Real users can additionally open practice / demo accounts. Demo users
     # are still locked to demo regardless of what they send here.
-    is_demo: Optional[bool] = None
+    is_demo: bool | None = None
 
 
 class TokenResponse(BaseModel):
@@ -122,15 +121,15 @@ class TokenResponse(BaseModel):
 class UserResponse(BaseModel):
     id: UUID
     email: str
-    first_name: Optional[str]
-    last_name: Optional[str]
-    phone: Optional[str]
-    country: Optional[str]
-    address: Optional[str] = None
-    city: Optional[str] = None
-    state: Optional[str] = None
-    postal_code: Optional[str] = None
-    date_of_birth: Optional[datetime] = None
+    first_name: str | None
+    last_name: str | None
+    phone: str | None
+    country: str | None
+    address: str | None = None
+    city: str | None = None
+    state: str | None = None
+    postal_code: str | None = None
+    date_of_birth: datetime | None = None
     role: str
     status: str
     kyc_status: str
@@ -146,7 +145,7 @@ class UserResponse(BaseModel):
     profile_complete: bool = False
     # Linked SIWE wallet address (lowercase). Null when the user hasn't
     # connected one. Drives the LinkedWalletCard UI.
-    wallet_address: Optional[str] = None
+    wallet_address: str | None = None
     # Onboarding-gate flags (computed in get_me). The OnboardingGate on
     # the trader app reads these to decide whether to render the
     # non-dismissible modal. All four together are required before

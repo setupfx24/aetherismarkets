@@ -15,7 +15,6 @@ import logging
 import smtplib
 from email.message import EmailMessage
 from pathlib import Path
-from typing import Optional
 
 from .config import get_settings
 
@@ -60,7 +59,7 @@ def _from_address() -> str:
     return addr
 
 
-def _send_sync(to_email: str, subject: str, html: str, text: Optional[str]) -> None:
+def _send_sync(to_email: str, subject: str, html: str, text: str | None) -> None:
     s = get_settings()
     msg = EmailMessage()
     msg["Subject"] = subject
@@ -120,7 +119,7 @@ async def send_email(
     subject: str,
     html: str,
     *,
-    text: Optional[str] = None,
+    text: str | None = None,
 ) -> bool:
     """Send a transactional email. Returns True on success, False on
     misconfiguration or SMTP failure. Never raises — caller can ignore

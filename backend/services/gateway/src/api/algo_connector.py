@@ -24,7 +24,6 @@ from decimal import Decimal
 from fastapi import APIRouter, HTTPException, Header, Request
 from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import select, func
-from typing import Optional
 from uuid import UUID
 
 from packages.common.src.database import AsyncSessionLocal
@@ -47,10 +46,10 @@ def _hash_secret(raw: str) -> str:
 class AlgoTradeRequest(BaseModel):
     action: str = Field(..., pattern="^(BUY|SELL|CLOSE)$")
     symbol: str
-    volume: Optional[float] = None
-    sl: Optional[float] = None
-    tp: Optional[float] = None
-    comment: Optional[str] = None
+    volume: float | None = None
+    sl: float | None = None
+    tp: float | None = None
+    comment: str | None = None
     #: CLOSE only. Closes exactly this position instead of every open one on
     #: the symbol.
     #:
@@ -58,7 +57,7 @@ class AlgoTradeRequest(BaseModel):
     #: other's positions — which made the connector unusable for anything
     #: running more than one strategy. Optional so every existing bot keeps
     #: its current behaviour unchanged.
-    position_id: Optional[str] = None
+    position_id: str | None = None
 
 
 async def _authenticate(x_api_key: str, x_api_secret: str, db) -> tuple[AlgoApiKey, TradingAccount]:

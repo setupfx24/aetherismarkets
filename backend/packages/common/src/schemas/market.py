@@ -1,7 +1,6 @@
 """Market-data + instrument response Pydantic schemas."""
 from datetime import datetime
 from decimal import Decimal
-from typing import Optional
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -15,8 +14,8 @@ class TickData(BaseModel):
     spread: float
     # Server publish time (epoch ms) + stale-refresher marker. Optional so old
     # payloads still validate; carried so clients can freshness-guard ticks.
-    ts_ms: Optional[int] = None
-    stale: Optional[bool] = None
+    ts_ms: int | None = None
+    stale: bool | None = None
 
 
 class OHLCVBar(BaseModel):
@@ -31,10 +30,10 @@ class OHLCVBar(BaseModel):
 class InstrumentResponse(BaseModel):
     id: UUID
     symbol: str
-    display_name: Optional[str]
-    segment: Optional[str]
-    base_currency: Optional[str] = None
-    quote_currency: Optional[str] = None
+    display_name: str | None
+    segment: str | None
+    base_currency: str | None = None
+    quote_currency: str | None = None
     digits: int
     pip_size: Decimal
     min_lot: Decimal

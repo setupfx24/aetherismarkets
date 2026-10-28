@@ -23,20 +23,19 @@ from __future__ import annotations
 
 import contextlib
 import contextvars
-from typing import Optional
 
-_current_brand: contextvars.ContextVar[Optional[dict]] = contextvars.ContextVar(
+_current_brand: contextvars.ContextVar[dict | None] = contextvars.ContextVar(
     "email_brand", default=None
 )
 
 
-def current_email_brand() -> Optional[dict]:
+def current_email_brand() -> dict | None:
     """The active tenant brand for email rendering, or None (platform)."""
     return _current_brand.get()
 
 
 @contextlib.contextmanager
-def email_brand(brand: Optional[dict]):
+def email_brand(brand: dict | None):
     """Scope a tenant brand over one or more render_* calls. Passing None
     is a no-op (platform shell), so callers never need to branch."""
     token = _current_brand.set(brand)
@@ -68,7 +67,7 @@ async def apply_email_brand_for_signup(db, *, referral_code, host) -> None:
     )
 
 
-async def resolve_email_brand(db, user) -> Optional[dict]:
+async def resolve_email_brand(db, user) -> dict | None:
     """Brand dict for a user's owning broker, or None for platform users.
 
     Fast path: platform-pool users (no broker ancestry) return None with
@@ -107,7 +106,7 @@ async def resolve_email_brand(db, user) -> Optional[dict]:
 
 async def resolve_email_brand_for_signup(
     db, *, referral_code: str | None, host: str | None
-) -> Optional[dict]:
+) -> dict | None:
     """Brand for a signup that has NO user row yet (register-start OTP):
     attribution comes from the partner code / custom-domain host, exactly
     like pool assignment does. Never raises."""

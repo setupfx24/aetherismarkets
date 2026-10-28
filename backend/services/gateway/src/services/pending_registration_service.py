@@ -39,7 +39,6 @@ import json
 import logging
 import secrets
 from datetime import datetime, timezone
-from typing import Optional
 
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -106,7 +105,7 @@ def _otp_matches(otp: str, payload: dict) -> bool:
     return hmac.compare_digest(_hash_otp((otp or "").strip(), salt), expected)
 
 
-def _norm_ref(code: Optional[str]) -> Optional[str]:
+def _norm_ref(code: str | None) -> str | None:
     return (code or "").strip() or None
 
 
@@ -205,9 +204,9 @@ async def start_pending_registration(
     password: str,
     first_name: str,
     last_name: str,
-    phone: Optional[str],
-    country: Optional[str],
-    referral_code: Optional[str],
+    phone: str | None,
+    country: str | None,
+    referral_code: str | None,
     request: Request,
     db: AsyncSession,
 ) -> dict:
@@ -319,7 +318,7 @@ async def complete_pending_registration(
     otp: str,
     request: Request,
     db: AsyncSession,
-    password: Optional[str] = None,
+    password: str | None = None,
 ) -> JSONResponse:
     """Verify the OTP (+ password when contested or supplied), create the
     real `users` row, and issue auth cookies."""
@@ -464,7 +463,7 @@ async def resend_pending_otp(
 
 
 async def cancel_pending_registration(
-    *, email: str, otp: Optional[str] = None, request: Optional[Request] = None,
+    *, email: str, otp: str | None = None, request: Request | None = None,
 ) -> dict:
     """Cancel an in-progress pending registration. D2: requires the OTP
     (wrong codes draw from the same budget as verify)."""

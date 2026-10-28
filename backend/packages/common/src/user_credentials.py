@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import Optional
 
 from fastapi import HTTPException
 
@@ -87,7 +86,7 @@ return 1
 """
 
 
-def _matching_totp_step(secret: str, code: str, now: Optional[float] = None) -> Optional[int]:
+def _matching_totp_step(secret: str, code: str, now: float | None = None) -> int | None:
     """Return the time-step counter whose TOTP equals ``code`` (within the
     ±1 step window), or None. Constant-time comparison per candidate."""
     import hmac

@@ -1,7 +1,7 @@
 """Admin-specific Pydantic schemas — request/response models for the admin API."""
 from datetime import datetime, date
 from decimal import Decimal
-from typing import Optional, Any
+from typing import Any
 from pydantic import BaseModel, Field, field_validator
 
 # C5: admin money amounts are Decimal (never float), finite, > 0, capped, and
@@ -21,8 +21,8 @@ class AdminLoginResponse(BaseModel):
     token_type: str = "bearer"
     admin_id: str
     role: str
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
+    first_name: str | None = None
+    last_name: str | None = None
 
 
 class AdminRefreshRequest(BaseModel):
@@ -54,32 +54,32 @@ class DashboardRevenueSeries(BaseModel):
 class UserOut(BaseModel):
     id: str
     email: str
-    phone: Optional[str] = None
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
-    date_of_birth: Optional[date] = None
-    country: Optional[str] = None
-    address: Optional[str] = None
+    phone: str | None = None
+    first_name: str | None = None
+    last_name: str | None = None
+    date_of_birth: date | None = None
+    country: str | None = None
+    address: str | None = None
     # The users table has carried these since the profile form was built, but
     # they were never put on the admin payload, so support saw a street line
     # with no city, state or postcode next to it.
-    city: Optional[str] = None
-    state: Optional[str] = None
-    postal_code: Optional[str] = None
+    city: str | None = None
+    state: str | None = None
+    postal_code: str | None = None
     # KYC identifiers. Aadhaar is exposed ONLY as the masked form
     # ("XXXX XXXX 1234") — the full number is not stored, so there is nothing
     # else to expose. PAN is a tax identifier and is shown in full.
-    pan_number: Optional[str] = None
-    aadhaar_masked: Optional[str] = None
+    pan_number: str | None = None
+    aadhaar_masked: str | None = None
     role: str
     status: str
     kyc_status: str
     is_demo: bool
-    language: Optional[str] = None
-    theme: Optional[str] = None
-    trading_blocked_until: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    language: str | None = None
+    theme: str | None = None
+    trading_blocked_until: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -87,7 +87,7 @@ class UserOut(BaseModel):
 
 class AccountTypeIn(BaseModel):
     name: str
-    description: Optional[str] = None
+    description: str | None = None
     leverage_default: int = 100
     spread_markup_default: Decimal = Decimal("0")
     commission_default: Decimal = Decimal("0")
@@ -100,7 +100,7 @@ class AccountTypeIn(BaseModel):
 class AccountTypeOut(BaseModel):
     id: str
     name: str
-    description: Optional[str] = None
+    description: str | None = None
     leverage_default: int
     spread_markup_default: Decimal
     commission_default: Decimal
@@ -108,7 +108,7 @@ class AccountTypeOut(BaseModel):
     swap_free: bool
     is_demo: bool
     is_active: bool
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -117,7 +117,7 @@ class AccountTypeOut(BaseModel):
 class TradingAccountOut(BaseModel):
     id: str
     user_id: str
-    account_group_id: Optional[str] = None
+    account_group_id: str | None = None
     account_number: str
     balance: float
     credit: float
@@ -129,7 +129,7 @@ class TradingAccountOut(BaseModel):
     currency: str
     is_demo: bool
     is_active: bool
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -152,44 +152,44 @@ class PaginatedResponse(BaseModel):
 
 
 class FundRequest(BaseModel):
-    account_id: Optional[str] = None  # Optional: add_fund goes to main wallet; deduct_fund uses this as fallback
+    account_id: str | None = None  # Optional: add_fund goes to main wallet; deduct_fund uses this as fallback
     amount: Decimal = Field(gt=0, le=ADMIN_MAX_AMOUNT, max_digits=18, decimal_places=8, allow_inf_nan=False)
-    description: Optional[str] = None
+    description: str | None = None
     # For deduct_fund only: "main_wallet" → deduct only from main wallet;
     # "trading_account" → deduct only from the given account_id; omit/None → try
     # main wallet first, fall back to the trading_account.
-    source: Optional[str] = None
+    source: str | None = None
 
 
 class CreditRequest(BaseModel):
     account_id: str
     amount: Decimal = Field(gt=0, le=ADMIN_MAX_AMOUNT, max_digits=18, decimal_places=8, allow_inf_nan=False)
-    description: Optional[str] = None
+    description: str | None = None
 
 
 class PositionOut(BaseModel):
     id: str
     account_id: str
-    instrument_symbol: Optional[str] = None
+    instrument_symbol: str | None = None
     side: str
     status: str
     lots: float
     open_price: float
-    close_price: Optional[float] = None
-    stop_loss: Optional[float] = None
-    take_profit: Optional[float] = None
+    close_price: float | None = None
+    stop_loss: float | None = None
+    take_profit: float | None = None
     swap: float = 0
     commission: float = 0
     profit: float = 0
-    comment: Optional[str] = None
+    comment: str | None = None
     is_admin_modified: bool = False
-    created_at: Optional[datetime] = None
-    user_email: Optional[str] = None
+    created_at: datetime | None = None
+    user_email: str | None = None
     # Owner id — lets the trades view flip the owner's book type (routing is
     # per-user, not per-position) without a second lookup.
-    user_id: Optional[str] = None
-    account_number: Optional[str] = None
-    book_type: Optional[str] = None       # 'A' (forwarded to LP) or 'B'
+    user_id: str | None = None
+    account_number: str | None = None
+    book_type: str | None = None       # 'A' (forwarded to LP) or 'B'
     is_demo: bool = False
     is_lp_forwarded: bool = False         # True when non-demo + book_type == 'A'
     # Instrument contract_size (units per 1 lot). Surfaced so the
@@ -197,18 +197,18 @@ class PositionOut(BaseModel):
     # ticks using the SAME multiplier as the gateway, instead of the
     # per-symbol hardcoded fallback that produced 100× mismatches on
     # silver (XAGUSD: hardcoded 50 vs DB 5000).
-    contract_size: Optional[float] = None
+    contract_size: float | None = None
     # Instrument pip_size + digits. Surfaced so the admin trades page shows
     # the spread in POINTS and the price at the right precision using the SAME
     # convention as the trader terminal, instead of a hardcoded ×100000 /
     # toFixed(5) that inflated gold's spread 1000× (XAUUSD: 150 pts shown as
     # 150000) and over-padded its price.
-    pip_size: Optional[float] = None
-    digits: Optional[int] = None
+    pip_size: float | None = None
+    digits: int | None = None
     # Temporary per-trade spread override (NULL = none). Surfaced so the admin
     # Edit modal shows the current override and the trader UI could badge it.
-    spread_override: Optional[float] = None
-    spread_override_type: Optional[str] = None
+    spread_override: float | None = None
+    spread_override_type: str | None = None
 
     class Config:
         from_attributes = True
@@ -217,22 +217,22 @@ class PositionOut(BaseModel):
 class OrderOut(BaseModel):
     id: str
     account_id: str
-    instrument_symbol: Optional[str] = None
+    instrument_symbol: str | None = None
     order_type: str
     side: str
     status: str
     lots: float
-    price: Optional[float] = None
-    stop_loss: Optional[float] = None
-    take_profit: Optional[float] = None
-    filled_price: Optional[float] = None
+    price: float | None = None
+    stop_loss: float | None = None
+    take_profit: float | None = None
+    filled_price: float | None = None
     commission: float = 0
     swap: float = 0
-    comment: Optional[str] = None
+    comment: str | None = None
     is_admin_created: bool = False
-    created_at: Optional[datetime] = None
-    user_email: Optional[str] = None
-    account_number: Optional[str] = None
+    created_at: datetime | None = None
+    user_email: str | None = None
+    account_number: str | None = None
 
     class Config:
         from_attributes = True
@@ -241,7 +241,7 @@ class OrderOut(BaseModel):
 class TradeHistoryOut(BaseModel):
     id: str
     account_id: str
-    instrument_symbol: Optional[str] = None
+    instrument_symbol: str | None = None
     side: str
     lots: float
     open_price: float
@@ -250,20 +250,20 @@ class TradeHistoryOut(BaseModel):
     # Surfaced in history so support / client can see what limits the
     # trader had configured, even after the position is gone from the
     # Open Positions tab. Null when no SL/TP was set.
-    stop_loss: Optional[float] = None
-    take_profit: Optional[float] = None
+    stop_loss: float | None = None
+    take_profit: float | None = None
     swap: float = 0
     commission: float = 0
     profit: float
-    close_reason: Optional[str] = "manual"
+    close_reason: str | None = "manual"
     # True when the position was opened by an AI strategy instance
     # (ai_strategy_trades link table). Without it the admin history view
     # had no way to tell a strategy's trade from a hand-placed one.
     is_ai: bool = False
-    opened_at: Optional[datetime] = None
-    closed_at: Optional[datetime] = None
-    user_email: Optional[str] = None
-    account_number: Optional[str] = None
+    opened_at: datetime | None = None
+    closed_at: datetime | None = None
+    user_email: str | None = None
+    account_number: str | None = None
 
     class Config:
         from_attributes = True
@@ -272,25 +272,25 @@ class TradeHistoryOut(BaseModel):
 class ModifyPositionRequest(BaseModel):
     # C2: prices > 0, lots in (0, 100], everything finite. open_price / lots /
     # side / open_time changes additionally need a risk role (trade routes).
-    stop_loss: Optional[float] = Field(None, gt=0, allow_inf_nan=False)
-    take_profit: Optional[float] = Field(None, gt=0, allow_inf_nan=False)
-    open_price: Optional[float] = Field(None, gt=0, allow_inf_nan=False)
-    commission: Optional[float] = Field(None, allow_inf_nan=False)
-    swap: Optional[float] = Field(None, allow_inf_nan=False)
-    lots: Optional[float] = Field(None, gt=0, le=ADMIN_MAX_LOTS, allow_inf_nan=False)
+    stop_loss: float | None = Field(None, gt=0, allow_inf_nan=False)
+    take_profit: float | None = Field(None, gt=0, allow_inf_nan=False)
+    open_price: float | None = Field(None, gt=0, allow_inf_nan=False)
+    commission: float | None = Field(None, allow_inf_nan=False)
+    swap: float | None = Field(None, allow_inf_nan=False)
+    lots: float | None = Field(None, gt=0, le=ADMIN_MAX_LOTS, allow_inf_nan=False)
     # Admin can flip side from buy→sell or sell→buy as a correction. When
     # set, the position direction is reversed and any open copy-trade
     # mirrors flip in sync so master and follower stay aligned. The
     # unrealized P&L sign reverses naturally on the next tick because
     # P&L is computed from side + current price each time.
-    side: Optional[str] = None  # "buy" or "sell"
-    open_time: Optional[datetime] = None
+    side: str | None = None  # "buy" or "sell"
+    open_time: datetime | None = None
     # Temporary per-trade spread override. Present + a number sets it (applies to
     # THIS running trade's live quote + close while open); present + null clears
     # it (revert to config spread). Omitted = leave unchanged.
-    spread_override: Optional[float] = Field(None, allow_inf_nan=False)
-    spread_override_type: Optional[str] = None  # "pips" (default) | "percentage"
-    reason: Optional[str] = None
+    spread_override: float | None = Field(None, allow_inf_nan=False)
+    spread_override_type: str | None = None  # "pips" (default) | "percentage"
+    reason: str | None = None
 
 
 class ModifyHistoryRequest(BaseModel):
@@ -300,34 +300,34 @@ class ModifyHistoryRequest(BaseModel):
     the original close credited it — no wallet Transaction row, exactly like a
     normal close, so the edit is invisible in the trader's transaction list.
     """
-    open_price: Optional[float] = None
-    close_price: Optional[float] = None
-    lots: Optional[float] = None
-    commission: Optional[float] = None
-    swap: Optional[float] = None
-    side: Optional[str] = None  # "buy" or "sell"
-    opened_at: Optional[datetime] = None
-    closed_at: Optional[datetime] = None
-    reason: Optional[str] = None
+    open_price: float | None = None
+    close_price: float | None = None
+    lots: float | None = None
+    commission: float | None = None
+    swap: float | None = None
+    side: str | None = None  # "buy" or "sell"
+    opened_at: datetime | None = None
+    closed_at: datetime | None = None
+    reason: str | None = None
 
 
 class ClosePositionRequest(BaseModel):
     # C2: omit to close at the fresh market quote. A supplied price needs a
     # risk role and (non-super_admin) must sit within 5% of a fresh quote.
-    close_price: Optional[float] = Field(None, gt=0, allow_inf_nan=False)
-    reason: Optional[str] = None
+    close_price: float | None = Field(None, gt=0, allow_inf_nan=False)
+    reason: str | None = None
 
 
 class CreateTradeRequest(BaseModel):
     account_id: str
-    instrument_id: Optional[str] = None
-    symbol: Optional[str] = None
+    instrument_id: str | None = None
+    symbol: str | None = None
     side: str
     lots: float
-    price: Optional[float] = None
-    stop_loss: Optional[float] = None
-    take_profit: Optional[float] = None
-    comment: Optional[str] = None
+    price: float | None = None
+    stop_loss: float | None = None
+    take_profit: float | None = None
+    comment: str | None = None
 
 
 class BulkCreateTradeRequest(BaseModel):
@@ -336,33 +336,33 @@ class BulkCreateTradeRequest(BaseModel):
     or set apply_to_all=True to broadcast to every active user's primary
     live account. Each account is processed independently — one failure
     doesn't roll back the rest."""
-    account_ids: Optional[list[str]] = None
-    user_ids: Optional[list[str]] = None  # alt form: server resolves to primary live account
+    account_ids: list[str] | None = None
+    user_ids: list[str] | None = None  # alt form: server resolves to primary live account
     apply_to_all: bool = False
-    instrument_id: Optional[str] = None
-    symbol: Optional[str] = None
+    instrument_id: str | None = None
+    symbol: str | None = None
     side: str
     lots: float
-    price: Optional[float] = None
-    stop_loss: Optional[float] = None
-    take_profit: Optional[float] = None
-    comment: Optional[str] = None
+    price: float | None = None
+    stop_loss: float | None = None
+    take_profit: float | None = None
+    comment: str | None = None
 
 
 class DepositOut(BaseModel):
     id: str
     user_id: str
-    account_id: Optional[str] = None
+    account_id: str | None = None
     amount: float
     currency: str
-    method: Optional[str] = None
+    method: str | None = None
     status: str
-    transaction_id: Optional[str] = None
-    screenshot_url: Optional[str] = None
-    rejection_reason: Optional[str] = None
-    created_at: Optional[datetime] = None
-    user_email: Optional[str] = None
-    user_name: Optional[str] = None
+    transaction_id: str | None = None
+    screenshot_url: str | None = None
+    rejection_reason: str | None = None
+    created_at: datetime | None = None
+    user_email: str | None = None
+    user_name: str | None = None
 
     class Config:
         from_attributes = True
@@ -371,25 +371,25 @@ class DepositOut(BaseModel):
 class WithdrawalOut(BaseModel):
     id: str
     user_id: str
-    account_id: Optional[str] = None
+    account_id: str | None = None
     amount: float
     currency: str
-    method: Optional[str] = None
+    method: str | None = None
     status: str
-    bank_details: Optional[dict] = None
-    crypto_address: Optional[str] = None
+    bank_details: dict | None = None
+    crypto_address: str | None = None
     # Chain name captured at submit time (eth | bsc | tron | sol | …) so the
     # admin sees which network to send on without guessing from the address.
-    wallet_chain_snapshot: Optional[str] = None
+    wallet_chain_snapshot: str | None = None
     # Filled by admin via /mark-paid once the on-chain (or off-chain) payout
     # has been sent. Surfaces the explorer-linkable hash to the user.
-    crypto_tx_hash: Optional[str] = None
-    rejection_reason: Optional[str] = None
-    created_at: Optional[datetime] = None
-    approved_at: Optional[datetime] = None
-    completed_at: Optional[datetime] = None
-    user_email: Optional[str] = None
-    user_name: Optional[str] = None
+    crypto_tx_hash: str | None = None
+    rejection_reason: str | None = None
+    created_at: datetime | None = None
+    approved_at: datetime | None = None
+    completed_at: datetime | None = None
+    user_email: str | None = None
+    user_name: str | None = None
 
     class Config:
         from_attributes = True
@@ -400,13 +400,13 @@ class RejectRequest(BaseModel):
 
 
 class BankAccountIn(BaseModel):
-    account_name: Optional[str] = None
-    account_number: Optional[str] = None
-    bank_name: Optional[str] = None
-    ifsc_code: Optional[str] = None
-    upi_id: Optional[str] = None
-    qr_code_url: Optional[str] = None
-    wallet_address: Optional[str] = None
+    account_name: str | None = None
+    account_number: str | None = None
+    bank_name: str | None = None
+    ifsc_code: str | None = None
+    upi_id: str | None = None
+    qr_code_url: str | None = None
+    wallet_address: str | None = None
     tier: int = 1
     min_amount: float = 0
     max_amount: float = 999999999
@@ -416,20 +416,20 @@ class BankAccountIn(BaseModel):
 
 class BankAccountOut(BaseModel):
     id: str
-    account_name: Optional[str] = None
-    account_number: Optional[str] = None
-    bank_name: Optional[str] = None
-    ifsc_code: Optional[str] = None
-    upi_id: Optional[str] = None
-    qr_code_url: Optional[str] = None
-    wallet_address: Optional[str] = None
+    account_name: str | None = None
+    account_number: str | None = None
+    bank_name: str | None = None
+    ifsc_code: str | None = None
+    upi_id: str | None = None
+    qr_code_url: str | None = None
+    wallet_address: str | None = None
     tier: int
     min_amount: float
     max_amount: float
     is_active: bool
     rotation_order: int
-    last_used_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
+    last_used_at: datetime | None = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -437,10 +437,10 @@ class BankAccountOut(BaseModel):
 
 class ChargeConfigIn(BaseModel):
     scope: str
-    segment_id: Optional[str] = None
-    instrument_id: Optional[str] = None
-    user_id: Optional[str] = None
-    account_group_id: Optional[str] = None
+    segment_id: str | None = None
+    instrument_id: str | None = None
+    user_id: str | None = None
+    account_group_id: str | None = None
     charge_type: str
     value: float
     is_enabled: bool = True
@@ -449,14 +449,14 @@ class ChargeConfigIn(BaseModel):
 class ChargeConfigOut(BaseModel):
     id: str
     scope: str
-    segment_id: Optional[str] = None
-    instrument_id: Optional[str] = None
-    user_id: Optional[str] = None
-    account_group_id: Optional[str] = None
+    segment_id: str | None = None
+    instrument_id: str | None = None
+    user_id: str | None = None
+    account_group_id: str | None = None
     charge_type: str
     value: float
     is_enabled: bool
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -464,13 +464,13 @@ class ChargeConfigOut(BaseModel):
 
 class SpreadConfigIn(BaseModel):
     scope: str
-    segment_id: Optional[str] = None
-    instrument_id: Optional[str] = None
-    user_id: Optional[str] = None
-    account_group_id: Optional[str] = None
+    segment_id: str | None = None
+    instrument_id: str | None = None
+    user_id: str | None = None
+    account_group_id: str | None = None
     # user scope only: pin the override to ONE of the user's trading
     # accounts; None = all their accounts.
-    trading_account_id: Optional[str] = None
+    trading_account_id: str | None = None
     spread_type: str
     value: float
     is_enabled: bool = True
@@ -479,17 +479,17 @@ class SpreadConfigIn(BaseModel):
 class SpreadConfigOut(BaseModel):
     id: str
     scope: str
-    segment_id: Optional[str] = None
-    instrument_id: Optional[str] = None
-    user_id: Optional[str] = None
-    account_group_id: Optional[str] = None
-    trading_account_id: Optional[str] = None
+    segment_id: str | None = None
+    instrument_id: str | None = None
+    user_id: str | None = None
+    account_group_id: str | None = None
+    trading_account_id: str | None = None
     # Convenience for the admin UI (account picker label).
-    trading_account_number: Optional[str] = None
+    trading_account_number: str | None = None
     spread_type: str
     value: float
     is_enabled: bool
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -497,10 +497,10 @@ class SpreadConfigOut(BaseModel):
 
 class SwapConfigIn(BaseModel):
     scope: str
-    segment_id: Optional[str] = None
-    instrument_id: Optional[str] = None
-    user_id: Optional[str] = None
-    account_group_id: Optional[str] = None
+    segment_id: str | None = None
+    instrument_id: str | None = None
+    user_id: str | None = None
+    account_group_id: str | None = None
     swap_long: float = 0
     swap_short: float = 0
     triple_swap_day: int = 3
@@ -511,16 +511,16 @@ class SwapConfigIn(BaseModel):
 class SwapConfigOut(BaseModel):
     id: str
     scope: str
-    segment_id: Optional[str] = None
-    instrument_id: Optional[str] = None
-    user_id: Optional[str] = None
-    account_group_id: Optional[str] = None
+    segment_id: str | None = None
+    instrument_id: str | None = None
+    user_id: str | None = None
+    account_group_id: str | None = None
     swap_long: float
     swap_short: float
     triple_swap_day: int
     swap_free: bool
     is_enabled: bool
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -542,12 +542,12 @@ class IBApplicationOut(BaseModel):
     id: str
     user_id: str
     status: str
-    application_data: Optional[dict] = None
-    approved_by: Optional[str] = None
-    approved_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    user_email: Optional[str] = None
-    user_name: Optional[str] = None
+    application_data: dict | None = None
+    approved_by: str | None = None
+    approved_at: datetime | None = None
+    created_at: datetime | None = None
+    user_email: str | None = None
+    user_name: str | None = None
 
     class Config:
         from_attributes = True
@@ -557,17 +557,17 @@ class IBProfileOut(BaseModel):
     id: str
     user_id: str
     referral_code: str
-    parent_ib_id: Optional[str] = None
+    parent_ib_id: str | None = None
     level: int
-    commission_plan_id: Optional[str] = None
-    custom_commission_per_lot: Optional[float] = None
-    custom_commission_per_trade: Optional[float] = None
+    commission_plan_id: str | None = None
+    custom_commission_per_lot: float | None = None
+    custom_commission_per_trade: float | None = None
     total_earned: float
     pending_payout: float
     is_active: bool
-    created_at: Optional[datetime] = None
-    user_email: Optional[str] = None
-    user_name: Optional[str] = None
+    created_at: datetime | None = None
+    user_email: str | None = None
+    user_name: str | None = None
     referral_count: int = 0
 
     class Config:
@@ -603,9 +603,9 @@ def _validate_mlm_distribution(v):
 
 
 class UpdateIBCommissionIn(BaseModel):
-    commission_plan_id: Optional[str] = None
-    custom_commission_per_lot: Optional[float] = Field(None, ge=0, le=IB_MAX_COMMISSION_PER_LOT, allow_inf_nan=False)
-    custom_commission_per_trade: Optional[float] = Field(None, ge=0, le=IB_MAX_COMMISSION_PER_TRADE, allow_inf_nan=False)
+    commission_plan_id: str | None = None
+    custom_commission_per_lot: float | None = Field(None, ge=0, le=IB_MAX_COMMISSION_PER_LOT, allow_inf_nan=False)
+    custom_commission_per_trade: float | None = Field(None, ge=0, le=IB_MAX_COMMISSION_PER_TRADE, allow_inf_nan=False)
 
 
 class RejectIBIn(BaseModel):
@@ -622,7 +622,7 @@ class IBCommissionPlanOut(BaseModel):
     cpa_per_deposit: float
     mlm_levels: int
     mlm_distribution: list
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -664,20 +664,20 @@ class MasterAccountOut(BaseModel):
     user_id: str
     account_id: str
     status: str
-    master_type: Optional[str] = None
+    master_type: str | None = None
     performance_fee_pct: float
     management_fee_pct: float
     admin_commission_pct: float
     max_investors: int
-    description: Optional[str] = None
+    description: str | None = None
     min_investment: float
     total_return_pct: float
     max_drawdown_pct: float
     sharpe_ratio: float
     followers_count: int
-    created_at: Optional[datetime] = None
-    user_email: Optional[str] = None
-    user_name: Optional[str] = None
+    created_at: datetime | None = None
+    user_email: str | None = None
+    user_name: str | None = None
 
     class Config:
         from_attributes = True
@@ -709,32 +709,32 @@ class BonusOfferIn(BaseModel):
     # C3: bounded so a typo (or a compromised marketing login) can't mint a
     # 10000% / $1e12 bonus.
     name: str = Field(min_length=1, max_length=200)
-    bonus_type: Optional[str] = None
-    percentage: Optional[float] = Field(None, ge=0, le=200, allow_inf_nan=False)
-    fixed_amount: Optional[float] = Field(None, ge=0, le=100000, allow_inf_nan=False)
+    bonus_type: str | None = None
+    percentage: float | None = Field(None, ge=0, le=200, allow_inf_nan=False)
+    fixed_amount: float | None = Field(None, ge=0, le=100000, allow_inf_nan=False)
     min_deposit: float = Field(0, ge=0, le=10000000, allow_inf_nan=False)
-    max_bonus: Optional[float] = Field(None, ge=0, le=1000000, allow_inf_nan=False)
+    max_bonus: float | None = Field(None, ge=0, le=1000000, allow_inf_nan=False)
     lots_required: float = Field(0, ge=0, le=1000000, allow_inf_nan=False)
     target_audience: str = "all"
-    starts_at: Optional[datetime] = None
-    expires_at: Optional[datetime] = None
+    starts_at: datetime | None = None
+    expires_at: datetime | None = None
     is_active: bool = True
 
 
 class BonusOfferOut(BaseModel):
     id: str
     name: str
-    bonus_type: Optional[str] = None
-    percentage: Optional[float] = None
-    fixed_amount: Optional[float] = None
+    bonus_type: str | None = None
+    percentage: float | None = None
+    fixed_amount: float | None = None
     min_deposit: float
-    max_bonus: Optional[float] = None
+    max_bonus: float | None = None
     lots_required: float
     target_audience: str
-    starts_at: Optional[datetime] = None
-    expires_at: Optional[datetime] = None
+    starts_at: datetime | None = None
+    expires_at: datetime | None = None
     is_active: bool
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -743,49 +743,49 @@ class BonusOfferOut(BaseModel):
 class UserBonusOut(BaseModel):
     id: str
     user_id: str
-    account_id: Optional[str] = None
-    offer_id: Optional[str] = None
+    account_id: str | None = None
+    offer_id: str | None = None
     amount: float
     lots_traded: float
     lots_required: float
     status: str
-    released_at: Optional[datetime] = None
-    expires_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    user_email: Optional[str] = None
-    offer_name: Optional[str] = None
+    released_at: datetime | None = None
+    expires_at: datetime | None = None
+    created_at: datetime | None = None
+    user_email: str | None = None
+    offer_name: str | None = None
 
     class Config:
         from_attributes = True
 
 
 class BannerIn(BaseModel):
-    title: Optional[str] = None
+    title: str | None = None
     image_url: str
-    link_url: Optional[str] = None
+    link_url: str | None = None
     target_page: str = "dashboard"
     position: str = "top"
     target_audience: str = "all"
     priority: int = 0
-    starts_at: Optional[datetime] = None
-    ends_at: Optional[datetime] = None
+    starts_at: datetime | None = None
+    ends_at: datetime | None = None
     is_active: bool = True
 
 
 class BannerOut(BaseModel):
     id: str
-    title: Optional[str] = None
+    title: str | None = None
     image_url: str
-    link_url: Optional[str] = None
+    link_url: str | None = None
     target_page: str
     position: str
     target_audience: str
     priority: int
-    starts_at: Optional[datetime] = None
-    ends_at: Optional[datetime] = None
+    starts_at: datetime | None = None
+    ends_at: datetime | None = None
     is_active: bool
     click_count: int
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -797,11 +797,11 @@ class TicketOut(BaseModel):
     subject: str
     status: str
     priority: str
-    assigned_to: Optional[str] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
-    user_email: Optional[str] = None
-    user_name: Optional[str] = None
+    assigned_to: str | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+    user_email: str | None = None
+    user_name: str | None = None
     message_count: int = 0
 
     class Config:
@@ -813,10 +813,10 @@ class TicketMessageOut(BaseModel):
     ticket_id: str
     sender_id: str
     message: str
-    attachments: Optional[list] = None
+    attachments: list | None = None
     is_admin: bool
-    created_at: Optional[datetime] = None
-    sender_name: Optional[str] = None
+    created_at: datetime | None = None
+    sender_name: str | None = None
 
     class Config:
         from_attributes = True
@@ -829,7 +829,7 @@ class TicketDetailOut(BaseModel):
 
 class TicketReplyRequest(BaseModel):
     message: str
-    attachments: Optional[list] = None
+    attachments: list | None = None
 
 
 class TicketStatusUpdate(BaseModel):
@@ -842,19 +842,19 @@ class TicketAssignRequest(BaseModel):
 
 class EmployeeIn(BaseModel):
     email: str
-    password: Optional[str] = None
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
-    full_name: Optional[str] = None
+    password: str | None = None
+    first_name: str | None = None
+    last_name: str | None = None
+    full_name: str | None = None
     role: str
-    phone: Optional[str] = None
+    phone: str | None = None
 
 
 class EmployeeUpdate(BaseModel):
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
-    role: Optional[str] = None
-    is_active: Optional[bool] = None
+    first_name: str | None = None
+    last_name: str | None = None
+    role: str | None = None
+    is_active: bool | None = None
 
 
 class EmployeeOut(BaseModel):
@@ -862,10 +862,10 @@ class EmployeeOut(BaseModel):
     user_id: str
     role: str
     is_active: bool
-    created_at: Optional[datetime] = None
-    email: Optional[str] = None
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
+    created_at: datetime | None = None
+    email: str | None = None
+    first_name: str | None = None
+    last_name: str | None = None
 
     class Config:
         from_attributes = True
@@ -875,12 +875,12 @@ class AuditLogOut(BaseModel):
     id: str
     admin_id: str
     action: str
-    entity_type: Optional[str] = None
-    entity_id: Optional[str] = None
-    old_values: Optional[dict] = None
-    new_values: Optional[dict] = None
-    ip_address: Optional[str] = None
-    created_at: Optional[datetime] = None
+    entity_type: str | None = None
+    entity_id: str | None = None
+    old_values: dict | None = None
+    new_values: dict | None = None
+    ip_address: str | None = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -889,12 +889,12 @@ class AuditLogOut(BaseModel):
 class UserAuditLogOut(BaseModel):
     id: str
     user_id: str
-    user_email: Optional[str] = None
-    user_name: Optional[str] = None
+    user_email: str | None = None
+    user_name: str | None = None
     action_type: str
-    ip_address: Optional[str] = None
-    device_info: Optional[str] = None
-    created_at: Optional[datetime] = None
+    ip_address: str | None = None
+    device_info: str | None = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -902,16 +902,16 @@ class UserAuditLogOut(BaseModel):
 
 class AdminAuditLogOut(BaseModel):
     id: str
-    admin_id: Optional[str] = None
-    admin_email: Optional[str] = None
-    admin_name: Optional[str] = None
+    admin_id: str | None = None
+    admin_email: str | None = None
+    admin_name: str | None = None
     action: str
-    entity_type: Optional[str] = None
-    entity_id: Optional[str] = None
-    old_values: Optional[dict] = None
-    new_values: Optional[dict] = None
-    ip_address: Optional[str] = None
-    created_at: Optional[datetime] = None
+    entity_type: str | None = None
+    entity_id: str | None = None
+    old_values: dict | None = None
+    new_values: dict | None = None
+    ip_address: str | None = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -920,8 +920,8 @@ class AdminAuditLogOut(BaseModel):
 class SystemSettingOut(BaseModel):
     key: str
     value: Any
-    description: Optional[str] = None
-    updated_at: Optional[datetime] = None
+    description: str | None = None
+    updated_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -934,12 +934,12 @@ class SystemSettingUpdate(BaseModel):
 class TransactionOut(BaseModel):
     id: str
     user_id: str
-    account_id: Optional[str] = None
+    account_id: str | None = None
     type: str
     amount: float
-    balance_after: Optional[float] = None
-    description: Optional[str] = None
-    created_at: Optional[datetime] = None
+    balance_after: float | None = None
+    description: str | None = None
+    created_at: datetime | None = None
 
     class Config:
         from_attributes = True
@@ -947,20 +947,20 @@ class TransactionOut(BaseModel):
 
 class AdminTransactionOut(BaseModel):
     id: str
-    user_id: Optional[str] = None
-    account_id: Optional[str] = None
+    user_id: str | None = None
+    account_id: str | None = None
     type: str
     amount: float
-    balance_after: Optional[float] = None
-    reference_id: Optional[str] = None
-    description: Optional[str] = None
-    created_by: Optional[str] = None
-    created_at: Optional[datetime] = None
-    user_email: Optional[str] = None
-    user_name: Optional[str] = None
-    account_number: Optional[str] = None
-    admin_email: Optional[str] = None
-    admin_name: Optional[str] = None
+    balance_after: float | None = None
+    reference_id: str | None = None
+    description: str | None = None
+    created_by: str | None = None
+    created_at: datetime | None = None
+    user_email: str | None = None
+    user_name: str | None = None
+    account_number: str | None = None
+    admin_email: str | None = None
+    admin_name: str | None = None
 
     class Config:
         from_attributes = True

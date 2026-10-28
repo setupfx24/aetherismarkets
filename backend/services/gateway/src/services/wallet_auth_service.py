@@ -32,7 +32,6 @@ import hashlib
 import logging
 import secrets
 from datetime import datetime, timedelta, timezone
-from typing import Optional, Tuple
 from uuid import UUID
 
 from fastapi import Request
@@ -111,7 +110,7 @@ async def issue_nonce(
     db: AsyncSession,
     *,
     issued_for: str = "login",
-    user_id: Optional[UUID] = None,
+    user_id: UUID | None = None,
 ) -> WalletNonceResponse:
     """Mint a single-use nonce bound to (address, chain_id). The client
     embeds the nonce in the SIWE message and the wallet signs it. The
@@ -199,8 +198,8 @@ async def verify_message(
     request: Request,
     db: AsyncSession,
     *,
-    expected_user_id: Optional[UUID] = None,
-) -> Tuple[str, WalletAuthNonce]:
+    expected_user_id: UUID | None = None,
+) -> tuple[str, WalletAuthNonce]:
     """Parse SIWE, atomically consume the nonce, and verify the signature.
     Does NOT touch the users table. Returns the verified wallet address
     (lowercase) and the consumed nonce row. Caller decides what to do
@@ -305,9 +304,9 @@ async def verify_message(
 async def resolve_or_create_user(
     siwe_address: str, db: AsyncSession,
     *,
-    request: Optional[Request] = None,
-    referral_code: Optional[str] = None,
-) -> Tuple[User, bool]:
+    request: Request | None = None,
+    referral_code: str | None = None,
+) -> tuple[User, bool]:
     """For sign-in flows: find the user that owns this wallet, or create a
     fresh row if none exists. Returns (user, created).
 
@@ -359,8 +358,8 @@ async def login_or_register_with_wallet(
     request: Request,
     db: AsyncSession,
     *,
-    referral_code: Optional[str] = None,
-    totp_code: Optional[str] = None,
+    referral_code: str | None = None,
+    totp_code: str | None = None,
 ) -> JSONResponse:
     """The endpoint handler for POST /auth/wallet/verify.
 

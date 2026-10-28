@@ -5,7 +5,6 @@ runs through the canonical trading_service paths (see
 engines/ai_strategy_engine.py). AI-generated trades are tagged so the UI can
 display them separately from manual trading.
 """
-from typing import Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Request
@@ -30,22 +29,22 @@ class GenerateRequest(BaseModel):
     # Refinement support (tradezini-style chat maker): the running
     # conversation plus the config being refined. Both optional — a bare
     # prompt is a fresh generation.
-    previous_dsl: Optional[dict] = None
-    history: Optional[list[ChatTurn]] = Field(default=None, max_length=40)
+    previous_dsl: dict | None = None
+    history: list[ChatTurn] | None = Field(default=None, max_length=40)
 
 
 class CreateStrategyRequest(BaseModel):
     name: str = Field(min_length=1, max_length=120)
-    description: Optional[str] = Field(default=None, max_length=2000)
-    prompt: Optional[str] = Field(default=None, max_length=4000)
-    explanation: Optional[str] = Field(default=None, max_length=8000)
+    description: str | None = Field(default=None, max_length=2000)
+    prompt: str | None = Field(default=None, max_length=4000)
+    explanation: str | None = Field(default=None, max_length=8000)
     dsl: dict
 
 
 class UpdateStrategyRequest(BaseModel):
-    name: Optional[str] = Field(default=None, max_length=120)
-    description: Optional[str] = Field(default=None, max_length=2000)
-    dsl: Optional[dict] = None
+    name: str | None = Field(default=None, max_length=120)
+    description: str | None = Field(default=None, max_length=2000)
+    dsl: dict | None = None
 
 
 class BacktestRequest(BaseModel):

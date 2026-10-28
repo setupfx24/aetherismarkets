@@ -1,5 +1,4 @@
 """Generic shared Pydantic schemas."""
-from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -7,7 +6,7 @@ from pydantic import BaseModel, Field
 class PaginationParams(BaseModel):
     page: int = Field(default=1, ge=1)
     per_page: int = Field(default=50, ge=1, le=500)
-    sort_by: Optional[str] = None
+    sort_by: str | None = None
     sort_order: str = Field(default="desc", pattern="^(asc|desc)$")
 
 

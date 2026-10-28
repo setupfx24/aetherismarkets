@@ -2,7 +2,7 @@
 
 import uuid
 from decimal import Decimal
-from typing import Any, Optional
+from typing import Any
 
 from sqlalchemy import select, delete, or_
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -56,8 +56,8 @@ async def build_admin_instrument_items(
     db: AsyncSession,
     *,
     include_inactive: bool = True,
-    search: Optional[str] = None,
-    segment_filter: Optional[str] = None,
+    search: str | None = None,
+    segment_filter: str | None = None,
 ) -> dict:
     q = select(Instrument).order_by(Instrument.symbol)
     if not include_inactive:
@@ -169,8 +169,8 @@ async def _audit(
     field: str,
     old: Any,
     new: Any,
-    admin_id: Optional[uuid.UUID],
-    ip: Optional[str],
+    admin_id: uuid.UUID | None,
+    ip: str | None,
 ):
     db.add(
         InstrumentConfigAudit(
@@ -188,8 +188,8 @@ async def upsert_instrument_config(
     db: AsyncSession,
     instrument_id: uuid.UUID,
     body: dict,
-    admin_id: Optional[uuid.UUID],
-    ip: Optional[str],
+    admin_id: uuid.UUID | None,
+    ip: str | None,
 ) -> Instrument:
     inst_q = await db.execute(select(Instrument).where(Instrument.id == instrument_id))
     inst = inst_q.scalar_one_or_none()

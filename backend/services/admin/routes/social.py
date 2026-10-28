@@ -1,5 +1,4 @@
 import uuid
-from typing import Optional
 
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
@@ -19,19 +18,19 @@ class ApproveRequest(BaseModel):
     # `/copy` so admin can't accidentally set "200%" and zero-out
     # every master's payout. NULL keeps the existing value when
     # updating an already-approved master.
-    admin_commission_pct: Optional[float] = Field(default=None, ge=0, le=50)
-    max_investors: Optional[int] = Field(default=None, ge=0)
-    master_type: Optional[str] = None
+    admin_commission_pct: float | None = Field(default=None, ge=0, le=50)
+    max_investors: int | None = Field(default=None, ge=0)
+    master_type: str | None = None
     # Admin-tunable per-master fees (added for the detail-page Edit modal).
     # performance_fee_pct caps at 50 to mirror the trader-side limit; mgmt
     # at 10 — anything over that is practically a stealth withdrawal.
-    performance_fee_pct: Optional[float] = Field(default=None, ge=0, le=50)
-    management_fee_pct: Optional[float] = Field(default=None, ge=0, le=10)
-    min_investment: Optional[float] = Field(default=None, ge=0)
+    performance_fee_pct: float | None = Field(default=None, ge=0, le=50)
+    management_fee_pct: float | None = Field(default=None, ge=0, le=10)
+    min_investment: float | None = Field(default=None, ge=0)
 
 
 class RejectRequest(BaseModel):
-    reason: Optional[str] = None
+    reason: str | None = None
 
 
 @router.get("/master-requests")

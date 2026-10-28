@@ -1,7 +1,6 @@
 """Resolve spread / commission / price impact for order execution (gateway, engines)."""
 
 from decimal import Decimal, ROUND_HALF_UP
-from typing import Optional, Tuple
 from uuid import UUID
 
 from sqlalchemy import func, or_, select
@@ -43,7 +42,7 @@ async def _vip_discount_for_user(db: AsyncSession, user_id: UUID) -> Decimal:
 
 async def _get_instrument_config_row(
     db: AsyncSession, instrument_id: UUID
-) -> Optional[InstrumentConfig]:
+) -> InstrumentConfig | None:
     r = await db.execute(
         select(InstrumentConfig).where(InstrumentConfig.instrument_id == instrument_id)
     )
@@ -62,10 +61,10 @@ async def _instrument_config_price_impact(
 async def resolve_spread_config(
     db: AsyncSession,
     instrument: Instrument,
-    user_id: Optional[UUID] = None,
-    account_group_id: Optional[UUID] = None,
-    trading_account_id: Optional[UUID] = None,
-) -> Tuple[Decimal, str, Decimal]:
+    user_id: UUID | None = None,
+    account_group_id: UUID | None = None,
+    trading_account_id: UUID | None = None,
+) -> tuple[Decimal, str, Decimal]:
     """Returns (spread_value, spread_type, price_impact).
 
     Priority chain (highest → lowest), mirrors ``resolve_commission`` so admin's
@@ -95,7 +94,7 @@ async def resolve_spread_config(
     """
     pimp = await _instrument_config_price_impact(db, instrument.id)
 
-    def _to_tuple(row: SpreadConfig) -> Tuple[Decimal, str, Decimal]:
+    def _to_tuple(row: SpreadConfig) -> tuple[Decimal, str, Decimal]:
         return (
             Decimal(str(row.value or 0)),
             (row.spread_type or "pips").lower(),
@@ -235,7 +234,7 @@ def symmetric_quote_from_mid(
     pip_size: Decimal,
     decimals: int,
     price_impact: Decimal = Decimal("0"),
-) -> Tuple[Decimal, Decimal]:
+) -> tuple[Decimal, Decimal]:
     """Build executable bid/ask symmetrically around mid (streamed quotes).
 
     Infoway and other feeds contribute a mid reference; platform spread from
@@ -279,10 +278,10 @@ async def resolve_user_quote(
     instrument: Instrument,
     broadcast_bid: Decimal,
     broadcast_ask: Decimal,
-    user_id: Optional[UUID] = None,
-    account_group_id: Optional[UUID] = None,
-    trading_account_id: Optional[UUID] = None,
-) -> Tuple[Decimal, Decimal]:
+    user_id: UUID | None = None,
+    account_group_id: UUID | None = None,
+    trading_account_id: UUID | None = None,
+) -> tuple[Decimal, Decimal]:
     """Re-derive the USER's executable bid/ask from the broadcast MID.
 
     The broadcast quote is symmetric around the true mid, so mid=(bid+ask)/2.
@@ -316,7 +315,7 @@ def apply_spread_and_impact_to_prices(
     spread_type: str,
     pip_size: Decimal,
     price_impact: Decimal,
-) -> Tuple[Decimal, Decimal]:
+) -> tuple[Decimal, Decimal]:
     """Widen the active side by spread markup + adverse price impact."""
     bid_o, ask_o = bid, ask
     st = (spread_type or "pips").lower()
@@ -341,8 +340,8 @@ async def resolve_commission(
     instrument: Instrument,
     lots: Decimal,
     fill_price: Decimal,
-    user_id: Optional[UUID] = None,
-    account_group_id: Optional[UUID] = None,
+    user_id: UUID | None = None,
+    account_group_id: UUID | None = None,
     apply_xp_discount: bool = True,
 ) -> Decimal:
     """Total commission for opening/closing a position.
@@ -366,7 +365,7 @@ async def resolve_commission(
     """
     notional = lots * (instrument.contract_size or Decimal("100000")) * fill_price
 
-    base_commission: Optional[Decimal] = None
+    base_commission: Decimal | None = None
 
     if user_id is not None:
         ur = await db.execute(
@@ -506,9 +505,9 @@ async def resolve_swap_rate(
     instrument: Instrument,
     side: str,
     *,
-    user_id: Optional[UUID] = None,
-    account_group_id: Optional[UUID] = None,
-) -> Tuple[Decimal, bool]:
+    user_id: UUID | None = None,
+    account_group_id: UUID | None = None,
+) -> tuple[Decimal, bool]:
     """Returns ``(daily_rate, is_swap_free)`` for one open position.
 
     ``daily_rate`` is the per-day swap rate to apply to the position's
@@ -532,7 +531,7 @@ async def resolve_swap_rate(
     side_l = (side or "long").lower()
     is_long = side_l in ("long", "buy")
 
-    def _rate_from_swap_cfg(cfg: SwapConfig) -> Tuple[Decimal, bool]:
+    def _rate_from_swap_cfg(cfg: SwapConfig) -> tuple[Decimal, bool]:
         if bool(getattr(cfg, "swap_free", False)):
             return Decimal("0"), True
         raw = cfg.swap_long if is_long else cfg.swap_short

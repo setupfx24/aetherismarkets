@@ -1,7 +1,6 @@
 """JWT authentication and password utilities."""
 import hashlib
 from datetime import datetime, timedelta, timezone
-from typing import Optional
 from uuid import UUID
 
 import bcrypt
@@ -43,9 +42,9 @@ def verify_password(password: str, hashed: str) -> bool:
 def create_access_token(
     user_id: str,
     role: str,
-    expires_delta: Optional[timedelta] = None,
-    sid: Optional[str] = None,
-    amr: Optional[str] = None,
+    expires_delta: timedelta | None = None,
+    sid: str | None = None,
+    amr: str | None = None,
 ) -> tuple[str, datetime]:
     # Timezone-aware UTC: avoids asyncpg/timestamptz issues and PyJWT edge cases with naive datetimes.
     now = datetime.now(timezone.utc)
@@ -82,7 +81,7 @@ def decode_token(token: str) -> dict:
 IMPERSONATION_HANDOFF_TYP = "impersonation"
 
 
-async def verify_session_token(token: Optional[str]) -> Optional[dict]:
+async def verify_session_token(token: str | None) -> dict | None:
     """Non-raising twin of get_current_user's token checks for transports
     that cannot use the dependency (WebSocket handshakes). Returns
     {user_id, role, amr, sid} or None when the token is missing, invalid,
@@ -117,8 +116,8 @@ def hash_token(token: str) -> str:
 
 def _extract_bearer_token(
     request: Request,
-    credentials: Optional[HTTPAuthorizationCredentials],
-) -> Optional[str]:
+    credentials: HTTPAuthorizationCredentials | None,
+) -> str | None:
     if credentials and credentials.scheme.lower() == "bearer" and credentials.credentials:
         return credentials.credentials
     st = get_settings()
@@ -132,7 +131,7 @@ _BLOCKED_USER_STATUSES = frozenset({"banned", "blocked", "suspended"})
 _USER_STATUS_CACHE_TTL_S = 30
 
 
-async def _get_user_status(user_id: UUID) -> Optional[str]:
+async def _get_user_status(user_id: UUID) -> str | None:
     """Current `users.status`, Redis-cached for a few seconds.
 
     The cache keeps the per-request cost of ban enforcement at one Redis GET
@@ -219,7 +218,7 @@ async def invalidate_session_cache(sid) -> None:
 
 async def get_current_user(
     request: Request,
-    credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
 ) -> dict:
     token = _extract_bearer_token(request, credentials)
     if not token:

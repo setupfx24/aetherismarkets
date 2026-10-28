@@ -12,7 +12,6 @@ import asyncio
 import logging
 import math
 from datetime import datetime, timezone
-from typing import Optional
 from uuid import UUID
 
 from fastapi import HTTPException
@@ -83,10 +82,10 @@ class GeneratedStrategy(BaseModel):
         "(or what you changed on a refinement) in 2-5 plain sentences. "
         "No JSON here."
     ))
-    name: Optional[str] = Field(default=None, description="Short strategy name, max 60 chars")
-    description: Optional[str] = Field(
+    name: str | None = Field(default=None, description="Short strategy name, max 60 chars")
+    description: str | None = Field(
         default=None, description="1-2 sentence plain-English summary of the rules")
-    dsl_json: Optional[str] = Field(default=None, description=(
+    dsl_json: str | None = Field(default=None, description=(
         "The full strategy configuration as ONE JSON object serialized to a "
         "string, exactly following the DSL semantics from the system prompt. "
         "Provide it whenever the user's message describes or refines a "
@@ -131,8 +130,8 @@ MAX_CHAT_HISTORY = 20
 
 async def generate_from_prompt(
     prompt: str, db: AsyncSession,
-    previous_dsl: Optional[dict] = None,
-    history: Optional[list[dict]] = None,
+    previous_dsl: dict | None = None,
+    history: list[dict] | None = None,
 ) -> dict:
     """One chat turn of the AI Strategy Maker.
 
@@ -220,7 +219,7 @@ async def generate_from_prompt(
         except anthropic.APIConnectionError:
             raise HTTPException(status_code=503, detail="AI service unreachable — try again")
 
-    def _try_parse_dsl(raw_json: Optional[str]):
+    def _try_parse_dsl(raw_json: str | None):
         """Returns (StrategyDSL|None, error_message|None)."""
         if not raw_json:
             return None, None
@@ -302,8 +301,8 @@ def _strategy_out(s: AIStrategy, running: int = 0) -> dict:
 
 async def create_strategy(
     user_id: UUID, name: str, dsl_raw: dict,
-    description: Optional[str], prompt: Optional[str], db: AsyncSession,
-    explanation: Optional[str] = None,
+    description: str | None, prompt: str | None, db: AsyncSession,
+    explanation: str | None = None,
 ) -> dict:
     dsl = parse_dsl(dsl_raw)
     await _validate_symbol(db, dsl.symbol)
@@ -396,8 +395,8 @@ async def get_strategy(strategy_id: UUID, user_id: UUID, db: AsyncSession) -> di
 
 async def update_strategy(
     strategy_id: UUID, user_id: UUID, db: AsyncSession,
-    name: Optional[str] = None, description: Optional[str] = None,
-    dsl_raw: Optional[dict] = None,
+    name: str | None = None, description: str | None = None,
+    dsl_raw: dict | None = None,
 ) -> dict:
     s = await _get_owned(strategy_id, user_id, db)
     if dsl_raw is not None:

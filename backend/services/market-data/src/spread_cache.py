@@ -6,7 +6,6 @@ import asyncio
 import logging
 import time
 from decimal import Decimal
-from typing import Dict, Optional, Tuple
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
@@ -35,8 +34,8 @@ class StreamSpreadCache:
     """
 
     def __init__(self) -> None:
-        self._params: Dict[str, Tuple[Decimal, str, Decimal, int]] = {}
-        self._default_spread: Tuple[Decimal, str] = (Decimal("0"), "pips")
+        self._params: dict[str, tuple[Decimal, str, Decimal, int]] = {}
+        self._default_spread: tuple[Decimal, str] = (Decimal("0"), "pips")
         self._lock = asyncio.Lock()
         self._last_reload = 0.0
 
@@ -56,7 +55,7 @@ class StreamSpreadCache:
                         .options(selectinload(Instrument.segment))
                     )
                     rows = r.scalars().unique().all()
-                    new: Dict[str, Tuple[Decimal, str, Decimal, int]] = {}
+                    new: dict[str, tuple[Decimal, str, Decimal, int]] = {}
                     for inst in rows:
                         sv, st, _pimp = await resolve_spread_config(db, inst)
                         pip = Decimal(str(inst.pip_size or 0.0001))
@@ -95,7 +94,7 @@ class StreamSpreadCache:
             except Exception as exc:
                 logger.warning("Spread cache reload failed: %s", exc)
 
-    def widen(self, symbol: str, bid: float, ask: float) -> Tuple[float, float]:
+    def widen(self, symbol: str, bid: float, ask: float) -> tuple[float, float]:
         """Apply the admin spread when configured; otherwise return a 0 spread.
 
         Priority:
@@ -113,7 +112,7 @@ class StreamSpreadCache:
         key = (symbol or "").strip().upper()
         mid = (bid + ask) / 2.0
 
-        p: Optional[Tuple[Decimal, str, Decimal, int]] = self._params.get(key)
+        p: tuple[Decimal, str, Decimal, int] | None = self._params.get(key)
         if p:
             sv, st, pip, digits = p
         elif key in INSTRUMENTS:

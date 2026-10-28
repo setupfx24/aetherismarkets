@@ -11,7 +11,6 @@ import json
 import logging
 from decimal import Decimal
 from datetime import datetime, timezone
-from typing import Optional
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -54,7 +53,7 @@ class MatchingEngine:
     async def stop(self):
         self._running = False
 
-    async def _get_price(self, symbol: str) -> Optional[tuple[Decimal, Decimal]]:
+    async def _get_price(self, symbol: str) -> tuple[Decimal, Decimal] | None:
         tick_data = await redis_client.get(PriceChannel.tick_key(symbol))
         if not tick_data:
             return None
