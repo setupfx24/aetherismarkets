@@ -38,27 +38,31 @@ from uuid import UUID
 from datetime import datetime
 
 from fastapi import HTTPException, UploadFile
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from packages.common.src.models import (
-    BankAccount, Deposit, Transaction, TradingAccount, User,
-    UserBonus, Withdrawal,
+    BankAccount, Deposit, TradingAccount, User,
 )
 from packages.common.src.notify import create_notification
 from packages.common.src.config import get_settings
 from packages.common.src.path_safety import PathTraversalError, safe_join_under_base
 from packages.common.src.email_branding import apply_email_brand
-from packages.common.src.withdrawal_limits import available_to_withdraw
 from packages.common.src.bonus_service import apply_deposit_bonus
-from packages.common.src.money_guards import assert_transfer_out_allowed, spendable_main_wallet
 from packages.common.src.money_tx import (
-    credit_main_wallet, credit_trading_account, post_ledger_entry,
+    credit_main_wallet, credit_trading_account,
 )
 from packages.common.src.row_locks import for_update, lock_account, lock_user
-from . import oxapay_service, razorpay_service
+from .. import oxapay_service, razorpay_service
 
 logger = logging.getLogger("wallet_service")
+
+from ._helpers import (
+    _safe_stored_upload, _wallet_upload_root,
+    DEPOSIT_PROOF_EXT, MAX_PROOF_BYTES, METHOD_MAP,
+    GATEWAY_DEPOSIT_METHODS, GENERIC_DEPOSIT_METHODS,
+    OXAPAY_MAX_OVERPAY_MULTIPLE, _CREDITED_DEPOSIT_STATUSES,
+)
 
 
 async def _resolve_credit_target(db, user_id, preference: str | None = None):
@@ -77,7 +81,7 @@ async def _resolve_credit_target(db, user_id, preference: str | None = None):
     Caller is responsible for the actual balance update (this helper
     only resolves which row to mutate).
     """
-    from .account_service import get_wallet_account
+    from ..account_service import get_wallet_account
     pref = (preference or "").strip().lower() or None
 
     user_row = (await db.execute(
@@ -185,53 +189,6 @@ async def _apply_gateway_credit(
     return credited, target_kind
 
 
-async def enforce_withdrawal_step_up(db, user_id, challenge_id) -> None:
-    """D3 wiring: when WITHDRAWAL_STEP_UP_REQUIRED is on, consume a verified,
-    single-use step-up challenge inside the caller's withdrawal transaction
-    (it rolls back with the withdrawal if anything later fails). Lazy import
-    so the wallet module never depends on the auth module at import time."""
-    if not getattr(get_settings(), "WITHDRAWAL_STEP_UP_REQUIRED", False):
-        return
-    from .sensitive_action_service import consume_withdrawal_step_up
-    await consume_withdrawal_step_up(db, user_id, challenge_id)
-
-
-async def lock_withdrawal_source(db, user_id, preference: str | None = None):
-    """Lock everything a withdrawal / transfer-out needs, in canonical order,
-    and validate the source (A2, B1, B2).
-
-    Returns ``(user_row, source_kind, source_row)`` where source_kind is
-    "trading" (wallet-bound account, LOCKED) or "main_wallet" (source_row is
-    the locked user). Raises 404 when the user is gone, 409 for an inactive
-    source or a managed (PAMM/MAM) pool."""
-    user_row = await lock_user(db, user_id)
-    if user_row is None:
-        raise HTTPException(status_code=404, detail="User not found")
-    pref = (preference or "").strip().lower() or None
-    if pref == "main":
-        return user_row, "main_wallet", user_row
-    from .account_service import get_wallet_account
-    wallet_acc = await get_wallet_account(user_id, db)
-    if wallet_acc is None:
-        return user_row, "main_wallet", user_row
-    account = await lock_account(db, wallet_acc.id, user_id=user_id)
-    # B1/B2: active, not a managed pool, not an actively-copied sub-account.
-    await assert_transfer_out_allowed(db, account)
-    return user_row, "trading", account
-
-
-def _withdrawable(source_kind: str, source_row, spendable_main: Decimal | None) -> Decimal:
-    if source_kind == "trading":
-        # C-MONEY-3 / H-MONEY-1: only funds NOT backing open positions.
-        return available_to_withdraw(
-            "trading",
-            balance=source_row.balance,
-            margin_used=source_row.margin_used,
-            free_margin=source_row.free_margin,
-        )
-    return spendable_main if spendable_main is not None else Decimal("0")
-
-
 async def _resolve_deposit_target_account_id(db, user_id, target: str | None):
     """At deposit-creation time, decide whether the row should carry a
     target account_id (forcing the webhook to credit a trading account)
@@ -249,93 +206,28 @@ async def _resolve_deposit_target_account_id(db, user_id, target: str | None):
     """
     pref = (target or "").strip().lower() or None
     if pref == "wallet":
-        from .account_service import get_wallet_account
+        from ..account_service import get_wallet_account
         acc = await get_wallet_account(user_id, db)
         return acc.id if acc is not None else None
     return None
 
 
-async def send_withdrawal_requested_email(
-    db, withdrawal, user_row=None, method_label: str | None = None,
-) -> None:
-    """Fire-and-forget confirmation email when a withdrawal request is
-    created. Safe to call from any withdrawal-creation path (legacy
-    bank/crypto, on-chain WalletConnect, manual UPI) — handles missing
-    user row, missing SMTP config, missing email gracefully.
-    Includes the withdrawal request ID so support can correlate. The
-    actual on-chain tx_hash isn't known at this stage; the "your
-    withdrawal has been paid" email (sent on mark-paid) carries that."""
-    try:
-        from packages.common.src.smtp_mail import (
-            send_email, smtp_configured, fire_and_forget,
-        )
-        from packages.common.src.email_templates import render_withdrawal_requested
-        from packages.common.src.config import get_settings as _gs
-        if not smtp_configured():
-            return
-        if user_row is None:
-            user_row = (await db.execute(
-                select(User).where(User.id == withdrawal.user_id)
-            )).scalar_one_or_none()
-        if not user_row or not user_row.email:
-            return
-        destination_str: str | None = None
-        if withdrawal.crypto_address:
-            ca = str(withdrawal.crypto_address)
-            destination_str = f"{ca[:6]}…{ca[-4:]}" if len(ca) > 12 else ca
-        elif withdrawal.bank_details and isinstance(withdrawal.bank_details, dict):
-            acct = withdrawal.bank_details.get("account_number") or ""
-            upi = withdrawal.bank_details.get("upi_id") or ""
-            if acct:
-                destination_str = f"Bank ****{str(acct)[-4:]}"
-            elif upi:
-                destination_str = f"UPI {upi}"
-        await apply_email_brand(db, user_row)
-        subject, html, text = render_withdrawal_requested(
-            first_name=user_row.first_name,
-            amount=withdrawal.amount,
-            currency=withdrawal.currency or "USD",
-            method=method_label or withdrawal.method or "manual",
-            destination=destination_str,
-            request_id=str(withdrawal.id),
-            trader_app_url=(_gs().TRADER_APP_URL or "https://trade.swisscresta.com"),
-        )
-        fire_and_forget(send_email(user_row.email, subject, html, text=text))
-    except Exception as _e:
-        logger.warning("withdrawal-requested email failed: %s", _e)
-
-
-DEPOSIT_PROOF_EXT = {".jpg", ".jpeg", ".png", ".pdf", ".webp"}
-MAX_PROOF_BYTES = 10 * 1024 * 1024
-
-METHOD_MAP = {
-    "bank": "bank_transfer",
-    "bank_transfer": "bank_transfer",
-    "upi": "upi",
-    "qr": "qr",
-    "crypto": "crypto_btc",
-    "crypto_btc": "crypto_btc",
-    "crypto_eth": "crypto_eth",
-    "crypto_usdt": "crypto_usdt",
-    "metamask": "metamask",
-    "card": "bank_transfer",
-    "oxapay": "oxapay",
-    "razorpay": "razorpay",
-    "manual": "manual",
-}
-
-# Deposit methods settled automatically by a payment provider / the chain.
-# These can only be credited by their provider flow, or by an admin once the
-# row is in 'manual_review' (A10).
-GATEWAY_DEPOSIT_METHODS = frozenset({"oxapay", "razorpay", "wallet_connect", "nowpayments"})
-
-# A3: request methods the generic POST /wallet/deposit accepts — the manual
-# (admin-reviewed) ones plus the OxaPay invoice bootstrap. Razorpay and
-# on-chain have dedicated endpoints.
-GENERIC_DEPOSIT_METHODS = frozenset(k for k in METHOD_MAP if k != "razorpay")
-
-
-# ─── Email helpers (best-effort, fire-and-forget) ─────────────────────────
+async def _get_bank_for_tier(amount: Decimal, db: AsyncSession) -> BankAccount | None:
+    """Pick the active bank account whose tier brackets this amount,
+    rotating through the pool by `last_used_at` so no single account
+    receives every deposit. Used by the manual bank/UPI deposit flow
+    (re-enabled per client direction)."""
+    result = await db.execute(
+        select(BankAccount).where(
+            BankAccount.is_active == True,
+            BankAccount.min_amount <= amount,
+            BankAccount.max_amount >= amount,
+        ).order_by(BankAccount.last_used_at.asc().nullsfirst(), BankAccount.rotation_order)
+    )
+    bank = result.scalars().first()
+    if bank:
+        bank.last_used_at = datetime.utcnow()
+    return bank
 
 
 def _send_bonus_emails_for_user(
@@ -402,81 +294,6 @@ def _send_deposit_failed_email(
     except Exception as _e:
         logger.warning("deposit failed email send failed: %s", _e)
 
-
-def _safe_stored_upload(stored: str | None) -> str | None:
-    """C-ADMIN-1 (write-time): only persist a screenshot/proof path we can
-    confine to the uploads tree. The generic create_deposit accepts a
-    client-supplied screenshot_url; a crafted absolute or ``..`` value would
-    later be handed to the admin download endpoint. Drop anything we can't
-    confine (server-written upload paths always pass)."""
-    if not stored:
-        return None
-    raw = get_settings().WALLET_UPLOAD_ROOT.strip() or "uploads/wallet"
-    base = Path(raw)
-    if not base.is_absolute():
-        base = Path.cwd() / base
-    base = base.resolve().parent
-    try:
-        p = Path(stored)
-        rel = p.resolve().relative_to(base) if p.is_absolute() else Path(stored)
-        safe_join_under_base(base, *rel.parts)
-    except (ValueError, PathTraversalError):
-        return None
-    return stored
-
-
-def _wallet_upload_root() -> Path:
-    raw = get_settings().WALLET_UPLOAD_ROOT.strip() or "uploads/wallet"
-    p = Path(raw)
-    if not p.is_absolute():
-        p = Path.cwd() / p
-    try:
-        p.mkdir(parents=True, exist_ok=True)
-    except OSError as e:
-        logger.error("Wallet upload dir not writable: %s — %s", p, e)
-        raise HTTPException(
-            status_code=503,
-            detail="File upload is temporarily unavailable. Please contact support.",
-        ) from e
-    return p
-
-
-async def _get_user_account_ids(user_id, db: AsyncSession) -> list[UUID]:
-    result = await db.execute(
-        select(TradingAccount.id).where(TradingAccount.user_id == user_id)
-    )
-    return [row[0] for row in result.all()]
-
-
-async def _get_live_account_ids(user_id, db: AsyncSession) -> list[UUID]:
-    result = await db.execute(
-        select(TradingAccount.id).where(
-            TradingAccount.user_id == user_id,
-            TradingAccount.is_demo == False,
-        )
-    )
-    return [row[0] for row in result.all()]
-
-
-async def _get_bank_for_tier(amount: Decimal, db: AsyncSession) -> BankAccount | None:
-    """Pick the active bank account whose tier brackets this amount,
-    rotating through the pool by `last_used_at` so no single account
-    receives every deposit. Used by the manual bank/UPI deposit flow
-    (re-enabled per client direction)."""
-    result = await db.execute(
-        select(BankAccount).where(
-            BankAccount.is_active == True,
-            BankAccount.min_amount <= amount,
-            BankAccount.max_amount >= amount,
-        ).order_by(BankAccount.last_used_at.asc().nullsfirst(), BankAccount.rotation_order)
-    )
-    bank = result.scalars().first()
-    if bank:
-        bank.last_used_at = datetime.utcnow()
-    return bank
-
-
-# ─── Deposits ─────────────────────────────────────────────────────────────
 
 async def create_deposit(req, user_id: UUID, db: AsyncSession) -> dict:
     from packages.common.src.settings_store import get_bool_setting
@@ -699,11 +516,6 @@ async def create_manual_deposit(
     return {"id": str(deposit.id), "status": "pending", "amount": float(deposit.amount)}
 
 
-# ─── OxaPay Webhook ──────────────────────────────────────────────────────
-
-OXAPAY_MAX_OVERPAY_MULTIPLE = Decimal("3")
-
-
 def _amount_key(amount) -> str:
     """Stable textual form of a Decimal for ledger keys (100 == 100.00)."""
     d = Decimal(str(amount or 0)).normalize()
@@ -911,9 +723,6 @@ async def handle_oxapay_webhook(
 
     await db.commit()
     logger.info("OxaPay webhook: deposit %s → %s", order_id, deposit.status)
-
-
-# ─── Local Banking deposit request (admin-mediated) ────────────────────────
 
 
 async def create_local_banking_request(
@@ -1224,9 +1033,6 @@ async def confirm_local_banking_payment(
     }
 
 
-# ─── Razorpay deposit (Checkout popup, charged in INR) ─────────────────────
-
-
 async def create_razorpay_deposit(
     *,
     amount: Decimal,
@@ -1432,9 +1238,6 @@ async def _credit_razorpay_deposit_locked(
     return True
 
 
-_CREDITED_DEPOSIT_STATUSES = ("auto_approved", "approved")
-
-
 async def verify_and_credit_razorpay(
     *,
     razorpay_order_id: str,
@@ -1545,858 +1348,6 @@ async def handle_razorpay_webhook(
     )
 
 
-async def release_bonuses_after_trade(
-    *,
-    user_id: UUID,
-    traded_lots: Decimal,
-    is_demo_account: bool,
-    db: AsyncSession,
-    position_id: UUID | None = None,
-) -> None:
-    """Apply newly-traded lots toward each active user_bonus and release
-    those that meet their wagering requirement.
-
-    Lot accounting (FIFO): traded lots are consumed by the OLDEST active
-    bonus first; once that bonus's `lots_required` is reached, the
-    remainder flows to the next-oldest.
-
-    A4 — release ONLY flips the status. The bonus amount was already added
-    to `main_wallet_balance` when it was granted (bonus_service.
-    apply_deposit_bonus); while 'active' it is excluded from the spendable
-    balance (money_guards.spendable_main_wallet). Releasing simply stops
-    excluding it. Crediting it again here paid every bonus twice. A
-    zero-amount `bonus_release` marker row (ledger key
-    ``bonus_release:{user_bonus_id}``) keeps the event in the history.
-
-    Real accounts only — demo trades do NOT count toward wagering
-    (otherwise users could trade demo to release real bonus money).
-
-    Caller MUST be inside an open DB transaction. This function only
-    flushes; it does not commit. It takes no User lock (the close path
-    already holds account locks; locking the user after them would invert
-    the canonical lock order).
-    """
-    if is_demo_account:
-        return
-    if traded_lots <= 0:
-        return
-
-    q = await db.execute(
-        for_update(
-            select(UserBonus)
-            .where(UserBonus.user_id == user_id, UserBonus.status == "active")
-            .order_by(UserBonus.created_at.asc())
-        )
-    )
-    active = list(q.scalars().all())
-    if not active:
-        return
-
-    remaining = Decimal(str(traded_lots))
-    released = []
-    for bonus in active:
-        if remaining <= 0:
-            break
-        required = Decimal(str(bonus.lots_required or 0))
-        already = Decimal(str(bonus.lots_traded or 0))
-        needed = max(Decimal("0"), required - already)
-        # Lots_required==0 is a no-wagering bonus — release immediately
-        # without consuming any of the traded volume.
-        if required <= 0:
-            consume = Decimal("0")
-        elif remaining >= needed:
-            consume = needed
-        else:
-            consume = remaining
-
-        bonus.lots_traded = already + consume
-        remaining -= consume
-
-        if bonus.lots_traded >= required:
-            bonus.status = "released"
-            bonus.released_at = datetime.utcnow()
-            released.append(bonus)
-
-    if released:
-        balance_now = (await db.execute(
-            select(User.main_wallet_balance).where(User.id == user_id)
-        )).scalar()
-        for bonus in released:
-            await post_ledger_entry(
-                db,
-                idempotency_key=f"bonus_release:{bonus.id}",
-                user_id=user_id,
-                type="bonus_release",
-                amount=Decimal("0"),
-                balance_after=balance_now,
-                reference_id=bonus.id,
-                description=(
-                    f"Bonus released — wagering requirement met; "
-                    f"${Decimal(str(bonus.amount or 0)):.2f} is now withdrawable"
-                ),
-            )
-
-    # Cashback — per-trade rebate for every active 'cashback' offer. Only
-    # fires when we were given the closed position id (so the per-position
-    # idempotency key can prevent double-grant on retries / partial closes).
-    if position_id is not None:
-        try:
-            from packages.common.src.bonus_service import apply_cashback_bonus
-            user_row = (await db.execute(
-                for_update(select(User).where(User.id == user_id))
-            )).scalar_one_or_none()
-            if user_row is not None:
-                await apply_cashback_bonus(
-                    db, user_row,
-                    position_id=position_id,
-                    lots_closed=Decimal(str(traded_lots)),
-                )
-        except Exception as _cb_exc:
-            logger.debug("cashback after close failed: %s", _cb_exc)
-    await db.flush()
-
-
-# ─── Withdrawals ──────────────────────────────────────────────────────────
-
-async def assert_kyc_approved_for_withdrawal(db: AsyncSession, user_id: UUID) -> None:
-    """Withdrawal-time KYC gate — the ONLY hard KYC block on the platform.
-
-    Policy: users can register, deposit, and trade without KYC; identity is
-    verified the moment money leaves the platform. Every withdrawal-creation
-    path (standard, manual UPI/QR, on-chain) must call this before touching
-    balances. 403 detail "KYC_REQUIRED" is a contract with the trader UI,
-    which routes the user to /kyc on that exact string.
-    """
-    row = (
-        await db.execute(select(User.kyc_status).where(User.id == user_id))
-    ).scalar_one_or_none()
-    if row is None:
-        raise HTTPException(status_code=404, detail="User not found")
-    if (row or "").lower() not in ("approved", "verified"):
-        raise HTTPException(status_code=403, detail="KYC_REQUIRED")
-
-
-async def create_withdrawal(req, user_id: UUID, db: AsyncSession) -> dict:
-    from packages.common.src.settings_store import get_bool_setting
-    if await get_bool_setting("maintenance_mode", False):
-        raise HTTPException(status_code=503, detail="Platform is under maintenance. Withdrawals are temporarily disabled.")
-    if not await get_bool_setting("allow_withdrawals", True):
-        raise HTTPException(status_code=403, detail="Withdrawals are currently disabled")
-
-    # A2: no unlocked User read before the lock — the locked rows (user, then
-    # the wallet-bound source account) are taken first, with
-    # populate_existing, and every check below runs on them. B1/B2: the
-    # source must be active and must not be a managed pool.
-    pref = getattr(req, "source", None)
-    user_row, source_kind, source_row = await lock_withdrawal_source(db, user_id, pref)
-    if (user_row.kyc_status or "").lower() not in ("approved", "verified"):
-        raise HTTPException(status_code=403, detail="KYC_REQUIRED")
-
-    # A5: main-wallet withdrawals may only spend balance − outstanding bonus.
-    spendable = await spendable_main_wallet(db, user_row) if source_kind != "trading" else None
-    available = _withdrawable(source_kind, source_row, spendable)
-    if available < req.amount:
-        if source_kind == "trading":
-            detail = (
-                f"Insufficient wallet account balance. Available: ${float(available):.2f}."
-            )
-        else:
-            detail = (
-                f"Insufficient main wallet balance. Available: ${float(available):.2f}. "
-                "Transfer profit from your trading accounts to your main wallet first (Wallet page)."
-            )
-        raise HTTPException(status_code=400, detail=detail)
-
-    # SECURITY — withdrawals always go to the user's linked wallet, never
-    # to whatever address the frontend sent. The trader UI shows the
-    # linked address read-only, but this server-side check is what
-    # actually enforces the rule. If the user has no wallet linked the
-    # onboarding gate should have stopped them long before this point;
-    # we raise a 400 anyway as a defensive check.
-    linked = (user_row.wallet_address or "").strip().lower()
-    if not linked:
-        raise HTTPException(
-            status_code=400,
-            detail="Link a wallet to your account before requesting a withdrawal.",
-        )
-    requested = (getattr(req, "crypto_address", None) or "").strip().lower()
-    if requested and requested != linked:
-        raise HTTPException(
-            status_code=400,
-            detail="Withdrawals can only be sent to your linked wallet.",
-        )
-
-    # D3: single-use step-up, consumed inside this transaction.
-    await enforce_withdrawal_step_up(db, user_id, getattr(req, "step_up_challenge_id", None))
-
-    withdrawal = Withdrawal(
-        user_id=user_id,
-        # Tag the source account when it's a wallet-bound account so the
-        # admin approve flow knows where to debit. NULL means "debit
-        # main_wallet_balance" (legacy path).
-        account_id=source_row.id if source_kind == "trading" else None,
-        amount=req.amount,
-        method=METHOD_MAP.get(req.method, "bank_transfer"),
-        bank_details=getattr(req, "bank_details", None),
-        crypto_address=linked,  # always the linked wallet, ignore client input
-        status="pending",
-    )
-    db.add(withdrawal)
-    await db.commit()
-    await db.refresh(withdrawal)
-
-    await create_notification(
-        db, user_id,
-        title="Withdrawal Submitted",
-        message=f"${float(req.amount):,.2f} withdrawal via {req.method} is pending approval",
-        notif_type="withdrawal", action_url="/wallet",
-    )
-    # Ping every admin so the withdrawal queue gets attention.
-    try:
-        from packages.common.src.notify import notify_all_admins
-        await notify_all_admins(
-            db,
-            title="New withdrawal request",
-            message=(
-                f"{user_row.email if user_row else 'A user'} requested a "
-                f"${float(req.amount):,.2f} withdrawal via {req.method}."
-            ),
-            notif_type="withdrawal",
-            action_url="/deposits",
-            commit=False,
-        )
-    except Exception:  # pragma: no cover
-        pass
-    await db.commit()
-
-    # Confirmation email — fire-and-forget so SMTP never blocks the response.
-    await send_withdrawal_requested_email(
-        db, withdrawal, user_row=user_row, method_label=req.method,
-    )
-
-    return {"id": str(withdrawal.id), "status": "pending", "amount": float(withdrawal.amount)}
-
-
-async def create_manual_withdrawal(
-    user_id: UUID,
-    amount: Decimal,
-    upi_id: str,
-    payout_notes: str,
-    file: UploadFile | None,
-    db: AsyncSession,
-    step_up_challenge_id: str | None = None,
-) -> dict:
-    from packages.common.src.settings_store import get_bool_setting
-    if not await get_bool_setting("allow_withdrawals", True):
-        raise HTTPException(status_code=403, detail="Withdrawals are currently disabled")
-
-    await assert_kyc_approved_for_withdrawal(db, user_id)
-
-    if amount <= 0:
-        raise HTTPException(status_code=400, detail="Invalid amount")
-
-    upi = (upi_id or "").strip()
-    notes = (payout_notes or "").strip()
-    qr_path_str: str | None = None
-
-    if file and file.filename:
-        suffix = Path(file.filename).suffix.lower()
-        if suffix not in DEPOSIT_PROOF_EXT:
-            raise HTTPException(status_code=400, detail="Allowed file types for QR: JPG, PNG, PDF, WEBP")
-        content = await file.read()
-        if len(content) > MAX_PROOF_BYTES:
-            raise HTTPException(status_code=400, detail="File too large (max 10 MB)")
-        try:
-            user_dir = safe_join_under_base(_wallet_upload_root(), "withdrawals", str(user_id))
-        except PathTraversalError:
-            raise HTTPException(status_code=400, detail="Invalid upload path")
-        user_dir.mkdir(parents=True, exist_ok=True)
-        safe = f"payout_qr_{uuid_lib.uuid4().hex}{suffix}"
-        try:
-            out_path = safe_join_under_base(user_dir, safe)
-        except PathTraversalError:
-            raise HTTPException(status_code=400, detail="Invalid file path")
-        try:
-            out_path.write_bytes(content)
-        except OSError as e:
-            logger.exception("manual withdrawal qr write failed: %s", out_path)
-            raise HTTPException(status_code=503, detail="Could not save file") from e
-        qr_path_str = str(out_path.resolve())
-
-    if not upi and not qr_path_str:
-        raise HTTPException(
-            status_code=400,
-            detail="Provide a UPI ID and/or upload a QR code image for manual payout.",
-        )
-
-    # A2/B1/B2: lock user → wallet-bound source (validated) before any check.
-    user_row, source_kind, source_row = await lock_withdrawal_source(db, user_id)
-    spendable = await spendable_main_wallet(db, user_row) if source_kind != "trading" else None
-    available = _withdrawable(source_kind, source_row, spendable)
-    if available < amount:
-        if source_kind == "trading":
-            raise HTTPException(
-                status_code=400,
-                detail=f"Insufficient wallet account balance. Available: ${float(available):.2f}.",
-            )
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                f"Insufficient main wallet balance. Available: ${float(available):.2f}. "
-                "Transfer profit from trading accounts first."
-            ),
-        )
-
-    # D3: single-use step-up, consumed inside this transaction.
-    await enforce_withdrawal_step_up(db, user_id, step_up_challenge_id)
-
-    bank_details: dict = {
-        "manual": True,
-        "upi_id": upi or None,
-        "notes": notes or None,
-        "user_payout_qr_path": qr_path_str,
-    }
-
-    withdrawal = Withdrawal(
-        user_id=user_id,
-        # Tag the source account when wallet-bound, NULL for legacy
-        # main_wallet path so admin approval knows which balance to
-        # debit at the time of approval.
-        account_id=source_row.id if source_kind == "trading" else None,
-        amount=amount,
-        method="manual",
-        bank_details=bank_details,
-        status="pending",
-    )
-    db.add(withdrawal)
-    await db.commit()
-    await db.refresh(withdrawal)
-
-    await create_notification(
-        db, user_id,
-        title="Withdrawal Submitted",
-        message=f"${float(amount):,.2f} manual withdrawal pending approval",
-        notif_type="withdrawal", action_url="/wallet",
-    )
-    # Ping every admin so the withdrawal queue gets attention. The crypto
-    # withdrawal path already does this; manual was missed and admins
-    # never got the bell update on UPI/QR requests.
-    try:
-        from packages.common.src.notify import notify_all_admins
-        await notify_all_admins(
-            db,
-            title="New withdrawal request",
-            message=(
-                f"{user_row.email} requested a "
-                f"${float(amount):,.2f} manual withdrawal "
-                f"({'UPI' if upi else 'QR'})."
-            ),
-            notif_type="withdrawal",
-            action_url="/deposits",
-            commit=False,
-        )
-    except Exception:  # pragma: no cover
-        pass
-    await db.commit()
-
-    # Confirmation email — same template + helper as the legacy /
-    # WalletConnect paths so all three flows emit the same trigger.
-    await send_withdrawal_requested_email(db, withdrawal, method_label="manual")
-
-    return {"id": str(withdrawal.id), "status": "pending", "amount": float(withdrawal.amount)}
-
-
-# ─── Transfers ────────────────────────────────────────────────────────────
-
-def _require_active(account, label: str) -> None:
-    """B2: transfers and withdrawals require an active account."""
-    if not getattr(account, "is_active", False):
-        raise HTTPException(status_code=409, detail=f"The {label} account is not active")
-
-
-async def internal_wallet_transfer(req, user_id: UUID, db: AsyncSession) -> dict:
-    if req.from_account_id == req.to_account_id:
-        raise HTTPException(status_code=400, detail="Choose two different accounts")
-
-    amt = Decimal(str(req.amount))
-
-    # ── Concurrency: lock BOTH accounts in ascending UUID order ──────
-    # Without the locks, two concurrent transfers from the same source
-    # account both read the pre-debit balance, both pass the free-margin
-    # check, and both deduct — the source overdraws into the negative.
-    # We acquire the locks in ascending UUID order regardless of which
-    # is the source / destination, so a second transfer in the opposite
-    # direction can never deadlock with us (both processes will request
-    # locks in the same canonical order). populate_existing (A2) so a
-    # previously-loaded copy can't mask a concurrent debit.
-    id_a, id_b = sorted([req.from_account_id, req.to_account_id])
-    locked_q = await db.execute(
-        for_update(select(TradingAccount).where(
-            TradingAccount.id.in_([id_a, id_b]),
-            TradingAccount.user_id == user_id,
-            TradingAccount.is_demo == False,  # noqa: E712
-        ).order_by(TradingAccount.id))
-    )
-    locked = {a.id: a for a in locked_q.scalars().all()}
-    from_a = locked.get(req.from_account_id)
-    to_a = locked.get(req.to_account_id)
-    if not from_a or not to_a:
-        raise HTTPException(status_code=404, detail="Account not found")
-    _require_active(to_a, "destination")
-    # B1/B2: active source, never a PAMM/MAM pool (investor capital) and
-    # never an actively-copied CF/IF sub-account (use Stop Copy).
-    await assert_transfer_out_allowed(db, from_a)
-
-    free = (from_a.balance or Decimal("0")) - (from_a.margin_used or Decimal("0"))
-    if free < amt:
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                f"Insufficient available balance on the source account. "
-                f"Available: ${float(free):.2f} (${float(from_a.margin_used or 0):.2f} locked in open trades)."
-            ),
-        )
-
-    from_a.balance = (from_a.balance or Decimal("0")) - amt
-    from_a.equity = from_a.balance + (from_a.credit or Decimal("0"))
-    from_a.free_margin = from_a.equity - (from_a.margin_used or Decimal("0"))
-
-    to_a.balance = (to_a.balance or Decimal("0")) + amt
-    to_a.equity = to_a.balance + (to_a.credit or Decimal("0"))
-    to_a.free_margin = to_a.equity - (to_a.margin_used or Decimal("0"))
-
-    db.add(Transaction(
-        user_id=user_id, account_id=from_a.id, type="transfer",
-        amount=-amt, balance_after=from_a.balance,
-        description=f"Transfer to {to_a.account_number}",
-    ))
-    db.add(Transaction(
-        user_id=user_id, account_id=to_a.id, type="transfer",
-        amount=amt, balance_after=to_a.balance,
-        description=f"Transfer from {from_a.account_number}",
-    ))
-    await db.commit()
-
-    return {
-        "message": "Transfer completed.",
-        "from_balance": float(from_a.balance),
-        "to_balance": float(to_a.balance),
-    }
-
-
-async def transfer_trading_to_main(req, user_id: UUID, db: AsyncSession) -> dict:
-    amt = Decimal(str(req.amount))
-
-    # ── Concurrency: lock User first, then TradingAccount ───────────
-    # Canonical order (User → TradingAccount). Without locks, two
-    # concurrent transfers from the same trading account both read the
-    # pre-debit balance, both pass the free-margin check, and both
-    # deduct — the trading account overdraws and main_wallet over-credits.
-    user_row = await lock_user(db, user_id)
-    if not user_row:
-        raise HTTPException(status_code=404, detail="User not found")
-
-    acc_q = await db.execute(
-        for_update(select(TradingAccount).where(
-            TradingAccount.id == req.from_account_id,
-            TradingAccount.user_id == user_id,
-            TradingAccount.is_demo == False,  # noqa: E712
-        ))
-    )
-    account = acc_q.scalar_one_or_none()
-    if not account:
-        raise HTTPException(status_code=404, detail="Trading account not found")
-    # B1/B2: active source, never a managed pool, never an actively-copied
-    # sub-account.
-    await assert_transfer_out_allowed(db, account)
-
-    free = (account.balance or Decimal("0")) - (account.margin_used or Decimal("0"))
-    if free < amt:
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                f"Insufficient available balance on this trading account. "
-                f"Available: ${float(free):.2f} (${float(account.margin_used or 0):.2f} locked in open trades)."
-            ),
-        )
-
-    account.balance = (account.balance or Decimal("0")) - amt
-    account.equity = account.balance + (account.credit or Decimal("0"))
-    account.free_margin = account.equity - (account.margin_used or Decimal("0"))
-
-    user_row.main_wallet_balance = (user_row.main_wallet_balance or Decimal("0")) + amt
-
-    db.add(Transaction(
-        user_id=user_id, account_id=account.id, type="transfer",
-        amount=-amt, balance_after=account.balance,
-        description="Transfer to main wallet",
-    ))
-    db.add(Transaction(
-        user_id=user_id, account_id=None, type="transfer",
-        amount=amt, balance_after=user_row.main_wallet_balance,
-        description=f"From trading account {account.account_number}",
-    ))
-    await db.commit()
-
-    return {
-        "message": "Funds moved to main wallet.",
-        "main_wallet_balance": float(user_row.main_wallet_balance),
-        "trading_balance": float(account.balance),
-    }
-
-
-async def transfer_main_to_trading(req, user_id: UUID, db: AsyncSession) -> dict:
-    amt = Decimal(str(req.amount))
-
-    # ── Concurrency: lock User first (canonical order), then TradingAccount.
-    # Without the User lock, two concurrent transfers of the available
-    # main_wallet balance both read the pre-debit value and both deduct,
-    # overdrawing main_wallet into the negative.
-    user_row = await lock_user(db, user_id)
-    if not user_row:
-        raise HTTPException(status_code=404, detail="User not found")
-
-    # A5 / H-MONEY-2: bonus credit is non-withdrawable, and moving it to a
-    # trading account would launder it into withdrawable balance (trading
-    # withdrawals ignore bonus). Only the spendable main balance may move.
-    main_bal = user_row.main_wallet_balance or Decimal("0")
-    available = await spendable_main_wallet(db, user_row)
-    if available < amt:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Insufficient transferable main wallet balance. Available: ${float(available):.2f}",
-        )
-
-    acc_q = await db.execute(
-        for_update(select(TradingAccount).where(
-            TradingAccount.id == req.to_account_id,
-            TradingAccount.user_id == user_id,
-            TradingAccount.is_demo == False,  # noqa: E712
-        ))
-    )
-    account = acc_q.scalar_one_or_none()
-    if not account:
-        raise HTTPException(status_code=404, detail="Trading account not found")
-    _require_active(account, "destination")
-
-    user_row.main_wallet_balance = main_bal - amt
-    account.balance = (account.balance or Decimal("0")) + amt
-    account.equity = account.balance + (account.credit or Decimal("0"))
-    account.free_margin = account.equity - (account.margin_used or Decimal("0"))
-
-    db.add(Transaction(
-        user_id=user_id, account_id=None, type="transfer",
-        amount=-amt, balance_after=user_row.main_wallet_balance,
-        description=f"To trading account {account.account_number}",
-    ))
-    db.add(Transaction(
-        user_id=user_id, account_id=account.id, type="transfer",
-        amount=amt, balance_after=account.balance,
-        description="Transfer from main wallet",
-    ))
-    await db.commit()
-
-    return {
-        "message": "Funds moved to trading account.",
-        "main_wallet_balance": float(user_row.main_wallet_balance),
-        "trading_balance": float(account.balance),
-    }
-
-
-# ─── Queries ──────────────────────────────────────────────────────────────
-
-async def list_deposits(user_id: UUID, db: AsyncSession) -> dict:
-    # Exclude 'initiated' deposits (OxaPay payments that were never started).
-    # Pending rows ARE returned because the trader's "Your requests" panel
-    # on the Deposit tab needs them; the Transaction History view filters
-    # them out client-side.
-    query = (
-        select(Deposit)
-        .where(
-            Deposit.user_id == user_id,
-            Deposit.status != "initiated"
-        )
-        .order_by(Deposit.created_at.desc())
-    )
-    result = await db.execute(query)
-    deposits = result.scalars().all()
-    return {
-        "items": [
-            {
-                "id": str(d.id),
-                "created_at": d.created_at.isoformat() if d.created_at else None,
-                "type": "deposit",
-                "method": d.method or "bank",
-                "amount": float(d.amount or 0),
-                "status": d.status or "pending",
-                "currency": "USD",
-                # Local-banking flow surfaces the admin-provided link to the
-                # user. NULL until an admin attaches it. When the admin
-                # picked the Razorpay-auto path we set this to
-                # "razorpay:<order_id>" so the trader UI knows to open
-                # the Razorpay checkout popup instead of an external URL.
-                "payment_link": d.payment_link or None,
-                # transaction_id doubles as the Razorpay order_id for
-                # auto-approved deposits; the trader needs it to launch
-                # the Razorpay Checkout popup.
-                "transaction_id": d.transaction_id or None,
-            }
-            for d in deposits
-        ]
-    }
-
-
-async def list_withdrawals(user_id: UUID, db: AsyncSession) -> dict:
-    query = (
-        select(Withdrawal)
-        .where(Withdrawal.user_id == user_id)
-        .order_by(Withdrawal.created_at.desc())
-    )
-    result = await db.execute(query)
-    withdrawals = result.scalars().all()
-    return {
-        "items": [
-            {
-                "id": str(w.id),
-                "created_at": w.created_at.isoformat() if w.created_at else None,
-                "type": "withdrawal",
-                "method": w.method or "bank",
-                "amount": float(w.amount or 0),
-                "status": w.status or "pending",
-                "currency": "USD",
-            }
-            for w in withdrawals
-        ]
-    }
-
-
-def _ledger_entry_method(txn_type: str | None) -> str:
-    t = (txn_type or "").lower()
-    if t == "transfer":
-        return "Internal transfer"
-    if t in ("adjustment", "credit"):
-        return "Admin adjustment"
-    if t == "profit":
-        return "Trading — profit"
-    if t == "loss":
-        return "Trading — loss"
-    return t.replace("_", " ").title() if t else "Ledger"
-
-
-async def list_transactions(user_id: UUID, account_id: UUID | None, db: AsyncSession) -> dict:
-    if account_id:
-        acct = await db.execute(
-            select(TradingAccount).where(
-                TradingAccount.id == account_id,
-                TradingAccount.user_id == user_id,
-            )
-        )
-        if not acct.scalar_one_or_none():
-            raise HTTPException(status_code=404, detail="Account not found")
-        query = select(Transaction).where(Transaction.account_id == account_id)
-    else:
-        query = select(Transaction).where(Transaction.user_id == user_id)
-
-    query = query.order_by(Transaction.created_at.desc()).limit(500)
-    result = await db.execute(query)
-    txns = result.scalars().all()
-
-    return {
-        "items": [
-            {
-                "id": str(t.id),
-                "created_at": t.created_at.isoformat() if t.created_at else None,
-                "type": t.type or "adjustment",
-                "method": _ledger_entry_method(t.type),
-                "amount": float(t.amount or 0),
-                "status": "completed",
-                "currency": "USD",
-                "description": (t.description or "").strip(),
-                "account_id": str(t.account_id) if t.account_id else None,
-            }
-            for t in txns
-        ]
-    }
-
-
-async def wallet_summary(user_id: UUID, account_id: UUID | None, db: AsyncSession) -> dict:
-    user_q = await db.execute(select(User).where(User.id == user_id))
-    user_row = user_q.scalar_one_or_none()
-    main_wallet_balance = float(user_row.main_wallet_balance or 0) if user_row else 0.0
-
-    dep_glob = await db.execute(
-        select(func.coalesce(func.sum(Deposit.amount), 0)).where(
-            Deposit.user_id == user_id,
-            Deposit.status.in_(["approved", "auto_approved"]),
-        )
-    )
-    total_deposited = float(dep_glob.scalar() or 0)
-
-    wd_glob = await db.execute(
-        select(func.coalesce(func.sum(Withdrawal.amount), 0)).where(
-            Withdrawal.user_id == user_id,
-            Withdrawal.status.in_(["approved", "completed"]),
-        )
-    )
-    total_withdrawn = float(wd_glob.scalar() or 0)
-
-    adj_main_in = await db.execute(
-        select(func.coalesce(func.sum(Transaction.amount), 0)).where(
-            Transaction.user_id == user_id,
-            Transaction.account_id.is_(None),
-            Transaction.type.in_(["adjustment", "credit"]),
-            Transaction.amount > 0,
-        )
-    )
-    adj_main_out = await db.execute(
-        select(func.coalesce(func.sum(Transaction.amount), 0)).where(
-            Transaction.user_id == user_id,
-            Transaction.account_id.is_(None),
-            Transaction.type.in_(["adjustment", "credit"]),
-            Transaction.amount < 0,
-        )
-    )
-    total_deposited += float(adj_main_in.scalar() or 0)
-    total_withdrawn += abs(float(adj_main_out.scalar() or 0))
-
-    # Real "bonus balance" = sum of active user_bonuses still under wagering.
-    # Once a bonus is released (lots_traded >= lots_required), it merges into
-    # main_wallet_balance via the wallet_service.release_bonus path. So this
-    # number is the locked, unwithdrawable portion only.
-    bonus_q = await db.execute(
-        select(func.coalesce(func.sum(UserBonus.amount), 0)).where(
-            UserBonus.user_id == user_id,
-            UserBonus.status == "active",
-        )
-    )
-    bonus_balance = float(bonus_q.scalar() or 0)
-
-    acct_q = await db.execute(
-        select(TradingAccount)
-        .where(
-            TradingAccount.user_id == user_id,
-            TradingAccount.is_demo == False,
-            TradingAccount.is_active == True,
-        )
-        .order_by(TradingAccount.created_at)
-    )
-    live_list = list(acct_q.scalars().all())
-
-    live_accounts_payload = [
-        {
-            "id": str(a.id),
-            "account_number": a.account_number,
-            "balance": float(a.balance or 0),
-            "credit": float(a.credit or 0),
-            "margin_used": float(a.margin_used or 0),
-            "currency": a.currency or "USD",
-            "free_margin": float((a.balance or Decimal("0")) - (a.margin_used or Decimal("0"))),
-        }
-        for a in live_list
-    ]
-    total_live_balance = sum(float(a.balance or 0) for a in live_list)
-
-    if not live_list:
-        return {
-            "main_wallet_balance": main_wallet_balance,
-            "bonus_balance": bonus_balance,
-            "balance": 0, "credit": 0, "equity": 0, "margin_used": 0, "free_margin": 0,
-            "total_deposited": total_deposited, "total_withdrawn": total_withdrawn,
-            "total_live_balance": 0, "live_accounts": [],
-        }
-
-    if account_id is not None:
-        account = next((a for a in live_list if a.id == account_id), None)
-        if not account:
-            raise HTTPException(status_code=404, detail="Live account not found")
-        accounts_for_metrics = [account]
-    else:
-        accounts_for_metrics = live_list
-
-    total_credit = Decimal("0")
-    total_equity = Decimal("0")
-    total_margin = Decimal("0")
-    total_free = Decimal("0")
-
-    for acc in accounts_for_metrics:
-        total_credit += acc.credit or Decimal("0")
-        total_equity += acc.equity or acc.balance or Decimal("0")
-        total_margin += acc.margin_used or Decimal("0")
-        bal = acc.balance or Decimal("0")
-        mu = acc.margin_used or Decimal("0")
-        total_free += bal - mu
-
-    primary_balance = float(account.balance or 0) if account_id is not None else total_live_balance
-
-    return {
-        "main_wallet_balance": main_wallet_balance,
-        "bonus_balance": bonus_balance,
-        "balance": primary_balance,
-        "credit": float(total_credit),
-        "equity": float(total_equity),
-        "margin_used": float(total_margin),
-        "free_margin": float(total_free),
-        "total_deposited": total_deposited,
-        "total_withdrawn": total_withdrawn,
-        "total_live_balance": total_live_balance,
-        "live_accounts": live_accounts_payload,
-    }
-
-
-async def get_deposit_bank_details(amount: Decimal | None, db: AsyncSession) -> dict:
-    bank = None
-    if amount is not None and amount > 0:
-        bank = await _get_bank_for_tier(amount, db)
-        await db.commit()
-    if bank is None:
-        result = await db.execute(
-            select(BankAccount)
-            .where(BankAccount.is_active == True)
-            .order_by(BankAccount.rotation_order)
-            .limit(1)
-        )
-        bank = result.scalars().first()
-
-    resp: dict = {}
-    if bank:
-        if bank.bank_name:
-            resp["bank_name"] = bank.bank_name
-        if bank.account_name:
-            resp["account_holder"] = bank.account_name
-        if bank.account_number:
-            resp["account_number"] = bank.account_number
-        if bank.ifsc_code:
-            resp["ifsc_code"] = bank.ifsc_code
-        if bank.upi_id:
-            resp["upi_id"] = bank.upi_id
-        if bank.qr_code_url:
-            resp["qr_code_url"] = bank.qr_code_url
-        # Optional crypto wallet address on the same Bank row — admin
-        # enters it on the /admin/banks page; the trader renders it as
-        # a copyable address + auto-generated QR alongside the bank /
-        # UPI fields. Single source of truth for every deposit
-        # destination.
-        if bank.wallet_address:
-            resp["wallet_address"] = bank.wallet_address
-
-    return resp
-
-
-async def get_bank_info(amount: Decimal, db: AsyncSession) -> dict:
-    bank = await _get_bank_for_tier(amount, db)
-    if not bank:
-        raise HTTPException(status_code=404, detail="No bank account available for this amount")
-    await db.commit()
-    return {
-        "bank_name": bank.bank_name,
-        "account_name": bank.account_name,
-        "account_number": bank.account_number,
-        "ifsc_code": bank.ifsc_code,
-        "upi_id": bank.upi_id,
-        "qr_code_url": bank.qr_code_url,
-    }
-
-
 async def create_razorpay_order_on_lb_deposit(
     deposit_id: UUID,
     amount: Decimal,
@@ -2477,3 +1428,99 @@ async def create_razorpay_order_on_lb_deposit(
         "key_id": order["key_id"],
         "currency": order["currency"],
     }
+
+
+async def list_deposits(user_id: UUID, db: AsyncSession) -> dict:
+    # Exclude 'initiated' deposits (OxaPay payments that were never started).
+    # Pending rows ARE returned because the trader's "Your requests" panel
+    # on the Deposit tab needs them; the Transaction History view filters
+    # them out client-side.
+    query = (
+        select(Deposit)
+        .where(
+            Deposit.user_id == user_id,
+            Deposit.status != "initiated"
+        )
+        .order_by(Deposit.created_at.desc())
+    )
+    result = await db.execute(query)
+    deposits = result.scalars().all()
+    return {
+        "items": [
+            {
+                "id": str(d.id),
+                "created_at": d.created_at.isoformat() if d.created_at else None,
+                "type": "deposit",
+                "method": d.method or "bank",
+                "amount": float(d.amount or 0),
+                "status": d.status or "pending",
+                "currency": "USD",
+                # Local-banking flow surfaces the admin-provided link to the
+                # user. NULL until an admin attaches it. When the admin
+                # picked the Razorpay-auto path we set this to
+                # "razorpay:<order_id>" so the trader UI knows to open
+                # the Razorpay checkout popup instead of an external URL.
+                "payment_link": d.payment_link or None,
+                # transaction_id doubles as the Razorpay order_id for
+                # auto-approved deposits; the trader needs it to launch
+                # the Razorpay Checkout popup.
+                "transaction_id": d.transaction_id or None,
+            }
+            for d in deposits
+        ]
+    }
+
+
+async def get_deposit_bank_details(amount: Decimal | None, db: AsyncSession) -> dict:
+    bank = None
+    if amount is not None and amount > 0:
+        bank = await _get_bank_for_tier(amount, db)
+        await db.commit()
+    if bank is None:
+        result = await db.execute(
+            select(BankAccount)
+            .where(BankAccount.is_active == True)
+            .order_by(BankAccount.rotation_order)
+            .limit(1)
+        )
+        bank = result.scalars().first()
+
+    resp: dict = {}
+    if bank:
+        if bank.bank_name:
+            resp["bank_name"] = bank.bank_name
+        if bank.account_name:
+            resp["account_holder"] = bank.account_name
+        if bank.account_number:
+            resp["account_number"] = bank.account_number
+        if bank.ifsc_code:
+            resp["ifsc_code"] = bank.ifsc_code
+        if bank.upi_id:
+            resp["upi_id"] = bank.upi_id
+        if bank.qr_code_url:
+            resp["qr_code_url"] = bank.qr_code_url
+        # Optional crypto wallet address on the same Bank row — admin
+        # enters it on the /admin/banks page; the trader renders it as
+        # a copyable address + auto-generated QR alongside the bank /
+        # UPI fields. Single source of truth for every deposit
+        # destination.
+        if bank.wallet_address:
+            resp["wallet_address"] = bank.wallet_address
+
+    return resp
+
+
+async def get_bank_info(amount: Decimal, db: AsyncSession) -> dict:
+    bank = await _get_bank_for_tier(amount, db)
+    if not bank:
+        raise HTTPException(status_code=404, detail="No bank account available for this amount")
+    await db.commit()
+    return {
+        "bank_name": bank.bank_name,
+        "account_name": bank.account_name,
+        "account_number": bank.account_number,
+        "ifsc_code": bank.ifsc_code,
+        "upi_id": bank.upi_id,
+        "qr_code_url": bank.qr_code_url,
+    }
+

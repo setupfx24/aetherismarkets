@@ -131,8 +131,11 @@ class OxapayTests(unittest.TestCase):
     def test_paid_credits_through_ledger_key(self):
         dep = _oxa_deposit()
         user = SimpleNamespace(id=dep.user_id, main_wallet_balance=Decimal("0"), email=None, first_name="x")
-        saved = (ws.lock_user, ws._credit_from_deposit_row, ws.apply_deposit_bonus, ws.create_notification,
-                 ws.apply_email_brand)
+        # These collaborators resolve in the deposits submodule namespace
+        # (wallet_service was split into a package 2026-10-28); patch there.
+        d_ = ws.deposits
+        saved = (d_.lock_user, d_._credit_from_deposit_row, d_.apply_deposit_bonus, d_.create_notification,
+                 d_.apply_email_brand)
 
         async def _lu(db, uid):
             return user
@@ -142,13 +145,13 @@ class OxapayTests(unittest.TestCase):
 
         async def _noop(*a, **k):
             return []
-        ws.lock_user, ws._credit_from_deposit_row = _lu, _t
-        ws.apply_deposit_bonus = ws.create_notification = ws.apply_email_brand = _noop
+        d_.lock_user, d_._credit_from_deposit_row = _lu, _t
+        d_.apply_deposit_bonus = d_.create_notification = d_.apply_email_brand = _noop
         try:
             db = self._run(dep, "paid", {"amount": "100", "currency": "USD"})
         finally:
-            (ws.lock_user, ws._credit_from_deposit_row, ws.apply_deposit_bonus,
-             ws.create_notification, ws.apply_email_brand) = saved
+            (d_.lock_user, d_._credit_from_deposit_row, d_.apply_deposit_bonus,
+             d_.create_notification, d_.apply_email_brand) = saved
         self.assertEqual(dep.status, "auto_approved")
         self.assertEqual(user.main_wallet_balance, Decimal("100"))
         self.assertIn(f"oxapay:{dep.id}:100", db.keys)

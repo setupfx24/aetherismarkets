@@ -112,6 +112,9 @@ class _Patched(unittest.TestCase):
         async def _noop(*a, **k):
             return []
 
+        # These collaborators + the razorpay_service handle resolve in the
+        # deposits submodule namespace (wallet_service became a package
+        # 2026-10-28), so patch there.
         for name, val in {
             "lock_user": _lock_user,
             "_credit_from_deposit_row": _target,
@@ -119,15 +122,15 @@ class _Patched(unittest.TestCase):
             "create_notification": _noop,
             "apply_email_brand": _noop,
         }.items():
-            self._saved[name] = getattr(ws, name)
-            setattr(ws, name, val)
-        self._sig = ws.razorpay_service.verify_checkout_signature
-        ws.razorpay_service.verify_checkout_signature = lambda *a: True
+            self._saved[name] = getattr(ws.deposits, name)
+            setattr(ws.deposits, name, val)
+        self._sig = ws.deposits.razorpay_service.verify_checkout_signature
+        ws.deposits.razorpay_service.verify_checkout_signature = lambda *a: True
 
     def tearDown(self):
         for name, val in self._saved.items():
-            setattr(ws, name, val)
-        ws.razorpay_service.verify_checkout_signature = self._sig
+            setattr(ws.deposits, name, val)
+        ws.deposits.razorpay_service.verify_checkout_signature = self._sig
 
 
 class VerifyTests(_Patched):
@@ -224,7 +227,7 @@ class WebhookTests(_Patched):
 class GenericDepositTests(unittest.TestCase):
     def setUp(self):
         self._gb = settings_store.get_bool_setting
-        self._notif = ws.create_notification
+        self._notif = ws.deposits.create_notification
 
         async def _gb(name, default=None):
             return default
@@ -232,11 +235,11 @@ class GenericDepositTests(unittest.TestCase):
 
         async def _noop(*a, **k):
             return None
-        ws.create_notification = _noop
+        ws.deposits.create_notification = _noop
 
     def tearDown(self):
         settings_store.get_bool_setting = self._gb
-        ws.create_notification = self._notif
+        ws.deposits.create_notification = self._notif
 
     def _req(self, method, tid="order_STOLEN"):
         return SimpleNamespace(

@@ -102,8 +102,21 @@ class _Base(unittest.TestCase):
         self._patch(ws, "send_withdrawal_requested_email", _noop)
 
     def _patch(self, mod, name, val):
-        self.saved.append((mod, name, getattr(mod, name)))
-        setattr(mod, name, val)
+        # wallet_service is a package (split 2026-10-28); a collaborator like
+        # lock_user / create_notification is imported into several submodules,
+        # and each resolves it in its own namespace. Patching only the package
+        # facade would miss the submodule bindings, so when the target is the
+        # package we patch every submodule that actually has the attribute.
+        import types as _t
+        targets = [mod]
+        if isinstance(mod, _t.ModuleType) and mod is ws:
+            targets += [getattr(mod, s) for s in
+                        ("deposits", "withdrawals", "transfers", "bonuses", "reads", "_helpers")
+                        if hasattr(mod, s)]
+        for tgt in targets:
+            if hasattr(tgt, name):
+                self.saved.append((tgt, name, getattr(tgt, name)))
+                setattr(tgt, name, val)
 
     def tearDown(self):
         for mod, name, val in reversed(self.saved):
@@ -170,10 +183,12 @@ class StepUpWiringTests(_Base):
         real_attr = getattr(pkg, "sensitive_action_service", None)
         pkg.sensitive_action_service = fake_mod
         try:
-            self._patch(ws, "get_settings", lambda: SimpleNamespace(WITHDRAWAL_STEP_UP_REQUIRED=False))
+            # get_settings resolves in the withdrawals submodule (wallet_service
+            # became a package 2026-10-28), so patch it there.
+            self._patch(ws.withdrawals, "get_settings", lambda: SimpleNamespace(WITHDRAWAL_STEP_UP_REQUIRED=False))
             asyncio.run(ws.enforce_withdrawal_step_up(None, uuid4(), "c1"))
             self.assertEqual(consumed, [])
-            ws.get_settings = lambda: SimpleNamespace(WITHDRAWAL_STEP_UP_REQUIRED=True)
+            ws.withdrawals.get_settings = lambda: SimpleNamespace(WITHDRAWAL_STEP_UP_REQUIRED=True)
             asyncio.run(ws.enforce_withdrawal_step_up(None, uuid4(), "c2"))
             self.assertEqual(consumed, ["c2"])
         finally:

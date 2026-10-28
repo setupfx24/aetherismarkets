@@ -77,11 +77,13 @@ class GatewayWriteTimeTests(unittest.TestCase):
         (base / "wallet" / "deposits").mkdir(parents=True)
         self._base = base
         self._settings = SimpleNamespace(WALLET_UPLOAD_ROOT=str(base / "wallet"))
-        self._orig = wallet_service.get_settings
-        wallet_service.get_settings = lambda: self._settings
+        # _safe_stored_upload / _wallet_upload_root resolve get_settings in the
+        # _helpers submodule (wallet_service became a package 2026-10-28).
+        self._orig = wallet_service._helpers.get_settings
+        wallet_service._helpers.get_settings = lambda: self._settings
 
     def tearDown(self):
-        wallet_service.get_settings = self._orig
+        wallet_service._helpers.get_settings = self._orig
         self._tmp.cleanup()
 
     def test_safe_path_kept(self):
