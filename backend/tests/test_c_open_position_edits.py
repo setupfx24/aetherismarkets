@@ -27,9 +27,14 @@ ADMIN_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "servi
 if ADMIN_DIR not in sys.path:
     sys.path.append(ADMIN_DIR)
 
+# trade_service is now a package; load its __init__ by path under an isolated
+# name with submodule_search_locations so its relative imports resolve.
+_pkg = os.path.join(ADMIN_DIR, "services", "trade_service", "__init__.py")
 _spec = importlib.util.spec_from_file_location(
-    "c_admin_trade_service", os.path.join(ADMIN_DIR, "services", "trade_service.py"))
+    "c_admin_trade_service", _pkg,
+    submodule_search_locations=[os.path.dirname(_pkg)])
 ts = importlib.util.module_from_spec(_spec)
+sys.modules["c_admin_trade_service"] = ts
 _spec.loader.exec_module(ts)
 
 
