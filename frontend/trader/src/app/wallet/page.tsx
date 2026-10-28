@@ -44,6 +44,10 @@ import {
   DEMO_FUNDING_MSG, WITHDRAW_NETWORK_OPTIONS, MAIN_WALLET_OPTION_ID,
 } from './_shared';
 import { FundsDropdown, ContinueButton, Stepper } from './_components';
+import { DepositTab } from './DepositTab';
+import { WithdrawalTab } from './WithdrawalTab';
+import { TransferTab } from './TransferTab';
+import { HistoryTab } from './HistoryTab';
 
 
 function WalletPageContent() {
@@ -1206,870 +1210,6 @@ function WalletPageContent() {
         },
       ];
 
-  const renderDepositTab = () => (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-      {/* LEFT — form */}
-      <div className="lg:col-span-2 space-y-5">
-        {/* Account */}
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium text-text-primary">Account</label>
-          <FundsDropdown
-            value={depositAccountId}
-            options={accountOptionsForFunding}
-            placeholder="Select an account"
-            onChange={(id) => {
-              setDepositAccountId(id);
-              setDepositAmount('');
-            }}
-            disabled={accountOptionsForFunding.length === 0}
-          />
-        </div>
-
-        {/* Amount — required for Crypto, optional for Local Banking. LB
-            users submit a permission request; the admin sets the final
-            Razorpay charge amount at approval time so the user can leave
-            this blank or use it as a suggestion. */}
-        {(depositUiSection === 'crypto' || depositUiSection === 'local_banking') && (
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-text-primary">
-              Amount{depositUiSection === 'local_banking' ? ' (optional)' : ''}
-            </label>
-            <input
-              type="number"
-              inputMode="decimal"
-              min={depositMinDeposit > 0 ? depositMinDeposit : 0}
-              step="0.01"
-              value={depositAmount}
-              onChange={(e) => setDepositAmount(e.target.value)}
-              placeholder="Enter an amount"
-              className={clsx(
-                'w-full rounded-xl bg-bg-input px-4 py-3.5 text-sm text-text-primary placeholder:text-text-tertiary outline-none transition-shadow',
-                'focus:ring-2 focus:ring-[#E94E1B]/40',
-              )}
-            />
-            {depositAmount && !depositAmountValid && depositMinDeposit > 0 && (
-              <p className="text-xs text-red-600">
-                Minimum deposit for this account is {formatCurrency(depositMinDeposit, depositAccount?.currency || wallet?.currency || 'USD')}.
-              </p>
-            )}
-            {depositMinDeposit > 0 && depositAmountValid && (
-              <p className="text-xs text-text-tertiary">
-                Minimum deposit: {formatCurrency(depositMinDeposit, depositAccount?.currency || wallet?.currency || 'USD')}
-              </p>
-            )}
-          </div>
-        )}
-
-        {/* Payment method chips: Crypto (admin's QR shown, user pays + uploads
-            proof) and Local Banking (request flow, admin sends back link). */}
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium text-text-primary">Payment method</label>
-          <div className="flex gap-2">
-            {(
-              [
-                { id: 'crypto' as const, label: 'Crypto', sub: '' },
-                { id: 'local_banking' as const, label: 'Local Banking', sub: 'Request payment link' },
-              ]
-            ).map((c) => {
-              const active = depositUiSection === c.id;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => setDepositUiSection(c.id)}
-                  className={clsx(
-                    'flex-1 rounded-xl border px-4 py-3 text-left transition-colors',
-                    active
-                      ? 'border-[#0A0A0A] bg-bg-card'
-                      : 'border-transparent bg-bg-input hover:border-border-primary',
-                  )}
-                >
-                  <div className="text-sm font-semibold text-text-primary">{c.label}</div>
-                  {c.sub && <div className="text-xs text-text-tertiary mt-0.5">{c.sub}</div>}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Channel-specific extras ------------------------------ */}
-        {depositUiSection === 'crypto' ? (
-          <>
-            {/* Admin's QR / wallet info — same source as the legacy manual
-                flow used (per-tier bank/UPI/QR rows the admin maintains). */}
-            {manualBankInfo && (
-              manualBankInfo.bank_name ||
-              manualBankInfo.upi_id ||
-              manualBankInfo.qr_code_url ||
-              manualBankInfo.wallet_address
-            ) && (
-              <div className="rounded-xl border border-border-primary bg-bg-card px-4 py-3.5 text-sm text-text-primary space-y-3">
-                <div className="text-xs font-semibold uppercase tracking-wider text-text-tertiary">
-                  Pay to
-                </div>
-                {manualBankInfo.qr_code_url && (
-                  <img
-                    src={manualBankInfo.qr_code_url}
-                    alt="Admin payment QR"
-                    className="block w-40 h-40 object-contain rounded-lg border border-border-primary bg-bg-card"
-                  />
-                )}
-                <div className="space-y-1 text-xs">
-                  {manualBankInfo.bank_name && (
-                    <div><span className="text-text-primary font-semibold">Bank:</span> {manualBankInfo.bank_name}</div>
-                  )}
-                  {manualBankInfo.account_holder && (
-                    <div><span className="text-text-primary font-semibold">Holder:</span> {manualBankInfo.account_holder}</div>
-                  )}
-                  {manualBankInfo.account_number && (
-                    <div><span className="text-text-primary font-semibold">A/C:</span> {manualBankInfo.account_number}</div>
-                  )}
-                  {manualBankInfo.ifsc_code && (
-                    <div><span className="text-text-primary font-semibold">IFSC:</span> {manualBankInfo.ifsc_code}</div>
-                  )}
-                  {manualBankInfo.upi_id && (
-                    <div><span className="text-text-primary font-semibold">UPI:</span> {manualBankInfo.upi_id}</div>
-                  )}
-                </div>
-                {manualBankInfo.wallet_address && (
-                  <div className="space-y-2 pt-2 border-t border-border-primary">
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-text-tertiary">
-                      Crypto address
-                    </div>
-                    {(() => {
-                      const addr = manualBankInfo.wallet_address!;
-                      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=${encodeURIComponent(addr)}`;
-                      return (
-                        <div className="flex items-start gap-3 rounded-lg border border-border-primary p-2.5 bg-bg-card-nested">
-                          <img
-                            src={qrSrc}
-                            alt="Wallet address QR"
-                            className="block w-24 h-24 shrink-0 object-contain rounded bg-bg-card border border-border-primary"
-                          />
-                          <div className="flex-1 min-w-0 space-y-1">
-                            <div className="text-[11px] font-mono break-all leading-snug text-text-primary">{addr}</div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                navigator.clipboard?.writeText(addr);
-                                toast.success('Address copied');
-                              }}
-                              className="text-[11px] font-semibold text-[#E94E1B] hover:underline"
-                            >
-                              Copy address
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    })()}
-                    <p className="text-[10px] text-text-tertiary leading-snug">
-                      Scan the QR or copy the address. After paying, paste your transaction hash below as proof.
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Automated crypto checkout via the OxaPay gateway. Opens a
-                hosted page where the user picks a coin/network, pays, and
-                the OxaPay webhook auto-credits the deposit — no manual
-                tx-hash entry required. */}
-            <button
-              type="button"
-              onClick={() => void openCryptoGatewayCheckout()}
-              disabled={cryptoGatewayBusy || !(parseFloat(depositAmount) > 0)}
-              className="w-full rounded-xl bg-[#0A0A0A] text-white text-sm font-semibold py-3 hover:bg-[#1a1a1a] disabled:opacity-50 disabled:cursor-not-allowed transition-colors inline-flex items-center justify-center gap-2"
-            >
-              {cryptoGatewayBusy ? 'Opening gateway…' : 'Pay with crypto gateway →'}
-            </button>
-
-            {/* Manual proof submission — only show when admin has actually
-                configured a bank/UPI/QR/wallet to pay TO. If nothing is
-                configured the user has nowhere to send funds manually, so
-                hide the tx-hash + proof fields rather than show empty
-                inputs that lead to a stuck request. */}
-            {manualBankInfo && (
-              manualBankInfo.bank_name ||
-              manualBankInfo.upi_id ||
-              manualBankInfo.qr_code_url ||
-              manualBankInfo.wallet_address
-            ) && (
-              <>
-                <p className="text-[11px] text-text-tertiary leading-snug text-center">
-                  Or pay manually to the address above and submit your transaction hash below.
-                </p>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium text-text-primary">Transaction reference / tx hash</label>
-                  <input
-                    type="text"
-                    value={depositTxId}
-                    onChange={(e) => setDepositTxId(e.target.value)}
-                    placeholder="On-chain tx hash, UTR, or transfer reference"
-                    className="w-full rounded-xl bg-bg-input px-4 py-3.5 text-sm text-text-primary placeholder:text-text-tertiary outline-none focus:ring-2 focus:ring-[#E94E1B]/40"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium text-text-primary">Payment proof</label>
-                  <input
-                    type="file"
-                    accept="image/*,application/pdf"
-                    onChange={(e) => setDepositProofFile(e.target.files?.[0] ?? null)}
-                    className="w-full rounded-xl bg-bg-input px-4 py-3 text-sm text-text-primary file:mr-3 file:rounded-lg file:border-0 file:bg-crx-charcoal file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-crx-charcoal-ink"
-                  />
-                </div>
-              </>
-            )}
-          </>
-        ) : (
-          <div className="space-y-2">
-            <div className="rounded-xl bg-bg-input px-4 py-3.5 text-sm text-text-primary">
-              <p className="leading-relaxed">
-                Submit this request and our team will share a payment link (Razorpay, bank transfer, or UPI) with you shortly. Your wallet is credited the USD amount once payment is confirmed.
-              </p>
-            </div>
-
-            {/* User's existing local-banking requests (admin queue / link). */}
-            {localBankingRequests.length > 0 && (
-              <div className="rounded-xl border border-border-primary bg-bg-card px-4 py-3.5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-text-tertiary mb-2">
-                  Your requests
-                </div>
-                <ul className="space-y-2">
-                  {localBankingRequests.slice(0, 5).map((r) => {
-                    const status = (r.status || 'pending').toLowerCase();
-                    const isApproved = status === 'approved' || status === 'auto_approved';
-                    const isRejected = status === 'rejected' || status === 'failed';
-                    const hasLink = !!r.payment_link;
-                    const proofSubmitted = Number(r.amount || 0) > 0;
-                    const isConfirming = confirmingId === r.id;
-                    const stage = isApproved
-                      ? 'Credited'
-                      : isRejected
-                        ? 'Rejected'
-                        : proofSubmitted
-                          ? 'Proof submitted — admin verifying'
-                          : hasLink
-                            ? 'Payment link ready'
-                            : 'Awaiting admin review';
-                    return (
-                      <li
-                        key={r.id}
-                        className="rounded-lg bg-bg-input px-3 py-2 text-sm space-y-2"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="min-w-0">
-                            <div className="font-semibold text-text-primary tabular-nums">
-                              {proofSubmitted
-                                ? `$${Number(r.amount || 0).toLocaleString()}`
-                                : 'Deposit request'}
-                            </div>
-                            <div className="text-[11px] text-text-tertiary">
-                              {r.created_at ? new Date(r.created_at).toLocaleString() : ''} · {stage}
-                            </div>
-                          </div>
-                          {hasLink && !isApproved && !isRejected && !proofSubmitted && (() => {
-                            const pl = r.payment_link || '';
-                            // Three states:
-                            //   razorpay:awaiting → admin approved, user
-                            //     enters amount and creates the order
-                            //   razorpay:<order_id> → order already created
-                            //     (legacy / repeat-open path) — open popup
-                            //   anything else → external link admin shared
-                            const isRzpAwaiting = pl === 'razorpay:awaiting';
-                            const isRzpOrder = pl.startsWith('razorpay:') && !isRzpAwaiting;
-                            if (isRzpAwaiting) {
-                              return null; // handled by the inline amount form below
-                            }
-                            return (
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                {isRzpOrder ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => void openRazorpayCheckout(r)}
-                                    className="inline-flex items-center justify-center rounded-lg bg-[#E94E1B] hover:bg-[#C73E11] text-white text-xs font-semibold px-3 py-1.5 transition-colors"
-                                  >
-                                    Pay with Razorpay
-                                  </button>
-                                ) : (
-                                  <>
-                                    <a
-                                      href={r.payment_link as string}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="inline-flex items-center justify-center rounded-lg bg-[#E94E1B] hover:bg-[#C73E11] text-white text-xs font-semibold px-3 py-1.5 transition-colors"
-                                    >
-                                      Pay now
-                                    </a>
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        setConfirmingId(isConfirming ? null : r.id);
-                                        setConfirmAmount('');
-                                        setConfirmTxId('');
-                                        setConfirmFile(null);
-                                      }}
-                                      className="inline-flex items-center justify-center rounded-lg border border-[#0A0A0A] text-text-primary text-xs font-semibold px-3 py-1.5 hover:bg-[#0A0A0A] hover:text-white transition-colors"
-                                    >
-                                      {isConfirming ? 'Cancel' : "I've Paid"}
-                                    </button>
-                                  </>
-                                )}
-                              </div>
-                            );
-                          })()}
-                        </div>
-
-                        {/* Razorpay-awaiting form — admin approved, user enters
-                            the amount and we create the Razorpay order on the
-                            fly, then open the Checkout popup. */}
-                        {r.payment_link === 'razorpay:awaiting' && !isApproved && !isRejected && (
-                          <div className="space-y-2 rounded-lg bg-bg-card border border-border-primary p-3">
-                            <p className="text-xs text-text-tertiary leading-snug">
-                              Your request was approved. Enter how much you want to deposit and pay via Razorpay.
-                            </p>
-                            <div className="flex items-end gap-2">
-                              <div className="flex-1 space-y-1">
-                                <label className="text-xs font-medium text-text-primary">Amount (USD)</label>
-                                <input
-                                  type="number"
-                                  inputMode="decimal"
-                                  step="0.01"
-                                  min="1"
-                                  value={rzpPayAmountByDeposit[r.id] || ''}
-                                  onChange={(e) =>
-                                    setRzpPayAmountByDeposit((prev) => ({ ...prev, [r.id]: e.target.value }))
-                                  }
-                                  placeholder="e.g. 100"
-                                  className="w-full rounded-lg bg-bg-input px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#E94E1B]/40"
-                                />
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() => void openRazorpayForAwaitingDeposit(r)}
-                                disabled={
-                                  rzpCreatingForId === r.id ||
-                                  !(parseFloat(rzpPayAmountByDeposit[r.id] || '0') > 0)
-                                }
-                                className="inline-flex items-center justify-center rounded-lg bg-[#E94E1B] hover:bg-[#C73E11] text-white text-xs font-semibold px-4 py-2.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                              >
-                                {rzpCreatingForId === r.id ? 'Opening…' : 'Pay with Razorpay'}
-                              </button>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Inline "I've Paid" form — collapses back when closed. */}
-                        {isConfirming && (
-                          <div className="space-y-2 rounded-lg bg-bg-card border border-border-primary p-3">
-                            <div className="space-y-1">
-                              <label className="text-xs font-medium text-text-primary">Amount paid (USD)</label>
-                              <input
-                                type="number"
-                                inputMode="decimal"
-                                step="0.01"
-                                value={confirmAmount}
-                                onChange={(e) => setConfirmAmount(e.target.value)}
-                                placeholder="e.g. 100"
-                                className="w-full rounded-lg bg-bg-input px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#E94E1B]/40"
-                              />
-                            </div>
-                            <div className="space-y-1">
-                              <label className="text-xs font-medium text-text-primary">UTR / UPI reference</label>
-                              <input
-                                type="text"
-                                value={confirmTxId}
-                                onChange={(e) => setConfirmTxId(e.target.value)}
-                                placeholder="Transaction reference from your bank / UPI app"
-                                className="w-full rounded-lg bg-bg-input px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#E94E1B]/40"
-                              />
-                            </div>
-                            <div className="space-y-1">
-                              <label className="text-xs font-medium text-text-primary">Payment proof (screenshot / PDF)</label>
-                              <input
-                                type="file"
-                                accept="image/*,application/pdf"
-                                onChange={(e) => setConfirmFile(e.target.files?.[0] ?? null)}
-                                className="w-full rounded-lg bg-bg-input px-3 py-2 text-xs file:mr-3 file:rounded file:border-0 file:bg-crx-charcoal file:px-3 file:py-1 file:text-xs file:font-semibold file:text-crx-charcoal-ink"
-                              />
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => void submitLocalBankingProof(r.id)}
-                              disabled={confirmSubmitting}
-                              className="w-full rounded-lg bg-[#E94E1B] hover:bg-[#C73E11] disabled:opacity-60 text-white text-sm font-semibold py-2 transition-colors"
-                            >
-                              {confirmSubmitting ? 'Submitting…' : 'Submit proof'}
-                            </button>
-                          </div>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Continue */}
-        <ContinueButton
-          disabled={!depositCanContinue}
-          busy={depositSubmitting}
-          onClick={() => void submitDeposit()}
-          label={depositUiSection === 'local_banking' ? 'Send Request' : 'Continue'}
-        />
-      </div>
-
-      {/* RIGHT — stepper */}
-      <Stepper
-        steps={[
-          {
-            icon: <WalletIcon size={16} />,
-            title: 'Deposit Funds',
-            description:
-              'Start by depositing the desired amount into your account to initiate the process.',
-            state: 'current',
-          },
-          {
-            icon: <CreditCard size={16} />,
-            title: 'Select Deposit Method',
-            description:
-              'Choose the most convenient payment method from the available options for your deposit.',
-            state: 'upcoming',
-          },
-        ]}
-      />
-    </div>
-  );
-
-  const renderWithdrawalTab = () => (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-      <div className="lg:col-span-2 space-y-5">
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium text-text-primary">Account</label>
-          <FundsDropdown
-            value={withdrawAccountId}
-            options={accountOptionsForFunding}
-            placeholder="Select an account"
-            onChange={(id) => {
-              setWithdrawAccountId(id);
-              setWithdrawAmount('');
-            }}
-            disabled={accountOptionsForFunding.length === 0}
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <label className="text-sm font-medium text-text-primary">Amount</label>
-            <button
-              type="button"
-              onClick={() => {
-                const acc = liveAccounts.find((a) => a.id === withdrawAccountId);
-                const bal = Number(acc?.balance ?? wallet?.main_wallet_balance ?? 0);
-                setWithdrawAmount(String(Math.max(0, bal)));
-              }}
-              className="text-xs font-bold text-text-primary hover:underline"
-            >
-              Max
-            </button>
-          </div>
-          <input
-            type="number"
-            inputMode="decimal"
-            min="0.01"
-            step="0.01"
-            value={withdrawAmount}
-            onChange={(e) => setWithdrawAmount(e.target.value)}
-            placeholder="Enter an amount"
-            className="w-full rounded-xl bg-bg-input px-4 py-3.5 text-sm text-text-primary placeholder:text-text-tertiary outline-none focus:ring-2 focus:ring-[#E94E1B]/40"
-          />
-        </div>
-
-        {/* Withdrawals are the platform's one hard KYC gate — warn before
-            the user fills in the whole form. The backend enforces this
-            regardless (403 KYC_REQUIRED on submit). */}
-        {!kycApproved && (
-          <div className="rounded-xl border border-[#E94E1B]/40 bg-[#FCE6DD] px-4 py-3 text-sm text-text-primary flex flex-wrap items-center justify-between gap-3">
-            <span className="leading-relaxed">
-              Withdrawals require <span className="font-semibold">verified KYC</span>. Your KYC status is checked when you submit a request.
-            </span>
-            <button
-              type="button"
-              onClick={() => router.push('/kyc')}
-              className="shrink-0 inline-flex items-center justify-center rounded-lg bg-[#E94E1B] hover:bg-[#C73E11] text-white text-xs font-semibold px-3 py-1.5 transition-colors"
-            >
-              Complete KYC
-            </button>
-          </div>
-        )}
-
-        {/* Payment-method chips */}
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium text-text-primary">Payout method</label>
-          <div className="flex gap-2">
-            {(
-              [
-                { id: 'crypto' as const, label: 'Crypto', sub: 'USDT on-chain' },
-                { id: 'bank' as const, label: 'Bank / UPI', sub: 'Manual payout' },
-              ]
-            ).map((c) => {
-              const active = withdrawUiSection === c.id;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => setWithdrawUiSection(c.id)}
-                  className={clsx(
-                    'flex-1 rounded-xl border px-4 py-3 text-left transition-colors',
-                    active
-                      ? 'border-[#0A0A0A] bg-bg-card'
-                      : 'border-transparent bg-bg-input hover:border-border-primary',
-                  )}
-                >
-                  <div className="text-sm font-semibold text-text-primary">{c.label}</div>
-                  {c.sub && <div className="text-xs text-text-tertiary mt-0.5">{c.sub}</div>}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {withdrawUiSection === 'crypto' ? (
-          <>
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium text-text-primary">USDT Network</label>
-              <div className="grid grid-cols-3 gap-2">
-                {WITHDRAW_NETWORK_OPTIONS.map((opt) => {
-                  const active = opt.network === withdrawNetwork;
-                  return (
-                    <button
-                      key={opt.network}
-                      type="button"
-                      onClick={() => setWithdrawNetwork(opt.network)}
-                      className={clsx(
-                        'rounded-xl border px-3 py-2.5 text-left text-xs transition-colors',
-                        active
-                          ? 'border-[#0A0A0A] bg-bg-card'
-                          : 'border-transparent bg-bg-input hover:border-border-primary',
-                      )}
-                    >
-                      <div className="font-semibold text-text-primary">{opt.label}</div>
-                      <div className="text-[11px] text-text-tertiary mt-0.5">{opt.sub}</div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <label className="text-sm font-medium text-text-primary">Your {withdrawActiveNetwork.label} address</label>
-                {linkedWalletAddress && withdrawActiveNetwork.addressRegex.test(linkedWalletAddress) && (
-                  <button
-                    type="button"
-                    onClick={() => setWithdrawCryptoAddress(linkedWalletAddress)}
-                    className="text-xs font-bold text-text-primary hover:underline"
-                  >
-                    Use linked wallet
-                  </button>
-                )}
-              </div>
-              <input
-                type="text"
-                spellCheck={false}
-                autoCorrect="off"
-                autoCapitalize="off"
-                value={withdrawCryptoAddress}
-                onChange={(e) => setWithdrawCryptoAddress(e.target.value)}
-                placeholder={withdrawActiveNetwork.addressHint}
-                className={clsx(
-                  'w-full rounded-xl bg-bg-input px-4 py-3.5 text-sm font-mono text-text-primary placeholder:text-text-tertiary outline-none break-all',
-                  withdrawAddrTrimmed && !withdrawAddrValid
-                    ? 'ring-2 ring-red-500/60'
-                    : 'focus:ring-2 focus:ring-[#E94E1B]/40',
-                )}
-              />
-              <p className="text-xs text-text-tertiary leading-relaxed">
-                {withdrawAddrTrimmed && !withdrawAddrValid
-                  ? `That doesn't look like a valid ${withdrawActiveNetwork.label} address.`
-                  : `Double-check the address — payouts on the wrong network can't be recovered. Processing time: up to 24h.`}
-              </p>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium text-text-primary">UPI ID</label>
-              <input
-                type="text"
-                value={manualWithdrawUpi}
-                onChange={(e) => setManualWithdrawUpi(e.target.value)}
-                placeholder="yourname@upi"
-                className="w-full rounded-xl bg-bg-input px-4 py-3.5 text-sm text-text-primary placeholder:text-text-tertiary outline-none focus:ring-2 focus:ring-[#E94E1B]/40"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium text-text-primary">QR code (optional)</label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => setManualWithdrawQrFile(e.target.files?.[0] ?? null)}
-                className="w-full rounded-xl bg-bg-input px-4 py-3 text-sm text-text-primary file:mr-3 file:rounded-lg file:border-0 file:bg-crx-charcoal file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-crx-charcoal-ink"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium text-text-primary">Notes (optional)</label>
-              <input
-                type="text"
-                value={manualWithdrawNotes}
-                onChange={(e) => setManualWithdrawNotes(e.target.value)}
-                placeholder="Any context for finance"
-                className="w-full rounded-xl bg-bg-input px-4 py-3.5 text-sm text-text-primary placeholder:text-text-tertiary outline-none focus:ring-2 focus:ring-[#E94E1B]/40"
-              />
-            </div>
-          </>
-        )}
-
-        <ContinueButton
-          disabled={!withdrawCanContinue}
-          busy={withdrawSubmitting}
-          onClick={() => void submitWithdraw()}
-          label={
-            withdrawAmount
-              ? `Continue — ${fmt(withdrawAmountNumber || 0)}`
-              : 'Continue'
-          }
-        />
-      </div>
-
-      <Stepper
-        steps={[
-          {
-            icon: <ArrowUpFromLine size={16} />,
-            title: 'Withdrawal Request',
-            description: 'Enter the amount and payout destination, then submit your request for review.',
-            state: 'current',
-          },
-          {
-            icon: <CheckCircle2 size={16} />,
-            title: 'Funds Released',
-            description: 'Finance approves the request and your funds are released to the chosen destination.',
-            state: 'upcoming',
-          },
-        ]}
-      />
-    </div>
-  );
-
-  const renderTransferTab = () => {
-    // Build the option list once — main wallet (or wallet account row, when
-    // migrated) + every other live trading account.
-    const sharedOptions = [
-      ...(wallet?.wallet_account
-        ? [] // wallet-bound users have their wallet listed as a normal row
-        : [{
-            id: MAIN_WALLET_OPTION_ID,
-            label: 'Main Wallet',
-            sublabel: formatCurrency(Number(wallet?.main_wallet_balance ?? 0), wallet?.currency || 'USD'),
-          }]),
-      ...liveAccounts.map((a) => ({
-        id: a.id,
-        label: `${a.account_group?.name || (a.is_wallet_account ? 'Wallet Account' : 'Standard')} · ${a.account_number || a.id.slice(0, 8)}`,
-        sublabel: formatCurrency(Number(a.balance) || 0, a.currency || wallet?.currency || 'USD'),
-      })),
-    ];
-    return (
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-        <div className="lg:col-span-2 space-y-5">
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-text-primary">From</label>
-            <FundsDropdown
-              value={transferSourceId}
-              options={sharedOptions}
-              placeholder="Select source account"
-              onChange={setTransferSourceId}
-              disabled={sharedOptions.length === 0}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-text-primary">To</label>
-            <FundsDropdown
-              value={transferDestinationId}
-              options={sharedOptions.filter((o) => o.id !== transferSourceId)}
-              placeholder="Select destination account"
-              onChange={setTransferDestinationId}
-              disabled={sharedOptions.length === 0}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-text-primary">Amount</label>
-            <input
-              type="number"
-              inputMode="decimal"
-              min="0.01"
-              step="0.01"
-              value={transferAmount}
-              onChange={(e) => setTransferAmount(e.target.value)}
-              placeholder="Enter an amount"
-              className="w-full rounded-xl bg-bg-input px-4 py-3.5 text-sm text-text-primary placeholder:text-text-tertiary outline-none focus:ring-2 focus:ring-[#E94E1B]/40"
-            />
-            <p className="text-xs text-text-tertiary leading-relaxed">
-              Transfers between accounts are instant. Trading-account ↔ trading-account routes via your main wallet automatically.
-            </p>
-          </div>
-
-          <ContinueButton
-            disabled={!transferCanContinue}
-            busy={transferSubmitting}
-            onClick={() => void submitTransfer()}
-            label="Continue"
-          />
-        </div>
-
-        <Stepper
-          steps={[
-            {
-              icon: <WalletIcon size={16} />,
-              title: 'Pick Source Account',
-              description: 'Choose the account you want to move funds from.',
-              state: 'current',
-            },
-            {
-              icon: <ArrowLeftRight size={16} />,
-              title: 'Pick Destination Account',
-              description: 'Select where the funds should land and confirm the transfer.',
-              state: 'upcoming',
-            },
-          ]}
-        />
-      </div>
-    );
-  };
-
-  const renderHistoryTab = () => (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-      <div className="lg:col-span-2 space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-text-primary">Recent transactions</h2>
-          <button
-            type="button"
-            onClick={() => {
-              if (historyItems.length === 0) { toast.error('No transactions to export'); return; }
-              void downloadWalletStatementPdf(
-                historyItems.map((it) => ({
-                  type: it.type, method: it.method, amount: it.amount,
-                  currency: it.currency, status: it.status, created_at: it.created_at,
-                })),
-                {
-                  accountName: userFullName || undefined,
-                  accountEmail: userEmail || undefined,
-                  currency: wallet?.currency || 'USD',
-                  totalDeposited: wallet?.total_deposited,
-                  totalWithdrawn: wallet?.total_withdrawn,
-                  currentBalance: wallet?.balance,
-                },
-              );
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border-primary bg-bg-card text-xs font-medium text-text-primary transition hover:bg-[#F9FAFB] shrink-0"
-          >
-            <FileText size={14} className="text-text-tertiary" /> Statement PDF
-          </button>
-        </div>
-        <div className="overflow-x-auto rounded-xl border border-border-primary bg-bg-card">
-          <div className="grid min-w-[560px] grid-cols-[1fr_1.2fr_1fr_1.4fr_1fr] text-xs font-semibold uppercase tracking-wide text-text-tertiary bg-[#F9FAFB] px-4 py-3 border-b border-border-primary">
-            <span>Type</span>
-            <span>Method</span>
-            <span className="text-right">Amount</span>
-            <span className="text-right">Date</span>
-            <span className="text-right">Status</span>
-          </div>
-          {historyLoading ? (
-            <div className="px-4 py-10 text-center text-sm text-text-tertiary">Loading…</div>
-          ) : historyItems.length === 0 ? (
-            <div className="px-4 py-10 text-center text-sm text-text-tertiary">No transactions yet.</div>
-          ) : (
-            historyPager.items.map((it) => {
-              const t = (it.type || '').toLowerCase();
-              const status = (it.status || '').toLowerCase();
-              const statusClass =
-                status === 'completed' || status === 'approved'
-                  ? 'text-emerald-600 bg-emerald-50'
-                  : status === 'pending'
-                    ? 'text-amber-600 bg-amber-50'
-                    : status === 'failed' || status === 'rejected' || status === 'cancelled'
-                      ? 'text-red-600 bg-red-50'
-                      : 'text-text-tertiary bg-bg-input';
-              return (
-                <div
-                  key={`${it.id}-${it.type}`}
-                  className="grid min-w-[560px] grid-cols-[1fr_1.2fr_1fr_1.4fr_1fr] items-center px-4 py-3 text-sm border-b border-[#F0F0F0] last:border-b-0"
-                >
-                  <div className="font-medium text-text-primary capitalize truncate">{t || 'transaction'}</div>
-                  <div className="text-text-tertiary truncate">{prettyMethod(it.method)}</div>
-                  <div className="font-mono tabular-nums text-right text-text-primary">
-                    {formatCurrency(Number(it.amount) || 0, it.currency || wallet?.currency || 'USD')}
-                  </div>
-                  <div className="text-right text-text-tertiary text-xs tabular-nums">{fmtHistoryDate(it.created_at)}</div>
-                  <div className="flex justify-end">
-                    <span className={clsx('rounded-full px-2.5 py-0.5 text-[11px] font-semibold capitalize', statusClass)}>
-                      {status || 'unknown'}
-                    </span>
-                  </div>
-                </div>
-              );
-            })
-          )}
-          {historyItems.length > 0 && (
-            <div className="px-4 pb-3"><Pagination {...historyPager.props} itemLabel="transactions" /></div>
-          )}
-        </div>
-      </div>
-
-      {/* Right — info card */}
-      <div className="space-y-4">
-        <div className="rounded-2xl border border-border-primary bg-bg-card p-5">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-9 h-9 rounded-lg bg-[#0A0A0A] text-white flex items-center justify-center">
-              <HistoryIcon size={16} />
-            </div>
-            <h3 className="text-sm font-bold text-text-primary">Wallet Snapshot</h3>
-          </div>
-          <dl className="space-y-2.5 text-sm">
-            <div className="flex items-center justify-between">
-              <dt className="text-text-tertiary">Total deposits</dt>
-              <dd className="font-mono tabular-nums font-semibold text-text-primary">
-                {fmt(wallet?.total_deposited ?? 0)}
-              </dd>
-            </div>
-            <div className="flex items-center justify-between">
-              <dt className="text-text-tertiary">Total withdrawals</dt>
-              <dd className="font-mono tabular-nums font-semibold text-text-primary">
-                {fmt(wallet?.total_withdrawn ?? 0)}
-              </dd>
-            </div>
-            <div className="flex items-center justify-between">
-              <dt className="text-text-tertiary">Pending withdrawals</dt>
-              <dd className="font-mono tabular-nums font-semibold text-text-primary">
-                {wallet?.pending_withdrawals ?? 0}
-              </dd>
-            </div>
-          </dl>
-        </div>
-        <div className="rounded-2xl border border-border-primary bg-bg-card p-5">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-9 h-9 rounded-lg bg-bg-input text-text-tertiary flex items-center justify-center">
-              <Hourglass size={16} />
-            </div>
-            <h3 className="text-sm font-bold text-text-primary">Processing time</h3>
-          </div>
-          <p className="text-xs text-text-tertiary leading-relaxed">
-            Crypto withdrawals are reviewed by finance; most requests are processed within 24 hours.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-
   return (
     <DashboardShell mainClassName="flex flex-col min-h-0 overflow-hidden p-0 bg-bg-card">
       <div className="dashboard-main-scroll flex-1 min-h-0 min-w-0 overflow-y-auto bg-bg-card">
@@ -2106,10 +1246,104 @@ function WalletPageContent() {
           {renderTabBar()}
 
           <div className="pt-2">
-            {tab === 'deposit' && renderDepositTab()}
-            {tab === 'withdrawal' && renderWithdrawalTab()}
-            {tab === 'transfer' && renderTransferTab()}
-            {tab === 'history' && renderHistoryTab()}
+            {tab === 'deposit' && (
+              <DepositTab
+                accountOptionsForFunding={accountOptionsForFunding}
+                confirmAmount={confirmAmount}
+                confirmSubmitting={confirmSubmitting}
+                confirmTxId={confirmTxId}
+                confirmingId={confirmingId}
+                cryptoGatewayBusy={cryptoGatewayBusy}
+                depositAccount={depositAccount}
+                depositAccountId={depositAccountId}
+                depositAmount={depositAmount}
+                depositAmountValid={depositAmountValid}
+                depositCanContinue={depositCanContinue}
+                depositMinDeposit={depositMinDeposit}
+                depositSubmitting={depositSubmitting}
+                depositTxId={depositTxId}
+                depositUiSection={depositUiSection}
+                localBankingRequests={localBankingRequests}
+                manualBankInfo={manualBankInfo}
+                openCryptoGatewayCheckout={openCryptoGatewayCheckout}
+                openRazorpayCheckout={openRazorpayCheckout}
+                openRazorpayForAwaitingDeposit={openRazorpayForAwaitingDeposit}
+                rzpCreatingForId={rzpCreatingForId}
+                rzpPayAmountByDeposit={rzpPayAmountByDeposit}
+                setConfirmAmount={setConfirmAmount}
+                setConfirmFile={setConfirmFile}
+                setConfirmTxId={setConfirmTxId}
+                setConfirmingId={setConfirmingId}
+                setDepositAccountId={setDepositAccountId}
+                setDepositAmount={setDepositAmount}
+                setDepositProofFile={setDepositProofFile}
+                setDepositTxId={setDepositTxId}
+                setDepositUiSection={setDepositUiSection}
+                setRzpPayAmountByDeposit={setRzpPayAmountByDeposit}
+                submitDeposit={submitDeposit}
+                submitLocalBankingProof={submitLocalBankingProof}
+                wallet={wallet}
+              />
+            )}
+            {tab === 'withdrawal' && (
+              <WithdrawalTab
+                accountOptionsForFunding={accountOptionsForFunding}
+                fmt={fmt}
+                kycApproved={kycApproved}
+                linkedWalletAddress={linkedWalletAddress}
+                liveAccounts={liveAccounts}
+                manualWithdrawNotes={manualWithdrawNotes}
+                manualWithdrawUpi={manualWithdrawUpi}
+                router={router}
+                setManualWithdrawNotes={setManualWithdrawNotes}
+                setManualWithdrawQrFile={setManualWithdrawQrFile}
+                setManualWithdrawUpi={setManualWithdrawUpi}
+                setWithdrawAccountId={setWithdrawAccountId}
+                setWithdrawAmount={setWithdrawAmount}
+                setWithdrawCryptoAddress={setWithdrawCryptoAddress}
+                setWithdrawNetwork={setWithdrawNetwork}
+                setWithdrawUiSection={setWithdrawUiSection}
+                submitWithdraw={submitWithdraw}
+                wallet={wallet}
+                withdrawAccountId={withdrawAccountId}
+                withdrawActiveNetwork={withdrawActiveNetwork}
+                withdrawAddrTrimmed={withdrawAddrTrimmed}
+                withdrawAddrValid={withdrawAddrValid}
+                withdrawAmount={withdrawAmount}
+                withdrawAmountNumber={withdrawAmountNumber}
+                withdrawCanContinue={withdrawCanContinue}
+                withdrawCryptoAddress={withdrawCryptoAddress}
+                withdrawNetwork={withdrawNetwork}
+                withdrawSubmitting={withdrawSubmitting}
+                withdrawUiSection={withdrawUiSection}
+              />
+            )}
+            {tab === 'transfer' && (
+              <TransferTab
+                wallet={wallet}
+                liveAccounts={liveAccounts}
+                transferSourceId={transferSourceId}
+                transferDestinationId={transferDestinationId}
+                transferAmount={transferAmount}
+                transferCanContinue={transferCanContinue}
+                transferSubmitting={transferSubmitting}
+                submitTransfer={submitTransfer}
+                setTransferSourceId={setTransferSourceId}
+                setTransferDestinationId={setTransferDestinationId}
+                setTransferAmount={setTransferAmount}
+              />
+            )}
+            {tab === 'history' && (
+              <HistoryTab
+                wallet={wallet}
+                historyItems={historyItems}
+                historyLoading={historyLoading}
+                historyPager={historyPager}
+                fmt={fmt}
+                userEmail={userEmail}
+                userFullName={userFullName}
+              />
+            )}
           </div>
         </div>
       </div>
