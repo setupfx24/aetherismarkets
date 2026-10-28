@@ -3,7 +3,7 @@ unbounded concurrent streams.
 """
 import unittest
 
-from services.gateway.src import main as gw_main
+from services.gateway.src import websocket_routes as gw_main
 
 
 class WsConnectionCapTests(unittest.TestCase):

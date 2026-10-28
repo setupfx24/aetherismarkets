@@ -9,7 +9,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 from uuid import uuid4
 
-from services.gateway.src import main as gw
+from services.gateway.src import websocket_routes as gw
 
 
 class _Res:

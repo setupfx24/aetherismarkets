@@ -7,7 +7,7 @@ import unittest
 from decimal import Decimal
 
 from packages.common.src.pubsub_hub import PubSubHub
-from services.gateway.src import main as gw
+from services.gateway.src import websocket_routes as gw
 
 
 class HubDispatchTests(unittest.TestCase):
