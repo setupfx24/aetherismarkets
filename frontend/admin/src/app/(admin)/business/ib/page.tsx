@@ -13,6 +13,10 @@ import {
   formatMoney,
 } from './_shared';
 import { IBTreeNodeRow } from './_components';
+import { ApplicationsTab } from './ApplicationsTab';
+import { ActiveTab } from './ActiveTab';
+import { PayoutsTab } from './PayoutsTab';
+import { TreeTab } from './TreeTab';
 
 export default function IBPage() {
   const [tab, setTab] = useState<Tab>('applications');
@@ -368,303 +372,44 @@ export default function IBPage() {
                 <Loader2 size={20} className="animate-spin text-text-tertiary" />
               </div>
             ) : tab === 'applications' ? (
-              applications.length === 0 ? (
-                <div className="text-center text-xs text-text-tertiary py-12">No pending applications</div>
-              ) : (
-                <div className="border border-border-primary rounded-md overflow-hidden">
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[800px]">
-                      <thead>
-                        <tr className="border-b border-border-primary bg-bg-tertiary/40">
-                          {['Name', 'Email', 'Status', 'Applied', 'Actions'].map((col) => (
-                            <th key={col} className={cn('text-left px-4 py-2.5 text-xxs font-medium text-text-tertiary uppercase tracking-wide', col === 'Actions' && 'text-right')}>
-                              {col}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {applications.map((app) => (
-                          <tr key={app.id} className="border-b border-border-primary/50 transition-fast hover:bg-bg-hover">
-                            <td className="px-4 py-2.5 text-xs text-text-primary">{app.user_name || '—'}</td>
-                            <td className="px-4 py-2.5 text-xs text-text-secondary">{app.user_email}</td>
-                            <td className="px-4 py-2.5"><span className="text-xxs px-1.5 py-0.5 rounded-sm bg-warning/15 text-warning font-medium">{app.status}</span></td>
-                            <td className="px-4 py-2.5 text-xs text-text-tertiary">{app.created_at ? new Date(app.created_at).toLocaleDateString() : '—'}</td>
-                            <td className="px-4 py-2.5 text-right">
-                              <div className="flex items-center justify-end gap-2">
-                                <button onClick={() => setApproveModal(app)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xxs font-medium bg-success/15 text-success border border-success/30 hover:bg-success/25 transition-fast">
-                                  <CheckCircle size={12} /> Approve
-                                </button>
-                                <button onClick={() => setRejectModal(app)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xxs font-medium bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25 transition-fast">
-                                  <XCircle size={12} /> Reject
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )
+              <ApplicationsTab
+                applications={applications}
+                setApproveModal={setApproveModal}
+                setRejectModal={setRejectModal}
+              />
             ) : tab === 'active' ? (
-              agents.length === 0 ? (
-                <div className="text-center text-xs text-text-tertiary py-12">No active IBs</div>
-              ) : (
-                <div className="border border-border-primary rounded-md overflow-hidden">
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[960px]">
-                      <thead>
-                        <tr className="border-b border-border-primary bg-bg-tertiary/40">
-                          {['Name', 'Referral Code', 'Level', 'Referrals', 'Total Earned', 'Pending', 'Joined', 'Actions'].map((col) => (
-                            <th key={col} className={cn('text-left px-4 py-2.5 text-xxs font-medium text-text-tertiary uppercase tracking-wide', ['Total Earned', 'Pending'].includes(col) && 'text-right', col === 'Actions' && 'text-right')}>
-                              {col}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {agents.map((agent) => (
-                          <tr
-                            key={agent.id}
-                            onClick={() => router.push(`/business/ib/${agent.id}`)}
-                            className="border-b border-border-primary/50 transition-fast hover:bg-bg-hover cursor-pointer"
-                            title="View full IB detail + commission history"
-                          >
-                            <td className="px-4 py-2.5">
-                              <div className="flex items-center gap-1.5">
-                                <Users size={12} className="text-text-tertiary" />
-                                <span className="text-xs text-text-primary">{agent.user_name}</span>
-                              </div>
-                              <p className="text-xxs text-text-tertiary mt-0.5">{agent.user_email}</p>
-                            </td>
-                            <td className="px-4 py-2.5 text-xs text-buy font-mono tabular-nums">{agent.referral_code}</td>
-                            <td className="px-4 py-2.5 text-xs text-text-primary">L{agent.level}</td>
-                            <td className="px-4 py-2.5 text-xs text-text-primary font-mono tabular-nums">{agent.referral_count}</td>
-                            <td className="px-4 py-2.5 text-xs text-success text-right font-mono tabular-nums">${formatMoney(agent.total_earned)}</td>
-                            <td className="px-4 py-2.5 text-xs text-warning text-right font-mono tabular-nums">${formatMoney(agent.pending_payout)}</td>
-                            <td className="px-4 py-2.5 text-xs text-text-tertiary">{agent.created_at ? new Date(agent.created_at).toLocaleDateString() : '—'}</td>
-                            <td className="px-4 py-2.5 text-right">
-                              <div className="flex items-center justify-end gap-2" onClick={(e) => e.stopPropagation()}>
-                                <button
-                                  onClick={() => { setEditCommissionModal(agent); setCommissionPlan(agent.commission_plan_id || 'default'); setCustomPerLot(agent.custom_commission_per_lot?.toString() || ''); }}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xxs font-medium bg-primary/15 text-primary border border-primary/30 hover:bg-primary/25 transition-fast"
-                                >
-                                  <Edit size={12} /> Edit
-                                </button>
-                                <button onClick={() => setRejectAgentModal(agent)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xxs font-medium bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25 transition-fast">
-                                  <XCircle size={12} /> Reject
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )
+              <ActiveTab
+                agents={agents}
+                router={router}
+                setCommissionPlan={setCommissionPlan}
+                setCustomPerLot={setCustomPerLot}
+                setEditCommissionModal={setEditCommissionModal}
+                setRejectAgentModal={setRejectAgentModal}
+              />
             ) : tab === 'payouts' ? (
-              /* ── Payouts Tab ─────────────────────────────────────────────
-                 IB commission accrues as PENDING and credits nothing on its
-                 own. This screen is the only place it becomes money. */
-              payouts.length === 0 ? (
-                <div className="text-center text-xs text-text-tertiary py-12">Nothing awaiting payout</div>
-              ) : (
-                <div className="border border-border-primary rounded-md overflow-hidden">
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[860px]">
-                      <thead>
-                        <tr className="border-b border-border-primary bg-bg-tertiary/40">
-                          {['IB', 'Referral Code', 'Commissions', 'Pending', 'Already Paid', 'Actions'].map((col) => (
-                            <th key={col} className={cn('text-left px-4 py-2.5 text-xxs font-medium text-text-tertiary uppercase tracking-wide', ['Pending', 'Already Paid'].includes(col) && 'text-right', col === 'Actions' && 'text-right')}>
-                              {col}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {payouts.map((p) => (
-                          <tr key={p.ib_id} className="border-b border-border-primary/50 hover:bg-bg-hover transition-fast">
-                            <td className="px-4 py-2.5">
-                              <div className="text-xs text-text-primary font-medium">{p.user_name || '—'}</div>
-                              <div className="text-xxs text-text-tertiary">{p.user_email}</div>
-                            </td>
-                            <td className="px-4 py-2.5 text-xs font-mono text-text-secondary">{p.referral_code}</td>
-                            <td className="px-4 py-2.5 text-xs text-text-secondary">{p.pending_count}</td>
-                            <td className="px-4 py-2.5 text-right text-xs font-semibold tabular-nums text-warning">${formatMoney(p.pending_payout)}</td>
-                            <td className="px-4 py-2.5 text-right text-xs tabular-nums text-text-tertiary">${formatMoney(p.total_earned)}</td>
-                            <td className="px-4 py-2.5">
-                              <div className="flex items-center justify-end gap-2">
-                                <button
-                                  disabled={payoutBusy === p.ib_id}
-                                  onClick={async () => {
-                                    setPayoutBusy(p.ib_id);
-                                    try {
-                                      const r = await adminApi.post<{ amount: number; commissions_paid: number; account_number: string }>(`/business/ib/payouts/${p.ib_id}/approve`, {});
-                                      toast.success(`Released $${formatMoney(r.amount)} to ${r.account_number}`);
-                                      fetchData();
-                                    } catch (e: any) {
-                                      toast.error(e.message || 'Payout failed');
-                                    } finally {
-                                      setPayoutBusy(null);
-                                    }
-                                  }}
-                                  className="px-2.5 py-1 rounded text-xxs font-semibold bg-success/15 text-success hover:bg-success/25 transition-fast disabled:opacity-50"
-                                >
-                                  {payoutBusy === p.ib_id ? 'Releasing…' : 'Release'}
-                                </button>
-                                <button
-                                  disabled={payoutBusy === p.ib_id}
-                                  onClick={() => { setRejectPayoutModal(p); setRejectPayoutReason(''); }}
-                                  className="px-2.5 py-1 rounded text-xxs font-semibold bg-danger/15 text-danger hover:bg-danger/25 transition-fast disabled:opacity-50"
-                                >
-                                  Void
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )
+              <PayoutsTab
+                fetchData={fetchData}
+                payoutBusy={payoutBusy}
+                payouts={payouts}
+                setPayoutBusy={setPayoutBusy}
+                setRejectPayoutModal={setRejectPayoutModal}
+                setRejectPayoutReason={setRejectPayoutReason}
+              />
             ) : (
-              /* ── IB Tree Tab ─────────────────────────────────────────── */
-              <div className="space-y-4">
-                {treeLoading ? (
-                  <div className="flex items-center justify-center py-12">
-                    <Loader2 size={20} className="animate-spin text-text-tertiary" />
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    {/* Left: IB Tree */}
-                    <div className="border border-border-primary rounded-md overflow-hidden">
-                      <div className="px-3 py-2 bg-bg-tertiary/40 border-b border-border-primary flex items-center gap-1.5">
-                        <GitBranch size={13} className="text-text-tertiary" />
-                        <span className="text-xs font-medium text-text-primary">IB Hierarchy</span>
-                        <span className="ml-auto text-xxs text-text-tertiary">{ibTree.length} root IB{ibTree.length !== 1 ? 's' : ''}</span>
-                      </div>
-                      {ibTree.length === 0 ? (
-                        <div className="text-center text-xs text-text-tertiary py-10">No IBs found</div>
-                      ) : (
-                        <div className="max-h-[500px] overflow-y-auto">
-                          {ibTree.map((node) => (
-                            <IBTreeNodeRow
-                              key={node.id}
-                              node={node}
-                              depth={0}
-                              expanded={expandedNodes}
-                              onToggle={toggleNode}
-                              selected={selectedIB?.id}
-                              onSelect={selectIB}
-                              onTransfer={(userId, userName) => { setTransferModal({ userId, userName }); setTransferTargetIb(''); }}
-                            />
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Right: Selected IB Users */}
-                    <div className="border border-border-primary rounded-md overflow-hidden">
-                      {!selectedIB ? (
-                        <div className="flex flex-col items-center justify-center py-16 text-center">
-                          <GitBranch size={24} className="text-text-tertiary mb-2" />
-                          <p className="text-xs text-text-tertiary">Click an IB on the left to view its users</p>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="px-3 py-2 bg-bg-tertiary/40 border-b border-border-primary">
-                            <div className="flex items-center justify-between">
-                              <div>
-                                <span className="text-xs font-medium text-text-primary">{selectedIB.name || selectedIB.email}</span>
-                                <span className="ml-2 text-xxs text-text-tertiary font-mono">{selectedIB.referral_code}</span>
-                              </div>
-                              <div className="flex items-center gap-2 text-xxs text-text-tertiary">
-                                <span>{selectedIB.referral_count} user{selectedIB.referral_count !== 1 ? 's' : ''}</span>
-                                <span>{selectedIB.children.length} sub-IB{selectedIB.children.length !== 1 ? 's' : ''}</span>
-                              </div>
-                            </div>
-                          </div>
-                          {referralsLoading ? (
-                            <div className="flex items-center justify-center py-8">
-                              <Loader2 size={16} className="animate-spin text-text-tertiary" />
-                            </div>
-                          ) : ibReferrals.length === 0 ? (
-                            <div className="text-center text-xs text-text-tertiary py-10">No users under this IB</div>
-                          ) : (
-                            <div className="max-h-[460px] overflow-y-auto">
-                              {ibReferrals.map((u) => (
-                                <div key={u.user_id} className="flex items-center justify-between px-3 py-2.5 border-b border-border-primary/50 hover:bg-bg-hover transition-fast">
-                                  <div className="min-w-0">
-                                    <p className="text-xs text-text-primary truncate">{u.name || u.email}</p>
-                                    <p className="text-xxs text-text-tertiary truncate">{u.email}</p>
-                                    <p className="text-xxs text-text-tertiary mt-0.5">{u.trades} trade{u.trades !== 1 ? 's' : ''} · ${formatMoney(u.commission_generated)} comm.</p>
-                                  </div>
-                                  <button
-                                    onClick={() => { setTransferModal({ userId: u.user_id, userName: u.name || u.email, currentIbId: selectedIB.id }); setTransferTargetIb(''); }}
-                                    className="ml-2 shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md text-xxs font-medium bg-primary/10 text-primary border border-primary/25 hover:bg-primary/20 transition-fast"
-                                  >
-                                    <ArrowRightLeft size={11} /> Transfer
-                                  </button>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                {/* Unassigned Users Section */}
-                <div className="border border-border-primary rounded-md overflow-hidden">
-                  <div className="px-3 py-2 bg-bg-tertiary/40 border-b border-border-primary flex items-center gap-1.5">
-                    <UserX size={13} className="text-text-tertiary" />
-                    <span className="text-xs font-medium text-text-primary">Unassigned Users</span>
-                    <span className="ml-auto text-xxs text-text-tertiary">{unassignedUsers.length} user{unassignedUsers.length !== 1 ? 's' : ''} not under any IB</span>
-                  </div>
-                  {unassignedLoading ? (
-                    <div className="flex items-center justify-center py-8">
-                      <Loader2 size={16} className="animate-spin text-text-tertiary" />
-                    </div>
-                  ) : unassignedUsers.length === 0 ? (
-                    <div className="text-center text-xs text-text-tertiary py-8">All users are assigned to an IB</div>
-                  ) : (
-                    <div className="overflow-x-auto max-h-[320px] overflow-y-auto">
-                      <table className="w-full min-w-[600px]">
-                        <thead className="sticky top-0 bg-bg-secondary">
-                          <tr className="border-b border-border-primary">
-                            {['Name', 'Email', 'Joined', 'Action'].map((col) => (
-                              <th key={col} className={cn('text-left px-4 py-2 text-xxs font-medium text-text-tertiary uppercase tracking-wide', col === 'Action' && 'text-right')}>
-                                {col}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {unassignedUsers.map((u) => (
-                            <tr key={u.user_id} className="border-b border-border-primary/50 hover:bg-bg-hover transition-fast">
-                              <td className="px-4 py-2.5 text-xs text-text-primary">{u.name || '—'}</td>
-                              <td className="px-4 py-2.5 text-xs text-text-secondary">{u.email}</td>
-                              <td className="px-4 py-2.5 text-xs text-text-tertiary">{u.created_at ? new Date(u.created_at).toLocaleDateString() : '—'}</td>
-                              <td className="px-4 py-2.5 text-right">
-                                <button
-                                  onClick={() => { setTransferModal({ userId: u.user_id, userName: u.name || u.email }); setTransferTargetIb(''); }}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xxs font-medium bg-buy/10 text-buy border border-buy/25 hover:bg-buy/20 transition-fast"
-                                >
-                                  <ArrowRightLeft size={11} /> Assign to IB
-                                </button>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </div>
-              </div>
+              <TreeTab
+                expandedNodes={expandedNodes}
+                ibReferrals={ibReferrals}
+                ibTree={ibTree}
+                referralsLoading={referralsLoading}
+                selectIB={selectIB}
+                selectedIB={selectedIB}
+                setTransferModal={setTransferModal}
+                setTransferTargetIb={setTransferTargetIb}
+                toggleNode={toggleNode}
+                treeLoading={treeLoading}
+                unassignedLoading={unassignedLoading}
+                unassignedUsers={unassignedUsers}
+              />
             )}
           </div>
         </div>
