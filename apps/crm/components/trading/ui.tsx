@@ -60,7 +60,7 @@ export function StatusBadge({ a }: { a: Pick<EngineAccount, "status"> }) {
   );
 }
 
-/** Opens Ezymex Trader signed in to this account (one-time SSO token); an Options account opens in options mode. */
+/** Opens SwissCresta Trader signed in to this account (one-time SSO token); an Options account opens in options mode. */
 export function TradeButton({ a, size = "sm", label, ...rest }: { a: Pick<EngineAccount, "login" | "status" | "product"> } & Omit<ButtonProps, "onClick"> & { label?: string }) {
   const t = useT();
   const [busy, setBusy] = React.useState(false);
@@ -250,7 +250,7 @@ export function AccountActions({ a, onChanged, vertical }: { a: EngineAccount; o
   );
 }
 
-/** Ezymex Trader for a copy-trading account: the copy service trades it, the client watches P&L and manages the copy. */
+/** SwissCresta Trader for a copy-trading account: the copy service trades it, the client watches P&L and manages the copy. */
 function CopyActions({ a }: { a: EngineAccount }) {
   const t = useT();
   const copyOn = usePageOn()("/social/copy");

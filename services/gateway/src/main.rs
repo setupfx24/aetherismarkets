@@ -1,4 +1,4 @@
-//! Ezymex gateway: identity and sessions for the Client Area (clients) and Back Office (staff).
+//! SwissCresta gateway: identity and sessions for the Client Area (clients) and Back Office (staff).
 //!
 //! Browsers never talk to this service directly. Each Next.js app proxies `/api/auth/*` through its own
 //! route handlers, which keep the opaque session token in a first-party HttpOnly cookie and forward it here
@@ -159,7 +159,7 @@ async fn main() -> anyhow::Result<()> {
             }
         });
     }
-    // client controls: expired restrictions and staff sessions, stale Ezymex Trader connections (client_controls.rs)
+    // client controls: expired restrictions and staff sessions, stale SwissCresta Trader connections (client_controls.rs)
     {
         let st = st.clone();
         tokio::spawn(async move {

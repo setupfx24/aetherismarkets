@@ -28,7 +28,7 @@ import { useOptionBook } from "@/lib/options/book";
 import { useBookFlag } from "@/lib/options/book-flag";
 import { useModule } from "@/lib/features";
 
-// Ezymex FX Options tabs: their own chunk (loaded when the tab first shows)
+// SwissCresta FX Options tabs: their own chunk (loaded when the tab first shows)
 const OptionsPositionsTab = dynamic(() => import("@/components/options/positions-tab").then((m) => m.OptionsPositionsTab), { ssr: false });
 const SettlementsTab = dynamic(() => import("@/components/options/settlements-tab").then((m) => m.SettlementsTab), { ssr: false });
 const OrdersTab = dynamic(() => import("@/components/options/orders-tab").then((m) => m.OrdersTab), { ssr: false });

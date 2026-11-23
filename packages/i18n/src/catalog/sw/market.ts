@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex Trader left panels: Market Watch (quotes list), segment chips and Navigator.
+// SwissCresta Trader left panels: Market Watch (quotes list), segment chips and Navigator.
 const market: NsMessages<"market"> = {
   // Market Watch header and tabs
   title: "Market Watch",
@@ -72,7 +72,7 @@ const market: NsMessages<"market"> = {
   "nav.guest": "mgeni",
   "nav.noAccount": "Bado hakuna akaunti ya biashara",
   "nav.openAccount": "Fungua akaunti",
-  "nav.openAccountTitle": "Fungua akaunti yako ya Ezymex (inafungua Eneo la Mteja)",
+  "nav.openAccountTitle": "Fungua akaunti yako ya SwissCresta (inafungua Eneo la Mteja)",
   "nav.signIn": "Ingia",
   "nav.signInTitle": "Ingia kwenye Eneo la Mteja",
   "nav.accountType.live": "halisi",

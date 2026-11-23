@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Top banner of Ezymex Trader for the active account (gateway client_controls.rs, engine controls.rs):
+ * Top banner of SwissCresta Trader for the active account (gateway client_controls.rs, engine controls.rs):
  * - a staff session opened from the Back Office: "Staff session as <client> — started by <staff> · End";
  * - restrictions the broker set on the account's owner (trading disabled, close-only, …).
  * Polled every 30 s and whenever the active account changes. Nothing shows for normal, unrestricted sessions.

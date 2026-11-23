@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex Trader left panels: Market Watch (quotes list), segment chips and Navigator.
+// SwissCresta Trader left panels: Market Watch (quotes list), segment chips and Navigator.
 const market: NsMessages<"market"> = {
   // Market Watch header and tabs
   title: "気配値表示",
@@ -72,7 +72,7 @@ const market: NsMessages<"market"> = {
   "nav.guest": "ゲスト",
   "nav.noAccount": "取引口座はまだありません",
   "nav.openAccount": "口座開設",
-  "nav.openAccountTitle": "Ezymexアカウントを作成（クライアントエリアが開きます）",
+  "nav.openAccountTitle": "SwissCrestaアカウントを作成（クライアントエリアが開きます）",
   "nav.signIn": "ログイン",
   "nav.signInTitle": "クライアントエリアにログイン",
   "nav.accountType.live": "リアル",

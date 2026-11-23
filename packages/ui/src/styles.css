@@ -1,4 +1,4 @@
-/* Ezymex design tokens — see .superdesign/design-system.md */
+/* SwissCresta design tokens — see .superdesign/design-system.md */
 @import "flag-icons/css/flag-icons.min.css" layer(base);
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -245,7 +245,7 @@
   .fi.fis { border-radius: 999px; }
 }
 
-/* ---------------- Ezymex icon tiles (AnimIcon) — static, crisp, no blur or motion ---------------- */
+/* ---------------- SwissCresta icon tiles (AnimIcon) — static, crisp, no blur or motion ---------------- */
 @layer components {
   .anim-icon {
     display: inline-grid;

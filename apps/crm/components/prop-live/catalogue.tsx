@@ -428,7 +428,7 @@ export function CheckoutDialog({ plan, size, open, onOpenChange, onBought }: { p
             <>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <CredentialField label={t("prop.cred.login")} value={String(creds.login)} />
-                <CredentialField label={t("prop.cred.server")} value="Ezymex-Live" mono={false} />
+                <CredentialField label={t("prop.cred.server")} value="SwissCresta-Live" mono={false} />
                 <CredentialField label={t("prop.cred.password")} value={creds.password} secret />
                 <CredentialField label={t("prop.cred.investorPassword")} value={creds.investorPassword} secret />
               </div>

@@ -10,14 +10,14 @@ import { getI18n } from "@ezymex/i18n/server";
 import { tenantBrand } from "@/lib/tenant-config";
 import "./globals.css";
 
-// The broker brand of the visitor's host (gateway tenant_domains); Ezymex keeps its stock look.
+// The broker brand of the visitor's host (gateway tenant_domains); SwissCresta keeps its stock look.
 export async function generateMetadata(): Promise<Metadata> {
   const b = await tenantBrand();
-  const name = isCustomBrand(b) ? b.name : "Ezymex";
+  const name = isCustomBrand(b) ? b.name : "SwissCresta";
   return {
     title: { default: `${name} — Client Area`, template: `%s · ${name}` },
     description: `Trade Forex, Metals, Indices, Crypto and Stocks with ${name}.`,
-    icons: { icon: isCustomBrand(b) && b.logo_url ? b.logo_url : "/assets/brand/ezymex-mark.svg" },
+    icons: { icon: isCustomBrand(b) && b.logo_url ? b.logo_url : "/assets/brand/swisscresta-mark-192.png" },
   };
 }
 

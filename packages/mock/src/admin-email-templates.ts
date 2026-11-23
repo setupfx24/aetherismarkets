@@ -36,7 +36,7 @@ export const EML_VARIABLES: { key: string; label: string; sample: string }[] = [
   { key: "date", label: "Date & time", sample: "24 Sep 2026, 14:32 GMT+3" },
   { key: "commission", label: "Commission", sample: "$4,812.40" },
   { key: "period", label: "Period", sample: "August 2026" },
-  { key: "broker_name", label: "Broker name", sample: "Ezymex Markets" },
+  { key: "broker_name", label: "Broker name", sample: "SwissCresta Markets" },
   { key: "support_email", label: "Support email", sample: "support@ezymex.com" },
 ];
 

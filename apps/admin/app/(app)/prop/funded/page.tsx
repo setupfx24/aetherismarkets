@@ -38,7 +38,7 @@ function DemoFundedPage() {
 
   const columns: Column<FundedAccount>[] = [
     { key: "trader", header: "Trader", cell: (a) => <PersonCell name={a.trader.name} photo={a.trader.photo} country={a.trader.country} sub={<span className="font-mono">#{a.login}</span>} verified={a.kyc} />, sort: (a) => a.trader.name },
-    { key: "plan", header: "Plan", cell: (a) => <span className="whitespace-nowrap text-[12.5px] text-fg-2">{a.planName.replace("Ezymex ", "")}</span>, hideOn: "lg" },
+    { key: "plan", header: "Plan", cell: (a) => <span className="whitespace-nowrap text-[12.5px] text-fg-2">{a.planName.replace("SwissCresta ", "")}</span>, hideOn: "lg" },
     {
       key: "size",
       header: "Size",

@@ -1,7 +1,7 @@
 //! HTTP API (internal; every route except /health needs `X-Ezymex-Internal`). `X-Ezymex-Tenant` picks the
 //! tenant whose staff decisions (pin / hide / retag) apply; default "ezymex".
 //!
-//! Read API (Client Area, Ezymex Trader and Back Office BFFs; no user needed):
+//! Read API (Client Area, SwissCresta Trader and Back Office BFFs; no user needed):
 //!
 //! | route                                  | query                                                        | response                                   |
 //! |----------------------------------------|--------------------------------------------------------------|--------------------------------------------|

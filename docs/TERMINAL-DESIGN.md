@@ -1,6 +1,6 @@
-# Ezymex Trader: terminal design
+# SwissCresta Trader: terminal design
 
-The design of Ezymex Trader (`apps/terminal`) on desktop, CFD and Options modes. It has four parts: what the terminal can do (the feature inventory) with the problems found in the old shell, the design spec the redesign follows, the result of the first redesign (v2, exchange columns), and the current chart-first layout (v3, MT5 web clean + Delta Exchange page scroll, Part 4), which is what the code does now. The phone layout (`components/mobile`, `components/options/mobile.tsx`) follows the same principles and tokens; see 3.4 "Notes for the phone layout".
+The design of SwissCresta Trader (`apps/terminal`) on desktop, CFD and Options modes. It has four parts: what the terminal can do (the feature inventory) with the problems found in the old shell, the design spec the redesign follows, the result of the first redesign (v2, exchange columns), and the current chart-first layout (v3, MT5 web clean + Delta Exchange page scroll, Part 4), which is what the code does now. The phone layout (`components/mobile`, `components/options/mobile.tsx`) follows the same principles and tokens; see 3.4 "Notes for the phone layout".
 
 Screens referenced below: `scratchpad/redesign/before/*` (old shell) and `scratchpad/redesign/after/*` (new shell), captured at 1600×950, 1470×900 (the founder's MacBook width) and 1366×768, dark and light, on the local demo build (`NEXT_PUBLIC_EZYMEX_MODE=demo`, account 80412337).
 
@@ -16,7 +16,7 @@ Every control, menu item, shortcut, setting and action the old desktop terminal 
 
 | ID | Feature | Old place |
 |---|---|---|
-| A1 | Brand (logo, "Ezymex Trader") | title bar |
+| A1 | Brand (logo, "SwissCresta Trader") | title bar |
 | A2 | CFD / Options mode: follows the active account's product (CFD or Options account type), no switch; product badge on the account pill and in the switcher | title bar |
 | A3 | Cent (USC) badge, Read-only badge | title bar |
 | A4 | Account switcher: every login with type, group, mode, leverage, server, live equity; switch account | title bar chip ▾ |
@@ -290,7 +290,7 @@ The chart-first layout (v3, the founder's MT5 web / Delta Exchange directions of
 
 ```
 ┌ Top bar 48 (sticky, frosted over the scrolling page) ─────────────────────────────────────────────────┐
-│ ☰  K Ezymex Trader  [CFD|Options]  🔍 Search markets and actions ⌘K     LIVE 80412337 ▣ 26,308 USD ▾ [Deposit] 🔔 ◯ │
+│ ☰  K SwissCresta Trader  [CFD|Options]  🔍 Search markets and actions ⌘K     LIVE 80412337 ▣ 26,308 USD ▾ [Deposit] 🔔 ◯ │
 ├───────────────────────────────────────────────────────────────────────────────┬──────────────────────┤
 │ [Au XAU/USD 15m ×] [EUR/USD 1h] [NAS100 5m] [BTC/USD 4h] +                         (n ▾ when full) │ Instruments | Order book | Ticks » │
 │ ⊕ | 1m 15m 30m 1h 4h D ▾ | ▥▾ ∿2 ⧉ ▦ | ↶ ↷ | 🛒 New order ⊕ ⊖ ⛶ |  💾 🔔 📷 ⤢ ⛶ [SELL 2,653.74 │18│ 2,653.92 BUY] │ 🔍 Search symbol  ≣ ▦ │
@@ -317,7 +317,7 @@ The chart-first layout (v3, the founder's MT5 web / Delta Exchange directions of
   - **Row 2, the toolbar (42 px; 36 px buttons, 19 px icons, 14 px labels).** Symbol search ⊕ (Ctrl+K) · timeframe favourites **1m 30m 1h 4h D** plus the current one when it isn't one, and ▾ with all nine (1 minute … 1 month; the MT5 codes M1…MN stay in that menu and the legend) · chart type ▾ · Indicators (n) · Templates ▾ · Layout ▾ (grid, presets, panels, reset) · undo / redo of drawing edits · **New order** (F9) · zoom in / out / fit · then right-aligned: save layout (an explicit save; the workspace also saves itself) · price alert · picture · **Full chart** (Shift+F) · browser full screen (F11). One-click Buy / Sell lives only in the box on the plot (`chart/one-click.tsx`), not in the toolbar. Widths: New order's label from 700 px, Indicators' label from 1280 px.
   - **Left rail (52 px, 40 px buttons, 23 px thin-line icons, grouped as in TradingView), drawing tools.** Cursor · crosshair · trend line · horizontal line · Fibonacci · rectangle · brush (freehand) · text (click, type, Enter; double-click a note to edit it) · ruler (a temporary measure: price change and %, bars and time; it stays until the next click) | magnet (points snap to the bar's open / high / low / close) · lock all drawings (no moving or deleting one by one) · hide all drawings (picking a tool shows them again) | delete all (n). Drawings move by dragging them; every add, move, delete and clear can be undone (Ctrl/⌘+Z, Ctrl/⌘+Shift+Z or Ctrl+Y, the toolbar, ⌘K). Magnet, lock and hide are remembered in the browser; the undo history is per chart and starts over when its market or timeframe changes.
   - **Under the charts (32 px).** Date range presets **5y 1y 6m 3m 1m 5d 1d**, each with a timeframe that draws it in a few hundred bars (5y W1, 1y D1, 6m H4, 3m H1, 1m M30, 5d M5, 1d M1), then that much calendar time up to the last bar; and the server clock on the right ("22:07:40 UTC+3": broker server time with its real offset, UTC+3 in US summer time and UTC+2 otherwise, the same time the axis uses).
-  - **On the plot only:** the legend (symbol, timeframe, name, OHLC, indicators) top-left, the Buy / Sell box (sell price · volume − + · spread · buy price) under it, trade lines, and the small Ezymex K in the bottom-left corner (as TradingView shows its logo; drawn on the canvas, never on the scales). No watermark, no quote strip. Rising candles and volume are blue, falling red; the grid is visible but quiet.
+  - **On the plot only:** the legend (symbol, timeframe, name, OHLC, indicators) top-left, the Buy / Sell box (sell price · volume − + · spread · buy price) under it, trade lines, and the small SwissCresta K in the bottom-left corner (as TradingView shows its logo; drawn on the canvas, never on the scales). No watermark, no quote strip. Rising candles and volume are blue, falling red; the grid is visible but quiet.
   - **Trade lines.** A position's line is fixed at its open price; its chip shows BUY / SELL and the lot (blue / red), the floating P&L, **S** and **T** (while that stop isn't set) and ×; double-click opens the position. Pending orders show their own SL / TP lines and S / T, and their line drags to move the order. §2.5 has the S / T rules.
   - **Phone layout (web):** the same chart (`ChartView compact`) without the rows, the rail and the range bar; the timeframe strip, Sell · lot · Buy (blue) and the S / T handles stay.
 - **Right-hand column (~344 px, resizable 288–480, collapsible to an edge tab, Ctrl+M).** Tabs: **Instruments** | **Order book** | **Ticks** (Options: the underlyings | the selected option's book or the spot depth | Trades / Ticks); the Navigator joins as a tab when chosen in Layout ▾. Instruments (MT5 web "Search symbol"): search (symbol first, then name; ↑ ↓ Enter), a one-row asset-class filter that scrolls sideways (☆ Favourites, All, then every class the catalogue has, new ones included), list or cards, rows Symbol · Bid · Ask · Daily %, virtualised for 1,000+ markets. A row opens its market on the chart; Bid / Ask open the order form with that side; double-click = New order; hover = ☆ and ⋯; right-click = the row menu; hover card = day range.
@@ -479,7 +479,7 @@ Every item of 1.1 is present. "Clicks" = clicks to reach the control from the de
 | B31 | Settings ⚙ › All settings… | 2 ✓ |
 | B32 | Status bar Shortcuts; Help ? › Keyboard shortcuts (F1) | 1 ✓ |
 | B33 | Help ? › Help center / Contact support; status bar Support | 1–2 ✓ |
-| B34 | Help ? › About Ezymex Trader | 2 ✓ |
+| B34 | Help ? › About SwissCresta Trader | 2 ✓ |
 | C1 | Markets list / cards toggle; ★ Favourites chip | 1 ✓ |
 | C2 | Status bar server time (GMT+3) | 0 ✓ |
 | C3 | Markets chips (with counts in tooltips; ★ shows its count) | 1 ✓ |
@@ -597,7 +597,7 @@ The founder's directions after testing v2: make it clean like the MetaTrader 5 w
 
 - **Shell** (`shell/desktop.tsx`). The first screen is the chart card plus the right-hand column (`shell/side-column.tsx`) and the bar at its foot (`shell/status-bar.tsx` → `ScreenBar`); the positions section (`toolbox/toolbox.tsx`, one viewport tall) sits below it and the page scrolls (`ACTIVITY_ID`, `scrollToActivity`, "Positions (n) ↓", "↑ Back to chart", Ctrl+T). One component tree for every state, so the chart never remounts when the column opens, closes or Full chart toggles. The v2 Markets column, symbol header card, order-book column, permanent order form and status bar are gone (files removed: `market/market-watch.tsx`, `shell/symbol-header.tsx`, `order/book-card.tsx`; `RightPanel` removed from `order/right-panel.tsx`, which keeps the specification and tick sparkline).
 - **Top bar** (`shell/title-bar.tsx`, `shell/mode-switch.tsx`, `shell/commands.tsx`). ☰ menu (`useMainMenuItems`) replaces the Settings and Help buttons; the CFD | Options switch is 28 px, text only, with a frosted thumb; the bar is sticky and frosted over the scrolling page.
-- **Chart** (`chart/workspace.tsx`, `chart/chart-view.tsx`, `chart/brand-watermark.ts`). One toolbar row (tabs or the compact chart chip, type, M1…MN, New order, zoom, indicators, templates, layout, alert, picture, Full chart, full screen). The centred "SYMBOL, TF / name · Ezymex" watermark became the small K in the bottom-left corner (also in the options premium chart and on phones); the bottom-left Bid / Ask / Spread strip was removed (the Buy / Sell box carries the prices and spread).
+- **Chart** (`chart/workspace.tsx`, `chart/chart-view.tsx`, `chart/brand-watermark.ts`). One toolbar row (tabs or the compact chart chip, type, M1…MN, New order, zoom, indicators, templates, layout, alert, picture, Full chart, full screen). The centred "SYMBOL, TF / name · SwissCresta" watermark became the small K in the bottom-left corner (also in the options premium chart and on phones); the bottom-left Bid / Ask / Spread strip was removed (the Buy / Sell box carries the prices and spread).
 - **Instruments** (`market/instruments.tsx`, `lib/stress-instruments.ts`). Virtualised list (32 px rows, 8 rows overscan; cards view 124 px), fast ranked search with ↑ ↓ Enter, a one-row asset-class filter built from the catalogue, ☆ and ⋯ on hover, hover range card, row menu, hidden markets. `?stress=1500` (or `localStorage["ezymex.stress"]`) adds generated test markets with their own simulated prices.
 - **Order popup** (`order/new-order-dialog.tsx`). 440 px form, optional tick chart (840 px), More options folded. Everything that used to focus the side panel opens it: chart Buy / Sell (one-click off), New order, F9 / Ctrl+D, Instruments Bid / Ask / double-click, order-book levels, empty states. The prefilled side no longer resets under React's dev double-run (`order/order-ticket.tsx`).
 - **Full chart.** `ui.fullChart` in the store, Shift+F, toolbar buttons in both modes; Esc closes the slid-in column, then Full chart.
@@ -693,7 +693,7 @@ The founder's request, with a reference screenshot of a TradingView-style broker
 
 ## Part 7. TradingView Advanced Charts (2026-10-09)
 
-The owner holds a TradingView Advanced Charts v31 licence and asked for TradingView's own chart in Ezymex Trader: its header (timeframes, chart type, indicators), drawing toolbar, bottom bar and candles, in Ezymex colours (dark, rising blue `--t-buy`, falling red `--k-down`), with our trading kept on the chart. In this edition the library's position / order lines are Trading Platform only, so the trade lines, chips and the one-click box stay ours, placed over the library's frame. The library is licensed and never committed (docs/INTEGRATIONS.md); without it the terminal keeps the chart of Parts 4–6.
+The owner holds a TradingView Advanced Charts v31 licence and asked for TradingView's own chart in SwissCresta Trader: its header (timeframes, chart type, indicators), drawing toolbar, bottom bar and candles, in SwissCresta colours (dark, rising blue `--t-buy`, falling red `--k-down`), with our trading kept on the chart. In this edition the library's position / order lines are Trading Platform only, so the trade lines, chips and the one-click box stay ours, placed over the library's frame. The library is licensed and never committed (docs/INTEGRATIONS.md); without it the terminal keeps the chart of Parts 4–6.
 
 ### 7.1 What changed
 
@@ -719,5 +719,5 @@ The owner holds a TradingView Advanced Charts v31 licence and asked for TradingV
 
 - The options charts, the Client Area and the Back Office keep the in-house chart; the Android app's chart page is unchanged (later, per the owner).
 - The library marks our header buttons `aria-disabled`; they work, but screen readers announce them as dimmed.
-- A trader's own candle colours set in the library's settings give way to the Ezymex colours on the next start or theme change.
+- A trader's own candle colours set in the library's settings give way to the SwissCresta colours on the next start or theme change.
 - Chips over a phone-width chart can cover the legend (as before).

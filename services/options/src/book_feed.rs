@@ -764,7 +764,7 @@ mod tests {
 
         // depth levels as objects (the engine) or tuples; decimals as numbers or strings; at most 10 levels
         let lv: Vec<Value> = (0..12).map(|i| json!({"price": format!("0.00{}", 40 - i), "qty": 2, "orders": 1})).collect();
-        let d = json!({"type": "depth", "tenant": "Ezymex", "kind": "demo", "underlying": "eurusd", "series": "S", "bids": lv, "asks": [[0.005, 3, 2]], "seq": 9});
+        let d = json!({"type": "depth", "tenant": "SwissCresta", "kind": "demo", "underlying": "eurusd", "series": "S", "bids": lv, "asks": [[0.005, 3, 2]], "seq": 9});
         let Some(Frame::Depth { tenant, kind, bids, asks, seq, .. }) = parse_frame(&d) else { panic!() };
         assert_eq!((tenant.as_str(), kind, bids.len(), asks, seq), ("ezymex", Kind::Demo, 10, vec![(0.005, 3.0, 2)], 9));
         assert_eq!(bids[0], (0.0040, 2.0, 1));

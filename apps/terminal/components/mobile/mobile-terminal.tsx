@@ -77,7 +77,7 @@ export function MobileTerminal() {
           <>
             <div className="min-w-0 leading-tight">
               <div className="flex items-center gap-1.5 text-[12.5px] font-semibold">
-                Ezymex Trader <Badge>{t("trader.guest.badge")}</Badge>
+                SwissCresta Trader <Badge>{t("trader.guest.badge")}</Badge>
               </div>
               <div className="truncate text-[10.5px] text-fg-3">{t("trader.mobile.guestSubtitle")}</div>
             </div>

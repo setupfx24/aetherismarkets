@@ -166,7 +166,7 @@ impl T {
                 "/v1/admin/manual/methods",
                 Some(json!({
                     "kind": "bank", "name": "HDFC Bank · UPI", "currency": "inr", "rate": "88", "min_amount": "500", "max_amount": "200000",
-                    "details": {"account_name": "Ezymex Markets Ltd", "bank_name": "HDFC Bank", "account_number": "50200012345678", "ifsc": "hdfc0001234", "upi_id": "ezymex@hdfcbank"},
+                    "details": {"account_name": "SwissCresta Markets Ltd", "bank_name": "HDFC Bank", "account_number": "50200012345678", "ifsc": "hdfc0001234", "upi_id": "ezymex@hdfcbank"},
                     "instructions": "Pay from an account in your own name."
                 })),
             )
@@ -317,7 +317,7 @@ async fn images_are_sniffed_limited_and_private() {
     assert_eq!(s, 404);
 
     // a method takes the QR; a proof id is not a QR
-    let base = json!({"kind": "bank", "name": "UPI", "currency": "INR", "rate": "88", "details": {"upi_id": "ezymex@ybl", "account_name": "Ezymex"}});
+    let base = json!({"kind": "bank", "name": "UPI", "currency": "INR", "rate": "88", "details": {"upi_id": "ezymex@ybl", "account_name": "SwissCresta"}});
     let mut with_proof = base.clone();
     with_proof["qr_media_id"] = json!(proof);
     let (s, v) = t.admin_("POST", "/v1/admin/manual/methods", Some(with_proof)).await;

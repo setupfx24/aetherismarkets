@@ -144,8 +144,8 @@ impl Config {
             smtp_port: var("SMTP_PORT", "587").parse().unwrap_or(587),
             smtp_user: var("SMTP_USER", ""),
             smtp_password: var("SMTP_PASSWORD", ""),
-            smtp_from: var("REPORTS_SMTP_FROM", &var("SMTP_FROM", "Ezymex Reports <no-reply@ezymex.com>")),
-            company_name: var("REPORTS_COMPANY_NAME", "Ezymex"),
+            smtp_from: var("REPORTS_SMTP_FROM", &var("SMTP_FROM", "SwissCresta Reports <no-reply@ezymex.com>")),
+            company_name: var("REPORTS_COMPANY_NAME", "SwissCresta"),
             company_site: var("REPORTS_COMPANY_SITE", "ezymex.com"),
             support_email: var("REPORTS_SUPPORT_EMAIL", "support@ezymex.com"),
             support_url: {

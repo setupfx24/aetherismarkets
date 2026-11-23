@@ -39,7 +39,7 @@ const SAMPLE: Record<string, string> = {
   eta: "4 business hours",
   agent_name: "Priya Nair",
   kb_link: "ezymex.com/help/news-spreads",
-  tenant_name: "Ezymex Markets",
+  tenant_name: "SwissCresta Markets",
   deposit_id: "TX904412",
   leverage: "1:500",
 };

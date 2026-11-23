@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the whole Ezymex stack locally (after a reboot or crash). Safe to re-run: anything already
+# Start the whole SwissCresta stack locally (after a reboot or crash). Safe to re-run: anything already
 # listening is left alone. Logs go to ~/.ezymex-local/<name>.log.
 #
 #   scripts/dev-services.sh            # Postgres + all services + the three apps
@@ -16,7 +16,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 up() { lsof -iTCP:"$1" -sTCP:LISTEN -n -P >/dev/null 2>&1; }
 
-# ---- Postgres (dedicated Ezymex cluster on :5433) ----
+# ---- Postgres (dedicated SwissCresta cluster on :5433) ----
 PG_BIN=${EZYMEX_PG_BIN:-$HOME/.swisscresta-local/postgres/bin}
 PG_DATA=${EZYMEX_PG_DATA:-$HOME/.ezymex-local/pgdata}
 if up 5433; then

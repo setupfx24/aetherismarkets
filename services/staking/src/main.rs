@@ -1,4 +1,4 @@
-//! Ezymex staking service (127.0.0.1:8105): plans, positions and monthly settlements. See README.md.
+//! SwissCresta staking service (127.0.0.1:8105): plans, positions and monthly settlements. See README.md.
 
 use staking::{api, config, db, state::AppState, workers};
 

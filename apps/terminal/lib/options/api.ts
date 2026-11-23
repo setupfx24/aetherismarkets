@@ -1,6 +1,6 @@
 "use client";
 
-// Browser side of Ezymex FX Options. Live builds: chain data from /api/options/* (options service) and trading from
+// Browser side of SwissCresta FX Options. Live builds: chain data from /api/options/* (options service) and trading from
 // /api/engine/options/* (trading engine), every call naming the acting login. Demo builds (NEXT_PUBLIC_EZYMEX_MODE=
 // demo): the same calls answered in the browser by ./mock-engine (the GK / BS / Black-76 pricer in
 // @ezymex/mock/options), so the workspace works without any service. Errors come back as values, never thrown.

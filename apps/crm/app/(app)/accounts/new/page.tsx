@@ -127,7 +127,7 @@ function Summary({ cfg, step, total, showProduct }: { cfg: Cfg; step: number; to
         <KeyValue
           rows={[
             ...(showProduct ? [[t("accounts.label.product"), options ? t("accounts.product.optionsTitle") : t("accounts.product.cfdTitle")] as [string, string]] : []),
-            [t("accounts.label.server"), <span key="s" className="font-mono">{cfg.kind === "live" ? (g.cent ? "Ezymex-Live02" : "Ezymex-Live01") : "Ezymex-Demo"}</span>],
+            [t("accounts.label.server"), <span key="s" className="font-mono">{cfg.kind === "live" ? (g.cent ? "SwissCresta-Live02" : "SwissCresta-Live01") : "SwissCresta-Demo"}</span>],
             [t("common.currency"), g.cent ? t("accounts.currency.uscCent") : "USD"],
             ...(options
               ? []
@@ -204,7 +204,7 @@ function Wizard() {
     }, 900);
   };
 
-  const server = cfg.kind === "live" ? (g.cent ? "Ezymex-Live02" : "Ezymex-Live01") : "Ezymex-Demo";
+  const server = cfg.kind === "live" ? (g.cent ? "SwissCresta-Live02" : "SwissCresta-Live01") : "SwissCresta-Demo";
   const done = key === "done";
   const types = ACCOUNT_GROUPS.filter((x) => productOf(x) === cfg.product);
 

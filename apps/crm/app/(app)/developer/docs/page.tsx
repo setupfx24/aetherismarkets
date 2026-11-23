@@ -76,9 +76,9 @@ async for msg in client.ws.subscribe(
     login="80412337",
 ):
     print(msg.channel, msg.data)`,
-  js: `import { Ezymex } from "@ezymex/sdk";
+  js: `import { SwissCresta } from "@ezymex/sdk";
 
-const ezymex = new Ezymex({ key: "kk_live_EXAMPLE1", secret: process.env.EZYMEX_SECRET });
+const ezymex = new SwissCresta({ key: "kk_live_EXAMPLE1", secret: process.env.EZYMEX_SECRET });
 const ws = ezymex.ws();
 
 ws.subscribe({ channels: ["quotes"], symbols: ["XAUUSD", "EURUSD"] });
@@ -140,7 +140,7 @@ function DemoDocsPage() {
           }
           actions={
             <>
-              <Button variant="surface" size="lg" onClick={() => toast.success("openapi.yaml downloaded", { description: "Ezymex API v1 · OpenAPI 3.1" })}>
+              <Button variant="surface" size="lg" onClick={() => toast.success("openapi.yaml downloaded", { description: "SwissCresta API v1 · OpenAPI 3.1" })}>
                 <Download /> OpenAPI spec
               </Button>
               <Link href="/developer">
@@ -274,7 +274,7 @@ function DemoDocsPage() {
               title="Signal webhooks"
               intro={
                 <>
-                  POST a JSON signal to your webhook URL (from TradingView or any system). Ezymex validates the secret, then fans the order out to every target account using its sizing rule — fixed lot,
+                  POST a JSON signal to your webhook URL (from TradingView or any system). SwissCresta validates the secret, then fans the order out to every target account using its sizing rule — fixed lot,
                   multiplier or risk %. Orders are tagged <span className="font-mono text-fg">source=webhook</span>.
                 </>
               }

@@ -1,4 +1,4 @@
-// Contract maths of Ezymex Trader: the engine's formulas (symbol_margin, pnl), USD internally and USC on cent accounts,
+// Contract maths of SwissCresta Trader: the engine's formulas (symbol_margin, pnl), USD internally and USC on cent accounts,
 // JPY-quoted pairs converted through USDJPY, market hours and server time.
 import 'package:ezymex/features/terminal/core/market_hours.dart';
 import 'package:ezymex/features/terminal/core/models.dart';

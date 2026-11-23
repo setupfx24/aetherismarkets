@@ -53,7 +53,7 @@ fn disclosure_v2_is_short_up_front_and_the_demo_copy_matches() {
     assert!(demo.contains(body), "demo.ts: the disclosure differs from migration 20261002190000");
     let (key_points, full) = body.split_once("\n\n## Full terms\n").expect("a key-points paragraph, then ## Full terms");
     assert!(!key_points.contains('\n') && key_points.len() < 600, "the key points stay one short paragraph");
-    for must in ["the most you can lose is what you pay", "you can lose more than you receive", "uses margin", "Ezymex order book", "settle in cash at expiry"] {
+    for must in ["the most you can lose is what you pay", "you can lose more than you receive", "uses margin", "SwissCresta order book", "settle in cash at expiry"] {
         assert!(key_points.contains(must), "key points must say: {must}");
     }
     for calm in ["high level of risk", "complex instruments", "WARNING"] {
@@ -199,9 +199,9 @@ async fn onboarding_flow_needs_only_the_disclosure() {
     assert_eq!(v["kycVerified"], false);
     assert_eq!(v["kycStatus"], "unverified");
     assert_eq!(v["disclosure"]["version"], 2);
-    assert_eq!(v["disclosure"]["title"], "Ezymex FX Options: key points and terms");
+    assert_eq!(v["disclosure"]["title"], "SwissCresta FX Options: key points and terms");
     let body = v["disclosure"]["bodyMd"].as_str().unwrap();
-    for must in ["the most you can lose is what you pay", "## Full terms", "lose the whole premium", "knock-out option is cancelled", "30 minutes before the cut", "Ezymex order book"] {
+    for must in ["the most you can lose is what you pay", "## Full terms", "lose the whole premium", "knock-out option is cancelled", "30 minutes before the cut", "SwissCresta order book"] {
         assert!(body.contains(must), "disclosure must say: {must}");
     }
     assert!(!body.starts_with('\n') && !body.ends_with('\n'));
@@ -267,7 +267,7 @@ async fn onboarding_flow_needs_only_the_disclosure() {
     assert_eq!(db.count("SELECT count(*) FROM audit_log WHERE actor_id = $1 AND action LIKE 'suitability.quiz_%'", uid).await, 3);
 
     // a new disclosure version doesn't undo the acceptance; accepting it records the newer version
-    sqlx::query("INSERT INTO disclosures (tenant_id, product, version, title, body_md) VALUES (1, 'options', 3, 'Ezymex FX Options: key points and terms (v3)', $1)")
+    sqlx::query("INSERT INTO disclosures (tenant_id, product, version, title, body_md) VALUES (1, 'options', 3, 'SwissCresta FX Options: key points and terms (v3)', $1)")
         .bind("Updated text. ".repeat(10))
         .execute(&db.st.pool)
         .await
@@ -347,7 +347,7 @@ async fn brokers_are_isolated_and_disclosures_append_only() {
     assert_eq!(db.count("SELECT count(*) FROM disclosures WHERE tenant_id = $1", t2).await, 0);
     let v = get_state(&db, &tok2).await;
     assert_eq!(v["disclosure"]["version"], 2);
-    assert_eq!(v["disclosure"]["title"], "Ezymex FX Options: key points and terms");
+    assert_eq!(v["disclosure"]["title"], "SwissCresta FX Options: key points and terms");
     assert_eq!(db.count("SELECT count(*) FROM disclosures WHERE tenant_id = $1", t2).await, 1);
     get_state(&db, &tok2).await;
     assert_eq!(db.count("SELECT count(*) FROM disclosures WHERE tenant_id = $1", t2).await, 1);

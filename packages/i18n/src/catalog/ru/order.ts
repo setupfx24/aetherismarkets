@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
+// SwissCresta Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
 const order: NsMessages<"order"> = {
   // Order types (ticket type switcher)
   "type.market": "Market",
@@ -269,9 +269,9 @@ const order: NsMessages<"order"> = {
 
   // Specification / About dialogs
   "spec.title": "Спецификация · {symbol}",
-  "about.title": "О Ezymex Trader",
+  "about.title": "О SwissCresta Trader",
   "about.version": "Версия {version} · сборка {build} · Web x64",
-  "about.text": "Мультиактивный торговый терминал Ezymex Global Markets. Котировки поступают из ценового шлюза Ezymex; время сервера GMT+3.",
+  "about.text": "Мультиактивный торговый терминал SwissCresta Global Markets. Котировки поступают из ценового шлюза SwissCresta; время сервера GMT+3.",
 
   // Rejection reasons (MT5 journal wording)
   "reject.market_closed": "Рынок закрыт",

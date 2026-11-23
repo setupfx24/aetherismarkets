@@ -155,7 +155,7 @@ function FundedCard({ f, plan, kyc, onDone }: { f: FundedAccount; plan: Challeng
           <div className="mt-3 text-[22px] font-semibold tracking-tight">{t("prop.sizeAccount", { size: sizeLabel(f.size) })}</div>
           {f.login && (
             <div dir="ltr" className="mt-1 flex items-center gap-1 font-mono text-[12px] text-fg-2">
-              #{f.login} · Ezymex-Live
+              #{f.login} · SwissCresta-Live
               <CopyButton value={String(f.login)} label={t("prop.cred.login")} />
             </div>
           )}

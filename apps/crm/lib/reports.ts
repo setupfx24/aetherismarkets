@@ -1,4 +1,4 @@
-// Server-only client for the Ezymex reports service (services/reports, 127.0.0.1:8102): analytics, monthly
+// Server-only client for the SwissCresta reports service (services/reports, 127.0.0.1:8102): analytics, monthly
 // statement list and statement files. The browser never sees the service or its token: /api/reports resolves the
 // signed-in client from the gateway session and forwards the gateway user id as X-Ezymex-User-Id.
 // Contract: services/reports/README.md ("Client routes").

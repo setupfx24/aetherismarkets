@@ -8,7 +8,7 @@ import { SET_DOMAINS, SET_GENERAL, SET_LANGUAGES, SET_TIMEZONES, type SetDomain 
 import { BrandImg, SaveBar, SelectInput } from "@/components/settings/kit";
 
 const PALETTES = [
-  { name: "Ezymex Ember", primary: "#FF5A1F", accent: "#E9B949" },
+  { name: "SwissCresta Ember", primary: "#FF5A1F", accent: "#E9B949" },
   { name: "Aurum Gold", primary: "#E9B949", accent: "#FF8A3D" },
   { name: "Dunes Green", primary: "#22C55E", accent: "#E9B949" },
   { name: "Nova Sky", primary: "#38BDF8", accent: "#E9B949" },
@@ -148,8 +148,11 @@ type Form = typeof SET_GENERAL;
 export default function GeneralSettingsPage() {
   const [form, setForm] = React.useState<Form>(SET_GENERAL);
   const [saved, setSaved] = React.useState<Form>(SET_GENERAL);
-  const [logo, setLogo] = React.useState("/assets/brand/ezymex-logo.svg");
-  const [mark, setMark] = React.useState("/assets/brand/ezymex-mark.svg");
+  // Two inks, not one: the wordmark is full colour, so the light swatch needs its own artwork
+  // rather than an inverted copy of the dark one.
+  const [logo, setLogo] = React.useState("/assets/brand/swisscresta-logo-on-dark.png");
+  const [logoLight, setLogoLight] = React.useState("/assets/brand/swisscresta-logo-on-light.png");
+  const [mark, setMark] = React.useState("/assets/brand/swisscresta-mark.png");
   const [domains, setDomains] = React.useState<SetDomain[]>(SET_DOMAINS);
   const [addOpen, setAddOpen] = React.useState(false);
   const [newHost, setNewHost] = React.useState("");
@@ -173,7 +176,7 @@ export default function GeneralSettingsPage() {
     <div className="pb-24">
       <PageHeader
         title="General & branding"
-        subtitle="Brand identity, domains and regional defaults for Ezymex Markets. White-label tenants override these in Brokers."
+        subtitle="Brand identity, domains and regional defaults for SwissCresta Markets. White-label tenants override these in Brokers."
         actions={
           <>
             <Button variant="surface" onClick={() => toast("Opening app.ezymex.com preview in a new tab")}>
@@ -195,7 +198,7 @@ export default function GeneralSettingsPage() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <LogoSlot
                   label="Logo · dark"
-                  hint="SVG/PNG · 400×96 · white wordmark"
+                  hint="SVG/PNG · wordmark for dark surfaces"
                   src={logo}
                   bg="dark"
                   onFile={(u, n) => {
@@ -203,7 +206,7 @@ export default function GeneralSettingsPage() {
                     toast.success("Logo uploaded", { description: `${n} · preview updated` });
                   }}
                 />
-                <LogoSlot label="Logo · light" hint="Auto-generated from dark logo" src={logo} bg="light" invert onFile={(u, n) => { setLogo(u); toast.success("Logo uploaded", { description: n }); }} />
+                <LogoSlot label="Logo · light" hint="SVG/PNG · wordmark for light surfaces" src={logoLight} bg="light" onFile={(u, n) => { setLogoLight(u); toast.success("Logo uploaded", { description: n }); }} />
                 <LogoSlot
                   label="Mark & favicon"
                   hint="Square · 512×512"

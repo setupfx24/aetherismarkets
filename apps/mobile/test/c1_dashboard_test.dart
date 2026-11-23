@@ -283,7 +283,7 @@ void main() {
       expect(find.byType(DashboardScreen), findsOneWidget);
       // the picture keeps its headline, without the way into FX Options
       expect(find.text('Start trading options'), findsNothing);
-      // Ask Ezymex AI answers over the support chat; the floating chat goes with it
+      // Ask SwissCresta AI answers over the support chat; the floating chat goes with it
       expect(find.byType(AskAi), findsNothing);
       expect(find.byKey(const ValueKey('support-launcher')), findsNothing);
       final page = find.descendant(of: find.byType(DashboardScreen), matching: find.byType(Scrollable)).first;
@@ -316,7 +316,7 @@ void main() {
     });
   });
 
-  test('the support address falls back to Ezymex\' own', () {
+  test('the support address falls back to SwissCresta\' own', () {
     expect(supportEmailOf(AppConfig.fallback), 'support@ezymex.com');
   });
 }

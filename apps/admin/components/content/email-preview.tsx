@@ -30,7 +30,7 @@ export function substitute(text: string, samples: Record<string, string>) {
 }
 
 /**
- * The email as the client receives it: dark Ezymex shell, masked logo,
+ * The email as the client receives it: dark SwissCresta shell, masked logo,
  * ember CTA pill and a regulatory footer. `rtl` flips direction for Arabic/Urdu.
  */
 export function EmailPreview({
@@ -42,7 +42,7 @@ export function EmailPreview({
   rtl,
   raw,
   width = "desktop",
-  brand = "Ezymex Markets",
+  brand = "SwissCresta Markets",
 }: {
   subject: string;
   preheader: string;
@@ -60,12 +60,9 @@ export function EmailPreview({
       {/* inbox chrome */}
       <div className="border-b border-line px-4 py-3" dir={rtl ? "rtl" : "ltr"}>
         <div className="flex items-center gap-2.5">
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#111114] ring-1 ring-white/10">
-            <span
-              aria-hidden
-              className="block h-3 w-3.5 bg-white"
-              style={{ WebkitMask: "url(/assets/brand/ezymex-mark.svg) center / contain no-repeat", mask: "url(/assets/brand/ezymex-mark.svg) center / contain no-repeat" }}
-            />
+          <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-[#111114] ring-1 ring-white/10">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/brand/swisscresta-mark-tile.png" alt="" aria-hidden className="block h-4 w-auto object-contain" />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2 text-[12px]">
@@ -87,11 +84,12 @@ export function EmailPreview({
           {/* header band with ember glow */}
           <div className="relative overflow-hidden px-7 pb-6 pt-7">
             <div className="pointer-events-none absolute inset-x-0 -top-24 h-48 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(255,92,31,0.55),rgba(196,52,20,0.18)_45%,transparent_75%)]" />
-            <span
-              role="img"
-              aria-label="Ezymex"
-              className="relative block h-[22px] w-[80px] bg-white"
-              style={{ WebkitMask: "url(/assets/brand/ezymex-logo.svg) left center / contain no-repeat", mask: "url(/assets/brand/ezymex-logo.svg) left center / contain no-repeat", ...(rtl ? { WebkitMaskPosition: "right center", maskPosition: "right center", marginInlineStart: 0 } : {}) }}
+            {/* The email shell is dark, so the wordmark is always the light-ink artwork — it never follows the admin's theme. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/brand/swisscresta-logo-on-dark.png"
+              alt="SwissCresta"
+              className={cn("relative block h-[22px] w-auto object-contain", rtl ? "object-right" : "object-left")}
             />
           </div>
 
@@ -132,7 +130,7 @@ export function EmailPreview({
                 ? "عقود الفروقات أدوات معقدة وتنطوي على مخاطر عالية لفقدان الأموال بسرعة بسبب الرافعة المالية. يجب أن تفكر فيما إذا كنت تستطيع تحمل مخاطر خسارة أموالك."
                 : "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. 74% of retail investor accounts lose money when trading CFDs. You should consider whether you can afford to take the high risk of losing your money."}
             </p>
-            <p className="mt-2">Ezymex Markets Ltd · FSA Seychelles SD142 · CT House, Providence, Mahé, Seychelles</p>
+            <p className="mt-2">SwissCresta Markets Ltd · FSA Seychelles SD142 · CT House, Providence, Mahé, Seychelles</p>
             <p className="mt-2 flex flex-wrap gap-x-3 text-[#8a8a94]">
               <span className="underline decoration-white/20">{rtl ? "إعدادات البريد" : "Email preferences"}</span>
               <span className="underline decoration-white/20">{rtl ? "سياسة الخصوصية" : "Privacy policy"}</span>

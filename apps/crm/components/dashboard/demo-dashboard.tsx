@@ -65,7 +65,7 @@ import type { TrendPoint } from "@/components/dashboard/home/trend-chart";
 import { AiFacts, AiLink, AskAi, type AiChip } from "@/components/ai/ask-ai";
 import { botAnswer } from "@ezymex/mock/support-extra";
 
-/** Demo answers for Ask Ezymex AI (sample data; live builds ask the real support bot). */
+/** Demo answers for Ask SwissCresta AI (sample data; live builds ask the real support bot). */
 function demoAnswer(q: string, chip?: string): string {
   const live = ACCOUNTS.filter((a) => a.type === "live" && !a.cent);
   const free = live.reduce((s, a) => s + freeMargin(a), 0);
@@ -193,7 +193,7 @@ function DemoOverview() {
     })),
   ];
   const linkedRows: ListRowItem[] = [
-    { key: "trader", icon: <CandlestickChart />, tone: "accent", title: "Ezymex Trader", sub: t("dashboard.trader.chip"), action: { label: t("common.open"), href: TERMINAL_URL, external: true } },
+    { key: "trader", icon: <CandlestickChart />, tone: "accent", title: "SwissCresta Trader", sub: t("dashboard.trader.chip"), action: { label: t("common.open"), href: TERMINAL_URL, external: true } },
     { key: "ib", icon: <Award />, tone: "amber", title: t("shell.nav.partner"), sub: ME.ibLevelName, status: { label: t("common.active"), tone: "ember" } },
     { key: "copy", icon: <Copy />, tone: "pink", title: t("shell.nav.copyTrading"), sub: t("dashboard.home.subscriptions", { count: COPY_SUBSCRIPTIONS.length }), status: { label: t("common.active"), tone: "ember" } },
     { key: "loyalty", icon: <Gift />, tone: "lavender", title: t("shell.nav.loyalty"), sub: t("dashboard.home.points", { points: LOYALTY.balance.toLocaleString("en-US") }), action: { label: t("dashboard.home.redeem"), href: "/rewards/loyalty" } },
@@ -315,7 +315,7 @@ function DemoOverview() {
           title={t("dashboard.home.quickActions")}
           items={[
             { key: "transfer", label: t("common.transfer"), href: "/wallet/transfer", icon: <ArrowLeftRight className="rtl:-scale-x-100" />, tone: "lavender" },
-            { key: "trader", label: "Ezymex Trader", href: TERMINAL_URL, icon: <CandlestickChart />, tone: "accent", external: true },
+            { key: "trader", label: "SwissCresta Trader", href: TERMINAL_URL, icon: <CandlestickChart />, tone: "accent", external: true },
             { key: "copy", label: t("shell.nav.copyTrading"), href: "/social", icon: <Copy />, tone: "pink" },
             { key: "support", label: t("shell.nav.support"), href: "/support", icon: <LifeBuoy />, tone: "amber" },
           ]}

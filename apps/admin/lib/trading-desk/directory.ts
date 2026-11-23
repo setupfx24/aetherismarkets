@@ -16,7 +16,7 @@ export interface LiveControls {
   markupPips: number;
 }
 
-/** What an account type (group) trades: CFDs or Ezymex FX Options, never both. An account carries its group's. */
+/** What an account type (group) trades: CFDs or SwissCresta FX Options, never both. An account carries its group's. */
 export type Product = "cfd" | "options";
 export const PRODUCT_LABEL: Record<Product, string> = { cfd: "CFD", options: "Options" };
 /** Product of a group or account; older engines don't send it, and every group before options accounts is CFD. */

@@ -1,12 +1,12 @@
 "use client";
 
 // Strategies on the order book trade by request for quote (docs/OPTIONS-EXCHANGE.md §5): the legs (sides and whole
-// ratios) and a size go out as one RFQ (`POST …/rfq`, open 30 s); the Ezymex market maker answers with a firm net
+// ratios) and a size go out as one RFQ (`POST …/rfq`, open 30 s); the SwissCresta market maker answers with a firm net
 // bid / ask per strategy unit (valid a few seconds, refreshed after that); accepting (`POST …/rfq/{id}/accept`
 // {quoteId, side, limitNet}) fills every leg at once in one journal entry, or nothing. "Buy" trades the strategy as
-// built at the ask, "Sell" the reverse at the bid. Barrier legs are Ezymex-quoted, never on the order book: the engine
+// built at the ask, "Sell" the reverse at the bid. Barrier legs are SwissCresta-quoted, never on the order book: the engine
 // answers an RFQ with a barrier leg with 422 `ezymex_quoted`, and `onEzymexQuoted` hands the strategy to the house ticket
-// (one order at Ezymex prices). Refusals read in plain words (./errors rfqErrorText), with "Get a new price" when only
+// (one order at SwissCresta prices). Refusals read in plain words (./errors rfqErrorText), with "Get a new price" when only
 // the price went stale and "Request a new quote" once the request itself expired.
 import * as React from "react";
 import { Hourglass, MessagesSquare, RefreshCw, X } from "lucide-react";
@@ -29,11 +29,11 @@ export interface RfqLegSpec {
   series: string;
   side: Side;
   contracts: number;
-  /** a barrier leg (Ezymex-quoted): such a strategy never goes out as an RFQ */
+  /** a barrier leg (SwissCresta-quoted): such a strategy never goes out as an RFQ */
   barrier?: boolean;
 }
 
-/** A strategy with a barrier leg is Ezymex-quoted: it trades on the house ticket, not by RFQ. */
+/** A strategy with a barrier leg is SwissCresta-quoted: it trades on the house ticket, not by RFQ. */
 export const hasBarrierLeg = (legs: { series: string; barrier?: unknown }[]) => legs.some((l) => !!l.barrier || isBarrierSeries(l.series));
 
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
@@ -134,7 +134,7 @@ export function RfqPanel({ legs, onDone, className, disabled, onEzymexQuoted }: 
         opt.setBookOff(true);
         return;
       }
-      // a barrier leg: barrier strategies are Ezymex-quoted, the house ticket places them
+      // a barrier leg: barrier strategies are SwissCresta-quoted, the house ticket places them
       if (!r.ok && r.err.code === "ezymex_quoted") onEzymexQuoted?.();
       if (!r.ok) setErr({ code: r.err.code, message: r.err.message });
       return;

@@ -40,7 +40,7 @@ export function useRailExpanded(): [boolean, (v: boolean) => void] {
   return [open, set];
 }
 
-/** The broker's mark on a brand-coloured disc (Ezymex: the K glyph; a broker: its logo on white, or its initial). */
+/** The broker's mark on a brand-coloured disc (SwissCresta: the K glyph; a broker: its logo on white, or its initial). */
 export function BrandAvatar({ size = 46 }: { size?: number }) {
   const brand = useBrand();
   if (brand?.logo_url)
@@ -51,7 +51,7 @@ export function BrandAvatar({ size = 46 }: { size?: number }) {
     );
   return (
     <span className="k-brand-disc grid shrink-0 place-items-center rounded-full text-white" style={{ width: size, height: size }}>
-      {brand ? <span className="text-[19px] font-bold leading-none">{brand.name.trim().charAt(0).toUpperCase()}</span> : <LogoMark size={Math.round(size * 0.42)} className="text-white" />}
+      {brand ? <span className="text-[19px] font-bold leading-none">{brand.name.trim().charAt(0).toUpperCase()}</span> : <LogoMark size={Math.round(size * 0.42)} variant="glyph" className="text-white" />}
     </span>
   );
 }

@@ -15,7 +15,7 @@ use sqlx::Row;
 use crate::state::AppState;
 
 pub const KIND: &str = "birthday.wish";
-pub const COMPANY: &str = "Ezymex";
+pub const COMPANY: &str = "SwissCresta";
 const MAX_ATTEMPTS: i32 = 6;
 
 /// The greeting's subject, title and body, from the client's first name (their preferred name in the profile).
@@ -155,7 +155,7 @@ mod tests {
         assert_eq!(subject, "Happy Birthday, Jugnu! \u{1F389}");
         assert_eq!(title, "Happy Birthday, Jugnu!");
         assert!(body.starts_with("Dear Jugnu,"));
-        assert!(body.contains("Team Ezymex"));
+        assert!(body.contains("Team SwissCresta"));
         assert!(!body.contains("1990"));
         let (_, _, anon) = greeting("  ");
         assert!(anon.starts_with("Dear there,"));

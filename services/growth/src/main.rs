@@ -1,4 +1,4 @@
-//! Ezymex growth service (127.0.0.1:8101): rewards and marketing. See README.md.
+//! SwissCresta growth service (127.0.0.1:8101): rewards and marketing. See README.md.
 
 use growth::{api, config, db, state::AppState, workers};
 

@@ -1,5 +1,5 @@
 // Academy building blocks (web components/academy/live/shared.tsx and the small pieces the pages share): the
-// unavailable / not-found state, back link, chapter segments, status dots, track badges, "Practise in Ezymex Trader",
+// unavailable / not-found state, back link, chapter segments, status dots, track badges, "Practise in SwissCresta Trader",
 // the risk note, phase covers, certificate image and its actions.
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -322,7 +322,7 @@ class CoverWash extends StatelessWidget {
   }
 }
 
-/// "Practise in Ezymex Trader": opens the client's active demo account in Ezymex Trader, or offers a free demo account.
+/// "Practise in SwissCresta Trader": opens the client's active demo account in SwissCresta Trader, or offers a free demo account.
 class PracticeButton extends ConsumerWidget {
   const PracticeButton({super.key, this.small = false, this.label});
   final bool small;

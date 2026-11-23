@@ -1,4 +1,4 @@
-// Ezymex: the Client Area and Ezymex Trader as one native app (Android first). See README.md.
+// SwissCresta: the Client Area and SwissCresta Trader as one native app (Android first). See README.md.
 import 'dart:async';
 
 import 'package:flutter/material.dart';

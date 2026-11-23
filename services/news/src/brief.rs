@@ -1,7 +1,7 @@
 //! D138 daily AI market brief: once per server-time day (after 06:00), Claude summarises the last 24 hours of
 //! stored headlines and the day's medium / high impact calendar into a short structured brief. The model only
 //! sees our own headline + teaser rows and calendar figures; the reply is schema-constrained JSON, validated
-//! again here (instrument names are checked against the Ezymex list) before it is stored.
+//! again here (instrument names are checked against the SwissCresta list) before it is stored.
 
 use chrono::{Duration, NaiveDate, Timelike, Utc};
 use serde_json::{Value, json};

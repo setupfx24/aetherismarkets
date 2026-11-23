@@ -1,4 +1,4 @@
-// Ezymex FX Options mode of Ezymex Trader on phones (web: apps/terminal/components/options/mobile.tsx), under the shared
+// SwissCresta FX Options mode of SwissCresta Trader on phones (web: apps/terminal/components/options/mobile.tsx), under the shared
 // terminal header, with its own bottom bar:
 //   Markets    pick the underlying
 //   Chart      the selected option's premium, or the underlying (and Book while the order book is live, Analytics)

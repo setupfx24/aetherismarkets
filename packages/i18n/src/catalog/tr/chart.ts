@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
+// SwissCresta Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
 const chart: NsMessages<"chart"> = {
   // Chart tabs
   "tab.visibleInGrid": "Izgarada görünür",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "Çizimler kilitli",
   "tool.lockedText": "Taşımak veya silmek için sol araç çubuğundan kilitlerini açın.",
   "tool.coming": "{tool} yakında",
-  "tool.comingText": "Bir sonraki Ezymex Trader sürümünde kullanılabilir.",
+  "tool.comingText": "Bir sonraki SwissCresta Trader sürümünde kullanılabilir.",
   "tool.deleteAll": "Tüm nesneleri sil",
   "tool.noObjects": "Bu grafikte nesne yok",
   "tool.deleted": { one: "{count} nesne silindi", other: "{count} nesne silindi" },

@@ -112,7 +112,7 @@ export function ContestHero() {
                 shimmer
                 onClick={() => {
                   setJoined(true);
-                  toast.success("You're in! Contest account #70220418 created", { description: "$1,000 starting balance · Ezymex-Contest01" });
+                  toast.success("You're in! Contest account #70220418 created", { description: "$1,000 starting balance · SwissCresta-Contest01" });
                 }}
               >
                 Join contest <ArrowUpRight />

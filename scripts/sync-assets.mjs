@@ -5,6 +5,9 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+// The marketing site is not in this list: it was ported in with its own public/images and
+// public/marketing, and references none of the shared assets/ — syncing them there would only
+// copy ~70 unused files into its build.
 for (const app of ["crm", "admin", "terminal"]) {
   const dest = join(root, "apps", app, "public", "assets");
   rmSync(dest, { recursive: true, force: true });

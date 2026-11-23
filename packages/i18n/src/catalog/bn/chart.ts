@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
+// SwissCresta Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
 const chart: NsMessages<"chart"> = {
   // Chart tabs
   "tab.visibleInGrid": "গ্রিডে দৃশ্যমান",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "ড্রয়িং লক করা আছে",
   "tool.lockedText": "সরাতে বা মুছতে বাম টুলবারে সেগুলো আনলক করুন।",
   "tool.coming": "{tool} শীঘ্রই আসছে",
-  "tool.comingText": "Ezymex Trader-এর পরবর্তী বিল্ডে পাওয়া যাবে।",
+  "tool.comingText": "SwissCresta Trader-এর পরবর্তী বিল্ডে পাওয়া যাবে।",
   "tool.deleteAll": "সব অবজেক্ট মুছুন",
   "tool.noObjects": "এই চার্টে কোনো অবজেক্ট নেই",
   "tool.deleted": { one: "{count}টি অবজেক্ট মুছে ফেলা হয়েছে", other: "{count}টি অবজেক্ট মুছে ফেলা হয়েছে" },

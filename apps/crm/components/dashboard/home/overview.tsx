@@ -26,7 +26,7 @@ export function OverviewLayout({
   notifications,
 }: {
   header: React.ReactNode;
-  /** Ask Ezymex AI: a card under the title (a compact pill on phones). */
+  /** Ask SwissCresta AI: a card under the title (a compact pill on phones). */
   ai?: React.ReactNode;
   kpis?: React.ReactNode;
   /** The "Read more" control, where the KPI row used to sit. */

@@ -195,7 +195,7 @@ class CredentialsPanel extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Ezymex Trader',
+                              'SwissCresta Trader',
                               style: context.text.label.copyWith(color: k.fg, fontWeight: FontWeight.w600),
                             ),
                             Text(

@@ -92,7 +92,7 @@ async function origin() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
   const s = await publicShare(code);
-  if (!s || s === "unavailable") return { title: "Ezymex", robots: { index: false } };
+  if (!s || s === "unavailable") return { title: "SwissCresta", robots: { index: false } };
   const t = await getT();
   const base = await origin();
   const image = `${base}/s/${s.code}/image`;

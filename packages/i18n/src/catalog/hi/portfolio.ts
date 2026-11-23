@@ -72,7 +72,7 @@ const portfolio: NsMessages<"portfolio"> = {
   "kpi.demo": "{count} डेमो",
   "alloc.title": "इक्विटी आवंटन",
   "alloc.subtitle": "लाइव अकाउंट, USD के बराबर",
-  "alloc.noEquity": "आपके लाइव अकाउंट में अभी कोई इक्विटी नहीं है। उन्हें अपने Ezymex वॉलेट से फ़ंड करें।",
+  "alloc.noEquity": "आपके लाइव अकाउंट में अभी कोई इक्विटी नहीं है। उन्हें अपने SwissCresta वॉलेट से फ़ंड करें।",
   "alloc.noLive": "अपनी इक्विटी का बँटवारा यहाँ देखने के लिए लाइव अकाउंट खोलें।",
   "accounts.subtitle": "हर अकाउंट की इक्विटी और मार्जिन",
   "accounts.manage": "मैनेज करें",

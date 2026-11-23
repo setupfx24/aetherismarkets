@@ -89,7 +89,7 @@ pub async fn gateway_users(st: &AppState, since: Option<&str>, after_id: i64, li
     Ok(res.json::<R>().await?.items)
 }
 
-/// Whether the client may trade Ezymex FX Options (gateway suitability, O41: the options intro accepted). `Ok(false)`
+/// Whether the client may trade SwissCresta FX Options (gateway suitability, O41: the options intro accepted). `Ok(false)`
 /// for an unknown client; `Err` when the gateway can't answer (the caller must not guess).
 pub async fn options_eligible(st: &AppState, tenant: &str, user_id: i64) -> anyhow::Result<bool> {
     let res = st
@@ -139,7 +139,7 @@ pub struct EngineDeal {
     pub close_time: DateTime<Utc>,
     pub kind: String,
     pub reversed: bool,
-    /// Ezymex FX Options deal (volume = contracts): never earns points, cashback or bonus release; counts only in
+    /// SwissCresta FX Options deal (volume = contracts): never earns points, cashback or bonus release; counts only in
     /// options contests (O36).
     pub option: bool,
     /// Options: opening premium of the closed contracts (account currency, unsigned) = |price P&L − exit cash|.
@@ -204,7 +204,7 @@ pub struct Account {
     pub credit: D,
     pub bonus: D,
     pub equity: D,
-    /// Ezymex FX Options at their mark (long +, short −), included in `equity` by the engine.
+    /// SwissCresta FX Options at their mark (long +, short −), included in `equity` by the engine.
     pub option_value: D,
 }
 

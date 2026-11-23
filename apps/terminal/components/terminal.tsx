@@ -41,7 +41,7 @@ function useIsMobile() {
 
 export function Splash({ text }: { text?: string }) {
   const t = useT();
-  const label = text ?? (GUEST_MODE ? t("trader.splash.connecting", { server: "Ezymex" }) : t("trader.splash.connecting", { server: "Ezymex-Live01" }));
+  const label = text ?? (GUEST_MODE ? t("trader.splash.connecting", { server: "SwissCresta" }) : t("trader.splash.connecting", { server: "SwissCresta-Live01" }));
   return (
     <div className="grid h-dvh place-items-center bg-page">
       <div className="flex flex-col items-center gap-3">
@@ -49,7 +49,7 @@ export function Splash({ text }: { text?: string }) {
           <LogoMark size={22} className="text-fg" />
         </span>
         <div className="text-[13px] font-semibold">
-          Ezymex <span className="font-normal text-fg-2">Trader</span>
+          SwissCresta <span className="font-normal text-fg-2">Trader</span>
         </div>
         <div className="flex items-center gap-2 font-mono text-[11px] text-fg-3">
           <span className="size-1.5 rounded-full bg-ember" />

@@ -5,35 +5,65 @@ import '../illustrations.g.dart';
 import '../tokens.dart';
 import '../typography.dart';
 
-/// The Ezymex "K" mark (assets/brand/ezymex-mark.svg) in any colour.
+/// The SwissCresta glyph (assets/brand/swisscresta-glyph.png) in any colour.
+///
+/// The artwork carries its shape in the alpha channel only, so a `srcIn` tint paints it in whatever colour the
+/// caller asks for — the same contract the monochrome SVG mark had. For the full-colour red tile use [KLogoTile].
 class KLogoMark extends StatelessWidget {
   const KLogoMark({super.key, this.size = 24, this.color});
   final double size;
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => SvgPicture.asset(
-    'assets/brand/ezymex-mark.svg',
+  Widget build(BuildContext context) => Image.asset(
+    'assets/brand/swisscresta-glyph.png',
     width: size,
-    height: size * 541 / 653,
-    colorFilter: ColorFilter.mode(color ?? context.k.ember, BlendMode.srcIn),
-    semanticsLabel: 'Ezymex',
+    height: size * 659 / 836,
+    color: color ?? context.k.ember,
+    colorBlendMode: BlendMode.srcIn,
+    fit: BoxFit.contain,
+    semanticLabel: 'SwissCresta',
   );
 }
 
-/// The full "Ezymex" word mark (assets/brand/ezymex-logo.svg).
+/// The SwissCresta mark as it really looks: the red tile carrying the white glyph. It reads on light and dark alike,
+/// so it takes no colour.
+class KLogoTile extends StatelessWidget {
+  const KLogoTile({super.key, this.size = 24});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    'assets/brand/swisscresta-mark-tile.png',
+    width: size,
+    height: size * 940 / 1048,
+    fit: BoxFit.contain,
+    semanticLabel: 'SwissCresta',
+  );
+}
+
+/// The full "SwissCresta" word mark.
+///
+/// The wordmark is full colour, so it cannot be tinted the way the old monochrome one was: it ships in two inks and
+/// the theme picks one. `color` is kept for call-site compatibility but only its brightness is read — pass a colour
+/// from a surface that does not follow the theme to pin the ink.
 class KLogo extends StatelessWidget {
   const KLogo({super.key, this.height = 22, this.color});
   final double height;
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => SvgPicture.asset(
-    'assets/brand/ezymex-logo.svg',
-    height: height,
-    colorFilter: ColorFilter.mode(color ?? context.k.fg, BlendMode.srcIn),
-    semanticsLabel: 'Ezymex',
-  );
+  Widget build(BuildContext context) {
+    // A light ink is asked for when the caller's foreground is light, which means the surface under it is dark.
+    final onDark = color != null ? color!.computeLuminance() > 0.5 : context.k.dark;
+    return Image.asset(
+      onDark ? 'assets/brand/swisscresta-logo-on-dark.png' : 'assets/brand/swisscresta-logo-on-light.png',
+      height: height,
+      width: height * 1947 / 361,
+      fit: BoxFit.contain,
+      semanticLabel: 'SwissCresta',
+    );
+  }
 }
 
 /// The brand disc in the header (web BrandAvatar): the white K on a radial ember disc; a white-label broker without
@@ -42,7 +72,7 @@ class KBrandAvatar extends StatelessWidget {
   const KBrandAvatar({super.key, this.size = 40, this.letter});
   final double size;
 
-  /// The broker's initial (config.tenant.name) when it isn't the stock Ezymex brand.
+  /// The broker's initial (config.tenant.name) when it isn't the stock SwissCresta brand.
   final String? letter;
 
   @override

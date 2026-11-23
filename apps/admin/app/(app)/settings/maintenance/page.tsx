@@ -42,7 +42,7 @@ function MaintenancePage() {
   const [on, setOn] = React.useState(false);
   const [confirm, setConfirm] = React.useState(false);
   const [scope, setScope] = React.useState<string[]>(["Client Area", "Trading terminal", "API"]);
-  const [title, setTitle] = React.useState("We're upgrading Ezymex");
+  const [title, setTitle] = React.useState("We're upgrading SwissCresta");
   const [message, setMessage] = React.useState("Scheduled maintenance is in progress. Trading, deposits and withdrawals will be back by 04:00 server time (GMT+3). Open positions are safe; stop-loss and take-profit orders stay active on the server.");
   const [until, setUntil] = React.useState("04:00");
   const [banner, setBanner] = React.useState(true);
@@ -172,7 +172,7 @@ function MaintenancePage() {
                 <AnimatePresence mode="wait">
                   {preview === "page" ? (
                     <motion.div key="page" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="relative flex h-full min-h-[340px] flex-col items-center justify-center px-6 py-8 text-center">
-                      <BrandImg src="/assets/brand/ezymex-logo.svg" className="h-5" />
+                      <BrandImg src="/assets/brand/swisscresta-logo-on-dark.png" className="h-5" />
                       <span className="mt-6 grid size-14 place-items-center rounded-full border border-ember/40 bg-ember-soft text-ember shadow-[0_0_40px_-6px_rgba(255,90,31,0.7)]">
                         <Wrench className="size-6" />
                       </span>

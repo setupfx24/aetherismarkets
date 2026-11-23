@@ -25,7 +25,7 @@ export interface Level {
   cpaAmount: number;
   /** USD per standard lot, per symbol group key. */
   rates: Record<string, number>;
-  /** Ezymex FX Options: USD per option contract (0 = options earn no commission). */
+  /** SwissCresta FX Options: USD per option contract (0 = options earn no commission). */
   optionsRate?: number;
 }
 

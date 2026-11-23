@@ -1,4 +1,4 @@
-//! Ezymex staking (Earn): clients lock wallet funds in a plan for its term; every month the admin sets that month's
+//! SwissCresta staking (Earn): clients lock wallet funds in a plan for its term; every month the admin sets that month's
 //! return per plan, a settlement is created from the rates and approved by a second staff member, and the returns
 //! are credited to the clients' wallets. Principal goes back to the wallet automatically at maturity; there is no
 //! early withdrawal. Wallet debits and credits go through the wallet service with idempotency keys recorded first

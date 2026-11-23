@@ -32,9 +32,9 @@ Trading and investor password changes, leverage changes and the Client Area pass
 
 The Client Area password is changed with `POST /api/auth/password {current, new, stepup_token, sign_out_others}` (gateway `POST /v1/auth/password`). UI: `components/stepup.tsx` (`useStepUp`, `StepUpCode`, `StepUpDialog`).
 
-### Ezymex Trader SSO
+### SwissCresta Trader SSO
 
-The Trade button opens `NEXT_PUBLIC_TERMINAL_URL + "/?sso=<token>"`. The token is one-time and valid for 60 s. Ezymex Trader redeems it through its own BFF with `POST /v1/terminal/sso {token}`, stores the resulting session and removes `sso` from the URL.
+The Trade button opens `NEXT_PUBLIC_TERMINAL_URL + "/?sso=<token>"`. The token is one-time and valid for 60 s. SwissCresta Trader redeems it through its own BFF with `POST /v1/terminal/sso {token}`, stores the resulting session and removes `sso` from the URL.
 
 ## Mobile app API (`/api/mobile/*`)
 
@@ -45,7 +45,7 @@ The Flutter app talks only to this Client Area, with the gateway session as `Aut
 - **Native routes:**
   - `app/api/mobile/auth/[action]`: the session comes back in JSON, and a device id is minted when the app has none.
   - `app/api/mobile/config`: public service URLs, stream URLs, branding, modules, maintenance.
-  - `app/api/mobile/trade/*`: the engine session, minted server-side through the account SSO or an MT5-style login, and handed out as a trade token bound to the client (`lib/mobile-trade.ts`). Also everything Ezymex Trader's BFF exposes (`lib/trade-bodies.ts`), plus the AI routes with Ezymex Trader's budget rules (`lib/mobile-ai.ts`).
+  - `app/api/mobile/trade/*`: the engine session, minted server-side through the account SSO or an MT5-style login, and handed out as a trade token bound to the client (`lib/mobile-trade.ts`). Also everything SwissCresta Trader's BFF exposes (`lib/trade-bodies.ts`), plus the AI routes with SwissCresta Trader's budget rules (`lib/mobile-ai.ts`).
 - **Tests:** `node --test tests/` (`mobile.test.mjs`, `mobile-trade.test.mjs`).
 
 ## Prop challenges (live builds)
@@ -75,7 +75,7 @@ These go in `apps/crm/.env.local` for local runs, or `apps/crm/.env.production.l
 | `GATEWAY_URL`, `GATEWAY_INTERNAL_TOKEN` | gateway (sign-in, session check) |
 | `TRADING_URL` | trading engine, default `http://127.0.0.1:8090` |
 | `TRADING_INTERNAL_TOKEN` | same value as the engine's `TRADING_INTERNAL_TOKEN` (repo-root `.env.local` / server env) |
-| `NEXT_PUBLIC_TERMINAL_URL` | Ezymex Trader origin, for example `https://trade.ezymex.com` (build time) |
+| `NEXT_PUBLIC_TERMINAL_URL` | SwissCresta Trader origin, for example `https://trade.ezymex.com` (build time) |
 | `PROP_URL`, `PROP_INTERNAL_TOKEN` | prop service, default `http://127.0.0.1:8097`; token = the service's `PROP_INTERNAL_TOKEN` |
 | `OPTIONS_URL`, `OPTIONS_INTERNAL_TOKEN` | options service (the mobile app's options reads), default `http://127.0.0.1:8104` |
 | `ANTHROPIC_API_KEY` | the mobile app's AI routes (`trade/ai-trader`, `trade/options/explain`); unset = `{configured: false}` |

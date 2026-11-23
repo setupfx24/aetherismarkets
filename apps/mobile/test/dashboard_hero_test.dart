@@ -78,7 +78,7 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('a white-label broker keeps the plain header and no Ezymex picture', (tester) async {
+  testWidgets('a white-label broker keeps the plain header and no SwissCresta picture', (tester) async {
     final cfg = AppConfig.fromJson(const {
       'apiVersion': 1,
       'urls': {'app': 'https://app.acme.example', 'terminal': 'https://trade.acme.example'},

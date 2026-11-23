@@ -160,7 +160,7 @@ class PasswordStrength extends StatelessWidget {
   }
 }
 
-/// "Try the demo" (web TryDemo): Ezymex' own sample-data demo, without an account. The web links to
+/// "Try the demo" (web TryDemo): SwissCresta' own sample-data demo, without an account. The web links to
 /// demo.ezymex.com; the app opens its own demo in place (AuthController.enterDemo), never the browser.
 /// Hidden for white-label brokers.
 class TryDemoCard extends ConsumerWidget {

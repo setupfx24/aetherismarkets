@@ -1,4 +1,4 @@
-// Server-only helpers for talking to the Ezymex gateway (services/gateway), staff side.
+// Server-only helpers for talking to the SwissCresta gateway (services/gateway), staff side.
 // Staff sessions use their own cookie names, separate from Client Area sessions.
 
 import { requestHost } from "@/lib/tenant-host";
@@ -45,7 +45,7 @@ export const DEMO_STAFF: GatewayStaff = {
   role: "platform_owner",
   role_label: "Platform Owner",
   permissions: [],
-  tenant: { slug: "ezymex", name: "Ezymex Markets" },
+  tenant: { slug: "ezymex", name: "SwissCresta Markets" },
 };
 
 type Forward = { ip?: string | null; userAgent?: string | null; device?: string | null; token?: string | null; host?: string | null };

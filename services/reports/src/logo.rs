@@ -1,9 +1,17 @@
-//! The Ezymex logo as vector paths, parsed from the brand SVG (assets/brand/ezymex-logo.svg: absolute M / L / C / Z
-//! commands with implicit repeats). The mark (the subpaths left of the wordmark) is drawn in ember, the wordmark in ink.
+//! The logo as vector paths, parsed from a brand SVG (absolute M / L / C / Z commands with implicit repeats).
+//! The mark (the subpaths left of the wordmark) is drawn in ember, the wordmark in ink.
+//!
+//! NOT YET REBRANDED — this still draws the previous (Ezymex) wordmark and is the one place in the repo that does.
+//! The SwissCresta artwork is raster-only (no SVG master), and `crate::pdf` writes paths and text but has no image
+//! XObject support, so there is nothing faithful to swap in here. Two ways out, in order of preference:
+//!   1. get an SVG master of the SwissCresta wordmark and point `SVG` at it — this file then needs no other change;
+//!   2. teach `crate::pdf` image XObjects (FlateDecode + an SMask for the alpha) and draw the PNG instead.
+//! The old artwork now lives beside this crate rather than in the shared `assets/brand/`, so the web apps no longer
+//! serve it; it stays in the tree only because `include_str!` below resolves it at compile time.
 
 use crate::pdf::{A4_H, Page, Rgb};
 
-const SVG: &str = include_str!("../../../assets/brand/ezymex-logo.svg");
+const SVG: &str = include_str!("../assets/legacy-wordmark.svg");
 /// SVG viewBox of the logo.
 const VIEW_W: f64 = 2801.0;
 const VIEW_H: f64 = 559.0;

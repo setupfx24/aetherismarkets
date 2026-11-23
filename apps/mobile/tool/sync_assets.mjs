@@ -1,12 +1,13 @@
-// Copies the shared Ezymex assets into the Flutter app and draws its brand images. Run from the repo root after the
+// Copies the shared SwissCresta assets into the Flutter app and draws its brand images. Run from the repo root after the
 // repo's `pnpm install` (sharp, geist and flag-icons come from the root node_modules):
 //
 //   node apps/mobile/tool/sync_assets.mjs
 //   cd apps/mobile && dart run flutter_launcher_icons && dart run flutter_native_splash:create
 //
 // Writes (everything below apps/mobile, rewritten on every run):
-// - assets/brand/: the logos (ezymex-logo.svg, ezymex-mark.svg, ezymex_logo_black.png, ezymex_logo_white.png) and the
-//   images drawn from the Ezymex mark (ember #FF5A1F on the canvas #07070A, flat fills), after the old Expo app's
+// - assets/brand/: the logos (swisscresta-logo-on-light.png, swisscresta-logo-on-dark.png, swisscresta-mark.png,
+//   swisscresta-mark-tile.png, swisscresta-glyph.png, swisscresta_logo_black.png, swisscresta_logo_white.png) and
+//   the images drawn from the SwissCresta mark (the red tile on the canvas #07070A), after the old Expo app's
 //   recipe (git show df273f4^:apps/mobile/scripts/brand-assets.mjs):
 //     icon.png                     1024 px, opaque: the launcher icon (legacy Android, web)
 //     adaptive-icon.png            1024 px, transparent: the adaptive icon's foreground (background is #07070A)
@@ -19,7 +20,7 @@
 // - assets/flags/<cc>.png: round-ready square flags (flag-icons 1x1, the web's `fi fis`) as 72 px PNGs
 // - assets/fonts/: Geist and Geist Mono (Regular, Medium, SemiBold, Bold) with their licence (OFL). Plus Jakarta Sans
 //   is committed in assets/fonts/ already (static instances of google/fonts ofl/plusjakartasans, OFL).
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,7 +31,6 @@ const require = createRequire(join(root, "package.json"));
 const sharp = require("sharp");
 
 const BG = "#07070A";
-const EMBER = "#FF5A1F";
 
 const out = (...p) => join(app, ...p);
 const fresh = (dir) => {
@@ -42,37 +42,56 @@ const fresh = (dir) => {
 
 const brandDir = out("assets", "brand");
 fresh(brandDir);
-for (const f of ["ezymex-logo.svg", "ezymex-mark.svg"]) copyFileSync(join(root, "assets", "brand", f), join(brandDir, f));
-for (const f of ["ezymex_logo_black.png", "ezymex_logo_white.png"]) copyFileSync(join(root, "brand", f), join(brandDir, f));
+// The SwissCresta artwork is raster and full colour: the wordmark ships in two inks (the app picks one by theme),
+// the mark is the red tile, and `glyph` is the knocked-out shape in alpha only, which is what still takes a tint.
+for (const f of ["swisscresta-logo-on-light.png", "swisscresta-logo-on-dark.png", "swisscresta-mark.png", "swisscresta-mark-tile.png", "swisscresta-glyph.png"]) {
+  copyFileSync(join(root, "assets", "brand", f), join(brandDir, f));
+}
+for (const f of ["swisscresta_logo_black.png", "swisscresta_logo_white.png"]) copyFileSync(join(root, "brand", f), join(brandDir, f));
 
-const mark = readFileSync(join(root, "assets", "brand", "ezymex-mark.svg"), "utf8");
-const colored = (c) => Buffer.from(mark.replace('fill="currentColor"', `fill="${c}"`));
+const TILE = join(root, "assets", "brand", "swisscresta-mark-tile.png");
+const GLYPH = join(root, "assets", "brand", "swisscresta-glyph.png");
 
-async function onSquare(size, bg, markColor, markScale) {
-  const w = Math.round(size * markScale);
-  const m = await sharp(colored(markColor), { density: 600 }).resize({ width: w }).png().toBuffer();
+// The chart's watermark is drawn by assets/chart/chart.html, and the loopback server behind that page serves
+// assets/chart/ and nothing else — so the glyph needs its own copy there (small size: it draws at ~18 px).
+copyFileSync(join(root, "assets", "brand", "swisscresta-glyph-128.png"), out("assets", "chart", "swisscresta-glyph.png"));
+
+/** `art` scaled to `scale` of `size` and centred on a `size` square of `bg`. */
+async function onSquare(size, bg, art, scale) {
+  const w = Math.round(size * scale);
+  const m = await sharp(art).resize({ width: w }).png().toBuffer();
   const meta = await sharp(m).metadata();
   const base = sharp({ create: { width: size, height: size, channels: 4, background: bg } });
   return base.composite([{ input: m, left: Math.round((size - w) / 2), top: Math.round((size - meta.height) / 2) }]).png();
 }
+/** The glyph (alpha only) flooded with one colour — the raster stand-in for the old `fill="…"` swap. */
+const tinted = async (color) => {
+  const { width, height } = await sharp(GLYPH).metadata();
+  return sharp({ create: { width, height, channels: 4, background: color } })
+    .composite([{ input: GLYPH, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+};
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 
 // launcher icon: opaque, the mark on the canvas colour
-await sharp(await (await onSquare(1024, BG, EMBER, 0.56)).toBuffer()).removeAlpha().png().toFile(join(brandDir, "icon.png"));
+await sharp(await (await onSquare(1024, BG, TILE, 0.56)).toBuffer()).removeAlpha().png().toFile(join(brandDir, "icon.png"));
 // adaptive icon foreground: the mark alone (inside the 66 % safe zone), on the #07070A background layer
-await (await onSquare(1024, CLEAR, EMBER, 0.42)).toFile(join(brandDir, "adaptive-icon.png"));
-await (await onSquare(1024, CLEAR, "#FFFFFF", 0.42)).toFile(join(brandDir, "adaptive-icon-monochrome.png"));
-// launch screen: the ember mark on the canvas colour
-await sharp(colored(EMBER), { density: 600 }).resize({ width: 600 }).png().toFile(join(brandDir, "splash.png"));
+await (await onSquare(1024, CLEAR, TILE, 0.42)).toFile(join(brandDir, "adaptive-icon.png"));
+// Android 13 themed icons are a single-colour stencil, so they take the glyph rather than the full-colour tile
+await (await onSquare(1024, CLEAR, await tinted("#FFFFFF"), 0.42)).toFile(join(brandDir, "adaptive-icon-monochrome.png"));
+// launch screen: the mark on the canvas colour
+await sharp(TILE).resize({ width: 600 }).png().toFile(join(brandDir, "splash.png"));
 // Android 12+: a 1152 px icon whose visible part is the centre 768 px circle
-await (await onSquare(1152, CLEAR, EMBER, 0.4)).toFile(join(brandDir, "splash-android12.png"));
+await (await onSquare(1152, CLEAR, TILE, 0.4)).toFile(join(brandDir, "splash-android12.png"));
 
-// status-bar notification icon: white mark on transparent, 24 dp per density
+// status-bar notification icon: Android draws it as a white stencil, so it takes the glyph, 24 dp per density
+const whiteGlyph = await tinted("#FFFFFF");
 const DENSITIES = { mdpi: 24, hdpi: 36, xhdpi: 48, xxhdpi: 72, xxxhdpi: 96 };
 for (const [d, px] of Object.entries(DENSITIES)) {
   const dir = out("android", "app", "src", "main", "res", `drawable-${d}`);
   mkdirSync(dir, { recursive: true });
-  await (await onSquare(px, CLEAR, "#FFFFFF", 0.8)).toFile(join(dir, "ic_stat_ezymex.png"));
+  await (await onSquare(px, CLEAR, whiteGlyph, 0.8)).toFile(join(dir, "ic_stat_ezymex.png"));
 }
 
 /* ---------------- shared pictures ---------------- */

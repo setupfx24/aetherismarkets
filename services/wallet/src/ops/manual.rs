@@ -1188,8 +1188,8 @@ mod tests {
     #[test]
     fn bank_and_crypto_details() {
         assert!(bank_details(&json!({})).is_err());
-        let b = bank_details(&json!({"account_name": " Ezymex Ltd ", "ifsc": "hdfc0001234", "upi_id": "ezymex@hdfcbank", "iban": "ae07 0331 2345 6789 0123 456"})).unwrap();
-        assert_eq!(b["account_name"], "Ezymex Ltd");
+        let b = bank_details(&json!({"account_name": " SwissCresta Ltd ", "ifsc": "hdfc0001234", "upi_id": "ezymex@hdfcbank", "iban": "ae07 0331 2345 6789 0123 456"})).unwrap();
+        assert_eq!(b["account_name"], "SwissCresta Ltd");
         assert_eq!(b["ifsc"], "HDFC0001234");
         assert_eq!(b["iban"], "AE070331234567890123456");
         assert!(bank_details(&json!({"upi_id": "nobank"})).is_err());

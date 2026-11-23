@@ -2,7 +2,7 @@
 
 /**
  * Options › Audit: every Back Office change to options (who, when, the reason, before / after), newest first.
- * Ezymex staff can include every broker's entries.
+ * SwissCresta staff can include every broker's entries.
  *
  *   GET /api/options/audit?limit=&before=&all=
  */
@@ -110,7 +110,7 @@ export function AuditPage() {
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Staff, target or reason" className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-fg-3" aria-label="Search the audit log" />
             </div>
             <Segmented size="xs" value={area} onChange={setArea} options={AREAS.map((a) => ({ value: a.value, label: a.label }))} />
-            {perms.platform && <Segmented size="xs" value={everyone ? "all" : "own"} onChange={(v) => setEveryone(v === "all")} options={[{ value: "own", label: "Ezymex" }, { value: "all", label: "All brokers" }]} />}
+            {perms.platform && <Segmented size="xs" value={everyone ? "all" : "own"} onChange={(v) => setEveryone(v === "all")} options={[{ value: "own", label: "SwissCresta" }, { value: "all", label: "All brokers" }]} />}
           </div>
           {first.error ? (
             <ErrorState error={first.error} onRetry={first.reload} />

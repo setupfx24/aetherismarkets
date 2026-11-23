@@ -46,7 +46,7 @@ class AppConfig {
   final String appUrl, terminalUrl, marketDataHttp, marketDataWs, engineStream, optionsStream, supportStream;
   final String tenantSlug, tenantName;
 
-  /// The stock Ezymex look (no white-label branding).
+  /// The stock SwissCresta look (no white-label branding).
   final bool tenantDefault;
   final String? logoUrl;
 
@@ -80,7 +80,7 @@ class AppConfig {
         'support': 'wss://app.ezymex.com/support/stream',
       },
     },
-    'tenant': {'slug': 'ezymex', 'name': 'Ezymex', 'default': true},
+    'tenant': {'slug': 'ezymex', 'name': 'SwissCresta', 'default': true},
   });
 
   static AppConfig fromJson(Map<String, dynamic> j) {
@@ -103,7 +103,7 @@ class AppConfig {
       optionsStream: s(streams['options'], 'wss://trade.ezymex.com/options/stream'),
       supportStream: s(streams['support'], 'wss://app.ezymex.com/support/stream'),
       tenantSlug: s(tenant['slug'], 'ezymex'),
-      tenantName: s(tenant['name'], 'Ezymex'),
+      tenantName: s(tenant['name'], 'SwissCresta'),
       tenantDefault: tenant['default'] != false,
       logoUrl: tenant['logoUrl'] as String?,
       primary: parseHex(tenant['primary'] as String?),

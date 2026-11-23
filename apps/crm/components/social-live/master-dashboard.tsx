@@ -500,7 +500,7 @@ function FundFormDialog({ fund, settings, open, onOpenChange, onSaved }: { fund:
   if (creds) {
     const c = creds.credentials;
     const copyAll = () => {
-      const text = [`${t("social.md.fund.login")}: ${c.login}`, `${t("social.md.fund.server")}: Ezymex-Live`, c.password ? `${t("social.md.fund.tradingPassword")}: ${c.password}` : null, c.investorPassword ? `${t("social.md.fund.investorPassword")}: ${c.investorPassword}` : null].filter(Boolean).join("\n");
+      const text = [`${t("social.md.fund.login")}: ${c.login}`, `${t("social.md.fund.server")}: SwissCresta-Live`, c.password ? `${t("social.md.fund.tradingPassword")}: ${c.password}` : null, c.investorPassword ? `${t("social.md.fund.investorPassword")}: ${c.investorPassword}` : null].filter(Boolean).join("\n");
       navigator.clipboard?.writeText(text).then(
         () => toast.success(t("social.md.fund.credsCopied"), { description: t("social.md.fund.credsCopiedDesc") }),
         () => toast.error(t("social.md.fund.copyFailed")),
@@ -532,7 +532,7 @@ function FundFormDialog({ fund, settings, open, onOpenChange, onSaved }: { fund:
             </Button>
           </div>
           <SecretField label={t("social.md.fund.login")} value={String(c.login)} />
-          <SecretField label={t("social.md.fund.server")} value="Ezymex-Live" />
+          <SecretField label={t("social.md.fund.server")} value="SwissCresta-Live" />
           {c.password && <SecretField label={t("social.md.fund.tradingPassword")} value={c.password} secret hint={t("social.md.fund.fullAccess")} />}
           {c.investorPassword && <SecretField label={t("social.md.fund.investorPassword")} value={c.investorPassword} secret hint={t("social.md.fund.readOnly")} />}
           <InfoBox tone="warn" icon={<TriangleAlert />}>

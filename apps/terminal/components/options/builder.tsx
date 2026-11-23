@@ -3,7 +3,7 @@
 // Strategy builder (drawer): templates filled around ATM for the selected expiry (long call / put, straddle, strangle,
 // bull call / bear put spread, iron condor, butterfly) or custom legs, the payoff at expiry and today, max profit /
 // loss, breakevens, probability of profit, Greeks and margin from the live preview, and one all-or-nothing order.
-// While the order book is live the strategy trades by request for quote (docs/OPTIONS-EXCHANGE.md §5): the Ezymex
+// While the order book is live the strategy trades by request for quote (docs/OPTIONS-EXCHANGE.md §5): the SwissCresta
 // market maker quotes a net price for the whole strategy and every leg fills together on Accept (./rfq).
 import * as React from "react";
 import { createPortal } from "react-dom";
@@ -111,7 +111,7 @@ function BuilderBody() {
   const publicView = useOpt((s) => s.publicView);
   const tradingSoon = useOpt((s) => s.tradingSoon);
   const bookLiveRaw = useBookLive();
-  // a strategy the engine refuses as an RFQ with `ezymex_quoted` (a barrier leg) is placed at Ezymex prices instead
+  // a strategy the engine refuses as an RFQ with `ezymex_quoted` (a barrier leg) is placed at SwissCresta prices instead
   const [houseRoute, setHouseRoute] = React.useState(false);
   const bookLive = bookLiveRaw && !houseRoute;
   const [tpl, setTpl] = React.useState<TemplateId | "custom">("straddle");

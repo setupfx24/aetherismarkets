@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * Options › Brokers access (O42, O48): the module switches per broker. Options are off for a broker until Ezymex
- * switches them on; demo and live accounts are separate switches, the public option chain is Ezymex' own, and a broker
- * can be limited to some underlyings. Only Ezymex staff change these (switching another broker is the Platform
+ * Options › Brokers access (O42, O48): the module switches per broker. Options are off for a broker until SwissCresta
+ * switches them on; demo and live accounts are separate switches, the public option chain is SwissCresta' own, and a broker
+ * can be limited to some underlyings. Only SwissCresta staff change these (switching another broker is the Platform
  * Owner's call); every change needs a reason.
  *
  *   GET /api/options/tenants          PUT /api/options/tenants/{tenant} {enabledDemo?, enabledLive?, publicChain?, underlyings?, reason}
@@ -42,14 +42,14 @@ export function BrokersPage() {
     return list.sort((a, b) => (a.slug === "ezymex" ? -1 : b.slug === "ezymex" ? 1 : a.name.localeCompare(b.name)));
   }, [t.data, owner.data]);
   const editable = (b: Broker) => perms.config && perms.platform && (b.slug === perms.tenant || perms.owner);
-  const block = !perms.config ? "Read-only for your role" : !perms.platform ? "Only Ezymex switches Options on or off" : null;
+  const block = !perms.config ? "Read-only for your role" : !perms.platform ? "Only SwissCresta switches Options on or off" : null;
   const on = (b: Broker) => !!b.settings && (b.settings.enabledDemo || b.settings.enabledLive);
 
   return (
     <div className="pb-10">
       <PageHeader
         title="Brokers access"
-        subtitle="Which brokers offer Ezymex FX Options, on demo and on live accounts. A broker without a row is off. Vol surfaces and settlement prices are always shared from Ezymex."
+        subtitle="Which brokers offer SwissCresta FX Options, on demo and on live accounts. A broker without a row is off. Vol surfaces and settlement prices are always shared from SwissCresta."
         actions={
           <Button variant="surface" size="lg" onClick={() => (t.reload(), owner.reload())}>
             <RefreshCw /> Refresh
@@ -60,7 +60,7 @@ export function BrokersPage() {
         <KpiCard label="Brokers with options" icon={<Building2 />} value={<span className="k-num">{brokers.filter(on).length}</span>} chip={`of ${brokers.length}`} />
         <KpiCard label="Demo on" icon={<FlaskConical />} value={<span className="k-num">{brokers.filter((b) => b.settings?.enabledDemo).length}</span>} chip="practice accounts" chipTone="up" delay={0.04} />
         <KpiCard label="Live on" icon={<ShieldAlert />} value={<span className="k-num">{brokers.filter((b) => b.settings?.enabledLive).length}</span>} chip="real money" chipTone={brokers.some((b) => b.settings?.enabledLive) ? "down" : "neutral"} delay={0.08} />
-        <KpiCard label="Public chain" icon={<Globe2 />} value={<span className="k-num">{brokers.find((b) => b.slug === "ezymex")?.settings?.publicChain ? "On" : "Off"}</span>} chip="guest view (Ezymex)" delay={0.12} />
+        <KpiCard label="Public chain" icon={<Globe2 />} value={<span className="k-num">{brokers.find((b) => b.slug === "ezymex")?.settings?.publicChain ? "On" : "Off"}</span>} chip="guest view (SwissCresta)" delay={0.12} />
       </div>
 
       <div className="mt-4 flex items-start gap-3 rounded-[18px] border border-down/30 bg-down-soft px-4 py-3.5 text-[13px]">
@@ -114,7 +114,7 @@ export function BrokersPage() {
                       const val = !!s?.[k];
                       const na = k === "publicChain" && b.slug !== "ezymex";
                       return (
-                        <label key={k} className={cn("flex items-center gap-2 text-[12.5px]", na && "opacity-40")} title={na ? "The public chain is Ezymex' own guest page" : SWITCH[k].text}>
+                        <label key={k} className={cn("flex items-center gap-2 text-[12.5px]", na && "opacity-40")} title={na ? "The public chain is SwissCresta' own guest page" : SWITCH[k].text}>
                           {can && !na ? (
                             <Toggle checked={val} onChange={(v) => setChange({ broker: b, patch: { [k]: v } })} label={`${SWITCH[k].label} for ${b.name}`} />
                           ) : (

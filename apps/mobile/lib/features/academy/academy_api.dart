@@ -137,7 +137,7 @@ class AcademyPhase {
   final String slug, title, level, summary;
   final int order, minutes, done, total;
 
-  /// Product (elective) phase, e.g. phase 9 "Ezymex FX Options".
+  /// Product (elective) phase, e.g. phase 9 "SwissCresta FX Options".
   final bool elective;
   final List<AcademySection> sections;
   final ExamState? exam;

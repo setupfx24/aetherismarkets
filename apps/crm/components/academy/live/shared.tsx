@@ -106,7 +106,7 @@ export function StatusDot({ state, n }: { state: "done" | "open" | "locked"; n?:
 export const OPTIONS_PHASE = "phase-9";
 
 /**
- * "Practise in Ezymex Trader": opens the learner's demo account in the terminal (one-time SSO), or sends them to
+ * "Practise in SwissCresta Trader": opens the learner's demo account in the terminal (one-time SSO), or sends them to
  * open a free demo account first. An account trades one product: the options course practises on a demo Options
  * account (terminal in options mode), every other lesson on a demo CFD account.
  */

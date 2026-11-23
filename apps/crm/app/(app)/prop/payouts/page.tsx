@@ -100,7 +100,7 @@ function SplitCard({ available, pending, onRequested }: { available: number; pen
             thickness={20}
             data={[
               { label: "You", value: FUNDED.splitPct, color: "var(--k-ember)" },
-              { label: "Ezymex", value: 100 - FUNDED.splitPct, color: "var(--k-gold)" },
+              { label: "SwissCresta", value: 100 - FUNDED.splitPct, color: "var(--k-gold)" },
             ]}
             center={
               <div>
@@ -158,7 +158,7 @@ function SplitCard({ available, pending, onRequested }: { available: number; pen
                 </Button>
               }
             />
-            <span className="text-[12px] text-fg-3">Paid to your Ezymex wallet · avg. 7.4h approval</span>
+            <span className="text-[12px] text-fg-3">Paid to your SwissCresta wallet · avg. 7.4h approval</span>
           </div>
         </div>
       </div>
@@ -264,7 +264,7 @@ function History({ rows }: { rows: PropPayout[] }) {
   ];
   return (
     <Card>
-      <CardHeader title="Payout history" subtitle="All prop payouts credited to your Ezymex wallet" icon={<Receipt />} />
+      <CardHeader title="Payout history" subtitle="All prop payouts credited to your SwissCresta wallet" icon={<Receipt />} />
       <div className="px-4 pb-6 pt-4 sm:px-6">
         <DataTable columns={cols} rows={rows} pageSize={8} search={(r) => `${r.id} ${r.account} ${r.status}`} exportName="prop-payouts" rowKey={(r) => r.id} />
         <div className="mt-3 flex items-start gap-2 text-[12px] text-fg-3">

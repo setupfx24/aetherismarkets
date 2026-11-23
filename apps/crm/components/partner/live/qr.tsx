@@ -14,26 +14,39 @@ export const QR_COLORS: Record<QrTheme, { fg: string; bg: string }> = {
   dark: { fg: "#ffffff", bg: "#111114" },
 };
 
-/** The Ezymex mark as a data URL in `color`, so it survives SVG export and canvas rendering. */
-function useMark(color: string, enabled: boolean) {
+/** Intrinsic size of the mark tile — the centre image keeps it, so the mark is never squashed into a square. */
+const MARK_W = 1048;
+const MARK_H = 940;
+
+/**
+ * The SwissCresta mark as a data URL, so it survives SVG export and canvas rendering.
+ * The mark is full colour (a red tile carrying a white glyph), so — unlike the monochrome
+ * mark it replaces — it is not tinted to the code's foreground: it reads on either QR theme.
+ */
+function useMark(enabled: boolean) {
   const [url, setUrl] = React.useState<string | null>(null);
   React.useEffect(() => {
     if (!enabled) return;
     let stop = false;
-    fetch("/assets/brand/ezymex-mark.svg")
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error("mark"))))
-      .then((svg) => {
-        if (stop) return;
-        const tinted = svg.replace(/currentColor/g, color);
-        setUrl(
-          `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(tinted)))}`,
-        );
+    fetch("/assets/brand/swisscresta-mark-tile.png")
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("mark"))))
+      .then(
+        (blob) =>
+          new Promise<string>((resolve, reject) => {
+            const fr = new FileReader();
+            fr.onload = () => resolve(String(fr.result));
+            fr.onerror = () => reject(new Error("mark"));
+            fr.readAsDataURL(blob);
+          }),
+      )
+      .then((data) => {
+        if (!stop) setUrl(data);
       })
       .catch(() => !stop && setUrl(null));
     return () => {
       stop = true;
     };
-  }, [color, enabled]);
+  }, [enabled]);
   return enabled ? url : null;
 }
 
@@ -69,11 +82,11 @@ export function useQrCode({
   className?: string;
 }) {
   const { fg, bg } = QR_COLORS[theme];
-  const mark = useMark(fg, logo);
+  const mark = useMark(logo);
   const exportBox = React.useRef<HTMLDivElement>(null);
   const img = (px: number) =>
     mark
-      ? { src: mark, width: px * 0.2, height: px * 0.2, excavate: true }
+      ? { src: mark, width: px * 0.2, height: (px * 0.2 * MARK_H) / MARK_W, excavate: true }
       : undefined;
 
   const downloadSvg = React.useCallback(() => {

@@ -406,9 +406,9 @@ export const mockApi: OptionsApi = {
     const legs = b.positions.filter((p) => p.comboId === comboId);
     if (!legs.length) return fail("not_found", "Strategy not found.", 404);
     // like the engine (docs/OPTIONS-EXCHANGE.md §5): a strategy held on the order book closes through a reduce-only
-    // combo RFQ to the market maker, all legs at once; one with book and Ezymex-quoted legs can't close in one go
+    // combo RFQ to the market maker, all legs at once; one with book and SwissCresta-quoted legs can't close in one go
     const onBook = legs.filter((p) => p.venue === "book");
-    if (onBook.length && onBook.length < legs.length) return fail("mixed_venue", "This strategy has legs on the order book and Ezymex-quoted legs: close them one by one");
+    if (onBook.length && onBook.length < legs.length) return fail("mixed_venue", "This strategy has legs on the order book and SwissCresta-quoted legs: close them one by one");
     if (onBook.length) {
       const gcd = (a: number, c: number): number => (c ? gcd(c, a % c) : Math.abs(a));
       const size = legs.reduce((g, p) => gcd(g, Math.round(p.contracts)), 0) || 1;
@@ -1112,8 +1112,8 @@ export const mockBookApi: BookApi = {
   },
   rfq: async (login, req) => {
     if (login === "guest") return fail("unauthorized", "Log in to a trading account.", 401);
-    // like the engine: barrier legs are Ezymex-quoted (house ticket), and every leg is on one underlying
-    if (req.legs.some((l) => l.series.split("-").length > 4)) return fail("ezymex_quoted", "Barrier strategies are Ezymex-quoted (not order book): use the strategy ticket");
+    // like the engine: barrier legs are SwissCresta-quoted (house ticket), and every leg is on one underlying
+    if (req.legs.some((l) => l.series.split("-").length > 4)) return fail("ezymex_quoted", "Barrier strategies are SwissCresta-quoted (not order book): use the strategy ticket");
     if (new Set(req.legs.map((l) => parseSeriesCode(l.series)?.underlying ?? l.series)).size > 1) return fail("rfq_underlyings", "Every leg of a combo must be on the same underlying");
     if (!req.legs.length || req.legs.length > 8 || req.legs.some((l) => !specOfCode(l.series))) return fail("bad_request", "Give 1 to 8 legs.", 422);
     const id = `rfq${Date.now().toString(36)}${++rfqSeq}`;

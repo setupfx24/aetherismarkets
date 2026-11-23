@@ -259,9 +259,9 @@ const List<_Seed> _seeds = [
   ),
   (
     id: 104,
-    nick: 'Ezymex Quant Desk',
+    nick: 'SwissCresta Quant Desk',
     strategy: 'Automated multi-asset momentum',
-    desc: 'A systematic momentum model across FX, gold, oil and US indices, rebalanced daily. Operated by Ezymex.',
+    desc: 'A systematic momentum model across FX, gold, oil and US indices, rebalanced daily. Operated by SwissCresta.',
     program: 'copy',
     fee: 10,
     period: 'monthly',

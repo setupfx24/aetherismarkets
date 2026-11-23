@@ -24,7 +24,7 @@ android {
     }
 
     defaultConfig {
-        // One app, "Ezymex" (Client Area + Ezymex Trader). Android 7.0+ (API 24).
+        // One app, "SwissCresta" (Client Area + SwissCresta Trader). Android 7.0+ (API 24).
         applicationId = "com.ezymex.app"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion

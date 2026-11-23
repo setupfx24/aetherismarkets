@@ -95,7 +95,7 @@ export default function IntegrationsPage() {
     <div className="pb-16">
       <PageHeader
         title="Integrations"
-        subtitle="Every credential and input the Super Admin must fill before Ezymex goes live. Secrets are encrypted at rest and every change is audited."
+        subtitle="Every credential and input the Super Admin must fill before SwissCresta goes live. Secrets are encrypted at rest and every change is audited."
         actions={
           <>
             <Button variant="surface" onClick={() => toast.success("Go-live checklist exported", { description: "ezymex-go-live-checklist-2026-09-24.pdf" })}>

@@ -572,7 +572,7 @@ mod tests {
 
     /// A registrant: password set, email never verified.
     async fn unverified(db: &TestDb, email: &str) -> i64 {
-        let hash = crypto::hash_password("Ezymex@2026").unwrap();
+        let hash = crypto::hash_password("SwissCresta@2026").unwrap();
         sqlx::query_scalar(
             "INSERT INTO users (tenant_id, email, password_hash, first_name, last_name, phone_dial, phone, country, date_of_birth,
                                 referral_code, terms_accepted_at)

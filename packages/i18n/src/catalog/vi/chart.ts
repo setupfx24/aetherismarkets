@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
+// SwissCresta Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
 const chart: NsMessages<"chart"> = {
   // Tab biểu đồ
   "tab.visibleInGrid": "Hiển thị trong lưới",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "Hình vẽ đang bị khóa",
   "tool.lockedText": "Mở khóa ở thanh công cụ bên trái để di chuyển hoặc xóa chúng.",
   "tool.coming": "{tool} sắp ra mắt",
-  "tool.comingText": "Có trong bản Ezymex Trader tiếp theo.",
+  "tool.comingText": "Có trong bản SwissCresta Trader tiếp theo.",
   "tool.deleteAll": "Xóa tất cả đối tượng",
   "tool.noObjects": "Không có đối tượng trên biểu đồ này",
   "tool.deleted": { other: "Đã xóa {count} đối tượng" },

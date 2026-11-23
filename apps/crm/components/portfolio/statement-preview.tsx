@@ -34,7 +34,7 @@ export function StatementPreview({ login, period, from, to }: { login: string; p
       {/* Letterhead */}
       <div className="flex flex-col gap-4 border-b-2 border-[var(--k-ember)] pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <Logo height={26} className="text-[#0e0e12]" />
+          <Logo height={26} tone="light" />
           <div className="mt-2 max-w-xs text-[10px] text-[#6b6b74]">
             {BROKER_INFO.legal} · {BROKER_INFO.address} · {BROKER_INFO.licence}
           </div>
@@ -207,7 +207,7 @@ export function StatementPreview({ login, period, from, to }: { login: string; p
       {/* Totals */}
       <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_280px]">
         <p className="text-[10px] leading-relaxed text-[#8a8a93]">
-          This statement is generated automatically from the Ezymex trade server and reflects all transactions in server time (GMT+3). Spread costs are included in execution prices and are not charged separately. Please report any discrepancy to {BROKER_INFO.support} within 7 days.
+          This statement is generated automatically from the SwissCresta trade server and reflects all transactions in server time (GMT+3). Spread costs are included in execution prices and are not charged separately. Please report any discrepancy to {BROKER_INFO.support} within 7 days.
         </p>
         <div className="rounded-lg ring-1 ring-[#e3e1dc]">
           {[

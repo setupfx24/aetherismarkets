@@ -88,7 +88,7 @@ function BrandPanel() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Logo height={26} className="text-white" />
+            <Logo height={26} tone="dark" />
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
@@ -113,7 +113,7 @@ function BrandPanel() {
           </motion.div>
         </div>
 
-        {/* Tilted live product preview (Ezymex' own product shots: not shown for a white-label broker) */}
+        {/* Tilted live product preview (SwissCresta' own product shots: not shown for a white-label broker) */}
         {!brand && (
           <div className="mt-10 w-full overflow-hidden rounded-2xl border border-white/15 bg-black/70 p-2 shadow-[0_30px_90px_rgba(0,0,0,0.5)] backdrop-blur-xl lg:absolute lg:-bottom-28 lg:left-[12%] lg:mt-0 lg:w-[105%] lg:max-w-none lg:origin-bottom-left lg:-rotate-3 xl:-bottom-[150px] xl:left-[14%] xl:w-[108%] 2xl:-bottom-[170px] 2xl:w-[112%]">
             <motion.div

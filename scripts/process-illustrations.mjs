@@ -210,7 +210,7 @@ async function mascotCrop(file) {
 }
 
 /** A quiet placeholder: concentric rounded outlines in the brand's line colour (no text, no decoration). Colours from
- *  the web palette (packages/ui/src/styles.css): surface 3, a line grey and Ezymex ember. */
+ *  the web palette (packages/ui/src/styles.css): surface 3, a line grey and SwissCresta ember. */
 function placeholderSvg(w, h) {
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <rect x="${w * 0.18}" y="${h * 0.14}" width="${w * 0.64}" height="${h * 0.72}" rx="${w * 0.12}" fill="#1E1E24" stroke="#3A3A42" stroke-width="${w * 0.008}"/>

@@ -1,6 +1,6 @@
 # reports
 
-The Ezymex statements, analytics and reports service: branded PDF account statements with CSV / Excel exports (D48, D50), client analytics (D91), broker reports (D120), cohorts, LTV, funnel and scheduled reports (D145), and broker analytics: profitable vs losing traders, live broker risk and exposure, capital strength and what-if price scenarios. It is a Rust service (axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8102`.
+The SwissCresta statements, analytics and reports service: branded PDF account statements with CSV / Excel exports (D48, D50), client analytics (D91), broker reports (D120), cohorts, LTV, funnel and scheduled reports (D145), and broker analytics: profitable vs losing traders, live broker risk and exposure, capital strength and what-if price scenarios. It is a Rust service (axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8102`.
 
 It never writes to another service. It mirrors what it needs into its own database `ezymex_reports` through the documented APIs of the trading engine, wallet, gateway and IB service, and computes everything from that mirror. Broker risk and scenarios read the engine's open positions and account metrics live on every request.
 
@@ -165,10 +165,10 @@ The gateway RBAC already defines `reports.read` ("View reports") and `reports.ex
 | `REPORTS_WORKERS` | `true` | mirror + scheduler (exactly one instance) |
 | `REPORTS_SYNC_SECS` | `30` | |
 | `REPORTS_LOG_FORMAT` | `json` | `json` or `pretty` |
-| `REPORTS_COMPANY_NAME` / `_SITE` / `_SUPPORT_EMAIL` | `Ezymex` / `ezymex.com` / `support@ezymex.com` | statement footer |
+| `REPORTS_COMPANY_NAME` / `_SITE` / `_SUPPORT_EMAIL` | `SwissCresta` / `ezymex.com` / `support@ezymex.com` | statement footer |
 | `TRADING_URL` / `TRADING_INTERNAL_TOKEN`, `WALLET_*`, `GATEWAY_*`, `IB_*`, `PROP_*` | local defaults | sources |
 | `MARKET_DATA_URL` / `MARKET_DATA_ADMIN_TOKEN` | `http://127.0.0.1:8081` | spread markups |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `REPORTS_SMTP_FROM` | – / 587 / – / – / `Ezymex Reports <no-reply@ezymex.com>` | scheduled report emails (same relay as the gateway) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `REPORTS_SMTP_FROM` | – / 587 / – / – / `SwissCresta Reports <no-reply@ezymex.com>` | scheduled report emails (same relay as the gateway) |
 | `SUPPORT_URL` / `SUPPORT_INTERNAL_TOKEN` | `http://127.0.0.1:8100` / – | client report emails through the support hub; `off` = none |
 | `CLIENT_REPORTS` / `CLIENT_REPORTS_HOUR` | `true` / `8` | weekly summary and monthly statement emails, and the server-time hour they go |
 

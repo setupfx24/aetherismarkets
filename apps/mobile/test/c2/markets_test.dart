@@ -116,7 +116,7 @@ void main() {
     c.read(routerProvider).go('/options');
     await settle(tester);
     expect(find.byType(OptionsScreen), findsOneWidget);
-    expect(find.text('Ezymex FX Options'), findsOneWidget);
+    expect(find.text('SwissCresta FX Options'), findsOneWidget);
     expect(find.text('Get started'), findsOneWidget);
     final page = _page<OptionsScreen>();
     await _scrollTo(tester, find.text('Options in three simple ideas'), page);
@@ -131,12 +131,12 @@ void main() {
     await tester.tap(find.text('I understand how options work'));
     await settle(tester, frames: 3);
     await _scrollTo(tester, find.text('Start trading options'), page);
-    // Ezymex Trader's sample trade server ticks on a periodic timer with no stop: start it under real async, so it
+    // SwissCresta Trader's sample trade server ticks on a periodic timer with no stop: start it under real async, so it
     // isn't a fake timer left pending when this test ends
     await tester.runAsync(() async => PreviewServer.instance.answer('GET', 'trade/symbols', const {}, const {}, null));
     await tester.tap(find.text('Start trading options'));
     await settle(tester);
-    // Ezymex Trader (agent D's screen) opens next; its chart is a WebView, which widget tests can't host: its errors
+    // SwissCresta Trader (agent D's screen) opens next; its chart is a WebView, which widget tests can't host: its errors
     // are not this page's
     final original = FlutterError.onError;
     final foreign = <FlutterErrorDetails>[];

@@ -1,16 +1,63 @@
 import type { IPanePrimitive, IPanePrimitivePaneView, IPrimitivePaneRenderer, PaneAttachedParameter, Time } from "lightweight-charts";
 
 /**
- * Broker branding inside a chart pane: only the small Ezymex K in the bottom-left corner of the plot (as TradingView
+ * Broker branding inside a chart pane: only the small SwissCresta K in the bottom-left corner of the plot (as TradingView
  * shows its logo); no symbol watermark, so the plot stays clean (docs/TERMINAL-DESIGN.md §2.2). Drawn on the chart
  * canvas (bottom z-order): never takes pointer events, stays inside the pane (never on the axes) and is part of
  * `chart.takeScreenshot()`. The symbol / timeframe / name options are kept for callers but no longer drawn.
  */
 
-/** Ezymex mark (public/assets/brand/ezymex-mark.svg), viewBox 652 x 460. */
-const MARK_D = "M 39.497 56.42 L 125.414 5.126 C 130.156 2.295 134 4.477 134 10 L 134 370 C 134 375.523 130.156 382.295 125.414 385.126 L 5.152 456.924 C 2.306 458.623 0 457.314 0 454 L 0 126 C 0 100.594 17.683 69.443 39.497 56.42 Z M 192 0 L 649 0 C 651.209 0 651.57 1.078 649.805 2.407 L 526.685 95.185 C 523.156 97.845 516.714 100 512.296 100 L 168 100 C 162.477 100 158 95.523 158 90 L 158 34 C 158 15.222 173.222 0 192 0 Z M 168 180 L 556 180 C 558.209 180 558.57 181.078 556.805 182.407 L 433.685 275.185 C 430.156 277.845 423.714 280 419.296 280 L 168 280 C 162.477 280 158 275.523 158 270 L 158 190 C 158 184.477 162.477 180 168 180 Z M 168 360 L 512.296 360 C 516.714 360 523.156 362.155 526.685 364.815 L 649.805 457.593 C 651.57 458.922 651.209 460 649 460 L 192 460 C 173.222 460 158 444.778 158 426 L 158 370 C 158 364.477 162.477 360 168 360 Z";
-const MARK_W = 652;
-const MARK_H = 460;
+/**
+ * SwissCresta glyph (public/assets/brand/swisscresta-glyph.png), 836 x 659.
+ *
+ * The mark is raster artwork, so it is drawn with drawImage rather than as the Path2D the monochrome mark used.
+ * The file carries shape in its alpha channel only, which keeps the old behaviour available: it is tinted to the
+ * watermark colour through a `source-in` composite and the result cached per colour and size.
+ */
+const MARK_SRC = "/assets/brand/swisscresta-glyph.png";
+const MARK_W = 836;
+const MARK_H = 659;
+
+let markImg: HTMLImageElement | null = null;
+let markReady = false;
+const waiting = new Set<() => void>();
+const tintCache = new Map<string, HTMLCanvasElement>();
+
+/** Starts the one load of the glyph and calls `onReady` when the first draw can use it. */
+function ensureMark(onReady: () => void) {
+  if (markReady) return;
+  waiting.add(onReady);
+  if (markImg || typeof Image === "undefined") return;
+  const img = new Image();
+  img.decoding = "async";
+  img.onload = () => {
+    markReady = true;
+    for (const cb of waiting) cb();
+    waiting.clear();
+  };
+  img.onerror = () => waiting.clear();
+  img.src = MARK_SRC;
+  markImg = img;
+}
+
+/** The glyph in one colour at one size, cached. Null until the artwork has loaded. */
+function tintedMark(color: string, w: number, h: number): HTMLCanvasElement | null {
+  if (!markReady || !markImg) return null;
+  const key = `${color}@${w}x${h}`;
+  const hit = tintCache.get(key);
+  if (hit) return hit;
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const cx = c.getContext("2d");
+  if (!cx) return null;
+  cx.drawImage(markImg, 0, 0, w, h);
+  cx.globalCompositeOperation = "source-in";
+  cx.fillStyle = color;
+  cx.fillRect(0, 0, w, h);
+  tintCache.set(key, c);
+  return c;
+}
 
 export interface BrandWatermarkOptions {
   symbol: string;
@@ -22,9 +69,6 @@ export interface BrandWatermarkOptions {
 
 type Target = Parameters<IPrimitivePaneRenderer["draw"]>[0];
 
-let markPath: Path2D | null = null;
-const mark = () => (markPath ??= new Path2D(MARK_D));
-
 class Renderer implements IPrimitivePaneRenderer {
   constructor(private o: BrandWatermarkOptions) {}
   draw() {}
@@ -32,16 +76,16 @@ class Renderer implements IPrimitivePaneRenderer {
     target.useMediaCoordinateSpace(({ context: ctx, mediaSize }) => {
       const { width: w, height: h } = mediaSize;
       if (w < 120 || h < 80) return;
-      // the Ezymex K in the plot's bottom-left corner, the way TradingView shows its logo: small, subtle, inside the
-      // pane (never on the price or time scale), drawn on the canvas so screenshots carry it
+      // the SwissCresta glyph in the plot's bottom-left corner, the way TradingView shows its logo: small, subtle,
+      // inside the pane (never on the price or time scale), drawn on the canvas so screenshots carry it
       const markH = h < 220 ? 14 : 18;
       const markW = (markH * MARK_W) / MARK_H;
       const pad = 10;
+      // rasterised at 2x so the glyph stays crisp on HiDPI screens and in takeScreenshot()
+      const art = tintedMark(this.o.dark ? "rgba(255,255,255,0.28)" : "rgba(15,15,20,0.26)", Math.ceil(markW * 2), Math.ceil(markH * 2));
+      if (!art) return;
       ctx.save();
-      ctx.translate(pad, h - pad - markH);
-      ctx.scale(markW / MARK_W, markH / MARK_H);
-      ctx.fillStyle = this.o.dark ? "rgba(255,255,255,0.28)" : "rgba(15,15,20,0.26)";
-      ctx.fill(mark(), "evenodd");
+      ctx.drawImage(art, pad, h - pad - markH, markW, markH);
       ctx.restore();
     });
   }
@@ -65,6 +109,9 @@ export class BrandWatermark implements IPanePrimitive<Time> {
   }
   attached(p: PaneAttachedParameter<Time>) {
     this.requestUpdate = p.requestUpdate;
+    // the artwork loads once per session; redraw the pane as soon as it is there, otherwise the first chart of a
+    // session would show no mark until something else happened to invalidate it
+    ensureMark(() => this.requestUpdate?.());
   }
   detached() {
     this.requestUpdate = null;

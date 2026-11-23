@@ -46,7 +46,7 @@ export function SymbolEditor({ spec, open, onOpenChange, onSave }: { spec: Symbo
             disabled={!changed || lotInvalid}
             onClick={() => {
               onSave(s);
-              auditToast(`${s.symbol} contract spec saved`, "Pushed to Ezymex-Live01/02 and Demo");
+              auditToast(`${s.symbol} contract spec saved`, "Pushed to SwissCresta-Live01/02 and Demo");
               onOpenChange(false);
             }}
           >

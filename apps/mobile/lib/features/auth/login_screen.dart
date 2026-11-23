@@ -17,7 +17,7 @@ import '../../ui/ui.dart';
 import '../common/pickers.dart';
 import 'sign_in_sheet.dart';
 
-/// The picture's own near-black (assets/photos/welcome.jpg: the Ezymex coin on wet rock, lit red). It is the
+/// The picture's own near-black (assets/photos/welcome.jpg: the SwissCresta coin on wet rock, lit red). It is the
 /// page's colour behind the picture, which covers the whole screen - sampled from the picture's own edges, so
 /// nothing shows a seam where the two meet.
 const Color _ink = Color(0xFF0A0708);
@@ -78,7 +78,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final h = mq.size.height;
     // the broker's colour may be dark: then the texts and pills swap to white
     final bg = ezymex ? _ink : k.ember;
-    // Ezymex's own picture is dark, so its texts take the dark treatment too: white headline, white pills with
+    // SwissCresta's own picture is dark, so its texts take the dark treatment too: white headline, white pills with
     // dark text. A broker's colour decides the same thing for itself.
     final onDark = ezymex || ThemeData.estimateBrightnessForColor(bg) == Brightness.dark;
     final ink = onDark ? Colors.white : _inkOnPhoto;

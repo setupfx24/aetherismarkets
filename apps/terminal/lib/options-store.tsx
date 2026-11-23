@@ -1,6 +1,6 @@
 "use client";
 
-// State of the Options workspace in Ezymex Trader (kept out of lib/store.tsx, which holds the CFD terminal). One
+// State of the Options workspace in SwissCresta Trader (kept out of lib/store.tsx, which holds the CFD terminal). One
 // external store shared by every lazily-loaded options module (workspace panels, toolbox tabs, mobile view): the
 // selected underlying and expiry (Daily / Weekly / Monthly = the nearest expiry of that kind, rolled to the next date
 // after its cut, or a date picked from the list), the live chain (REST snapshot, then the WebSocket's changed rows;
@@ -54,7 +54,7 @@ export interface TicketLeg {
   strikeLabel: string;
   side: Side;
   contracts: number;
-  /** a barrier leg (Ezymex-quoted): the strategy is placed on the house ticket, never as an RFQ */
+  /** a barrier leg (SwissCresta-quoted): the strategy is placed on the house ticket, never as an RFQ */
   barrier?: BarrierSpec;
 }
 

@@ -1,6 +1,6 @@
 // Keys for this namespace. English is the source; translations live in ../<lang>/trader.ts.
-// Ezymex Trader (apps/terminal): MT5-style web terminal shell, login and mobile layout.
-// Keep brand names (Ezymex, Ezymex Trader), server names (Ezymex-Live01), keyboard keys (F1, F10, F11)
+// SwissCresta Trader (apps/terminal): MT5-style web terminal shell, login and mobile layout.
+// Keep brand names (SwissCresta, SwissCresta Trader), server names (SwissCresta-Live01), keyboard keys (F1, F10, F11)
 // and "GMT+3" as they are. "Client Area" is the client portal's name and may be translated.
 const trader = {
   // Shared shell words
@@ -140,7 +140,7 @@ const trader = {
   "menu.keyboardShortcuts": "Keyboard shortcuts",
   "menu.helpTopics": "Help topics",
   "menu.contactSupport": "Contact support",
-  "menu.about": "About Ezymex Trader",
+  "menu.about": "About SwissCresta Trader",
   // Tools > Options toast
   "options.title": "Options",
   // Tools > Options dialog: section titles and rows
@@ -178,7 +178,7 @@ const trader = {
   "guest.noAccount": "No trading account",
   "guest.liveData": "Live market data",
   "guest.cardHeader": "Guest · charts and quotes",
-  "guest.cardText": "Charts, indicators, drawings, alerts and symbol specs run on live Ezymex market data. Log in with your trading account to trade, or open one in the Client Area.",
+  "guest.cardText": "Charts, indicators, drawings, alerts and symbol specs run on live SwissCresta market data. Log in with your trading account to trade, or open one in the Client Area.",
 
   // Notifications bell
   "notifications.title": "Notifications",
@@ -293,7 +293,7 @@ const trader = {
   "login.serverTime": "Server time GMT+3",
   "login.notice.expired": "Your session has expired. Log in again.",
   "login.notice.expiredFor": "Your session for {login} has expired. Log in again.",
-  "login.notice.ssoExpired": "That sign-in link has expired or was already used. Open Ezymex Trader again from the Client Area, or log in below.",
+  "login.notice.ssoExpired": "That sign-in link has expired or was already used. Open SwissCresta Trader again from the Client Area, or log in below.",
   "login.notice.ssoFailed": "Signing in from the Client Area failed. Log in below.",
   "login.error.invalid": "Invalid account or password.",
   "login.error.locked": "Too many failed attempts. This login is locked for 15 minutes.",
@@ -316,9 +316,9 @@ const trader = {
   "mobile.tab.history": "History",
   "mobile.tab.account": "Account",
   "mobile.guestSubtitle": "Live market data · no trading account",
-  "mobile.guestTrade": "Positions, orders, balance and margin appear here once you trade from a Ezymex account. Charts and quotes work now.",
+  "mobile.guestTrade": "Positions, orders, balance and margin appear here once you trade from a SwissCresta account. Charts and quotes work now.",
   "mobile.guestHistory": "Your closed trades are listed here once you log in to a trading account.",
-  "mobile.guestAccountText": "Log in to a trading account to trade. Charts, indicators, drawings and alerts run on live Ezymex market data now.",
+  "mobile.guestAccountText": "Log in to a trading account to trade. Charts, indicators, drawings and alerts run on live SwissCresta market data now.",
   "mobile.watchSegment": "Watchlist segment",
   "mobile.noFavourites": "No favourites yet.",
   "mobile.noSymbols": "No symbols match.",
@@ -349,14 +349,14 @@ const trader = {
   "copyBanner.textNoName": "Copy account — trades are managed by the master you copy; you can watch P&L here.",
   "copyBanner.manage": "Manage copy in the Client Area",
 
-  // ---- Ezymex FX Options workspace (CFD | Options switch in Ezymex Trader; components/options/*) ----
-  // Keep "Ezymex FX Options", "Claude", tickers (EURUSD), "IV", "ATM", "OTM", "ITM", "P&L", "USD", "UTC", "GTC" and the
+  // ---- SwissCresta FX Options workspace (CFD | Options switch in SwissCresta Trader; components/options/*) ----
+  // Keep "SwissCresta FX Options", "Claude", tickers (EURUSD), "IV", "ATM", "OTM", "ITM", "P&L", "USD", "UTC", "GTC" and the
   // Greek letters (Δ Γ Θ) as they are. Premiums are in USD per contract; "pips" are price points of the underlying.
   "opt.mode.label": "Trading mode",
   "opt.mode.cfd": "CFD",
   "opt.mode.options": "Options",
   "opt.mode.cfdHint": "CFD trading: charts, Market Watch and the order panel",
-  "opt.mode.optionsHint": "Ezymex FX Options: option chain, strategies and payoff",
+  "opt.mode.optionsHint": "SwissCresta FX Options: option chain, strategies and payoff",
   "opt.call": "Call",
   "opt.put": "Put",
   "opt.calls": "Calls",
@@ -525,7 +525,7 @@ const trader = {
 
   // Module not open yet / price server down
   "opt.soon.title": "Options launching soon",
-  "opt.soon.text": "Ezymex FX Options isn't open on this account yet. As soon as it is, the option chain appears here.",
+  "opt.soon.text": "SwissCresta FX Options isn't open on this account yet. As soon as it is, the option chain appears here.",
   "opt.soon.point1": "Calls and puts on forex, gold, silver and oil",
   "opt.soon.point2": "Daily, weekly and monthly expiries, cash-settled in USD",
   "opt.soon.point3": "As a buyer you can never lose more than the premium you pay",
@@ -670,14 +670,14 @@ const trader = {
 
   // Public option chain page (/options/chain/EURUSD)
   "opt.public.brand": "Option chain",
-  "opt.public.kicker": "Ezymex FX Options",
+  "opt.public.kicker": "SwissCresta FX Options",
   "opt.public.title": "{name} option chain",
   "opt.public.subtitle": "Live calls and puts for daily, weekly and monthly expiries: bid and ask in USD per contract, implied volatility, delta, probability in the money and breakeven. European options, cash-settled in USD.",
   "opt.public.trade": "Trade {u} options",
   "opt.public.atmStraddle": "ATM straddle",
-  "opt.public.soonText": "The public option chain opens with Ezymex FX Options. Open an account to be ready on day one.",
+  "opt.public.soonText": "The public option chain opens with SwissCresta FX Options. Open an account to be ready on day one.",
   "opt.public.ctaTitle": "Trade this chain.",
-  "opt.public.ctaText": "Log in to Ezymex Trader to buy or sell any option here, build strategies and see your payoff.",
+  "opt.public.ctaText": "Log in to SwissCresta Trader to buy or sell any option here, build strategies and see your payoff.",
   "opt.public.howTitle": "How to read the chain",
   "opt.public.how1": "Calls pay when the price ends above the strike, puts when it ends below.",
   "opt.public.how2": "The bid is what you get when you sell, the ask is what you pay when you buy, both in USD per contract.",
@@ -714,15 +714,15 @@ const trader = {
   "opt.m.chain": "Chain",
   "opt.m.positions": "Positions",
   // ---------------------------------------------------------------------------------------------------------------
-  // Options ORDER BOOK (docs/OPTIONS-EXCHANGE.md): clients trade with each other and with the Ezymex market maker
+  // Options ORDER BOOK (docs/OPTIONS-EXCHANGE.md): clients trade with each other and with the SwissCresta market maker
   // (MM) on a price-time order book. "Book" = the order book. Bid = best buy order, ask / offer = best sell order.
   // "Mark" = the fair price used for P&L (model price kept inside the best bid and ask); "theo" = the model's
   // theoretical value. Maker = the resting order that was traded against; taker = the order that traded at once.
-  // Keep GTC, IOC, FOK, GTD, RFQ and MM as they are (trading abbreviations); "Ezymex" is a brand name.
+  // Keep GTC, IOC, FOK, GTD, RFQ and MM as they are (trading abbreviations); "SwissCresta" is a brand name.
   // ---------------------------------------------------------------------------------------------------------------
   "opt.book.tab": "Book",
   "opt.book.badge": "Book",
-  "opt.book.badgeHint": "Prices come from the order book: orders of other clients and of the Ezymex market maker, under the same rules for everyone.",
+  "opt.book.badgeHint": "Prices come from the order book: orders of other clients and of the SwissCresta market maker, under the same rules for everyone.",
   "opt.book.size": { one: "{count} contract", other: "{count} contracts" },
   "opt.book.noOffers": "No offers",
   "opt.book.noBids": "No bids",
@@ -791,7 +791,7 @@ const trader = {
   "opt.bt.needPrice": "Enter a limit price.",
   "opt.bt.needGtd": "Choose until when the order stays in the book.",
   "opt.bt.needTrigger": "Enter a trigger price.",
-  "opt.bt.bookOff": "The order book isn't available right now: prices and orders are back to Ezymex prices.",
+  "opt.bt.bookOff": "The order book isn't available right now: prices and orders are back to SwissCresta prices.",
   "opt.bt.pv.fillsNow": "Fills now",
   "opt.bt.pv.fillsAt": "{n} of {total} at {price} avg.",
   "opt.bt.pv.none": "None at this price",
@@ -880,7 +880,7 @@ const trader = {
   "opt.rfq.title": "Request for quote",
   "opt.rfq.request": "Request quote",
   "opt.rfq.again": "Request a new quote",
-  "opt.rfq.note": "The whole strategy trades as one: the Ezymex market maker quotes a net price, and all legs fill together or none do.",
+  "opt.rfq.note": "The whole strategy trades as one: the SwissCresta market maker quotes a net price, and all legs fill together or none do.",
   "opt.rfq.builderNote": "Strategies trade by request for quote: one net price, all legs together.",
   "opt.rfq.size": "Size: {n} × the strategy",
   "opt.rfq.waiting": "Waiting for a quote…",
@@ -891,17 +891,17 @@ const trader = {
   "opt.rfq.validFor": "valid {s}s",
   "opt.rfq.refreshing": "new quote…",
   "opt.rfq.from": "Quote from {who}",
-  "opt.rfq.ezymexMm": "the Ezymex market maker",
+  "opt.rfq.ezymexMm": "the SwissCresta market maker",
   "opt.rfq.openFor": "request open {s}s",
   "opt.rfq.expired": "The request expired.",
   "opt.rfq.toast.filled": "Strategy filled",
   "opt.rfq.toast.desc": { one: "{count} leg filled · {price} USD net", other: "{count} legs filled together · {price} USD net" },
-  "opt.rfq.ezymexQuoted": "Ezymex-quoted (not order book)",
-  "opt.rfq.ezymexQuotedHint": "Barrier options aren't listed on the order book: Ezymex quotes them at the model price plus a spread.",
+  "opt.rfq.ezymexQuoted": "SwissCresta-quoted (not order book)",
+  "opt.rfq.ezymexQuotedHint": "Barrier options aren't listed on the order book: SwissCresta quotes them at the model price plus a spread.",
   // Market-maker rules (public disclosure)
   "opt.mm.link": "Market-maker rules",
   "opt.mm.title": "Market-maker rules",
-  "opt.mm.intro": "Ezymex runs a market maker that quotes a buy and a sell price in every option, so there is always someone to trade with. It trades on the same order book as you, under the same rules.",
+  "opt.mm.intro": "SwissCresta runs a market maker that quotes a buy and a sell price in every option, so there is always someone to trade with. It trades on the same order book as you, under the same rules.",
   "opt.mm.sameTitle": "Same rules as every client",
   "opt.mm.rule1": "It sends its quotes through the same order entry as clients, with the same checks.",
   "opt.mm.rule2": "No priority: orders fill by price, then by time. Nobody is ahead of you at the same price because of who they are.",
@@ -1001,7 +1001,7 @@ const trader = {
   "opt.an.oi.emptyOi": "No open interest in this expiry yet.",
   "opt.an.oi.emptyVolume": "Nothing has traded in this expiry today yet.",
   "opt.an.oi.none": "Open interest and the put / call ratio show here once {u} options trade on the order book.",
-  "opt.an.oi.noneSub": "Ezymex quotes these options for now, so there is no open interest or volume to show yet. The smile and the term structure above are live.",
+  "opt.an.oi.noneSub": "SwissCresta quotes these options for now, so there is no open interest or volume to show yet. The smile and the term structure above are live.",
   "opt.an.oi.aria": "Open interest by strike: calls above, puts below",
   "opt.an.pcr.title": "Put / call ratio",
   "opt.an.pcr.hint": "Puts divided by calls in this expiry. Above 1: more puts than calls.",
@@ -1059,7 +1059,7 @@ const trader = {
   "opt.share.copy": "Copy link",
   "opt.share.copied": "Link copied",
   "opt.share.shareTo": "Share to",
-  "opt.share.text": "My {contract} option trade on Ezymex",
+  "opt.share.text": "My {contract} option trade on SwissCresta",
   "opt.share.error": "Couldn't create the share card",
   "opt.share.readOnly": "Investor (read-only) logins can't create share cards.",
   "opt.share.preview": "Share card preview",
@@ -1220,7 +1220,7 @@ const trader = {
   "opt.pos.d.nowEach": "Value now, each",
   "opt.pos.d.where": "Traded on",
   "opt.pos.d.book": "Order book",
-  "opt.pos.d.house": "Ezymex prices",
+  "opt.pos.d.house": "SwissCresta prices",
   "opt.pos.comboPaid": "You paid {amount} for this strategy.",
   "opt.pos.comboReceived": "You received {amount} for this strategy.",
   "opt.pos.emptyTitle": "No open options yet",
@@ -1246,8 +1246,8 @@ const trader = {
   "opt.err.series_cancel_only": "Trading in one of these options is paused right now (cancel only). Try again later.",
   "opt.err.series_closed": "One of these options has stopped trading: it's too close to its expiry.",
   "opt.err.rfq_underlyings": "All legs of a strategy must be on the same market, for example all EURUSD.",
-  "opt.err.ezymex_quoted": "This strategy has a barrier leg. Barrier options are priced by Ezymex, not on the order book, so it is placed as one order at Ezymex prices.",
-  "opt.err.mixed_venue": "This strategy has legs on the order book and legs priced by Ezymex, so it can't close in one go. Close the legs one by one.",
+  "opt.err.ezymex_quoted": "This strategy has a barrier leg. Barrier options are priced by SwissCresta, not on the order book, so it is placed as one order at SwissCresta prices.",
+  "opt.err.mixed_venue": "This strategy has legs on the order book and legs priced by SwissCresta, so it can't close in one go. Close the legs one by one.",
   "opt.err.book_venue": "These options trade on the order book. A strategy can't mix order-book legs and barrier legs: place them separately.",
   "opt.rfq.err.quote_expired": "That price is no longer valid (quotes last a few seconds). Get a new price and accept it.",
   "opt.rfq.err.price_moved": "The price moved before your order arrived, so nothing was traded. Get a new price and try again.",
@@ -1258,7 +1258,7 @@ const trader = {
   "opt.rfq.err.no_liquidity": "The market maker can't price this strategy right now. Try again in a moment, or close the legs one by one.",
   "opt.rfq.err.rejected": "The strategy wasn't filled, and nothing was traded. Try again.",
   "opt.rfq.newPrice": "Get a new price",
-  "opt.rfq.houseNote": "Barrier options are priced by Ezymex, not on the order book: this strategy is placed as one order at Ezymex prices, all legs together or none.",
+  "opt.rfq.houseNote": "Barrier options are priced by SwissCresta, not on the order book: this strategy is placed as one order at SwissCresta prices, all legs together or none.",
   "opt.toast.settling": "final numbers in a moment",
   "opt.toast.tryAgain": "Try again",
   "opt.toast.strategyClosedBook": "Strategy closed through the order book",
@@ -1266,10 +1266,10 @@ const trader = {
   "opt.pos.closedNetGot": "All legs closed together: you received {amount} · P&L {pnl}",
   "opt.hist.reason.bust": "Cancelled",
   "opt.hist.why.risk": "Closed by risk control (margin too low)",
-  "opt.hist.why.backstop": "Closed by risk control (margin too low): the Ezymex market maker took the position over",
+  "opt.hist.why.backstop": "Closed by risk control (margin too low): the SwissCresta market maker took the position over",
   "opt.hist.why.bust": "Trade cancelled by the dealing desk; reversed",
   "opt.hist.closedRisk": "Closed by risk control (margin too low) at {close}, per contract",
-  "opt.hist.closedBackstop": "Closed by risk control (margin too low): the Ezymex market maker took it over at {close}, per contract",
+  "opt.hist.closedBackstop": "Closed by risk control (margin too low): the SwissCresta market maker took it over at {close}, per contract",
   "opt.hist.closedBust": "Trade cancelled by the dealing desk and reversed at {close}, per contract",
   "opt.bust.title": "Trade cancelled by the dealing desk",
   "opt.bust.text": "{what} × {n}: the trade was reversed and any fee refunded.",

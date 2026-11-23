@@ -220,7 +220,7 @@ function SplitRow({ title, gross, parts }: { title: string; gross: number; parts
 function TiersCard() {
   return (
     <Card className="h-full">
-      <CardHeader title="Multi-tier rates" subtitle="Set by Ezymex · share of the base rate" />
+      <CardHeader title="Multi-tier rates" subtitle="Set by SwissCresta · share of the base rate" />
       <div className="space-y-2.5 px-4 pb-5 pt-4 sm:px-6">
         {TIERS.map((t) => (
           <div key={t.tier} className="k-row px-4 py-3">

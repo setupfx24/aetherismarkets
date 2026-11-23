@@ -48,7 +48,7 @@ const ALL = new Set(ALL_INSTRUMENTS.map((i) => i.symbol));
 const KNOWN = { has: (s: string) => ALL.has(s) && visibleSymbol(s) };
 const CCYS = ["USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF", "NZD", "CNY"];
 
-/** Currencies of a Ezymex symbol (EURUSD → EUR, USD; XAUUSD → USD; indices by country). */
+/** Currencies of a SwissCresta symbol (EURUSD → EUR, USD; XAUUSD → USD; indices by country). */
 function symbolCurrencies(s: string): string[] {
   if (/^[A-Z]{6}$/.test(s)) return [s.slice(0, 3), s.slice(3)].filter((c) => CCYS.includes(c));
   if (s.endsWith("USD")) return ["USD"];

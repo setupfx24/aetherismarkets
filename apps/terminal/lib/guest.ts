@@ -30,7 +30,7 @@ export const GUEST_ACCOUNT: TradingAccount = {
   group: "Standard",
   mode: "hedging",
   cent: false,
-  server: "Ezymex Market Data",
+  server: "SwissCresta Market Data",
   leverage: 1,
   currency: "USD",
   balance: 0,

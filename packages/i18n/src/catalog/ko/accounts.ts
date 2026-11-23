@@ -88,7 +88,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "첫 계좌를 개설하고 거래를 시작하세요.",
   "empty.noLive": "아직 실계좌가 없습니다",
   "empty.noDemo": "아직 데모 계좌가 없습니다",
-  "empty.liveText": "지금 실계좌를 개설하면 로그인 정보와 비밀번호가 즉시 발급됩니다. Ezymex 지갑에서 입금하세요.",
+  "empty.liveText": "지금 실계좌를 개설하면 로그인 정보와 비밀번호가 즉시 발급됩니다. SwissCresta 지갑에서 입금하세요.",
   "empty.demoText": "데모 계좌는 실시간 가격의 가상 자금을 제공하므로 위험 없이 연습할 수 있습니다.",
   "error.unavailableTitle": "거래 계좌를 불러올 수 없습니다",
   "error.unavailableText": "거래 서비스에 연결하지 못했습니다. 계좌와 잔고는 안전합니다. 잠시 후 다시 시도해 주세요.",
@@ -110,13 +110,13 @@ const accounts: NsMessages<"accounts"> = {
   // 플랫폼 카드
   "platform.mt5Compatible": "MT5 호환",
   "platform.title": "어디서나 거래하세요",
-  "platform.text": "Ezymex WebTerminal, MetaTrader 5 데스크톱 및 모바일 — 하나의 로그인, 동일한 자격 증명.",
+  "platform.text": "SwissCresta WebTerminal, MetaTrader 5 데스크톱 및 모바일 — 하나의 로그인, 동일한 자격 증명.",
   "platform.downloading": "MetaTrader 5 다운로드 중",
   "platform.mt5Desktop": "MT5 데스크톱",
 
   // 계좌 유형 섹션
   "types.title": "계좌 유형",
-  "types.subtitle": "모든 유형에서 동일한 종목과 Ezymex Trader를 이용할 수 있습니다. 원하는 가격 체계와 포지션 모드를 선택하세요.",
+  "types.subtitle": "모든 유형에서 동일한 종목과 SwissCresta Trader를 이용할 수 있습니다. 원하는 가격 체계와 포지션 모드를 선택하세요.",
   "types.footer": "모든 계좌에 마이너스 잔고 보호 적용 · 레버리지는 보유 포지션이 없을 때만 변경 가능 · 데모 잔고는 하루에 몇 차례 충전 가능.",
   "compare.title": "계좌 유형 비교",
   "compare.subtitle": "동일한 종목, 플랫폼 및 보호 — 거래 스타일에 맞는 가격 체계를 선택하세요.",
@@ -160,7 +160,7 @@ const accounts: NsMessages<"accounts"> = {
   // 계좌 행 및 작업 메뉴
   "row.trade": "거래",
   "row.refill": "충전",
-  "row.cantOpenTrader": "이 계좌는 Ezymex Trader에서 열 수 없습니다",
+  "row.cantOpenTrader": "이 계좌는 SwissCresta Trader에서 열 수 없습니다",
   "row.openPositions": { other: "보유 포지션 {count}개" },
   "row.pendingOrders": { other: "대기 주문 {count}개" },
   "row.floating": "평가 손익",
@@ -194,7 +194,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "센트 계좌 (USC)",
   "fund.depositUsdt": "USDT 입금",
   "fund.transferFromWallet": "지갑에서 이체",
-  "fund.fromWallet": "Ezymex 지갑에서 입금됩니다",
+  "fund.fromWallet": "SwissCresta 지갑에서 입금됩니다",
   "fund.text": "BNB Chain 또는 TRON으로 지갑에 USDT를 입금한 후 이 계좌로 즉시 이체하세요. USDT는 USD로 1:1 반영됩니다.",
   "fund.textCent": "BNB Chain 또는 TRON으로 지갑에 USDT를 입금한 후 이 계좌로 즉시 이체하세요. USDT는 USD로 1:1 반영되며, 센트 계좌에서는 USC로 ×100 표시됩니다.",
 
@@ -250,7 +250,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "스왑 프리(이슬람) 계좌",
   "wizard.swapFreeText": "오버나이트 스왑이 없습니다. 일부 종목은 5박 이후 고정 관리 수수료가 부과될 수 있습니다.",
   "wizard.setPasswordTitle": "거래 비밀번호 설정",
-  "wizard.setPasswordSubtitle": "MT5 및 Ezymex 터미널용 마스터 비밀번호입니다. 투자자(읽기 전용) 비밀번호는 자동으로 생성됩니다.",
+  "wizard.setPasswordSubtitle": "MT5 및 SwissCresta 터미널용 마스터 비밀번호입니다. 투자자(읽기 전용) 비밀번호는 자동으로 생성됩니다.",
   "wizard.agreeMock": "<client>고객 약관</client> 및 <risk>위험 고지</risk>에 동의하며, CFD는 자금 손실 위험이 높다는 것을 이해합니다.",
   "wizard.clientAgreementOpened": "고객 약관이 열렸습니다",
   "wizard.riskDisclosureOpened": "위험 고지가 열렸습니다",
@@ -283,10 +283,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "실시간 가격으로 위험 없이 연습하세요.",
   "kind.liveTextMock": "실제 자금으로 실제 시장에서 거래하세요. USDT 지갑에서 즉시 입금할 수 있습니다.",
   "kind.demoTextMock": "실시간 가격의 가상 자금으로 위험 없이 연습하세요.",
-  "kind.live.point1": "Ezymex-Live에서 실제 체결",
+  "kind.live.point1": "SwissCresta-Live에서 실제 체결",
   "kind.live.point2": "잔고 0에서 시작, 지갑에서 입금",
   "kind.live.point3": "로그인 정보와 비밀번호 즉시 발급",
-  "kind.live.mock1": "Ezymex-Live 서버에서 실제 체결",
+  "kind.live.mock1": "SwissCresta-Live 서버에서 실제 체결",
   "kind.live.mock2": "USDT 즉시 입금, USD 1:1",
   "kind.live.mock3": "언제든 수익 출금 (KYC 후)",
   "kind.demo.virtualFunds": "가상 자금 (기본 {amount})",
@@ -302,12 +302,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // 계좌 생성 완료
   "created.title": "계좌가 준비되었습니다",
-  "created.liveText": "잔고 0에서 시작합니다. Ezymex 지갑에서 입금한 후 이 자격 증명으로 Ezymex Trader에 로그인하세요.",
+  "created.liveText": "잔고 0에서 시작합니다. SwissCresta 지갑에서 입금한 후 이 자격 증명으로 SwissCresta Trader에 로그인하세요.",
   "created.demoText": "가상 자금 {amount}이(가) 충전되었습니다.",
   "created.demoExpires": "터미널 로그인 없이 {days}일이 지나면 만료됩니다.",
   "created.liveTextMock": "USDT 지갑에서 입금하고 몇 초 만에 거래를 시작하세요.",
   "created.demoTextMock": "가상 자금 {amount}이(가) 충전되었습니다. {days}일 후 만료됩니다.",
-  "created.openInTrader": "Ezymex Trader에서 열기",
+  "created.openInTrader": "SwissCresta Trader에서 열기",
   "created.openTerminal": "터미널 열기",
   "created.viewAccount": "계좌 보기",
   "created.credentials": "로그인 정보",
@@ -328,7 +328,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "이 유형의 최대 계좌 수에 도달했습니다.",
   "error.invalid_leverage": "이 레버리지는 해당 계좌 그룹에서 사용할 수 없습니다.",
   "error.unavailable": "거래 서비스를 이용할 수 없습니다. 잠시 후 다시 시도해 주세요.",
-  "toast.openTraderFailed": "Ezymex Trader를 열지 못했습니다",
+  "toast.openTraderFailed": "SwissCresta Trader를 열지 못했습니다",
   "toast.exportStarted": "명세서 내보내기를 시작했습니다",
   "toast.exportDesc": "#{login} · {kind} · CSV, UTC 기준 시간",
   "export.trades": "거래",
@@ -404,7 +404,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "해지된 계좌는 직접 복원할 수 없습니다. 다시 필요할 수 있다면 대신 삭제(보관)하세요.",
   "close.blocked": "지금은 이 계좌를 해지할 수 없습니다",
   "close.finalTitle": "해지는 되돌릴 수 없습니다",
-  "close.final1": "거래, 이체, Ezymex Trader 로그인이 영구적으로 중단되며 로그인 번호는 재사용되지 않습니다.",
+  "close.final1": "거래, 이체, SwissCresta Trader 로그인이 영구적으로 중단되며 로그인 번호는 재사용되지 않습니다.",
   "close.final2": "명세서와 내역은 계좌 › 보관됨에서 계속 확인할 수 있습니다.",
   "close.final3": "컴플라이언스 팀이 요청을 검토한 후 이메일과 알림으로 알려드립니다.",
   "close.whyTitle": "이 계좌를 해지하는 이유는 무엇인가요?",
@@ -512,7 +512,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "휴면",
   "history.zip": "전체 내역 다운로드 (ZIP)",
 
-  // Ezymex FX Options in trade history, positions, orders and exports
+  // SwissCresta FX Options in trade history, positions, orders and exports
   "opt.tag": "옵션",
   "opt.call": "콜",
   "opt.put": "풋",
@@ -528,7 +528,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "옵션",
   "opt.emptyOptions": "이 기간에 옵션 거래가 없습니다",
-  "opt.emptyOptionsText": "Ezymex Trader에서 매수하거나 매도한 옵션이 각각 어떻게 끝났는지(청산, 만기, 녹아웃)와 함께 여기에 표시됩니다.",
+  "opt.emptyOptionsText": "SwissCresta Trader에서 매수하거나 매도한 옵션이 각각 어떻게 끝났는지(청산, 만기, 녹아웃)와 함께 여기에 표시됩니다.",
   "opt.emptyCfd": "이 기간에 CFD 거래가 없습니다",
   "opt.truncated": "조건에 맞는 최근 체결 {count}건을 표시합니다. 이전 내역을 보려면 기간을 짧게 선택하세요.",
   // How a deal was closed
@@ -550,7 +550,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "옵션 결제",
   "ledgerKind.option_rebate": "메이커 리베이트",
 
-  // Products: an account trades CFDs or Ezymex FX Options, never both
+  // Products: an account trades CFDs or SwissCresta FX Options, never both
   "label.product": "상품",
   "product.cfd": "CFD",
   "product.options": "옵션",
@@ -563,7 +563,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "차트, 원클릭 거래, 카피 트레이딩",
   "product.optionsPoint1": "콜, 풋, 스프레드, 배리어 옵션",
   "product.optionsPoint2": "일간, 주간, 월간 만기",
-  "product.optionsPoint3": "Ezymex Trader가 바로 옵션 모드로 열립니다",
+  "product.optionsPoint3": "SwissCresta Trader가 바로 옵션 모드로 열립니다",
   "product.cfdOnly": "CFD 계좌입니다. 옵션은 옵션 계좌에서 거래합니다.",
   "product.optionsOnly": "옵션 계좌입니다. 이 계좌에서는 CFD 거래를 할 수 없습니다.",
   "product.noOptionsAccount": "아직 옵션 계좌가 없습니다. Client Area에서 개설하세요.",

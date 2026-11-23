@@ -22,7 +22,7 @@ export const DEMO_USER: SessionUser = {
   email_verified: true,
   referral_code: ME.referralCode,
   created_at: `${ME.memberSince}T09:00:00Z`,
-  tenant: { slug: "ezymex", name: "Ezymex" },
+  tenant: { slug: "ezymex", name: "SwissCresta" },
 };
 
 const SessionContext = React.createContext<SessionUser | null>(null);

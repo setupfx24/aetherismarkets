@@ -1,4 +1,4 @@
-//! Ezymex prop firm service (:8097). See services/prop/README.md.
+//! SwissCresta prop firm service (:8097). See services/prop/README.md.
 
 use std::sync::Arc;
 

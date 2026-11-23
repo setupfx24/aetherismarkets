@@ -145,7 +145,7 @@ export async function closeOptionPosition(T: ReturnType<typeof useTerminal>, t: 
 
 /**
  * Close a whole strategy. House strategies close at the house prices; a strategy held on the order book closes through
- * a reduce-only combo RFQ to the Ezymex market maker (`venue: "book"`, the `net` paid or received per strategy unit),
+ * a reduce-only combo RFQ to the SwissCresta market maker (`venue: "book"`, the `net` paid or received per strategy unit),
  * every leg at once or none. Refusals read in plain words; a stale price or no quote offers "Try again".
  * The engine's money is in the account's currency (USC on cent accounts): shown in USD.
  */

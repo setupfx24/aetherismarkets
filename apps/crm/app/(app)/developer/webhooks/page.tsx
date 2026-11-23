@@ -195,7 +195,7 @@ function DemoWebhooksPage() {
               <div className="rounded-[14px] border border-dashed border-line p-4">
                 <div className="text-[12.5px] font-medium">How it works</div>
                 <ol className="mt-2 space-y-1.5 text-[12px] text-fg-3">
-                  {["Paste the URL into a TradingView alert", "Use the JSON message template", "Ezymex verifies the secret and routes to each account with its sizing rule"].map((s, i) => (
+                  {["Paste the URL into a TradingView alert", "Use the JSON message template", "SwissCresta verifies the secret and routes to each account with its sizing rule"].map((s, i) => (
                     <li key={s} className="flex gap-2">
                       <span className="grid size-4 shrink-0 place-items-center rounded-full bg-surface-3 font-mono text-[10px] text-fg-2">{i + 1}</span>
                       {s}

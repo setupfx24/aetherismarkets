@@ -1,4 +1,4 @@
-//! Ezymex FX Options in the reports mirror, against a throw-away database `ezymex_reports_test_<pid>` on the local
+//! SwissCresta FX Options in the reports mirror, against a throw-away database `ezymex_reports_test_<pid>` on the local
 //! PostgreSQL (REPORTS_TEST_DATABASE_URL, default :5433). Skipped when PostgreSQL is unreachable. Option deals
 //! are mirrored with their `option` object, statements get their own lines and Options section, monthly results
 //! count the realised option P&L, and broker revenue counts option commission on every trade but never lots.

@@ -86,7 +86,7 @@ export function RiskDeskPage() {
     <div className="pb-10">
       <PageHeader
         title="Options risk desk"
-        subtitle="House Greeks, hedges and scenario P&L across Ezymex FX Options, with the settlement pipeline. Updates every 5 seconds."
+        subtitle="House Greeks, hedges and scenario P&L across SwissCresta FX Options, with the settlement pipeline. Updates every 5 seconds."
         actions={
           <>
             <Segmented size="sm" value={kind} onChange={setKind} options={[{ value: "live", label: "Live" }, { value: "demo", label: "Demo" }, { value: "all", label: "All" }]} />

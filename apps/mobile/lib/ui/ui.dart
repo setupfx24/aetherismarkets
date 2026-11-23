@@ -1,4 +1,4 @@
-// "Ezymex iOS": the app's design system. Import this one file in screens.
+// "SwissCresta iOS": the app's design system. Import this one file in screens.
 export 'color_mix.dart';
 export 'components/backdrop.dart';
 export 'components/banner.dart';

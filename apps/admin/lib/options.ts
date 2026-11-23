@@ -1,4 +1,4 @@
-// Server-only client for the Ezymex FX Options service (services/options, 127.0.0.1:8104).
+// Server-only client for the SwissCresta FX Options service (services/options, 127.0.0.1:8104).
 // OPTIONS_INTERNAL_TOKEN never leaves the server. The staff identity (`X-Ezymex-Staff`, recorded as the actor in the
 // options audit log) is built here from the staff session the gateway verified (lib/bff.ts requireStaff), never from
 // anything the browser sends.

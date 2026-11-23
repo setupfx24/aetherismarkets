@@ -389,7 +389,7 @@ function DemoMasterProfilePage() {
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px] text-fg-3">
                 <span>Trading since {since} · {formatAge(m.ageDays)}</span>
                 <span>
-                  Account <span className="font-mono text-fg-2">#{m.account}</span> · Ezymex-Live01
+                  Account <span className="font-mono text-fg-2">#{m.account}</span> · SwissCresta-Live01
                 </span>
                 <span className="flex items-center gap-1">
                   <Users className="size-3.5" /> {m.followers.toLocaleString()} followers

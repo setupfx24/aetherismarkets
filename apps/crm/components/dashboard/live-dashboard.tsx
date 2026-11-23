@@ -258,7 +258,7 @@ function TraderBanner() {
           <Chip tone="ember" className="mb-3">
             <CandlestickChart className="size-3.5" /> {t("dashboard.trader.chip")}
           </Chip>
-          <h3 className="k-display text-[22px] font-bold tracking-[-0.02em] sm:text-2xl">Ezymex Trader</h3>
+          <h3 className="k-display text-[22px] font-bold tracking-[-0.02em] sm:text-2xl">SwissCresta Trader</h3>
           <p className="mt-2 text-sm text-fg-2">{t("dashboard.trader.text", { count: INSTRUMENTS.length })}</p>
         </div>
         <a href={TERMINAL_URL} target="_blank" rel="noopener" className="shrink-0 self-start">
@@ -450,7 +450,7 @@ export function LiveDashboard({ movers }: { movers: React.ReactNode }) {
   const newsOn = useModule("news");
   const calendarOn = useModule("calendar");
   const supportOn = useModule("support");
-  // Ask Ezymex AI is answered by the support chat's bot
+  // Ask SwissCresta AI is answered by the support chat's bot
   const acc = useAccounts(10000);
   // Archived / closed accounts live on the Accounts page's Archived tab only.
   const accounts = React.useMemo(() => acc.data?.accounts.filter((a) => !isArchived(a)) ?? null, [acc.data]);
@@ -578,7 +578,7 @@ export function LiveDashboard({ movers }: { movers: React.ReactNode }) {
   // [the page a row stands for, the row]: rows of switched-off modules drop out
   const linkedRows: ListRowItem[] = (
     [
-      [null, { key: "trader", icon: <CandlestickChart />, tone: "accent", title: "Ezymex Trader", sub: t("dashboard.trader.chip"), action: { label: t("common.open"), href: TERMINAL_URL, external: true } }],
+      [null, { key: "trader", icon: <CandlestickChart />, tone: "accent", title: "SwissCresta Trader", sub: t("dashboard.trader.chip"), action: { label: t("common.open"), href: TERMINAL_URL, external: true } }],
       ["/social", { key: "copy", icon: <Copy />, tone: "pink", title: t("shell.nav.copyTrading"), sub: t("shell.nav.social"), action: { label: t("common.open"), href: "/social" } }],
       ["/partner", { key: "ib", icon: <Award />, tone: "amber", title: t("shell.nav.partner"), sub: t("dashboard.partner.chip"), action: { label: t("common.open"), href: "/partner" } }],
       [
@@ -710,7 +710,7 @@ export function LiveDashboard({ movers }: { movers: React.ReactNode }) {
                 title={t("dashboard.home.quickActions")}
                 items={[
                   { key: "transfer", label: t("common.transfer"), href: "/wallet/transfer", icon: <ArrowLeftRight className="rtl:-scale-x-100" />, tone: "lavender" },
-                  { key: "trader", label: "Ezymex Trader", href: TERMINAL_URL, icon: <CandlestickChart />, tone: "accent", external: true },
+                  { key: "trader", label: "SwissCresta Trader", href: TERMINAL_URL, icon: <CandlestickChart />, tone: "accent", external: true },
                   { key: "copy", label: t("shell.nav.copyTrading"), href: "/social", icon: <Copy />, tone: "pink" },
                   { key: "support", label: t("shell.nav.support"), href: "/support", icon: <LifeBuoy />, tone: "amber" },
                 ]}

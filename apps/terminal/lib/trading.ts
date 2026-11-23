@@ -228,7 +228,7 @@ export const SEED_POSITIONS_EXTRA: TPosition[] = [
 
 export const SOURCE_LABEL: Record<TradeSource, string> = { manual: "Manual", copy: "Copy", api: "API", strategy: "Strategy", ai: "AI", pamm: "PAMM", mam: "MAM" };
 
-export const SERVERS = ["Ezymex-Live01", "Ezymex-Live02", "Ezymex-Demo", "Ezymex-Prop01"] as const;
+export const SERVERS = ["SwissCresta-Live01", "SwissCresta-Live02", "SwissCresta-Demo", "SwissCresta-Prop01"] as const;
 
 export const DEFAULT_SYMBOLS = ["XAUUSD", "EURUSD", "NAS100", "BTCUSD"];
 export const ALL_SYMBOLS = INSTRUMENTS.map((i) => i.symbol);

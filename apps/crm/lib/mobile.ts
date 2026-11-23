@@ -1,4 +1,4 @@
-// The Ezymex mobile app (Flutter, apps/mobile) talks to this Client Area BFF under /api/mobile/*. Contract for the
+// The SwissCresta mobile app (Flutter, apps/mobile) talks to this Client Area BFF under /api/mobile/*. Contract for the
 // app: docs/MOBILE-API.md.
 //
 // The app has no cookies: it keeps the gateway session token in the phone's secure store (Android Keystore) and
@@ -64,7 +64,7 @@ export function mobileRoute(pathname: string): MobileRoute | null {
   }
   if (family === "trade") {
     if (parts.length < 2) return null;
-    // contract specs and the live-trading switches are public product information (Ezymex Trader serves them to guests)
+    // contract specs and the live-trading switches are public product information (SwissCresta Trader serves them to guests)
     if (rest === "trade/symbols") return { kind: "native", target: pathname, policyPath: OPEN_POLICY };
     return { kind: "native", target: pathname, policyPath: `/api/mobile/${rest}` };
   }
@@ -163,7 +163,7 @@ export function requestOrigin(h: Headers, fallback: URL): URL {
 export type ServiceUrls = {
   /** This Client Area (the app's API base, minus /api/mobile). */
   app: string;
-  /** Ezymex Trader on the web (the broker's trade domain). */
+  /** SwissCresta Trader on the web (the broker's trade domain). */
   terminal: string;
   /** market-data REST (candles, quotes, symbols) and its quote stream (no auth; `?group=<spreadGroup>`). */
   marketData: { http: string; ws: string };

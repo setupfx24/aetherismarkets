@@ -42,11 +42,11 @@ void main() {
     expect(find.text('Order filled'), findsOneWidget);
     expect(find.text(_body), findsOneWidget);
     expect(find.text('Just now'), findsOneWidget);
-    // the Ezymex launcher icon, no coloured icon tile
+    // the SwissCresta launcher icon, no coloured icon tile
     expect(find.byType(KLogoMark), findsOneWidget);
     expect(find.byType(KIconTile), findsNothing);
     // the live region reads the whole notification
-    final s = tester.getSemantics(find.bySemanticsLabel(RegExp('Ezymex. Order filled')));
+    final s = tester.getSemantics(find.bySemanticsLabel(RegExp('SwissCresta. Order filled')));
     expect(s.flagsCollection.isLiveRegion, isTrue);
     await _done(tester, c);
   });

@@ -1,18 +1,18 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens Ezymex Trader in options mode.
+// SwissCresta FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens SwissCresta Trader in options mode.
 const options: NsMessages<"options"> = {
   // Navigation entry
   "nav.title": "Opsyen",
 
   // Page header
-  "page.title": "Ezymex FX Options",
-  "page.subtitle": "Beli atau jual opsyen forex, emas, perak dan minyak terus di dalam Ezymex Trader.",
+  "page.title": "SwissCresta FX Options",
+  "page.subtitle": "Beli atau jual opsyen forex, emas, perak dan minyak terus di dalam SwissCresta Trader.",
   "page.statusReady": "Sedia untuk berdagang",
   "page.learnCourse": "Kursus opsyen",
 
   // Hero card
-  "hero.eyebrow": "Baharu dalam Ezymex Trader",
+  "hero.eyebrow": "Baharu dalam SwissCresta Trader",
   "hero.title": "Opsyen pada 13 pasaran, dipermudahkan",
   "hero.text": "Opsyen gaya Eropah bagi pasangan mata wang utama dan silang forex, emas, perak dan minyak mentah. Pilih tamat tempoh harian, mingguan atau bulanan. Setiap opsyen diselesaikan secara tunai dalam dolar AS, jadi anda tidak akan menerima serahan fizikal apa-apa pun.",
   "hero.feature.underlyings.title": "13 aset pendasar",
@@ -56,16 +56,16 @@ const options: NsMessages<"options"> = {
   "terms.inShort": "Ringkasnya",
   "terms.point.buy": "Membeli opsyen: kerugian maksimum anda ialah jumlah yang anda bayar.",
   "terms.point.sell": "Menjual opsyen boleh rugi lebih banyak daripada yang anda terima, dan ia menggunakan margin.",
-  "terms.point.prices": "Harga ditetapkan dalam buku pesanan Ezymex dan oleh Ezymex.",
+  "terms.point.prices": "Harga ditetapkan dalam buku pesanan SwissCresta dan oleh SwissCresta.",
   "terms.point.settle": "Opsyen diselesaikan secara tunai semasa tamat tempoh.",
   "terms.englishNote": "Teks penuh di bawah ialah versi yang mengikat, dalam bahasa Inggeris.",
   "terms.acceptedOn": "Anda menerima versi {version} pada {date}.",
   "terms.close": "Tutup",
   "terms.unavailable": "Terma opsyen tidak tersedia buat masa ini. Sila cuba lagi kemudian.",
 
-  // Ezymex Trader button
-  "trade.ready": "Semuanya sudah sedia. Opsyen dibuka dalam Ezymex Trader, pada akaun yang sama dengan CFD anda.",
-  "trade.cta": "Dagangkan opsyen dalam Ezymex Trader",
+  // SwissCresta Trader button
+  "trade.ready": "Semuanya sudah sedia. Opsyen dibuka dalam SwissCresta Trader, pada akaun yang sama dengan CFD anda.",
+  "trade.cta": "Dagangkan opsyen dalam SwissCresta Trader",
   "trade.chooseAccount": "Pilih akaun",
   "trade.noAccount": "Anda memerlukan akaun dagangan yang aktif untuk mendagangkan opsyen.",
   "trade.openAccount": "Buka akaun",
@@ -74,7 +74,7 @@ const options: NsMessages<"options"> = {
   "trade.demo": "Demo",
 
   // Key facts card
-  "facts.title": "Cara Ezymex FX Options berfungsi",
+  "facts.title": "Cara SwissCresta FX Options berfungsi",
   "facts.style": "Gaya Eropah: dilaksanakan secara automatik semasa tamat tempoh, tidak sekali-kali lebih awal.",
   "facts.premium": "Premium dalam USD bagi setiap kontrak; pembeli membayarnya sepenuhnya semasa membuka posisi.",
   "facts.contracts": "Satu kontrak: 10,000 unit mata wang, 1 auns emas, 50 auns perak atau 10 tong minyak.",

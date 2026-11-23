@@ -6,9 +6,9 @@ const dashboard: NsMessages<"dashboard"> = {
   "greeting.afternoon": "Bon après-midi, {name}",
   "greeting.evening": "Bonsoir, {name}",
   "greeting.welcome": "Bienvenue, {name}",
-  "subtitle.live": "Bienvenue chez Ezymex. Voici votre compte et les marchés du jour.",
+  "subtitle.live": "Bienvenue chez SwissCresta. Voici votre compte et les marchés du jour.",
   "subtitle.demo": "Voici la performance de vos comptes aujourd'hui.",
-  launchTrader: "Lancer Ezymex Trader",
+  launchTrader: "Lancer SwissCresta Trader",
   openTerminal: "Ouvrir le terminal de trading",
 
   // Getting started checklist
@@ -62,7 +62,7 @@ const dashboard: NsMessages<"dashboard"> = {
   "account.memberSince": "Membre depuis",
   "account.profile": "Profil",
 
-  // Ezymex Trader banner
+  // SwissCresta Trader banner
   "trader.chip": "Prix en direct",
   "trader.text": "Cotations et graphiques en temps réel pour {count} instruments : forex, métaux, indices, énergies, crypto et actions. Fonctionne dans votre navigateur, rien à installer.",
 
@@ -214,7 +214,7 @@ const dashboard: NsMessages<"dashboard"> = {
   "home.marketsTitle": "Marchés",
   "home.moreTitle": "Plus pour vous",
 
-  // Ask Ezymex AI on the Overview
+  // Ask SwissCresta AI on the Overview
   "ai.title": "Demander à {name}",
   "ai.subtitle": "Des réponses instantanées sur votre compte, vos dépôts et le trading.",
   "ai.placeholder": "Posez une question sur votre compte ou le trading…",

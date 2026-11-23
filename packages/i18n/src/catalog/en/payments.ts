@@ -198,7 +198,7 @@ const payments = {
   "gate.none": "No deposit methods are available right now. Please contact support.",
   "gate.termsTitle": "Terms & Conditions",
   "gate.termsFor": "Before you continue with {brand}",
-  "gate.termsBody": "Deposits are credited in USDT at the rate shown on the next screen. Trading leveraged products carries significant risk and you may lose your funds. By continuing you confirm the funds are your own, that you accept Ezymex's deposit terms and risk disclosure, and that you will complete the payment to {brand} yourself.",
+  "gate.termsBody": "Deposits are credited in USDT at the rate shown on the next screen. Trading leveraged products carries significant risk and you may lose your funds. By continuing you confirm the funds are your own, that you accept SwissCresta's deposit terms and risk disclosure, and that you will complete the payment to {brand} yourself.",
   "gate.agree": "I have read and agree to the deposit terms and risk disclosure.",
   "gate.continueTo": "Continue to {brand}",
   "gate.connecting": "Connecting to {brand}",

@@ -232,8 +232,8 @@ const developer = {
   "assetClass.crypto": "crypto",
   "assetClass.stocks": "stocks",
 
-  // Code editor (Ezymex strategy language)
-  "code.language": "Ezymex strategy language",
+  // Code editor (SwissCresta strategy language)
+  "code.language": "SwissCresta strategy language",
   "code.checking": "Checking…",
   "code.errors": { one: "{count} error", other: "{count} errors" },
   "code.compiles": "Compiles",
@@ -280,7 +280,7 @@ const developer = {
   // Kill switch
   "kill.title": "Kill switch",
   "kill.subtitle": "Stops every strategy, webhook and API order on your accounts",
-  "kill.globalPaused": "Automated trading is paused platform-wide by Ezymex risk management.",
+  "kill.globalPaused": "Automated trading is paused platform-wide by SwissCresta risk management.",
   "kill.onSince": "On since {at}",
   "kill.release": "Release kill switch",
   "kill.stopAll": "Stop all automation",
@@ -472,9 +472,9 @@ const developer = {
 
   // Strategy marketplace
   "market.title": "Strategy marketplace",
-  "market.subtitle": "Strategies with verified track records from Ezymex accounts. Copy one onto your account, or publish your own and earn from subscriptions.",
-  "market.houseChip": "House strategy · Operated by Ezymex",
-  "market.houseNote": "House strategy operated by Ezymex: a broker-owned live account running this strategy. The track record is only its own live trades since it started; nothing is simulated or backfilled.",
+  "market.subtitle": "Strategies with verified track records from SwissCresta accounts. Copy one onto your account, or publish your own and earn from subscriptions.",
+  "market.houseChip": "House strategy · Operated by SwissCresta",
+  "market.houseNote": "House strategy operated by SwissCresta: a broker-owned live account running this strategy. The track record is only its own live trades since it started; nothing is simulated or backfilled.",
   // Date range, e.g. "2025-01-01 to 2025-12-31"
   "market.range": "{from} to {to}",
   "market.backtestSimulated": "Backtest · simulated",
@@ -501,7 +501,7 @@ const developer = {
   "market.subscriptionStatus": "Subscription {status}",
   "market.reviewSaved": "Review saved",
   "market.reviewFailed": "Couldn't save the review",
-  "market.trackNote": "Track record from the author's own deployment on Ezymex since {since}: {days} days, net {net}. Computed from closed deals on the trading engine, not entered by the author.",
+  "market.trackNote": "Track record from the author's own deployment on SwissCresta since {since}: {days} days, net {net}. Computed from closed deals on the trading engine, not entered by the author.",
   "market.riskSettings": "Risk settings",
   "market.riskLine": "Size {size} · stop {stop} · target {target}",
   "market.riskPct": "{pct}% risk",
@@ -519,7 +519,7 @@ const developer = {
   "market.cloneRules": "Clone the rules",
   "market.subscribePaid": "Subscribe · {price} USDT / month",
   "market.subscribeFree": "Subscribe for free",
-  "market.paidNote": "Paid from your Ezymex wallet (USDT). Renews every 30 days; cancel any time.",
+  "market.paidNote": "Paid from your SwissCresta wallet (USDT). Renews every 30 days; cancel any time.",
   "market.reviews": "Reviews ({n})",
   "market.stars": { one: "{count} star", other: "{count} stars" },
   "market.reviewPlaceholder": "How did it trade for you?",
@@ -551,7 +551,7 @@ const developer = {
   "market.popular": "Popular",
   "market.emptyTitle": "No strategies listed yet",
   "market.emptyText": "Be the first: deploy a strategy on a demo account, then publish it with its verified track record.",
-  "market.disclaimer": "Past performance does not guarantee future results. Track records come from live or demo accounts on Ezymex and are labelled accordingly. Platform fee on paid subscriptions: {pct}%.",
+  "market.disclaimer": "Past performance does not guarantee future results. Track records come from live or demo accounts on SwissCresta and are labelled accordingly. Platform fee on paid subscriptions: {pct}%.",
   "market.mode": "Mode",
   "market.renews": "Renews",
   "market.copyOn": "copy on #{login}",

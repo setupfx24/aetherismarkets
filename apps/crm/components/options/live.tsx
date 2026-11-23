@@ -2,7 +2,7 @@
 
 // Live Options page: suitability from the gateway (/api/suitability/options) and the client's Options accounts from
 // the engine (an account trades CFDs or options, never both); "Start trading options" records the acceptance of the
-// options terms and opens Ezymex Trader through the usual one-time SSO link, in options mode.
+// options terms and opens SwissCresta Trader through the usual one-time SSO link, in options mode.
 
 import * as React from "react";
 import { toast } from "sonner";
@@ -15,7 +15,7 @@ import { TERMINAL_URL } from "@/lib/live";
 import { SuitabilityError, suitabilityApi, useSuitability, type Suitability } from "./api";
 import { OptionsPage, type OptionsController, type TradeAccount } from "./ui";
 
-/** Opens Ezymex Trader signed in to `login`, in options mode. The tab opens inside the click (popup blockers), then
+/** Opens SwissCresta Trader signed in to `login`, in options mode. The tab opens inside the click (popup blockers), then
  *  `before` runs (e.g. recording the acceptance): false closes the tab again. */
 async function openOptionsTerminal(login: number, before?: () => Promise<boolean>) {
   const w = window.open("about:blank", "_blank");

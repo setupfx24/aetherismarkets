@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Eye, EyeOff, RotateCcw, Save } from "lucide-react";
 import { Button, CopyButton, Icon3D, CoinIcon, cn } from "@ezymex/ui";
 
-/** Native <select> styled like the Ezymex `Input`. */
+/** Native <select> styled like the SwissCresta `Input`. */
 export function SelectInput({
   value,
   onChange,
@@ -172,14 +172,18 @@ export function ClientOnly({ children, fallback = null }: { children: React.Reac
   return <>{m ? children : fallback}</>;
 }
 
-/** Brand asset renderer: the Ezymex SVGs use currentColor, so render them as a CSS mask; uploaded files render as <img>. */
+/**
+ * Brand asset renderer. The SwissCresta artwork is full colour, so it renders as a plain <img> — the old
+ * currentColor mask would have flattened it to one solid block. A monochrome SVG (the shape of asset a tenant
+ * may still upload) keeps the mask path so it can be tinted to the swatch it sits on.
+ */
 export function BrandImg({ src, className, color = "#F5F5F7", ratio }: { src: string; className?: string; color?: string; ratio?: number }) {
-  if (src.startsWith("/assets/brand/")) {
+  if (src.startsWith("/assets/brand/") && src.endsWith(".svg")) {
     const r = ratio ?? (src.includes("mark") ? 652 / 460 : 2801 / 559);
     return (
       <span
         role="img"
-        aria-label="Ezymex"
+        aria-label="Logo"
         className={cn("inline-block", className)}
         style={{ aspectRatio: r, backgroundColor: color, WebkitMask: `url(${src}) center / contain no-repeat`, mask: `url(${src}) center / contain no-repeat` }}
       />

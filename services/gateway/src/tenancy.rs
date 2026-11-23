@@ -1,7 +1,7 @@
 //! Per-tenant runtime configuration (D112, D146): module toggles, feature flags and maintenance mode.
 //!
 //! * Modules (copy trading, PAMM, prop, IB, algo, public API, academy, wallet, rewards, FX options, news, economic
-//!   calendar, AI assistant, support chat) are switched per tenant by the Platform Owner. The Client Area, Ezymex
+//!   calendar, AI assistant, support chat) are switched per tenant by the Platform Owner. The Client Area, SwissCresta
 //!   Trader and the mobile app hide a disabled module and its BFF routes reject its API calls.
 //! * Feature flags are switched by the tenant (`settings.write`); the Platform Owner can add new flags.
 //! * Maintenance mode: clients see a maintenance page and can't sign in; staff keep working.
@@ -333,7 +333,7 @@ mod tests {
             assert!(f.key.chars().all(|c| c.is_ascii_lowercase() || c == '_'), "key {}", f.key);
             assert!(!f.name.is_empty() && f.description.ends_with('.'), "texts of {}", f.key);
         }
-        // every module the Client Area, Ezymex Trader and the mobile app switch (apps/crm/lib/modules.ts); all on by default
+        // every module the Client Area, SwissCresta Trader and the mobile app switch (apps/crm/lib/modules.ts); all on by default
         for k in ["copy_trading", "pamm", "prop", "ib", "algo", "api", "academy", "wallet", "rewards", "options", "news", "calendar", "ai_assistant", "support", "promotions"] {
             let f = BUILTIN_FEATURES.iter().find(|f| f.key == k).unwrap_or_else(|| panic!("missing module {k}"));
             assert!(f.kind == "module" && f.default_enabled, "{k}");

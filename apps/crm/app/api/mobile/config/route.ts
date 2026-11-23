@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
       urls,
       tenant: {
         slug: brand?.slug ?? cfg?.tenant.slug ?? "ezymex",
-        name: brand?.name ?? cfg?.tenant.name ?? "Ezymex",
+        name: brand?.name ?? cfg?.tenant.name ?? "SwissCresta",
         default: brand ? !!brand.default : true,
         logoUrl: brand?.logo_url ?? null,
         // hex colours only (#rrggbb), like the web's brandCss

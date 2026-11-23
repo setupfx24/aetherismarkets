@@ -233,7 +233,7 @@ List<String> statementYears(DateTime createdAt, {DateTime? now}) {
   return [for (var i = y; i >= first; i--) '$i'];
 }
 
-/* ------------------------------------------------------------------ Ezymex FX Options in trade lists */
+/* ------------------------------------------------------------------ SwissCresta FX Options in trade lists */
 
 /// An option's readable terms (web OptionTerms).
 class OptionTerms {

@@ -245,7 +245,7 @@ async fn options_service_end_to_end() {
     let (s, _) = t.call("DELETE", "/v1/admin/options/groups/*/*", &[STAFF], None).await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
 
-    // tenant switch: Ezymex staff only, reason required, audited
+    // tenant switch: SwissCresta staff only, reason required, audited
     let (s, _) = t.call("PUT", "/v1/admin/options/tenants/otherbroker", &[STAFF, ("x-ezymex-tenant", "otherbroker")], Some(json!({"enabledDemo": true, "reason": "self-enable"}))).await;
     assert_eq!(s, StatusCode::FORBIDDEN);
     let (s, v) = t.call("PUT", "/v1/admin/options/tenants/otherbroker", &[STAFF], Some(json!({"enabledDemo": true, "underlyings": ["XAUUSD"], "reason": "pilot"}))).await;

@@ -11,7 +11,7 @@ import 'brand.dart';
 import 'pressable.dart';
 import 'surfaces.dart';
 
-/// The signature Ezymex number: money with dimmed decimals (`$54,208.11`, the `.11` dimmed), Latin digits, kept left-to-right
+/// The signature SwissCresta number: money with dimmed decimals (`$54,208.11`, the `.11` dimmed), Latin digits, kept left-to-right
 /// inside right-to-left text (web Money + .k-num).
 class KMoney extends StatelessWidget {
   const KMoney(

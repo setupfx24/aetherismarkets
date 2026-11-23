@@ -27,7 +27,7 @@ import {
   type Column,
   type SeriesPoint,
 } from "@/components/kit";
-// engine symbols include Ezymex FX Options series codes, which @ezymex/ui SymbolAvatar / SymbolCell (static list) throw on
+// engine symbols include SwissCresta FX Options series codes, which @ezymex/ui SymbolAvatar / SymbolCell (static list) throw on
 import { TradeSymbolAvatar as SymbolAvatar, TradeSymbolCell as SymbolCell, symbolLabel } from "@/components/trading/instrument";
 import { useFormat, useT } from "@ezymex/i18n/react";
 import { fmtDate, fmtPrice, serverTime } from "@/components/trading/api";

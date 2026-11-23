@@ -89,7 +89,7 @@ export function CourseGrid() {
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-[19px] font-medium tracking-tight">Courses</h2>
-          <p className="text-[13px] text-fg-3">{COURSES.length} courses · taught by Ezymex analysts and funded traders</p>
+          <p className="text-[13px] text-fg-3">{COURSES.length} courses · taught by SwissCresta analysts and funded traders</p>
         </div>
         <div className="-mx-1 overflow-x-auto px-1">
           <Segmented

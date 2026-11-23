@@ -1,6 +1,6 @@
 "use client";
 
-// CFD or Options: what Ezymex Trader trades. Not a choice: an account trades one product (its account type decides),
+// CFD or Options: what SwissCresta Trader trades. Not a choice: an account trades one product (its account type decides),
 // so the mode is the active account's `product` (missing = CFD). lib/store.tsx sets it whenever the active account
 // changes; a guest (no account) follows the link that opened the terminal. A tiny external store (kept outside
 // lib/store.tsx) so the options chunks can read it without the terminal context.

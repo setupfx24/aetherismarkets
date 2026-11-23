@@ -1,4 +1,4 @@
-//! Ezymex FX Options inside the trading engine: the link to the options service (:8104) and the pricer the engine
+//! SwissCresta FX Options inside the trading engine: the link to the options service (:8104) and the pricer the engine
 //! core reads through `Env::options`.
 //!
 //! * **Snapshot.** `OptionsCtx` polls `GET /v1/internal/options/snapshot` every 2 s with `If-None-Match` (ETag
@@ -232,7 +232,7 @@ pub fn compute_scenario(snap: &OptSnapshot, spot: &dyn Fn(&str) -> Option<(f64, 
 /* OptionsCtx                                                          */
 /* ------------------------------------------------------------------ */
 
-/// Eligibility for Ezymex FX Options from the gateway (KYC, risk disclosure, knowledge quiz).
+/// Eligibility for SwissCresta FX Options from the gateway (KYC, risk disclosure, knowledge quiz).
 #[derive(Clone, Debug, PartialEq)]
 pub struct Suitability {
     pub eligible: bool,
@@ -337,7 +337,7 @@ impl OptionsCtx {
         self.suit.lock().unwrap().insert(user_id, (Utc::now().timestamp_millis() + ttl_ms, s));
     }
 
-    /// Ezymex FX Options eligibility of a client (cached 60 s). A gateway without the endpoint (404) means the
+    /// SwissCresta FX Options eligibility of a client (cached 60 s). A gateway without the endpoint (404) means the
     /// suitability flow is not deployed yet: not eligible (live accounts need it; demo accounts never do).
     pub async fn suitability(&self, gw: &crate::controls::Gateway, user_id: i64) -> Suitability {
         let now = Utc::now().timestamp_millis();
@@ -450,7 +450,7 @@ impl OptionsCtx {
     /// Polls every 2 s forever (keeps the last snapshot on errors).
     pub fn spawn_poller(self: &Arc<Self>, pool: PgPool) {
         if !self.configured() {
-            tracing::warn!("OPTIONS_URL not set: Ezymex FX Options are off in the engine");
+            tracing::warn!("OPTIONS_URL not set: SwissCresta FX Options are off in the engine");
             return;
         }
         let me = self.clone();

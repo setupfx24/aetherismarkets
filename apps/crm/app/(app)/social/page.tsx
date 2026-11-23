@@ -65,7 +65,7 @@ function Featured({ onCopy, onInvest }: { onCopy: (m: Master) => void; onInvest:
           <h2 className="flex items-center gap-2 text-[18px] font-medium tracking-tight">
             <Sparkles className="size-4 text-gold" /> Featured masters
           </h2>
-          <p className="text-[13px] text-fg-3">Hand-picked by the Ezymex risk desk for consistency and transparency</p>
+          <p className="text-[13px] text-fg-3">Hand-picked by the SwissCresta risk desk for consistency and transparency</p>
         </div>
         <div className="flex gap-2">
           <IconButton aria-label="Previous" onClick={() => scroll(-1)}>

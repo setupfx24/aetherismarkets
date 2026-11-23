@@ -1,6 +1,6 @@
 "use client";
 
-// Share a closed option trade (O36): Ezymex Trader's Closed tab and the History tab's option rows. Creates the
+// Share a closed option trade (O36): SwissCresta Trader's Closed tab and the History tab's option rows. Creates the
 // options share card in the Client Area through /api/growth/shares (services/growth): the contract, side, entry → exit
 // premium per contract, the return on premium, a payoff sketch and the client's referral link. The balance is never
 // on a card; the P&L in USD only when the client switches it on.

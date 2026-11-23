@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex Trader desktop shell (see ../en/desk.ts).
+// SwissCresta Trader desktop shell (see ../en/desk.ts).
 const desk: NsMessages<"desk"> = {
   // Top bar
   "top.search": "銘柄と操作を検索",
@@ -58,7 +58,7 @@ const desk: NsMessages<"desk"> = {
   "help.tour": "ツアーを見る",
   "help.topics": "ヘルプセンター",
   "help.support": "サポートに問い合わせ",
-  "help.about": "Ezymex Traderについて",
+  "help.about": "SwissCresta Traderについて",
   "help.glossary": "取引用語の解説",
   "help.whatIs": "{term}とは？",
   "help.explain": "説明",

@@ -274,7 +274,7 @@ pub async fn openapi(State(st): State<AppState>) -> Json<Value> {
     let op = |summary: &str, scope: &str| json!({"summary": summary, "security": [{"bearer": []}, {"hmac": []}], "x-scope": scope, "responses": {"200": {"description": "OK"}, "401": err, "403": err, "422": err, "429": err}});
     Json(json!({
         "openapi": "3.1.0",
-        "info": {"title": "Ezymex Trading API", "version": "1.0", "description": "REST access to one trading account per API key. Orders carry source \"api\". Withdrawals are never possible through the API."},
+        "info": {"title": "SwissCresta Trading API", "version": "1.0", "description": "REST access to one trading account per API key. Orders carry source \"api\". Withdrawals are never possible through the API."},
         "servers": [{"url": format!("{}/public/v1", st.cfg.public_url)}],
         "components": {
             "securitySchemes": {

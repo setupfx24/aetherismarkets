@@ -18,6 +18,7 @@ import {
   Field,
   IconButton,
   Input,
+  Logo,
   PageHeader,
   Progress,
   Reveal,
@@ -364,7 +365,7 @@ function StatusPagePreview({ incidents }: { incidents: BrkIncident[] }) {
           </div>
           <div className="p-5">
             <div className="flex items-center justify-between">
-              <span role="img" aria-label="Ezymex" className="block h-5 w-[72px] bg-fg" style={{ WebkitMask: "url(/assets/brand/ezymex-logo.svg) left center / contain no-repeat", mask: "url(/assets/brand/ezymex-logo.svg) left center / contain no-repeat" }} />
+              <Logo height={20} />
               <Button size="xs" variant="surface" onClick={() => toast.success("Subscribed", { description: "Status updates to ops@ezymex.com" })}>
                 Subscribe
               </Button>

@@ -132,7 +132,7 @@ impl Config {
             smtp_port: relay_var("SMTP_PORT", "465").parse().unwrap_or(465),
             smtp_user: relay_var("SMTP_USER", ""),
             smtp_password: relay_var("SMTP_PASSWORD", ""),
-            smtp_from: relay_var("SMTP_FROM", "Ezymex <no-reply@ezymex.com>"),
+            smtp_from: relay_var("SMTP_FROM", "SwissCresta <no-reply@ezymex.com>"),
             smtp_fallback_host: var("SMTP_FALLBACK_HOST", ""),
             smtp_fallback_port: var("SMTP_FALLBACK_PORT", "587").parse().unwrap_or(587),
             smtp_fallback_user: var("SMTP_FALLBACK_USER", ""),
@@ -145,7 +145,7 @@ impl Config {
             password_only,
             super_admin_email: var("SUPER_ADMIN_EMAIL", "").to_lowercase(),
             super_admin_password: var("SUPER_ADMIN_PASSWORD", ""),
-            super_admin_name: var("SUPER_ADMIN_NAME", "Ezymex Admin"),
+            super_admin_name: var("SUPER_ADMIN_NAME", "SwissCresta Admin"),
         })
     }
 }

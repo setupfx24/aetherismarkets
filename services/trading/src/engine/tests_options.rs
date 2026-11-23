@@ -1,4 +1,4 @@
-//! Ezymex FX Options in the engine core: premium cash flows, commission, cash-only, scenario margin and CFD
+//! SwissCresta FX Options in the engine core: premium cash flows, commission, cash-only, scenario margin and CFD
 //! offsets, combos (all or nothing), closes and cut-offs, gates, pending limit / trigger orders, premium SL / TP,
 //! barrier knocks (once), settlement (idempotent, re-run nets, hold), void, stop-out by units, metrics, replay.
 

@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex Trader desktop shell (see ../en/desk.ts).
+// SwissCresta Trader desktop shell (see ../en/desk.ts).
 const desk: NsMessages<"desk"> = {
   // Top bar
   "top.search": "Поиск рынков и действий",
@@ -58,7 +58,7 @@ const desk: NsMessages<"desk"> = {
   "help.tour": "Пройти вводный тур",
   "help.topics": "Справочный центр",
   "help.support": "Связаться с поддержкой",
-  "help.about": "О Ezymex Trader",
+  "help.about": "О SwissCresta Trader",
   "help.glossary": "Торговые термины простыми словами",
   "help.whatIs": "Что такое {term}?",
   "help.explain": "Пояснить",

@@ -1,6 +1,6 @@
 "use client";
 
-// "Ezymex Terminal" in the navigation: pick which account to trade, then hand off to the terminal.
+// "SwissCresta Terminal" in the navigation: pick which account to trade, then hand off to the terminal.
 //
 // The terminal opens signed in to one account, so something has to choose it. Asking here, in a dialog, keeps the
 // client where they were - a page would cost them their place for one click - and it is also the only honest

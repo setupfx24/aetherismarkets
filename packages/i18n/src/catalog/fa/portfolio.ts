@@ -19,7 +19,7 @@ const portfolio: NsMessages<"portfolio"> = {
 
   // Statements page
   "st.title": "صورت‌حساب‌ها",
-  "st.subtitle": "صورت‌حساب PDF با برند Ezymex و خروجی Excel / CSV از معاملات، دفتر حساب و هزینه‌ها برای هر دوره.",
+  "st.subtitle": "صورت‌حساب PDF با برند SwissCresta و خروجی Excel / CSV از معاملات، دفتر حساب و هزینه‌ها برای هر دوره.",
   "st.format.pdf": "صورت‌حساب رسمی: خلاصه، معاملات، پوزیشن‌ها، دفتر حساب",
   "st.format.xlsx": "یک برگه برای هر بخش",
   "st.format.csv": "همه بخش‌ها در یک فایل",
@@ -72,7 +72,7 @@ const portfolio: NsMessages<"portfolio"> = {
   "kpi.demo": "{count} دمو",
   "alloc.title": "تخصیص اکوئیتی",
   "alloc.subtitle": "حساب‌های واقعی، معادل USD",
-  "alloc.noEquity": "حساب‌های واقعی شما هنوز اکوئیتی ندارند. از کیف پول Ezymex خود به آن‌ها واریز کنید.",
+  "alloc.noEquity": "حساب‌های واقعی شما هنوز اکوئیتی ندارند. از کیف پول SwissCresta خود به آن‌ها واریز کنید.",
   "alloc.noLive": "یک حساب واقعی باز کنید تا توزیع اکوئیتی خود را اینجا ببینید.",
   "accounts.subtitle": "اکوئیتی و مارجین هر حساب",
   "accounts.manage": "مدیریت",

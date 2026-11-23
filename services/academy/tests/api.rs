@@ -6,7 +6,7 @@
 //! Needs the local Postgres (127.0.0.1:5433). Uses a throw-away database `ezymex_academy_test_<pid>`; skipped
 //! with a message when Postgres is not reachable. Override with ACADEMY_TEST_DATABASE_URL (a server URL).
 //! Also lints the real content/academy tree (the same check as `academy-lint`) and checks the shape of the
-//! phase 9 elective (Ezymex FX Options: one `options` section, examined chapter by chapter). The fixture has a
+//! phase 9 elective (SwissCresta FX Options: one `options` section, examined chapter by chapter). The fixture has a
 //! core phase and an options-only product phase, which is studied, examined and certified independently.
 
 use axum::body::Body;
@@ -136,7 +136,7 @@ async fn real_content_passes_lint() {
             let tracks: Vec<&str> = p.sections.iter().map(|s| s.def.track.as_str()).collect();
             assert_eq!(tracks, ["fundamental", "technical"], "{}", p.dir);
         }
-        // phase 9: the Ezymex FX Options elective, one options section, every chapter examined
+        // phase 9: the SwissCresta FX Options elective, one options section, every chapter examined
         let p9 = b.phases.iter().find(|p| p.slug == "phase-9").expect("phase-9 is missing");
         assert_eq!((p9.order, p9.sections.len()), (9, 1));
         assert_eq!(p9.sections[0].def.track, "options");
@@ -259,7 +259,7 @@ async fn academy_end_to_end() {
     let (_, r, _) = c.call("POST", "/v1/exams/phase-1", U, Some(json!({"answers": [3,3,3,3,3,3,3,3,3,3]}))).await;
     assert_eq!(r["passed"], false);
     assert!(r["certificate"].is_null());
-    let name = [("x-ezymex-tenant", "ezymex"), ("x-ezymex-user-id", "42"), ("x-ezymex-user-name", "Ana%20L%C3%B3pez"), ("x-ezymex-tenant-name", "Ezymex%20Markets")];
+    let name = [("x-ezymex-tenant", "ezymex"), ("x-ezymex-user-id", "42"), ("x-ezymex-user-name", "Ana%20L%C3%B3pez"), ("x-ezymex-tenant-name", "SwissCresta%20Markets")];
     let (_, r, _) = c.call("POST", "/v1/exams/phase-1", &name, Some(json!({"answers": [0,1,2,3,0,1,2,3,0,0]}))).await;
     assert_eq!((r["pct"].clone(), r["passed"].clone(), r["certificate_issued"].clone()), (json!(90), json!(true), json!(true)), "{r}");
     let code = r["certificate"]["code"].as_str().unwrap().to_string();
@@ -293,7 +293,7 @@ async fn academy_end_to_end() {
     // a section's track can't be changed (it decides the phase's shape); other edits still work
     let (s, r, _) = c.call("PUT", "/v1/admin/nodes/section/p9-options", S, Some(json!({"data": {"track": "technical"}}))).await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{r}");
-    let (s, r, _) = c.call("PUT", "/v1/admin/nodes/section/p9-options", S, Some(json!({"data": {"title": "Options on Ezymex", "track": "options"}}))).await;
+    let (s, r, _) = c.call("PUT", "/v1/admin/nodes/section/p9-options", S, Some(json!({"data": {"title": "Options on SwissCresta", "track": "options"}}))).await;
     assert_eq!(s, StatusCode::OK, "{r}");
     // chapters created in the options section get the phase prefix, like the core tracks
     let (s, r, _) = c.call("POST", "/v1/admin/chapters", S, Some(json!({"lang": "en", "section": "p9-options", "title": "Choosing a strike"}))).await;

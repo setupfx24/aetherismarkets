@@ -111,7 +111,7 @@ function Credentials({ c, creds }: { c: Contest; creds: NonNullable<JoinResult["
             ["Login", t("rewards.join.login"), String(creds.login)],
             ["Password", t("rewards.join.password"), creds.password],
             ["Investor password", t("rewards.join.investorPassword"), creds.investorPassword],
-            ["Server", t("rewards.join.server"), "Ezymex-Demo"],
+            ["Server", t("rewards.join.server"), "SwissCresta-Demo"],
           ] as const
         ).map(([k, label, v]) => (
           <div key={k} className="flex items-center gap-3 px-4 py-2.5">

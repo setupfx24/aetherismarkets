@@ -1,6 +1,6 @@
 "use client";
 
-// The Options workspace on desktop (Ezymex Trader in Options mode), docs/TERMINAL-DESIGN.md §2.2. Same frame as CFD:
+// The Options workspace on desktop (SwissCresta Trader in Options mode), docs/TERMINAL-DESIGN.md §2.2. Same frame as CFD:
 //   main card     one row (underlying ▾, spot, expiry, time to the cut, ATM IV, Quick trade, Strategy builder, Full
 //                 chart), then ONE tab row: Option chain · Underlying · Option · Both · Analytics · Book (keys 1–6),
 //                 each view at full size, with the expiries and the selected option kept on screen across views

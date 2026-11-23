@@ -138,7 +138,7 @@ export function CreateTenantWizard({ open, onOpenChange, onCreate }: { open: boo
           New tenant{t.brand ? <span className="text-fg-3">· {t.brand}</span> : null}
         </span>
       }
-      description="Provision a white-label broker on the Ezymex platform. Nothing goes live until DNS is verified and the setup invoice is paid."
+      description="Provision a white-label broker on the SwissCresta platform. Nothing goes live until DNS is verified and the setup invoice is paid."
       footer={
         <div className="flex w-full items-center justify-between gap-3">
           <span className="k-num hidden text-[12.5px] text-fg-3 sm:block">

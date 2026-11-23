@@ -339,7 +339,7 @@
     background: color-mix(in oklab, var(--k-surface) 60%, transparent);
   }
 
-  /* the dashboard's Ask Ezymex AI card / pill: a soft brand-tinted wash over the frosted card */
+  /* the dashboard's Ask SwissCresta AI card / pill: a soft brand-tinted wash over the frosted card */
   .k-ai-card {
     background:
       radial-gradient(120% 150% at 0% 0%, color-mix(in oklab, var(--k-ember) 11%, transparent), transparent 58%),

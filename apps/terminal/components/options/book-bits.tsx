@@ -40,7 +40,7 @@ export const usdOfUnit = (v: number | null | undefined, k: number) => (v === nul
 
 export const qty = (n: number | null | undefined) => (n === null || n === undefined || !Number.isFinite(n) ? "—" : n.toLocaleString("en-US", { maximumFractionDigits: 2 }));
 
-/** "Book": prices on screen are the order book (clients and the Ezymex market maker), not house prices. */
+/** "Book": prices on screen are the order book (clients and the SwissCresta market maker), not house prices. */
 export function BookBadge({ className }: { className?: string }) {
   const t = useT();
   return (
@@ -71,7 +71,7 @@ export function useTypeLabel() {
   return React.useCallback((type: string) => t.dyn(`trader.opt.ord.type.${type}`, type.replace(/_/g, " ")), [t]);
 }
 
-/** Barrier legs and positions are priced by Ezymex, not traded on the order book (§5). */
+/** Barrier legs and positions are priced by SwissCresta, not traded on the order book (§5). */
 export function EzymexQuotedTag({ className }: { className?: string }) {
   const t = useT();
   return (
@@ -81,5 +81,5 @@ export function EzymexQuotedTag({ className }: { className?: string }) {
   );
 }
 
-/** A series code with a barrier suffix (`…-C-UO1.1800`) or an option with a barrier: Ezymex-quoted. */
+/** A series code with a barrier suffix (`…-C-UO1.1800`) or an option with a barrier: SwissCresta-quoted. */
 export const isBarrierSeries = (code: string) => /^[A-Z0-9]{3,12}-\d{8}-[0-9.]+-[CP]-[A-Z0-9._]+$/.test(code);

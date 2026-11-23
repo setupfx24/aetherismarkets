@@ -70,7 +70,7 @@ function DemoAcademyPage() {
         subtitle="Courses, lessons and quizzes shown in the Client Area Academy. Completion feeds the AI Coach and Rewards."
         actions={
           <>
-            <Button variant="surface" onClick={() => toast.success("Certificates", { description: "12,480 issued · template “Ezymex Academy 2026” · auto-sent at 100% completion" })}>
+            <Button variant="surface" onClick={() => toast.success("Certificates", { description: "12,480 issued · template “SwissCresta Academy 2026” · auto-sent at 100% completion" })}>
               <Award /> Certificates
             </Button>
             <Button variant="ember" shimmer onClick={create}>

@@ -524,7 +524,7 @@ class _CredentialFieldState extends State<CredentialField> {
   }
 }
 
-/// Opens Ezymex Trader on a prop account (web PropTradeButton: one-time SSO; the app's trader opens the session).
+/// Opens SwissCresta Trader on a prop account (web PropTradeButton: one-time SSO; the app's trader opens the session).
 class PropTradeButton extends StatelessWidget {
   const PropTradeButton({
     super.key,

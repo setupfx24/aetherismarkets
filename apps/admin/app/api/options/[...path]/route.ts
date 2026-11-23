@@ -47,7 +47,7 @@ const ROUTES: Route[] = [
   { method: "PUT", re: re(`groups/${KEY}/${KEY}`), perm: "options.config" },
   { method: "DELETE", re: re(`groups/${KEY}/${KEY}`), perm: "options.config" },
   { method: "POST", re: /^listing\/run$/, perm: "options.config", noReason: true },
-  // Ezymex market maker quoting parameters (order book, docs/OPTIONS-EXCHANGE.md §4); most specific row wins
+  // SwissCresta market maker quoting parameters (order book, docs/OPTIONS-EXCHANGE.md §4); most specific row wins
   { method: "PUT", re: re(`mm-settings/${MM_TENANT}/${MM_KIND}/${MM_SYM}`), perm: "options.config" },
   { method: "DELETE", re: re(`mm-settings/${MM_TENANT}/${MM_KIND}/${MM_SYM}`), perm: "options.config" },
   // dealing
@@ -93,11 +93,11 @@ async function handle(req: NextRequest, parts: string[], method: Method) {
     if (target !== who.staff.tenant?.slug && !who.staff.permissions?.includes("owner.tenants"))
       return apiError(403, "forbidden", "Only the Platform Owner can switch Options for another broker.");
   }
-  // the market maker is Ezymex's house account: a broker's staff tune only their own rows; `*` rows and other
-  // brokers' rows are Ezymex staff's (the service checks again)
+  // the market maker is SwissCresta's house account: a broker's staff tune only their own rows; `*` rows and other
+  // brokers' rows are SwissCresta staff's (the service checks again)
   const mm = method !== "GET" ? path.match(/^mm-settings\/([^/]+)\//) : null;
   if (mm && (who.staff.tenant?.slug || PLATFORM_TENANT) !== PLATFORM_TENANT && mm[1] !== who.staff.tenant?.slug)
-    return apiError(403, "forbidden", "Only Ezymex staff change market-maker settings for every broker or for another broker.");
+    return apiError(403, "forbidden", "Only SwissCresta staff change market-maker settings for every broker or for another broker.");
 
   const q = new URLSearchParams();
   if (method === "GET") {

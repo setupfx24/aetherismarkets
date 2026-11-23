@@ -1,6 +1,6 @@
 "use client";
 
-// Top bar of Ezymex Trader on desktop (docs/TERMINAL-DESIGN.md §2.2): ☰ · brand · the open charts as tabs ·
+// Top bar of SwissCresta Trader on desktop (docs/TERMINAL-DESIGN.md §2.2): ☰ · brand · the open charts as tabs ·
 // search (⌘K) · account switcher with equity · hide balances (eye) · Deposit / Top up demo · notifications
 // · profile. The tabs live here rather than in the chart card so the candles start one row higher; the card
 // renders them itself in Full chart, where this bar is hidden. The ☰ menu (MT5 web style)

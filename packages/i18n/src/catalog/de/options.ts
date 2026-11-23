@@ -1,18 +1,18 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens Ezymex Trader in options mode.
+// SwissCresta FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens SwissCresta Trader in options mode.
 const options: NsMessages<"options"> = {
   // Navigation entry
   "nav.title": "Optionen",
 
   // Page header
-  "page.title": "Ezymex FX Options",
-  "page.subtitle": "Kaufen oder verkaufen Sie Optionen auf Devisen, Gold, Silber und Öl, direkt in Ezymex Trader.",
+  "page.title": "SwissCresta FX Options",
+  "page.subtitle": "Kaufen oder verkaufen Sie Optionen auf Devisen, Gold, Silber und Öl, direkt in SwissCresta Trader.",
   "page.statusReady": "Bereit zum Handeln",
   "page.learnCourse": "Optionskurs",
 
   // Hero card
-  "hero.eyebrow": "Neu in Ezymex Trader",
+  "hero.eyebrow": "Neu in SwissCresta Trader",
   "hero.title": "Optionen auf 13 Märkte, ganz einfach",
   "hero.text": "Europäische Optionen auf Devisen-Majors und -Crosses, Gold, Silber und Rohöl. Wählen Sie tägliche, wöchentliche oder monatliche Verfallstermine. Jede Option wird bar in US-Dollar abgerechnet, Sie erhalten also nie eine physische Lieferung.",
   "hero.feature.underlyings.title": "13 Basiswerte",
@@ -56,16 +56,16 @@ const options: NsMessages<"options"> = {
   "terms.inShort": "Kurz gesagt",
   "terms.point.buy": "Option kaufen: Sie können höchstens verlieren, was Sie zahlen.",
   "terms.point.sell": "Beim Verkauf einer Option können Sie mehr verlieren, als Sie erhalten, und es wird Margin benötigt.",
-  "terms.point.prices": "Die Preise entstehen im Ezymex-Orderbuch und werden auch direkt von Ezymex gestellt.",
+  "terms.point.prices": "Die Preise entstehen im SwissCresta-Orderbuch und werden auch direkt von SwissCresta gestellt.",
   "terms.point.settle": "Optionen werden bei Verfall bar abgerechnet.",
   "terms.englishNote": "Der vollständige Text unten ist die verbindliche Fassung, auf Englisch.",
   "terms.acceptedOn": "Sie haben Version {version} am {date} akzeptiert.",
   "terms.close": "Schließen",
   "terms.unavailable": "Die Optionsbedingungen sind derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.",
 
-  // Ezymex Trader button
-  "trade.ready": "Alles bereit. Optionen handeln Sie in Ezymex Trader, auf demselben Konto wie Ihre CFDs.",
-  "trade.cta": "Optionen in Ezymex Trader handeln",
+  // SwissCresta Trader button
+  "trade.ready": "Alles bereit. Optionen handeln Sie in SwissCresta Trader, auf demselben Konto wie Ihre CFDs.",
+  "trade.cta": "Optionen in SwissCresta Trader handeln",
   "trade.chooseAccount": "Konto auswählen",
   "trade.noAccount": "Sie benötigen ein aktives Handelskonto, um Optionen zu handeln.",
   "trade.openAccount": "Konto eröffnen",
@@ -74,7 +74,7 @@ const options: NsMessages<"options"> = {
   "trade.demo": "Demo",
 
   // Key facts card
-  "facts.title": "So funktionieren Ezymex FX Options",
+  "facts.title": "So funktionieren SwissCresta FX Options",
   "facts.style": "Europäischer Stil: automatische Ausübung bei Verfall, nie vorher.",
   "facts.premium": "Prämie in USD pro Kontrakt; Käufer zahlen sie bei Eröffnung vollständig.",
   "facts.contracts": "Ein Kontrakt: 10,000 Einheiten einer Währung, 1 oz Gold, 50 oz Silber oder 10 Barrel Öl.",

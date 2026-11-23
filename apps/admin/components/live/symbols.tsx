@@ -5,7 +5,7 @@
  * 28 core instruments plus the provider catalogue. Every instrument trades on demo accounts. Forex, metals, energies,
  * indices and crypto trade live by default (stocks and symbols kept off for a reason do not); the asset-class and
  * per-symbol switches here override that, and the spec templates are edited here. Only the
- * platform owner / super admin of the Ezymex platform may change either (the engine enforces it); everyone else with
+ * platform owner / super admin of the SwissCresta platform may change either (the engine enforces it); everyone else with
  * dealing access sees the same page read-only. Every change needs a reason and is audited.
  */
 import * as React from "react";

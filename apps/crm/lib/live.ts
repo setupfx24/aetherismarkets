@@ -24,7 +24,7 @@ export function soonFor(pathname: string): SoonModule | undefined {
   return SOON_MODULES.find((m) => pathname === m.prefix || pathname.startsWith(m.prefix + "/"));
 }
 
-/** Ezymex Trader (the trading terminal) — charts and prices there are live. Absolute (same default as
+/** SwissCresta Trader (the trading terminal) — charts and prices there are live. Absolute (same default as
  * next.config.ts), so <Link>s to it are never prefetched through the cross-origin /trade redirect. */
 export const TERMINAL_URL = (process.env.NEXT_PUBLIC_TERMINAL_URL ?? "http://localhost:3002").replace(/\/+$/, "");
 

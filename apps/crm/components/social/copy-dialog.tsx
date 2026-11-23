@@ -221,7 +221,7 @@ export function CopyDialog({ master: m, open, onOpenChange }: { master: Master |
                 <div className="flex items-center gap-3">
                   <ShieldCheck className="size-5 text-ember" />
                   <div className="text-[14px]">
-                    A dedicated copy account <span className="font-mono font-semibold text-fg">#{login}</span> will be created on Ezymex-Live01.
+                    A dedicated copy account <span className="font-mono font-semibold text-fg">#{login}</span> will be created on SwissCresta-Live01.
                   </div>
                 </div>
               </div>

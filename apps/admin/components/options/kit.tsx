@@ -106,7 +106,7 @@ export function useOptPerms() {
   const dealing = useCan("options.dealing");
   const settle = useCan("options.settle");
   const read = useCan("options.read");
-  /** Ezymex staff: platform-wide data (underlyings, rates, holidays, surfaces, fixings, switches) is theirs to change. */
+  /** SwissCresta staff: platform-wide data (underlyings, rates, holidays, surfaces, fixings, switches) is theirs to change. */
   const platform = (staff.tenant?.slug || PLATFORM_TENANT) === PLATFORM_TENANT;
   const owner = IS_DEMO || !!staff.permissions?.includes("owner.tenants");
   return { read, config, dealing, settle, platform, owner, tenant: staff.tenant?.slug || PLATFORM_TENANT };
@@ -115,7 +115,7 @@ export function useOptPerms() {
 /** Why a platform-wide action is unavailable, or null when it is. */
 export function platformBlock(p: ReturnType<typeof useOptPerms>, need: "config" | "settle" = "config"): string | null {
   if (!p[need]) return "Read-only for your role";
-  if (!p.platform) return "Shared from Ezymex: only Ezymex staff change this";
+  if (!p.platform) return "Shared from SwissCresta: only SwissCresta staff change this";
   return null;
 }
 
@@ -527,5 +527,5 @@ export function UnderlyingCell({ symbol, sub, size = 26 }: { symbol: string; sub
   );
 }
 
-/** "ezymex" → "Ezymex", "*" → "All brokers". */
+/** "ezymex" → "SwissCresta", "*" → "All brokers". */
 export const tenantLabel = (t: string) => (t === "*" ? "All brokers" : t);

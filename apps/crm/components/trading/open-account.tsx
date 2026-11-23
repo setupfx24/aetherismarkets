@@ -200,7 +200,7 @@ function Summary({ cfg, g, step, total, showProduct }: { cfg: Cfg; g: EngineGrou
 
 function Created({ res, cfg, g }: { res: OpenResult; cfg: Cfg; g: EngineGroup }) {
   const t = useT();
-  // the engine reports the product with the account (its group's); an Options account opens Ezymex Trader in options mode
+  // the engine reports the product with the account (its group's); an Options account opens SwissCresta Trader in options mode
   const a = { ...res.account, product: res.account.product ?? productOf(g) };
   const options = productOf(a) === "options";
   const c = res.credentials;

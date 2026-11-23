@@ -1,18 +1,18 @@
 import type { NsMessages } from "../../core";
 
-// Ezymex FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens Ezymex Trader in options mode.
+// SwissCresta FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens SwissCresta Trader in options mode.
 const options: NsMessages<"options"> = {
   // Navigation entry
   "nav.title": "Options",
 
   // Page header
-  "page.title": "Ezymex FX Options",
-  "page.subtitle": "Achetez ou vendez des options sur le forex, l'or, l'argent et le pétrole, directement dans Ezymex Trader.",
+  "page.title": "SwissCresta FX Options",
+  "page.subtitle": "Achetez ou vendez des options sur le forex, l'or, l'argent et le pétrole, directement dans SwissCresta Trader.",
   "page.statusReady": "Prêt à trader",
   "page.learnCourse": "Cours sur les options",
 
   // Hero card
-  "hero.eyebrow": "Nouveau dans Ezymex Trader",
+  "hero.eyebrow": "Nouveau dans SwissCresta Trader",
   "hero.title": "Des options sur 13 marchés, en toute simplicité",
   "hero.text": "Des options européennes sur les principales paires de devises et les croisées, l'or, l'argent et le pétrole brut. Choisissez des échéances quotidiennes, hebdomadaires ou mensuelles. Toutes les options sont réglées en espèces, en dollars américains : vous ne recevez donc jamais de livraison physique.",
   "hero.feature.underlyings.title": "13 sous-jacents",
@@ -56,16 +56,16 @@ const options: NsMessages<"options"> = {
   "terms.inShort": "En bref",
   "terms.point.buy": "Acheter une option : vous ne pouvez pas perdre plus que ce que vous payez.",
   "terms.point.sell": "Vendre une option peut vous faire perdre plus que ce que vous recevez, et mobilise de la marge.",
-  "terms.point.prices": "Les prix se forment dans le carnet d'ordres de Ezymex et sont aussi cotés directement par Ezymex.",
+  "terms.point.prices": "Les prix se forment dans le carnet d'ordres de SwissCresta et sont aussi cotés directement par SwissCresta.",
   "terms.point.settle": "Les options sont réglées en espèces à l'échéance.",
   "terms.englishNote": "Le texte intégral ci-dessous, en anglais, est la version qui fait foi.",
   "terms.acceptedOn": "Vous avez accepté la version {version} le {date}.",
   "terms.close": "Fermer",
   "terms.unavailable": "Les conditions des options ne sont pas disponibles pour le moment. Veuillez réessayer plus tard.",
 
-  // Ezymex Trader button
-  "trade.ready": "Tout est prêt. Les options s'ouvrent dans Ezymex Trader, sur le même compte que vos CFD.",
-  "trade.cta": "Trader des options dans Ezymex Trader",
+  // SwissCresta Trader button
+  "trade.ready": "Tout est prêt. Les options s'ouvrent dans SwissCresta Trader, sur le même compte que vos CFD.",
+  "trade.cta": "Trader des options dans SwissCresta Trader",
   "trade.chooseAccount": "Choisissez un compte",
   "trade.noAccount": "Vous avez besoin d'un compte de trading actif pour trader des options.",
   "trade.openAccount": "Ouvrir un compte",
@@ -74,7 +74,7 @@ const options: NsMessages<"options"> = {
   "trade.demo": "Démo",
 
   // Key facts card
-  "facts.title": "Fonctionnement des Ezymex FX Options",
+  "facts.title": "Fonctionnement des SwissCresta FX Options",
   "facts.style": "Style européen : exercice automatique à l'échéance, jamais avant.",
   "facts.premium": "Prime en USD par contrat ; l'acheteur la paie intégralement à l'ouverture.",
   "facts.contracts": "Un contrat : 10,000 unités d'une devise, 1 oz d'or, 50 oz d'argent ou 10 barils de pétrole.",

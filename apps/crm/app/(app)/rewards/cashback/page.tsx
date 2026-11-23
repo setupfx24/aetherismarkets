@@ -79,7 +79,7 @@ function WithdrawDialog({ available, onDone, trigger }: { available: number; onD
       <div className="k-row mt-4 flex items-center gap-3 px-4 py-3">
         <CoinIcon coin="usdt" size={30} />
         <div className="flex-1">
-          <div className="text-[13px] font-medium">Ezymex Wallet · USDT</div>
+          <div className="text-[13px] font-medium">SwissCresta Wallet · USDT</div>
           <div className="font-mono text-[11.5px] text-fg-3">TRC20 · TQ7x…9KfE</div>
         </div>
         <Chip size="sm" tone="up">

@@ -91,7 +91,7 @@ function HistoryCard() {
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)} title={open?.c.subject || t("support.conversation")} description={open ? `${day(open.c.createdAt)} · ${t(STATUS[open.c.status].label)}` : undefined} width={620}>
         <div className="max-h-[60vh] space-y-4 overflow-y-auto pe-1">
           {open?.msgs.map((m) => (
-            <MessageRow key={m.id} m={m} botName="Ezymex AI" meName={me.name} />
+            <MessageRow key={m.id} m={m} botName="SwissCresta AI" meName={me.name} />
           ))}
         </div>
       </Dialog>

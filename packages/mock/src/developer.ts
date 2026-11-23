@@ -331,7 +331,7 @@ export const API_ENDPOINTS: Record<"accounts" | "orders" | "positions", ApiEndpo
       desc: "Detailed snapshot of one account, including free margin, margin level and server.",
       scope: "read",
       params: [{ name: "login", in: "path", type: "string", required: true, desc: "Trading account login, e.g. 80412337" }],
-      response: { login: "80412337", server: "Ezymex-Live01", equity: 26204.18, free_margin: 24163.08, margin_level: 1283.8 },
+      response: { login: "80412337", server: "SwissCresta-Live01", equity: 26204.18, free_margin: 24163.08, margin_level: 1283.8 },
     },
   ],
   orders: [

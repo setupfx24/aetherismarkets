@@ -43,7 +43,7 @@ import type { SeriesPoint } from "@/components/kit";
 import { tr, useFormat, useT } from "@ezymex/i18n/react";
 import { intlTag } from "@ezymex/i18n/locales";
 import { ShareButtons } from "@/components/partner/share-buttons";
-// readable names for engine symbols, including Ezymex FX Options series codes
+// readable names for engine symbols, including SwissCresta FX Options series codes
 import { symbolLabel } from "@/components/trading/instrument";
 import {
   fmtDate,

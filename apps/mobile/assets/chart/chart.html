@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Ezymex Trader chart page for the app's WebView (Android). The same engine as the web terminal: TradingView
+  SwissCresta Trader chart page for the app's WebView (Android). The same engine as the web terminal: TradingView
   Lightweight Charts 5.2.1, bundled OFFLINE next to this file (lightweight-charts.standalone.production.js, Apache 2.0,
   LICENSE-lightweight-charts.txt), and the web terminal's own indicators (indicators.bundle.js, generated from
   apps/terminal by tool/build_chart_indicators.mjs: the same maths, overlays, sub-windows and levels as the web).
@@ -15,7 +15,7 @@
   engine.ts + chart-view.tsx): candles / bars / line / area (rising blue, falling red), the OHLC legend with one row per
   indicator (tap: show / hide, settings, remove), oscillators in their own sub-windows, the account's bid / ask lines,
   trade-line chips at the price scale (drag to move, × to close / remove, the P&L on them, TP / SL to set a stop), and
-  the small Ezymex K in the plot's corner.
+  the small SwissCresta K in the plot's corner.
   Stops (MT5, TradingView): a position or order line does not move; `addSl` / `addTp` put the TP / SL handles on its chip.
   Dragged off the line, a handle draws a ghost stop line with its price and the money there; released, it posts
   stop {id, which: "sl" | "tp", price}. A line's `stops` {open, k, c, inv, order, gap} (chart_bridge.dart ChartStops)
@@ -213,10 +213,40 @@
           }
         };
 
-        // Ezymex mark (assets/brand/ezymex-mark.svg), viewBox 652 x 460
-        const MARK_D =
-          "M 39.497 56.42 L 125.414 5.126 C 130.156 2.295 134 4.477 134 10 L 134 370 C 134 375.523 130.156 382.295 125.414 385.126 L 5.152 456.924 C 2.306 458.623 0 457.314 0 454 L 0 126 C 0 100.594 17.683 69.443 39.497 56.42 Z M 192 0 L 649 0 C 651.209 0 651.57 1.078 649.805 2.407 L 526.685 95.185 C 523.156 97.845 516.714 100 512.296 100 L 168 100 C 162.477 100 158 95.523 158 90 L 158 34 C 158 15.222 173.222 0 192 0 Z M 168 180 L 556 180 C 558.209 180 558.57 181.078 556.805 182.407 L 433.685 275.185 C 430.156 277.845 423.714 280 419.296 280 L 168 280 C 162.477 280 158 275.523 158 270 L 158 190 C 158 184.477 162.477 180 168 180 Z M 168 360 L 512.296 360 C 516.714 360 523.156 362.155 526.685 364.815 L 649.805 457.593 C 651.57 458.922 651.209 460 649 460 L 192 460 C 173.222 460 158 444.778 158 426 L 158 370 C 158 364.477 162.477 360 168 360 Z";
-        let markPath = null;
+        // SwissCresta glyph (assets/chart/swisscresta-glyph.png, a copy of assets/brand/swisscresta-glyph.png kept
+        // beside this page because the chart server only serves assets/chart/). The artwork is raster, so it is
+        // drawn with drawImage instead of the Path2D the old monochrome mark used; its shape lives in the alpha
+        // channel, so a `source-in` composite still tints it, and the tinted result is cached per colour.
+        const MARK_W = 836,
+          MARK_H = 659;
+        let markImg = null,
+          markReady = false;
+        const markTints = new Map();
+        function tintedMark(color, w, h, onReady) {
+          if (!markImg) {
+            markImg = new Image();
+            markImg.onload = () => {
+              markReady = true;
+              onReady();
+            };
+            markImg.onerror = () => {};
+            markImg.src = "swisscresta-glyph.png";
+          }
+          if (!markReady) return null;
+          const key = color + "@" + w + "x" + h;
+          if (markTints.has(key)) return markTints.get(key);
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const cx = c.getContext("2d");
+          if (!cx) return null;
+          cx.drawImage(markImg, 0, 0, w, h);
+          cx.globalCompositeOperation = "source-in";
+          cx.fillStyle = color;
+          cx.fillRect(0, 0, w, h);
+          markTints.set(key, c);
+          return c;
+        }
         class Watermark {
           constructor() {
             this.dark = true;
@@ -233,14 +263,18 @@
                         h = mediaSize.height;
                       if (w < 120 || h < 80) return;
                       const mh = h < 220 ? 14 : 18,
-                        mw = (mh * 652) / 460,
+                        mw = (mh * MARK_W) / MARK_H,
                         pad = 10;
-                      markPath = markPath || new Path2D(MARK_D);
+                      // rasterised at 2x so the glyph stays crisp on HiDPI screens
+                      const art = tintedMark(
+                        self.dark ? "rgba(255,255,255,0.28)" : "rgba(15,15,20,0.26)",
+                        Math.ceil(mw * 2),
+                        Math.ceil(mh * 2),
+                        () => self.request && self.request(),
+                      );
+                      if (!art) return;
                       ctx.save();
-                      ctx.translate(pad, h - pad - mh);
-                      ctx.scale(mw / 652, mh / 460);
-                      ctx.fillStyle = self.dark ? "rgba(255,255,255,0.28)" : "rgba(15,15,20,0.26)";
-                      ctx.fill(markPath, "evenodd");
+                      ctx.drawImage(art, pad, h - pad - mh, mw, mh);
                       ctx.restore();
                     });
                   },

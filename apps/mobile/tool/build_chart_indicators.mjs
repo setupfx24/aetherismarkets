@@ -1,5 +1,5 @@
 // Bundles the web terminal's own indicator code into the app's chart page, so the numbers and the drawing match
-// Ezymex Trader on the web exactly (no Dart rewrite of the maths):
+// SwissCresta Trader on the web exactly (no Dart rewrite of the maths):
 //   apps/terminal/lib/indicators.ts                        the 35 indicators (pure maths, typed params / outputs)
 //   apps/terminal/components/chart/indicators/band-fill.ts  cloud / band fills (a lightweight-charts primitive)
 //   apps/terminal/components/chart/indicators/layer.ts      draws instances on a chart: overlays, sub-panes, levels

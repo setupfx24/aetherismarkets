@@ -764,7 +764,7 @@ const _qrNightFg = Colors.white;
 const _qrNightBg = Color(0xFF111114);
 const int kQrExportPx = 1024;
 
-/// A QR code for a link on its own tile (web useQrCode view): light or dark, the Ezymex mark in the centre.
+/// A QR code for a link on its own tile (web useQrCode view): light or dark, the SwissCresta mark in the centre.
 class PartnerQr extends StatelessWidget {
   const PartnerQr({super.key, required this.value, this.size = 180, this.dark = false, this.logo = true, this.boundaryKey});
   final String value;
@@ -804,7 +804,8 @@ class PartnerQr extends StatelessWidget {
                   height: mark + 6,
                   color: bg,
                   alignment: Alignment.center,
-                  child: KLogoMark(size: mark * 0.92, color: fg),
+                  // the full-colour tile, matching the web QR and the SVG export above
+                  child: KLogoTile(size: mark * 0.92),
                 ),
             ],
           ),
@@ -838,10 +839,12 @@ Future<String> qrSvg(String value, {bool dark = false, bool logo = true}) async 
   var mark = '';
   if (logo) {
     try {
-      final raw = (await rootBundle.loadString('assets/brand/ezymex-mark.svg')).replaceAll('currentColor', fg);
-      final h = box * 541 / 653;
+      // The mark is full-colour raster now, so it is embedded as PNG bytes rather than tinted to `fg`:
+      // the red tile reads on either QR theme.
+      final bytes = (await rootBundle.load('assets/brand/swisscresta-mark-tile.png')).buffer.asUint8List();
+      final h = box * 940 / 1048;
       mark =
-          '<image href="data:image/svg+xml;base64,${base64Encode(utf8.encode(raw))}" x="${lo.toStringAsFixed(3)}" y="${(lo + (box - h) / 2).toStringAsFixed(3)}" '
+          '<image href="data:image/png;base64,${base64Encode(bytes)}" x="${lo.toStringAsFixed(3)}" y="${(lo + (box - h) / 2).toStringAsFixed(3)}" '
           'width="${box.toStringAsFixed(3)}" height="${h.toStringAsFixed(3)}"/>';
     } catch (_) {}
   }

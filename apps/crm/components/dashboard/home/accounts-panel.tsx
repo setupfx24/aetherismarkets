@@ -70,7 +70,7 @@ export function AccountVisual({ a, hidden }: { a: CardAccount; hidden?: boolean 
       <Ribbon />
       <div className="relative flex h-full flex-col">
         <div className="flex items-start justify-between gap-3">
-          <LogoMark size={26} className="text-white" />
+          <LogoMark size={26} variant="glyph" className="text-white" />
           <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10.5px] font-bold tracking-[0.08em] backdrop-blur-sm">{a.prop ? t("accounts.badge.prop") : a.type === "live" ? t("accounts.badge.live") : t("accounts.badge.demo")}</span>
         </div>
         <div dir="ltr" className="k-num mt-auto text-start font-mono text-[19px] font-semibold tracking-[0.14em] [text-shadow:0_1px_8px_rgba(0,0,0,0.18)] sm:text-[22px]">

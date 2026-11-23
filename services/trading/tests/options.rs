@@ -1,4 +1,4 @@
-//! Ezymex FX Options through the real API handlers, shards and PostgreSQL, with a mock options service (snapshot
+//! SwissCresta FX Options through the real API handlers, shards and PostgreSQL, with a mock options service (snapshot
 //! with ETag, fixings) and a mock gateway (suitability):
 //! eligibility (404 = not eligible, live and demo alike), preview, market orders, the position JSON contract,
 //! combos (fill and close together), partial close through the generic close route, a barrier knocked once by a
@@ -166,7 +166,7 @@ async fn staff(st: &AppState) -> StaffCtx {
     StaffCtx::from_request_parts(&mut parts, st).await.unwrap()
 }
 
-/// A Ezymex Trader session through the Client Area's Trade button (SSO).
+/// A SwissCresta Trader session through the Client Area's Trade button (SSO).
 async fn token(st: &AppState, tenant: &Arc<trading::rules::TenantConfig>, login: i64, user: i64) -> String {
     let ctx = || Ctx { tenant: tenant.clone(), ip: "198.51.100.7".into(), user_agent: "it".into(), bearer: None };
     let mut h = HeaderMap::new();

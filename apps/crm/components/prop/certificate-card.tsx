@@ -53,7 +53,7 @@ export function CertificateCard({ cert, name, className }: { cert: PropCertifica
         <div className="relative flex h-full flex-col p-5 sm:p-6">
           <div className="flex items-start justify-between">
             <div>
-              <Logo height={16} className="text-white" />
+              <Logo height={16} tone="dark" />
               <div className="mt-1.5 font-mono text-[9px] tracking-wider text-white/40">{cert.id}</div>
             </div>
             <div className="grid size-11 shrink-0 place-items-center rounded-full border border-[#e9b949]/40 bg-[radial-gradient(circle_at_35%_30%,#f3cf6b55,#c9971f22_60%,transparent)]">

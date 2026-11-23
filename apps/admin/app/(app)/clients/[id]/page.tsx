@@ -281,11 +281,11 @@ function DemoClientProfilePage() {
       >
         <div className="space-y-4">
           <Field label="Subject">
-            <Input defaultValue={`Your Ezymex account — next steps`} />
+            <Input defaultValue={`Your SwissCresta account — next steps`} />
           </Field>
           <label className="block">
             <span className="mb-1.5 block text-[12.5px] font-medium text-fg-2">Message</span>
-            <textarea rows={6} defaultValue={`Hi ${c.name.split(" ")[0]},\n\nThanks for trading with Ezymex. I'm ${agent.name}, your account manager — reply here anytime.\n\nBest,\n${agent.name}`} className={cn("w-full resize-none rounded-[14px] border border-line bg-surface-2 px-3.5 py-2.5 text-[13px] outline-none focus:border-ember/50")} />
+            <textarea rows={6} defaultValue={`Hi ${c.name.split(" ")[0]},\n\nThanks for trading with SwissCresta. I'm ${agent.name}, your account manager — reply here anytime.\n\nBest,\n${agent.name}`} className={cn("w-full resize-none rounded-[14px] border border-line bg-surface-2 px-3.5 py-2.5 text-[13px] outline-none focus:border-ember/50")} />
           </label>
         </div>
       </Dialog>

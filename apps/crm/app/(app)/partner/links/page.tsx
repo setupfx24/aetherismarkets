@@ -162,7 +162,7 @@ function BannerArt({ b, size }: { b: (typeof BANNERS)[number]; size: (typeof BAN
       <img src={b.photo} alt="" className="absolute inset-0 size-full object-cover" />
       <div className={cn("absolute inset-0", wide ? "bg-gradient-to-r from-black via-black/75 to-[color-mix(in_oklab,var(--k-ember)_78%,#000)]/30" : "bg-gradient-to-t from-black via-black/60 to-[color-mix(in_oklab,var(--k-ember)_78%,#000)]/20")} />
       <div className={cn("absolute inset-0 flex", wide ? "items-center justify-between gap-3 px-4" : "flex-col justify-between p-4")}>
-        <Logo height={wide ? 13 : square ? 20 : 16} className={cn("shrink-0 text-white", !wide && "self-start")} />
+        <Logo height={wide ? 13 : square ? 20 : 16} tone="dark" className={cn("shrink-0", !wide && "self-start")} />
         <div className={cn(wide ? "flex flex-1 items-center justify-between gap-3" : "")}>
           <div className={cn("font-semibold leading-tight text-white", wide ? "truncate text-[13px] sm:text-[15px]" : square ? "text-[20px]" : "text-[16px]")}>{b.title}</div>
           <span className={cn("k-ember-btn inline-flex shrink-0 items-center rounded-full font-medium", wide ? "h-6 px-3 text-[11px]" : "mt-3 h-8 px-4 text-[12px]")}>{b.cta}</span>
@@ -245,7 +245,7 @@ function QrCard({ campaigns }: { campaigns: Campaign[] }) {
         />
         <div className="grid place-items-center rounded-[18px] border border-line py-6" style={{ background: theme === "light" ? "radial-gradient(circle at 50% 30%, color-mix(in oklab, var(--k-ember) 18%, transparent), transparent 70%)" : undefined }}>
           <div className="rounded-[16px] p-3.5 shadow-[0_20px_50px_-20px_color-mix(in_oklab,var(--k-ember)_60%,transparent)] transition-all" style={{ background: bg }}>
-            <QRCodeSVG value={linkFor(c)} size={px} level="H" fgColor={fg} bgColor={bg} imageSettings={logo ? { src: "/assets/brand/ezymex-mark.svg", width: px * 0.2, height: px * 0.2, excavate: true } : undefined} />
+            <QRCodeSVG value={linkFor(c)} size={px} level="H" fgColor={fg} bgColor={bg} imageSettings={logo ? { src: "/assets/brand/swisscresta-mark-tile.png", width: px * 0.2, height: (px * 0.2 * 940) / 1048, excavate: true } : undefined} />
           </div>
           <div className="mt-3 max-w-full truncate px-4 font-mono text-[11.5px] text-fg-2">{short(linkFor(c))}</div>
         </div>
@@ -263,7 +263,7 @@ function QrCard({ campaigns }: { campaigns: Campaign[] }) {
           <Segmented size="xs" value={size} onChange={setSize} options={["S", "M", "L"] as const} className="w-full justify-between" />
         </div>
         <div className="flex items-center justify-between text-[13px] text-fg-2">
-          Ezymex mark in centre
+          SwissCresta mark in centre
           <Toggle checked={logo} onChange={setLogo} label="Logo" />
         </div>
         <div className="mt-auto grid grid-cols-2 gap-2">

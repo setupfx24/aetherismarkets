@@ -1,10 +1,10 @@
-# Ezymex Frontend Conventions
+# SwissCresta Frontend Conventions
 
-These rules apply to anyone, human or AI, working in the Ezymex monorepo:
+These rules apply to anyone, human or AI, working in the SwissCresta monorepo:
 
 - `apps/crm`: Client Area, http://localhost:3000
 - `apps/admin`: Back Office, http://localhost:3001
-- `apps/terminal`: Ezymex Trader trading terminal, http://localhost:3002
+- `apps/terminal`: SwissCresta Trader trading terminal, http://localhost:3002
 - `services/market-data`: Rust market-data service (prices, candles, spreads), http://localhost:8081; see `services/market-data/README.md`
 
 The page and design rules below apply to the three Next.js apps.
