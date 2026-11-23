@@ -1,0 +1,28 @@
+{
+  "name": "@ezymex/landing",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3003",
+    "build": "next build",
+    "start": "next start -p 3003",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "framer-motion": "12.38.0",
+    "lucide-react": "0.441.0",
+    "next": "15.5.25",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.5.28",
+    "tailwindcss": "3.4.10",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "@ezymex/ui/styles.css";
+@source "../../../packages/ui/src";
+
+/* ------------------------------------------------------------------ */
+/* SwissCresta Trader: trading-room tokens layered on the SwissCresta design system */
+/* ------------------------------------------------------------------ */
+
+/* Design tokens: docs/TERMINAL-DESIGN.md §2.3. Text colours are tuned for WCAG AA (4.5:1) on the panels; brand
+   colours (ember, replaceable per broker) are never hard-coded: stronger variants are mixed from the brand colour. */
+:root,
+.dark {
+  --t-page: #050507;
+  --t-panel: #0e0e12;
+  --t-panel-2: #15151a;
+  --t-grid: rgba(255, 255, 255, 0.065);
+  --t-chart-bg: #0a0a0d;
+  /* tertiary text: 5.8:1 on the panel (the SwissCresta default #63636e is 3.3:1) */
+  --k-fg-3: #8b8b96;
+  /* the chart's buy colour (TradingView style: buy / rising candles blue, sell / falling red): position lines and
+     chips, rising candles and volume, the chart's Buy prices. Not a brand colour, so tenants never replace it.
+     Text at 4.9:1 on panel-2. P&L everywhere stays up / down (green / red). */
+  --t-buy: #4a7bff;
+  /* Buy / Sell button fills: white text at 5.0:1 / 4.8:1 */
+  --t-buy-fill: #15803d;
+  --t-sell-fill: #dc2626;
+  /* filled primary buttons (white text) and accent-coloured text */
+  --t-accent-strong: color-mix(in oklab, var(--k-ember) 80%, black);
+  --t-accent-text: var(--k-ember);
+  --t-shadow-pop: 0 18px 48px -12px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.light {
+  --t-page: #e7e5e1;
+  --t-panel: #ffffff;
+  --t-panel-2: #f5f3f0;
+  --t-grid: rgba(15, 15, 20, 0.08);
+  --t-chart-bg: #ffffff;
+  --t-buy: #1f5af0;
+  --k-fg-3: #6b6b75;
+  --k-up: #15803d;
+  --k-warn: #b45309;
+  --k-info: #0369a1;
+  --k-gold: #a16207;
+  --t-accent-text: color-mix(in oklab, var(--k-ember) 78%, black);
+  --t-shadow-pop: 0 18px 48px -14px rgba(15, 15, 20, 0.22), 0 2px 6px rgba(15, 15, 20, 0.08);
+}
+
+/* laptop screens of 820 px or less in height: the order panel and others tighten up */
+@custom-variant short (@media (max-height: 820px));
+
+@theme inline {
+  --color-page: var(--t-page);
+  --color-panel: var(--t-panel);
+  --color-panel-2: var(--t-panel-2);
+  --color-buy: var(--t-buy);
+  --color-buy-fill: var(--t-buy-fill);
+  --color-sell-fill: var(--t-sell-fill);
+  --color-accent-strong: var(--t-accent-strong);
+  --color-accent-text: var(--t-accent-text);
+}
+
+/* Visible keyboard focus on every control (utilities such as focus-visible:ring-* still win: this is the base layer) */
+@layer base {
+  :where(button, a[href], [role="button"], [role="tab"], [role="menuitem"], [role="switch"], [role="checkbox"], [role="radio"], summary):focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--k-ember) 65%, transparent);
+    outline-offset: 1px;
+  }
+}
+
+@keyframes t-fade { from { opacity: 0; } }
+@keyframes t-pop { from { opacity: 0; transform: translateY(6px) scale(0.985); } }
+@keyframes t-sheet { from { transform: translateY(24px); opacity: 0; } }
+
+@layer components {
+  .t-pop { animation: t-pop 0.14s cubic-bezier(0.16, 1, 0.3, 1); }
+  .t-menu { animation: t-fade 0.08s ease-out; }
+  .t-sheet { animation: t-sheet 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+  .t-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' fill='none' stroke='%2363636e' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+  }
+  [dir="rtl"] .t-select { background-position: left 7px center; }
+  .t-select option { background: var(--t-panel-2); color: var(--k-fg); }
+  .t-scroll { scrollbar-width: thin; scrollbar-color: var(--k-surface-3) transparent; }
+  .t-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .t-scroll::-webkit-scrollbar-thumb { background: var(--k-surface-3); border-radius: 999px; border: 2px solid var(--t-panel); }
+
+  /* resize handles */
+  .t-handle { position: relative; flex: 0 0 8px; outline: none; }
+  .t-handle[data-panel-group-direction="vertical"] { flex-basis: 8px; }
+  .t-handle::after { content: ""; position: absolute; border-radius: 99px; background: transparent; transition: background 0.15s; }
+  .t-handle[data-panel-group-direction="horizontal"]::after { inset: 30% 1px; }
+  .t-handle[data-panel-group-direction="vertical"]::after { inset: 1px 30%; }
+  .t-handle:hover::after, .t-handle[data-resize-handle-state="drag"]::after { background: var(--k-ember); opacity: 0.7; }
+}
+
+html, body { height: 100%; }
+body { background: var(--t-page); }
+
+/* ------------------------------------------------------------------ */
+/* Materials (docs/TERMINAL-DESIGN.md §2.3): frosted, never see-through */
+/* ------------------------------------------------------------------ */
+:root,
+.dark {
+  --t-glass: color-mix(in oklab, var(--t-panel) 90%, transparent);
+  --t-glass-strong: color-mix(in oklab, var(--t-panel-2) 92%, transparent);
+  --t-glass-edge: rgba(255, 255, 255, 0.07);
+  --t-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.7);
+  --t-depth: 24%; /* order-book depth bar strength */
+  --t-backdrop: radial-gradient(1200px 520px at 12% -12%, rgba(255, 90, 31, 0.07), transparent 62%), radial-gradient(900px 600px at 100% 0%, rgba(120, 120, 160, 0.06), transparent 60%), linear-gradient(180deg, #0a0a0e 0%, #050507 60%);
+}
+.light {
+  --t-glass: color-mix(in oklab, var(--t-panel) 86%, transparent);
+  --t-glass-strong: color-mix(in oklab, var(--t-panel) 92%, transparent);
+  --t-glass-edge: rgba(255, 255, 255, 0.7);
+  --t-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 10px 28px -18px rgba(20, 20, 30, 0.25);
+  --t-depth: 15%;
+  --t-backdrop: radial-gradient(1200px 520px at 12% -12%, rgba(255, 90, 31, 0.08), transparent 62%), radial-gradient(900px 600px at 100% 0%, rgba(90, 110, 160, 0.08), transparent 60%), linear-gradient(180deg, #ecebe7 0%, #e3e1dc 100%);
+}
+@layer components {
+  /* the terminal's app background: a subtle gradient so the frosted cards read as a material */
+  .t-backdrop { background: var(--t-backdrop); }
+  /* card material: ~90 % opaque surface over the backdrop gradient, 1 px light edge, soft shadow. No backdrop blur:
+     cards hold live prices and sit over a static gradient, where a blur costs frames (measured 57 → 23 fps while
+     prices stream) and shows nothing. Blur is kept for overlays (.t-glass-strong). */
+  .t-glass {
+    background: var(--t-glass);
+    box-shadow: var(--t-glass-shadow);
+  }
+  /* overlays (menus, dialogs, tooltips, the palette, the tour): they float over live content, so they blur it */
+  .t-glass-strong {
+    background: var(--t-glass-strong);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: var(--t-glass-shadow);
+  }
+  /* bars (top bar, status bar, the order form's sticky footer, the mode switch thumb): the strong material without
+     the blur. They sit over the static backdrop or hold ticking values, where a blur shows nothing and re-runs on
+     every tick (measured 26-37 fps with it, 54 without, prices streaming, software rendering). */
+  .t-bar {
+    background: var(--t-glass-strong);
+    box-shadow: var(--t-glass-shadow);
+  }
+  /* order book: a subtle flash on a level whose size changed */
+  .t-flash-up { animation: t-flash-up 0.6s ease-out; }
+  .t-flash-down { animation: t-flash-down 0.6s ease-out; }
+}
+@keyframes t-flash-up { from { background-color: color-mix(in oklab, var(--k-up) 12%, transparent); } }
+@keyframes t-flash-down { from { background-color: color-mix(in oklab, var(--k-down) 12%, transparent); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .t-glass-strong { background: var(--t-panel-2); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .t-glass, .t-glass-strong, .t-bar { background: var(--t-panel); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Toasts (app/providers.tsx): frosted like the other overlays, and quick (~150 ms in and out instead of sonner's 400) */
+.t-toast {
+  background: var(--t-glass-strong) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+[data-sonner-toaster] [data-sonner-toast] {
+  transition-duration: 150ms !important;
+}
+
+/* Options workspace: strategy builder drawer */
+@keyframes opt-drawer { from { transform: translateX(28px); opacity: 0; } }
+
+/* Options chain: the hovered half of a row (call or put side) lights up as one block; the selected half stays lit */
+.opt-chain tr:has(> td[data-r="c"]:hover) > td[data-r="c"],
+.opt-chain tr:has(> td[data-r="p"]:hover) > td[data-r="p"] { background-color: var(--k-surface-3); }
+.opt-chain tr > td[data-leg] { background-color: color-mix(in srgb, var(--k-ember) 8%, transparent); }
+.opt-chain tr > td[data-sel] { background-color: color-mix(in srgb, var(--k-ember) 17%, transparent) !important; }
+
+/* Options position cards: a card (identity + P&L, then the plain lines, then the actions) in narrow places, one
+   row (identity · plain lines · P&L · actions) once the card is wide (the desktop toolbox). The wrapper is the
+   query container (container-type set by Tailwind's @container on it). */
+.opt-pos { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "a c" "b b" "x x" "d d"; }
+.opt-pos > [data-area="a"] { grid-area: a; }
+.opt-pos > [data-area="b"] { grid-area: b; }
+.opt-pos > [data-area="c"] { grid-area: c; }
+.opt-pos > [data-area="d"] { grid-area: d; }
+.opt-pos > [data-area="x"] { grid-area: x; }
+@container (min-width: 920px) {
+  .opt-pos { grid-template-columns: minmax(230px, 1.05fr) minmax(280px, 1.7fr) minmax(130px, auto) auto; grid-template-areas: "a b c d" "x x x x"; align-items: center; }
+  .opt-pos > [data-area="b"] { margin-top: 0; padding-top: 10px; padding-bottom: 10px; }
+  .opt-pos > [data-area="d"] { padding-top: 0; padding-bottom: 0; }
+  .opt-pos > [data-area="a"], .opt-pos > [data-area="c"] { padding-bottom: 10px; }
+}

@@ -1,100 +1,32 @@
-# Dependencies
+# dependencies & builds
 node_modules/
-**/node_modules/
-
-# Next.js
 .next/
-out/
-**/.next/
-
-# Python
-venv/
-.venv/
-**/__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-**/venv/
-
-# Env & secrets (never commit)
-.env
-.env.*
-!.env.example
-*.pem
-
-# OS / IDE
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
-*.swp
-.cursor/
-
-# Logs & debug
-*.log
-*.txt.log
-admin_logs.txt
-npm-debug.log*
-yarn-debug.log*
-
-# Upload storage (use object storage in production).
-# backend/uploads/ holds real KYC documents + deposit proofs — NEVER commit.
-# (Already covered by **/uploads/ below; listed explicitly for clarity.
-# backend/uploads/banners/.gitkeep stays tracked — it predates the ignore.)
-/uploads/
-**/uploads/
-backend/uploads/
-
-# Database backups
-/backups/
-
-# Test / coverage
-.coverage
-htmlcov/
-.pytest_cache/
-.mypy_cache/
-
-# Build
+.turbo/
 dist/
-build/
-*.egg-info/
-
-# Misc
-*.local
+target/
 *.tsbuildinfo
+next-env.d.ts
 
-# Claude Code agent state (never commit)
-.claude/
+# secrets (only .env.example is committed)
+.env*
+!.env.example
 
-# Local working notes (extracted client doc text, scratch files)
-.clientdocs/
+# generated per app by scripts/sync-assets.mjs
+apps/*/public/assets/
 
-# Binary specs / drafts / office docs — kept locally, not tracked
-*.docx
-*.doc
-*.pdf
-*.xlsx
-*.xls
-*.ppt
-*.pptx
+# TradingView Advanced Charts: licensed, never committed (this repository is public). The package sits next to the
+# code (on the server /srv/ezymex-src/charting_library-master) and scripts/sync-assets.mjs copies it into the terminal.
+/charting_library-master/
+apps/terminal/public/charting_library/
+
+# OS / editor / logs / archives
+.DS_Store
+*.log
 *.zip
-*.tar
-*.tar.gz
 *.tgz
-*.7z
-*.rar
-*.bak
-~$*
 
-# Client reference mockups dropped at the repo root (kept locally only)
-/ChatGPT Image*.png
-/ChatGPT Image*.jpg
-swisscresta_web/
+# design scratch
+.superdesign/tmp/
 
-# Source APK drop-zone — redundant with the served copy at
-# frontend/trader/public/downloads/swisscresta1.apk. Keep locally, don't track.
-# (Scoped to the root folder only so the served public/ APK stays tracked.)
-/apk/
-
-backend/services/market_data/
+# The licensed TradingView library, copied into the app by scripts/sync-assets.mjs (never committed).
+apps/mobile/assets/chart/tv/

@@ -1,0 +1,83 @@
+import type { NsMessages } from "../../core";
+
+// Client Area support: live chat, launcher, support page.
+const support: NsMessages<"support"> = {
+  // Support page
+  "page.title": "Assistance",
+  "page.subtitle": "Discutez avec SwissCresta AI pour obtenir des réponses instantanées. Demandez à parler à une personne à tout moment : notre équipe prend le relais avec l'intégralité de la conversation.",
+  "email.prefer": "Vous préférez l'e-mail ?",
+  "email.writeFrom": "Écrivez depuis <email>{email}</email> en indiquant votre identifiant client <id>{id}</id>.",
+  "email.write": "Écrire à l'assistance",
+  "email.copyId": "Copier l'identifiant client",
+  clientId: "Identifiant client",
+  notice: "Les réponses de notre équipe apparaissent aussi dans la cloche des notifications, et nous vous envoyons un e-mail lorsque vous êtes absent. Modifiez ce réglage dans Profil → Notifications.",
+  "toast.copied": "{what} copié",
+  "toast.copyFailed": "Copie impossible, veuillez le sélectionner manuellement",
+
+  // Conversation status
+  "status.bot": "Assistant IA",
+  "status.waiting": "En file d'attente",
+  "status.assigned": "Avec un agent",
+  "status.resolved": "Terminée",
+
+  // Conversation history
+  "history.title": "Vos conversations",
+  "history.subtitle": "Les transcriptions sont conservées dans votre Espace client",
+  "history.emptyTitle": "Aucune conversation pour le moment",
+  "history.emptyText": "Posez une question dans le chat et elle apparaîtra ici.",
+  conversation: "Conversation",
+  "toast.openFailed": "Impossible d'ouvrir la conversation",
+
+  // Floating button
+  "launcher.open": "Ouvrir le chat d'assistance",
+  "launcher.close": "Fermer le chat d'assistance",
+
+  // Chat
+  you: "Vous",
+  agent: "Agent",
+  supportName: "Assistance",
+  attachmentSize: "{size} Ko · PDF",
+  "quick.verify": "Comment vérifier mon identité ?",
+  "quick.deposit": "Comment déposer des USDT ?",
+  "quick.withdrawal": "Quand mon retrait arrivera-t-il ?",
+  "quick.stopOut": "Qu'est-ce qu'un stop-out ?",
+  "header.supportTeam": "Équipe d'assistance",
+  "header.agentSub": "Assistance client · SwissCresta",
+  "header.connecting": "Mise en relation avec un agent…",
+  "header.replySoon": "Notre équipe vous répondra ici sous peu",
+  "header.helpCentre": "Réponses du centre d'aide · une personne peut intervenir à tout moment",
+  "header.instant": "Réponses instantanées · une personne peut intervenir à tout moment",
+  "chip.liveAgent": "Agent en direct",
+  "menu.aria": "Options du chat",
+  "menu.talkToPerson": "Parler à une personne",
+  "menu.endChat": "Terminer le chat",
+  "menu.newChat": "Nouveau chat",
+  closeChat: "Fermer le chat",
+  unavailable: "Le chat est indisponible pour le moment.",
+  greeting: "Bonjour {name}.",
+  "csat.question": "Comment s'est passé ce chat ?",
+  "csat.stars": { one: "{count} étoile", other: "{count} étoiles" },
+  "csat.placeholder": "Un commentaire ? (facultatif)",
+  "csat.send": "Envoyer la note",
+  "csat.rated": "Vous avez noté ce chat {rating}/5",
+  "composer.attach": "Joindre un fichier",
+  "composer.messageTo": "Message à {name}…",
+  "composer.newChat": "Démarrer un nouveau chat…",
+  "composer.ask": "Posez une question à {name}…",
+  "composer.aria": "Message",
+  disclaimer: "{name} peut faire des erreurs et ne donne jamais de conseil en investissement. Les chats sont enregistrés à des fins de qualité.",
+  "toast.chattingWith": "Vous discutez avec {name}",
+  "toast.inQueue": "Vous êtes dans la file d'attente pour un agent",
+  "toast.notSent": "Message non envoyé",
+  "toast.teamUnreachable": "Impossible de joindre l'équipe",
+  "toast.endFailed": "Impossible de terminer le chat",
+  "toast.rateFailed": "Note non enregistrée",
+  "toast.thanks": "Merci pour votre avis",
+  "toast.fileTooLarge": "Fichier trop volumineux",
+  "toast.fileTooLargeText": "Les fichiers peuvent faire jusqu'à {mb} Mo.",
+  "toast.unsupported": "Fichier non pris en charge",
+  "toast.unsupportedText": "Joignez une image (PNG, JPG, GIF, WEBP) ou un PDF.",
+  "toast.uploadFailed": "Échec de l'envoi",
+  "error.uploadFailed": "Échec de l'envoi.",
+};
+export default support;
