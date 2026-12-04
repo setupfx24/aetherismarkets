@@ -4,8 +4,8 @@ import * as React from "react";
 import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn, formatCompact, formatMoney } from "@/components/kit";
-import { tr } from "@ezymex/i18n/react";
-import { intlTag } from "@ezymex/i18n/locales";
+import { tr } from "@aetherismarkets/i18n/react";
+import { intlTag } from "@aetherismarkets/i18n/locales";
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */

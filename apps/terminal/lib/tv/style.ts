@@ -1,6 +1,6 @@
 "use client";
 
-// How TradingView charts look in Ezymex (docs/TERMINAL-DESIGN.md Part 7): the library's own toolbars and dialogs,
+// How TradingView charts look in AetherisMarkets (docs/TERMINAL-DESIGN.md Part 7): the library's own toolbars and dialogs,
 // in our colours. Every colour comes from the design tokens (readPalette and the panel tokens), read when the chart
 // starts and again on a theme or broker-brand change, so a broker's palette reaches the chart too.
 import type { Palette } from "@/components/chart/engine";
@@ -138,7 +138,7 @@ export function uiColors(c: Palette): Record<string, string> {
     "--tv-color-popup-element-toolbox-text": fg2,
     "--tv-color-popup-element-toolbox-text-hover": fg,
     "--tv-color-popup-element-toolbox-background-hover": surface3,
-    // our own header buttons (public/tv/ezymex.css)
+    // our own header buttons (public/tv/aetherismarkets.css)
     "--ezx-accent": solid(c.ember, "#ff5a1f"),
     "--ezx-text": fg2,
     "--ezx-text-hover": fg,

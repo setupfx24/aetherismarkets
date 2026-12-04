@@ -10,7 +10,7 @@ import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, ChevronLeft, Lock, ShieldCheck } from "lucide-react";
 import { Button, Dialog, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { OXAPAY_BRAND, PHONEPE_BRAND, type PayBrand } from "./brand-logos";
 
 export type DepositVia = "checkout" | "bank";

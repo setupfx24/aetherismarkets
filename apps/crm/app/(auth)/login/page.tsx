@@ -6,8 +6,8 @@ import { Eye, EyeOff, Lock, Mail, ArrowRight, ShieldCheck } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { toast } from "sonner";
 import { Button, Field, Input } from "@/components/kit";
-import { IS_DEMO } from "@ezymex/mock/mode";
-import { useT, Trans } from "@ezymex/i18n/react";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import { useT, Trans } from "@aetherismarkets/i18n/react";
 import { DemoEntry, DevCodeHint, FormError, GoogleButton, useGoogleError, useGoogleLogin, OrDivider, OtpInput, ResendLink } from "@/components/auth";
 import { authPost, nextPath, type ApiError, type OtpChallenge } from "@/lib/auth-client";
 import { useFlag } from "@/components/tenant-config";
@@ -106,7 +106,7 @@ export default function LoginPage() {
           </form>
           {signUpOpen && (
             <p className="mt-6 text-center text-[13.5px] text-fg-3">
-              <Trans k="auth.login.newToEzymex" tags={{ link: (c) => <Link href="/register" className="font-medium text-fg hover:text-ember">{c}</Link> }} />
+              <Trans k="auth.login.newToAetherisMarkets" tags={{ link: (c) => <Link href="/register" className="font-medium text-fg hover:text-ember">{c}</Link> }} />
             </p>
           )}
         </motion.div>

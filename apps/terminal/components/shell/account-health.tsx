@@ -6,8 +6,8 @@
 // opened is on the order ticket, where a trader meets those words while deciding something. The margin level carries
 // its own state as colour - safe, low, margin call, stop out - in place of the meter and badge that said it twice.
 import * as React from "react";
-import { cn } from "@ezymex/ui";
-import { useT } from "@ezymex/i18n/react";
+import { cn } from "@aetherismarkets/ui";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useMetrics, useTerminal } from "@/lib/store";
 import { accCcy, accMoney, marginState } from "@/lib/trading";
 import { LiveMoney, Pnl } from "@/components/ui/primitives";

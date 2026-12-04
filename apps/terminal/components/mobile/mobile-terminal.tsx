@@ -5,14 +5,14 @@ import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import { toast } from "@/lib/notify";
 import { ArrowUpRight, BarChart2, CandlestickChart, ChevronDown, ChevronRight, EyeOff, History, Languages, List, LogOut, Moon, RefreshCw, Search, Sun, UserRound, Wallet, X, Zap } from "lucide-react";
-import { INSTRUMENTS, getInstrument } from "@ezymex/mock";
+import { INSTRUMENTS, getInstrument } from "@aetherismarkets/mock";
 import { useMarketScope } from "@/lib/scope";
-import { LogoMark, PriceText, SymbolAvatar, cn, useQuote } from "@ezymex/ui";
+import { LogoMark, PriceText, SymbolAvatar, cn, useQuote } from "@aetherismarkets/ui";
 import { lotOf, useGroupOpen, useMetrics, usePositionProfit, usePositionsProfit, useTerminal } from "@/lib/store";
 import { askConfirm } from "@/components/dialogs/confirm";
 import { avgOpen, bySymbol } from "@/components/toolbox/trade-tab";
 import type { TPosition } from "@/lib/trading";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { LanguageMenu } from "@/components/shell/language-menu";
 import { useMarketOpen } from "@/lib/market-hours";
 import { PENDING_LABEL, TIMEFRAMES, accCcy, accMoney, fmtPrice, fmtServer, fmtVol, marginState } from "@/lib/trading";
@@ -77,7 +77,7 @@ export function MobileTerminal() {
           <>
             <div className="min-w-0 leading-tight">
               <div className="flex items-center gap-1.5 text-[12.5px] font-semibold">
-                SwissCresta Trader <Badge>{t("trader.guest.badge")}</Badge>
+                AetherisMarkets Trader <Badge>{t("trader.guest.badge")}</Badge>
               </div>
               <div className="truncate text-[10.5px] text-fg-3">{t("trader.mobile.guestSubtitle")}</div>
             </div>

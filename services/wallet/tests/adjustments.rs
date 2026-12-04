@@ -42,7 +42,7 @@ impl T {
         }
         let mut b = [0u8; 5];
         getrandom::fill(&mut b).unwrap();
-        let name = format!("ezymex_wallet_test_{}", b.iter().map(|x| format!("{x:02x}")).collect::<String>());
+        let name = format!("aetherismarkets_wallet_test_{}", b.iter().map(|x| format!("{x:02x}")).collect::<String>());
         let url = admin.clone().database(&name).to_url_lossy().to_string();
         let pool = db::connect(&url).await.expect("create + migrate test db");
         let cfg = Config::for_tests(&url);
@@ -76,11 +76,11 @@ impl T {
             _ => self.http.post(format!("{}{path}", self.base)),
         };
         rb = rb
-            .header("x-ezymex-internal", "test-internal-token")
-            .header("x-ezymex-staff-id", id)
-            .header("x-ezymex-staff-name", format!("Staff%20{id}"))
-            .header("x-ezymex-staff-role", role)
-            .header("x-ezymex-staff-perms", perms);
+            .header("x-aetherismarkets-internal", "test-internal-token")
+            .header("x-aetherismarkets-staff-id", id)
+            .header("x-aetherismarkets-staff-name", format!("Staff%20{id}"))
+            .header("x-aetherismarkets-staff-role", role)
+            .header("x-aetherismarkets-staff-perms", perms);
         if let Some(b) = body {
             rb = rb.json(&b);
         }
@@ -97,7 +97,7 @@ impl T {
         let (_, v) = self
             .http
             .get(format!("{}/v1/wallets/{user}", self.base))
-            .header("x-ezymex-internal", "test-internal-token")
+            .header("x-aetherismarkets-internal", "test-internal-token")
             .send()
             .await
             .unwrap()
@@ -139,7 +139,7 @@ async fn wallet_add_and_deduct_keep_the_ledger_balanced_and_book_once() {
     assert_eq!(t.available(42).await, "100");
     t.invariants().await;
     // a staff adjustment is not a deposit of the client's own (their referral link stays inactive)
-    let tenant = t.st.tenants.get("ezymex").unwrap();
+    let tenant = t.st.tenants.get("aetherismarkets").unwrap();
     assert_eq!(wallet::ops::deposits::first_funding(&t.st.pool, tenant, 42).await.unwrap(), None);
     assert!(wallet::ops::manual::LEDGER_KINDS.iter().all(|k| wallet::ops::deposits::FUNDING_KINDS.contains(k)), "manual deposits count");
     // a double click (same key) returns the same adjustment and books nothing more
@@ -281,9 +281,9 @@ async fn permissions_are_enforced_by_the_service() {
     let r = t
         .http
         .post(format!("{}/v1/admin/adjustments", t.base))
-        .header("x-ezymex-internal", "test-internal-token")
-        .header("x-ezymex-staff-id", "8")
-        .header("x-ezymex-staff-role", "dealer")
+        .header("x-aetherismarkets-internal", "test-internal-token")
+        .header("x-aetherismarkets-staff-id", "8")
+        .header("x-aetherismarkets-staff-role", "dealer")
         .json(&wallet_req("p-4", "add", "other", "5"))
         .send()
         .await

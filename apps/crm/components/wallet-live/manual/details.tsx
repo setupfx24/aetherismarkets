@@ -8,8 +8,8 @@ import { QRCodeSVG } from "qrcode.react";
 import { Check, CircleAlert, Landmark, Lock, Wallet } from "lucide-react";
 import { Card, CardHeader, CoinIcon, CopyButton, cn } from "@/components/kit";
 import { GatewayBanner, brandForMethod } from "../brand-logos";
-import { useT } from "@ezymex/i18n/react";
-import type { MessageKey } from "@ezymex/i18n";
+import { useT } from "@aetherismarkets/i18n/react";
+import type { MessageKey } from "@aetherismarkets/i18n";
 import { Tile } from "../ui";
 import { money, qrPayload, type PaymentMethod } from "./api";
 

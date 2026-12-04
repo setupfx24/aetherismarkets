@@ -19,8 +19,8 @@ import {
   Sigma,
   PiggyBank,
 } from "lucide-react";
-import type { NavModule } from "@ezymex/ui";
-import { ADMIN_MANUAL_PENDING } from "@ezymex/mock/admin-manual-payments";
+import type { NavModule } from "@aetherismarkets/ui";
+import { ADMIN_MANUAL_PENDING } from "@aetherismarkets/mock/admin-manual-payments";
 
 /** Back Office navigation — the upgraded 16-section menu (plan: "Upgraded admin menu"). */
 export const ADMIN_NAV: NavModule[] = [

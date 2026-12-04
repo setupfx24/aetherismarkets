@@ -1,7 +1,7 @@
 // Dashboard › Overview, on real data. Port of the web's phone layout (apps/crm/components/dashboard/live-dashboard.tsx
 // in OverviewLayout's phone order, max-md:order-*):
 //   0 hero carousel (brand banners, featured events / posts) and the targeted banner (growth, placement "dashboard")
-//   1 header (Overview + greeting + Verified), then Ask SwissCresta AI (the pill; not for view-only / read-only sessions)
+//   1 header (Overview + greeting + Verified), then Ask AetherisMarkets AI (the pill; not for view-only / read-only sessions)
 //   3 the wallet balance card (the equity, today's P&L and rewards cards were dropped on 2026-11-10)
 //   4 your accounts (carousel, details, Trade / Fund or Refill / ⋯)
 //   5 quick actions
@@ -11,7 +11,7 @@
 //   market clock, support).
 // Left out on purpose (founder decision 2026-11-10, the app only): the web's total-balance panel with Deposit /
 // Withdraw / Transfer (the KPI cards and the Wallet tab carry those), the activity tabs (History / Funding / Linked),
-// the Getting started checklist, the market heatmap, the world news map and the SwissCresta Trader banner (Quick actions
+// the Getting started checklist, the market heatmap, the world news map and the AetherisMarkets Trader banner (Quick actions
 // opens the Trader). The web dashboard keeps all of them.
 // Whatever belongs to a module the broker switched off (wallet, rewards, copy trading, IB, news, calendar, support, AI
 // assistant) is left out, its data isn't loaded (shell/nav.dart pageOn, apps/crm/lib/modules.ts).
@@ -284,7 +284,7 @@ class DashboardScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(_gutter, 16, _gutter, 24),
         hero: hero,
         children: [
-          // the targeted banners and the brand carousel, Ask SwissCresta AI and Events & updates are gone from here
+          // the targeted banners and the brand carousel, Ask AetherisMarkets AI and Events & updates are gone from here
           // (founder decision 2026-11-10); the Updates and Support pages keep their content
           // the banner above promises the cashback; this says what it takes to get it
           // a trading requirement belongs where the client already is, not only on the way out
@@ -369,7 +369,7 @@ class DashboardScreen extends ConsumerWidget {
                   tone: KTone.lavender,
                   onTap: () => context.go('/wallet/transfer'),
                 ),
-              (label: 'SwissCresta Trader', icon: LucideIcons.candlestickChart, tone: KTone.accent, onTap: () => context.push('/trader')),
+              (label: 'AetherisMarkets Trader', icon: LucideIcons.candlestickChart, tone: KTone.accent, onTap: () => context.push('/trader')),
               if (on('/social')) (label: t('shell.nav.copyTrading'), icon: LucideIcons.copy, tone: KTone.pink, onTap: () => context.go('/social')),
               if (on('/support')) (label: t('shell.nav.support'), icon: LucideIcons.lifeBuoy, tone: KTone.amber, onTap: () => context.go('/support')),
             ],

@@ -24,8 +24,8 @@ import {
   formatNumber,
   shortHash,
   type Column,
-} from "@ezymex/ui";
-import { equitySeries, hashString } from "@ezymex/mock";
+} from "@aetherismarkets/ui";
+import { equitySeries, hashString } from "@aetherismarkets/mock";
 import {
   REASON_CODES,
   clientAccounts,
@@ -43,7 +43,7 @@ import {
   type ClientTx,
   type IbNode,
   type LoginEvent,
-} from "@ezymex/mock/admin-clients";
+} from "@aetherismarkets/mock/admin-clients";
 import { PnlText, ReasonDialog } from "@/components/command/kit";
 import { fmtHold } from "@/components/command/overview";
 

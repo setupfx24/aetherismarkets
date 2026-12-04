@@ -2,8 +2,8 @@
 // tenant from tenant_domains): its brand (`branding`) and the product modules and feature flags it switched (`modules`,
 // `flags`; lib/modules.ts). One gateway call per host serves both, cached briefly per server process.
 
-import { IS_DEMO } from "@ezymex/mock/mode";
-import type { TenantBrand } from "@ezymex/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import type { TenantBrand } from "@aetherismarkets/ui";
 import { gateway } from "@/lib/gateway";
 import { modulesOn, type Features } from "@/lib/modules";
 import { hostOf, requestHost } from "@/lib/tenant-host";
@@ -38,7 +38,7 @@ async function tenantConfig(host?: string): Promise<TenantConfig> {
   return load;
 }
 
-/** Null when the gateway is unreachable: the app then shows the stock SwissCresta look. */
+/** Null when the gateway is unreachable: the app then shows the stock AetherisMarkets look. */
 export async function tenantBrand(host?: string): Promise<TenantBrand | null> {
   return (await tenantConfig(host)).brand;
 }

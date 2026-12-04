@@ -6,7 +6,7 @@ import * as React from "react";
 import { ArrowDownToLine, ArrowRight, ArrowUpFromLine, Loader2, Repeat, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Dialog, Field, Input, Segmented, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { ToggleChip } from "@/components/social/controls";
 import { fmt as fmtUsdt, usdtAvailable, useWallet, type Overview } from "@/components/wallet-live/api";
 import { socialApi, usd, validAmount, type SubFundsResult, type SubscriptionView } from "./api";

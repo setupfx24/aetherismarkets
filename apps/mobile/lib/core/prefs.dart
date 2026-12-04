@@ -12,14 +12,14 @@ class Prefs {
 
   static Future<Prefs> open() async => Prefs(await SharedPreferences.getInstance());
 
-  static const _kLocale = 'ezymex.locale';
-  static const _kTheme = 'ezymex.theme';
-  static const _kTraderTheme = 'ezymex.trader.theme';
-  static const _kBiometric = 'ezymex.biometric';
-  static const _kBiometricAsked = 'ezymex.biometric.asked';
-  static const _kConfig = 'ezymex.config';
-  static const _kHideBalances = 'ezymex.hideBalances';
-  static const _kDemo = 'ezymex.demo';
+  static const _kLocale = 'aetherismarkets.locale';
+  static const _kTheme = 'aetherismarkets.theme';
+  static const _kTraderTheme = 'aetherismarkets.trader.theme';
+  static const _kBiometric = 'aetherismarkets.biometric';
+  static const _kBiometricAsked = 'aetherismarkets.biometric.asked';
+  static const _kConfig = 'aetherismarkets.config';
+  static const _kHideBalances = 'aetherismarkets.hideBalances';
+  static const _kDemo = 'aetherismarkets.demo';
 
   String? get locale => _p.getString(_kLocale);
   Future<void> setLocale(String code) => _p.setString(_kLocale, code);
@@ -28,7 +28,7 @@ class Prefs {
   ThemeMode get themeMode => _mode(_p.getString(_kTheme), ThemeMode.dark);
   Future<void> setThemeMode(ThemeMode m) => _p.setString(_kTheme, m.name);
 
-  /// SwissCresta Trader theme: dark by default, like the web terminal.
+  /// AetherisMarkets Trader theme: dark by default, like the web terminal.
   ThemeMode get traderThemeMode => _mode(_p.getString(_kTraderTheme), ThemeMode.dark);
   Future<void> setTraderThemeMode(ThemeMode m) => _p.setString(_kTraderTheme, m.name);
 
@@ -55,7 +55,7 @@ class Prefs {
 
   /// Per-client local event log (toasts kept in the bell, like the web's event log).
   List<Map<String, dynamic>> eventLog(String userKey) {
-    final raw = _p.getString('ezymex.events.$userKey');
+    final raw = _p.getString('aetherismarkets.events.$userKey');
     if (raw == null) return const [];
     try {
       return (jsonDecode(raw) as List).whereType<Map<String, dynamic>>().toList();
@@ -64,12 +64,12 @@ class Prefs {
     }
   }
 
-  Future<void> setEventLog(String userKey, List<Map<String, dynamic>> events) => _p.setString('ezymex.events.$userKey', jsonEncode(events));
+  Future<void> setEventLog(String userKey, List<Map<String, dynamic>> events) => _p.setString('aetherismarkets.events.$userKey', jsonEncode(events));
 
-  /// A feature's own settings as one JSON object under `ezymex.<key>` (SwissCresta Trader's workspace: favourites, one-click
+  /// A feature's own settings as one JSON object under `aetherismarkets.<key>` (AetherisMarkets Trader's workspace: favourites, one-click
   /// trading, volume…).
-  Map<String, dynamic>? featureJson(String key) => _json('ezymex.$key');
-  Future<void> setFeatureJson(String key, Map<String, dynamic> v) => _p.setString('ezymex.$key', jsonEncode(v));
+  Map<String, dynamic>? featureJson(String key) => _json('aetherismarkets.$key');
+  Future<void> setFeatureJson(String key, Map<String, dynamic> v) => _p.setString('aetherismarkets.$key', jsonEncode(v));
 
   Map<String, dynamic>? _json(String key) {
     final raw = _p.getString(key);
@@ -83,7 +83,7 @@ class Prefs {
 
   /// Sign-out: drop what belongs to the client (the language, theme and biometric switch stay with the device).
   Future<void> clearClientData() async {
-    for (final k in _p.getKeys().where((k) => k.startsWith('ezymex.events.'))) {
+    for (final k in _p.getKeys().where((k) => k.startsWith('aetherismarkets.events.'))) {
       await _p.remove(k);
     }
     await _p.remove(_kHideBalances);

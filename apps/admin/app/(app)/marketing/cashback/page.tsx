@@ -1,7 +1,7 @@
 "use client";
 
-import { Card, EmptyState, PageHeader } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { Card, EmptyState, PageHeader } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveCashback } from "@/components/marketing/live/cashback";
 
 /** Cashback programmes, accruals and payouts from the growth service; the demo showcase has no mock for this page. */

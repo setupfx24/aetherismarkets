@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "motion/react";
-import { cn } from "@ezymex/ui";
+import { cn } from "@aetherismarkets/ui";
 
 type Pt = { label: string; csat: number; ai: number; volume: number };
 

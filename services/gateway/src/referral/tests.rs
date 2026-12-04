@@ -56,7 +56,7 @@ fn new_codes_carry_no_name_and_no_ambiguous_characters() {
     assert!(seen.len() > 1990, "codes are random");
     assert_eq!(ALPHABET.len(), 31);
     // the old format (first name + 4 digits) is not a new code
-    for old in ["SHIVAM4821", "PRIYA1234", "EZYMEX1000", "EZ1234", "EZRA1234", "ez7kq4mx"] {
+    for old in ["SHIVAM4821", "PRIYA1234", "AETHERISMARKETS1000", "EZ1234", "EZRA1234", "ez7kq4mx"] {
         assert!(!is_new_code(old), "{old}");
     }
 }
@@ -95,7 +95,7 @@ async fn old_codes_move_aside_and_keep_resolving() {
     sqlx::query("UPDATE users SET deleted_at = now(), first_name = 'Deleted', last_name = 'Client' WHERE id = $1").bind(gone).execute(pool).await.unwrap();
     let house: i64 = sqlx::query_scalar(
         "INSERT INTO users (tenant_id, email, password_hash, first_name, last_name, phone_dial, phone, country, date_of_birth, referral_code, terms_accepted_at, is_house)
-         VALUES (1, 'house-x@ezymex.house.invalid', '!x', 'Desk', 'House account', '', '', 'XX', '1970-01-01', 'HOUSEAB12CD34EF', now(), true) RETURNING id",
+         VALUES (1, 'house-x@aetherismarkets.house.invalid', '!x', 'Desk', 'House account', '', '', 'XX', '1970-01-01', 'HOUSEAB12CD34EF', now(), true) RETURNING id",
     )
     .fetch_one(pool)
     .await
@@ -103,7 +103,7 @@ async fn old_codes_move_aside_and_keep_resolving() {
     let before: DateTime<Utc> = sqlx::query_scalar("SELECT updated_at FROM users WHERE id = $1").bind(shivam).fetch_one(pool).await.unwrap();
 
     // what the migration ran on the live data (20261010120000_referral_codes.sql)
-    let n: i32 = sqlx::query_scalar("SELECT ezymex_recode_referrals()").fetch_one(pool).await.unwrap();
+    let n: i32 = sqlx::query_scalar("SELECT aetherismarkets_recode_referrals()").fetch_one(pool).await.unwrap();
     assert_eq!(n, 3);
     let row = |id: i64| async move {
         sqlx::query_as::<_, (String, Option<String>, DateTime<Utc>)>("SELECT referral_code, referral_code_legacy, updated_at FROM users WHERE id = $1").bind(id).fetch_one(pool).await.unwrap()
@@ -126,7 +126,7 @@ async fn old_codes_move_aside_and_keep_resolving() {
     assert_eq!(resolve(pool, 2, "SHIVAM4821").await.unwrap(), None, "codes are per broker");
 
     // running it again changes nothing (no EZ link ever changes)
-    let n: i32 = sqlx::query_scalar("SELECT ezymex_recode_referrals()").fetch_one(pool).await.unwrap();
+    let n: i32 = sqlx::query_scalar("SELECT aetherismarkets_recode_referrals()").fetch_one(pool).await.unwrap();
     assert_eq!(n, 0);
     assert_eq!(row(shivam).await.0, s_code);
     // an old code can't be taken as a current code by anybody else
@@ -137,7 +137,7 @@ async fn old_codes_move_aside_and_keep_resolving() {
 
 fn ctx(n: u32) -> Ctx {
     // a different IP per sign-up keeps the per-IP sign-up limit out of the way
-    Ctx { ip: format!("203.0.113.{n}"), user_agent: "test".into(), device: Some(format!("device-{n:012}")), tenant_slug: "ezymex".into(), bearer: None }
+    Ctx { ip: format!("203.0.113.{n}"), user_agent: "test".into(), device: Some(format!("device-{n:012}")), tenant_slug: "aetherismarkets".into(), bearer: None }
 }
 
 fn signup(email: &str, code: Option<&str>, campaign: Option<&str>) -> crate::client_auth::RegisterReq {
@@ -176,7 +176,7 @@ async fn sign_ups_count_only_once_the_referrer_has_deposited() {
     let funded = client(&db, "funded@example.com", "Funded", "FUNDED1111").await;
     let fresh = client(&db, "fresh@example.com", "Fresh", "FRESH2222").await;
     let unknown = client(&db, "nowallet@example.com", "Nowallet", "NOWALLET3333").await;
-    let n: i32 = sqlx::query_scalar("SELECT ezymex_recode_referrals()").fetch_one(&st.pool).await.unwrap();
+    let n: i32 = sqlx::query_scalar("SELECT aetherismarkets_recode_referrals()").fetch_one(&st.pool).await.unwrap();
     assert_eq!(n, 3);
     let code_of = |id: i64| async move { sqlx::query_scalar::<_, String>("SELECT referral_code FROM users WHERE id = $1").bind(id).fetch_one(&st.pool).await.unwrap() };
     let fresh_code = code_of(fresh).await;
@@ -208,7 +208,7 @@ async fn sign_ups_count_only_once_the_referrer_has_deposited() {
     assert_eq!(status, StatusCode::CREATED);
     let (b_id, _, row) = signed_up(&db, "b@example.com").await;
     assert_eq!(row, Row { referred_by: None, raw: Some(fresh_code.clone()), campaign: None, held: Some("not_funded".into()), held_for: Some(fresh) });
-    assert_eq!(stub.notified(), vec![("ezymex".to_string(), fresh)]);
+    assert_eq!(stub.notified(), vec![("aetherismarkets".to_string(), fresh)]);
     let audit: Value = sqlx::query_scalar("SELECT meta FROM audit_log WHERE action = 'user.register' AND actor_id = $1").bind(b_id).fetch_one(&st.pool).await.unwrap();
     assert_eq!((audit["referral_held"].as_str(), audit["referral_held_for"].as_i64(), audit["referred_by"].as_i64()), (Some("not_funded"), Some(fresh), None));
 
@@ -259,7 +259,7 @@ async fn the_http_client_asks_the_wallet_and_tells_support() {
         .route(
             "/v1/internal/users/{id}/funded",
             get(|Path(id): Path<i64>, h: HeaderMap| async move {
-                assert_eq!((h["x-ezymex-internal"].to_str().unwrap(), h["x-ezymex-tenant"].to_str().unwrap()), ("w", "ezymex"));
+                assert_eq!((h["x-aetherismarkets-internal"].to_str().unwrap(), h["x-aetherismarkets-tenant"].to_str().unwrap()), ("w", "aetherismarkets"));
                 match id {
                     1 => (StatusCode::OK, Json(json!({"funded": true, "first_deposit_at": "2026-10-01T08:30:00Z"}))),
                     2 => (StatusCode::OK, Json(json!({"funded": false, "first_deposit_at": null}))),
@@ -271,7 +271,7 @@ async fn the_http_client_asks_the_wallet_and_tells_support() {
         .route(
             "/v1/notify",
             post(|AxState(seen): AxState<Arc<Mutex<Vec<Value>>>>, h: HeaderMap, Json(b): Json<Value>| async move {
-                assert_eq!((h["x-ezymex-internal"].to_str().unwrap(), h["x-ezymex-service"].to_str().unwrap()), ("s", "gateway"));
+                assert_eq!((h["x-aetherismarkets-internal"].to_str().unwrap(), h["x-aetherismarkets-service"].to_str().unwrap()), ("s", "gateway"));
                 seen.lock().unwrap().push(b);
                 Json(json!({"results": []}))
             }),
@@ -282,14 +282,14 @@ async fn the_http_client_asks_the_wallet_and_tells_support() {
     tokio::spawn(async move { axum::serve(l, app).await.unwrap() });
     let h = Http::new(base.clone(), "w".into(), base, "s".into());
 
-    assert_eq!(h.first_deposit("ezymex", 1).await.unwrap().map(|d| d.to_rfc3339()), Some("2026-10-01T08:30:00+00:00".into()));
-    assert_eq!(h.first_deposit("ezymex", 2).await, Ok(None));
-    assert!(h.first_deposit("ezymex", 3).await.is_err(), "an odd answer is not 'no deposit'");
-    assert_eq!(h.first_deposit("ezymex", 4).await, Err("HTTP 403".into()));
+    assert_eq!(h.first_deposit("aetherismarkets", 1).await.unwrap().map(|d| d.to_rfc3339()), Some("2026-10-01T08:30:00+00:00".into()));
+    assert_eq!(h.first_deposit("aetherismarkets", 2).await, Ok(None));
+    assert!(h.first_deposit("aetherismarkets", 3).await.is_err(), "an odd answer is not 'no deposit'");
+    assert_eq!(h.first_deposit("aetherismarkets", 4).await, Err("HTTP 403".into()));
     let down = Http::new("http://127.0.0.1:9".into(), String::new(), String::new(), String::new());
-    assert_eq!(down.first_deposit("ezymex", 1).await, Err("not reachable".into()));
+    assert_eq!(down.first_deposit("aetherismarkets", 1).await, Err("not reachable".into()));
 
-    h.notify_inactive("ezymex", 42).await;
+    h.notify_inactive("aetherismarkets", 42).await;
     for _ in 0..50 {
         if !seen.lock().unwrap().is_empty() {
             break;

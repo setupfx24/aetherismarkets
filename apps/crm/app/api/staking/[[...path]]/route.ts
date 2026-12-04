@@ -4,7 +4,7 @@ import { sameOrigin, sessionUser } from "@/lib/trading";
 
 // Staking (Earn) BFF. Browser -> /api/staking/<route> (same origin) -> staking service /v1/staking/me/…
 // The client is resolved from the HttpOnly gateway session cookie; the service gets that user id in
-// X-Ezymex-User-Id. A user id sent by the browser is never used. Mutations must be same-origin JSON. The module
+// X-AetherisMarkets-User-Id. A user id sent by the browser is never used. Mutations must be same-origin JSON. The module
 // switch (staking, off by default) is enforced by the proxy (lib/modules.ts). Routes (services/staking/README.md):
 //
 //   GET   plans                     plans on sale, own principal per plan, past settled rates

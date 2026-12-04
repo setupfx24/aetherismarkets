@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Logo } from "@ezymex/ui/logo";
-import { Illustration } from "@ezymex/ui/illustration";
-import { getT } from "@ezymex/i18n/server";
+import { Logo } from "@aetherismarkets/ui/logo";
+import { Illustration } from "@aetherismarkets/ui/illustration";
+import { getT } from "@aetherismarkets/i18n/server";
 
 export const metadata: Metadata = { title: "Not found" };
 

@@ -20,7 +20,7 @@ import {
   formatMoney,
   type Column,
 } from "@/components/kit";
-// engine symbols include SwissCresta FX Options series codes, which @ezymex/ui SymbolAvatar / SymbolCell (static list) throw on
+// engine symbols include AetherisMarkets FX Options series codes, which @aetherismarkets/ui SymbolAvatar / SymbolCell (static list) throw on
 import { TradeSymbolAvatar as SymbolAvatar, symbolLabel } from "@/components/trading/instrument";
 import {
   fmtDate,
@@ -40,8 +40,8 @@ import {
   type NetworkClient,
   type PartnerApiError,
 } from "./api";
-import { tr, useT } from "@ezymex/i18n/react";
-import { downloadTablePdf } from "@ezymex/ui/table-pdf";
+import { tr, useT } from "@aetherismarkets/i18n/react";
+import { downloadTablePdf } from "@aetherismarkets/ui/table-pdf";
 import {
   CardEmpty,
   ClientStatusChip,
@@ -444,11 +444,11 @@ export function LivePartnerClients() {
       fmtDate(c.joinedAt),
       tr.dyn(`partner.clientStatus.${c.status}`, c.status),
     ]);
-    const file = "ezymex-direct-referrals";
+    const file = "aetherismarkets-direct-referrals";
     const { dropped } = downloadTablePdf(file, headers, rows, {
       title: t("partner.clients.pdfTitle"),
       subtitle: t("partner.clients.pdfSubtitle", { count: direct.length, date: fmtDate(new Date().toISOString()) }),
-      footer: "SwissCresta",
+      footer: "AetherisMarkets",
     });
     toast.success(t("partner.clients.pdfDone", { file: `${file}.pdf` }), {
       description: dropped > 0 ? t("partner.clients.pdfDropped") : t("partner.clients.pdfDoneDesc", { count: direct.length }),
@@ -666,7 +666,7 @@ export function LivePartnerClients() {
                 ? t("partner.clients.searchFull")
                 : t("partner.clients.searchLimited")
             }
-            exportName={all.length ? "ezymex-referred-clients" : undefined}
+            exportName={all.length ? "aetherismarkets-referred-clients" : undefined}
             empty={
               all.length === 0 ? (
                 <div className="py-6">

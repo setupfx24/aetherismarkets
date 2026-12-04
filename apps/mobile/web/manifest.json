@@ -1,11 +1,11 @@
 {
-    "name": "SwissCresta",
-    "short_name": "SwissCresta",
+    "name": "Aetheris Markets",
+    "short_name": "Aetheris Markets",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#07070A",
     "theme_color": "#FF5A1F",
-    "description": "SwissCresta app, development preview",
+    "description": "Aetheris Markets app, development preview",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

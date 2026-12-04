@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Button, Card, EmptyState } from "@/components/kit";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveContestDetail } from "@/components/growth/contest-detail";
 
 function DemoContestDetail() {

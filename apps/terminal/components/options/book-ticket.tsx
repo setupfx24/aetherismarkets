@@ -10,9 +10,9 @@
 // rebate (maker) and the order margin held; the answer to the order shows its fills, partial fills and what rests.
 import * as React from "react";
 import { ArrowUpRight, CheckCircle2, CircleDashed, Info, Lock, X } from "lucide-react";
-import { OPTION_SPEC, parseSeriesCode, tickDecimals } from "@ezymex/mock/options";
-import { cn } from "@ezymex/ui";
-import { useLocale, useT } from "@ezymex/i18n/react";
+import { OPTION_SPEC, parseSeriesCode, tickDecimals } from "@aetherismarkets/mock/options";
+import { cn } from "@aetherismarkets/ui";
+import { useLocale, useT } from "@aetherismarkets/i18n/react";
 import { toast } from "@/lib/notify";
 import { useTerminal } from "@/lib/store";
 import { GuestActions } from "@/components/shell/guest";

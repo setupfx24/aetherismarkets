@@ -1,7 +1,7 @@
 // The side navigation (shell/rail_drawer.dart): opened from the brand mark, it lists every module in the web's
 // order, the bottom bar's four included, and a module with pages opens as an accordion.
-import 'package:ezymex/shell/rail_drawer.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/shell/rail_drawer.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/test_app.dart';

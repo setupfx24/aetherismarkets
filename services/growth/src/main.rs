@@ -1,4 +1,4 @@
-//! SwissCresta growth service (127.0.0.1:8101): rewards and marketing. See README.md.
+//! AetherisMarkets growth service (127.0.0.1:8101): rewards and marketing. See README.md.
 
 use growth::{api, config, db, state::AppState, workers};
 
@@ -23,7 +23,7 @@ async fn main() -> anyhow::Result<()> {
     }
     growth::media::ensure_dir(&cfg.storage_dir).await?;
     let pool = db::connect(&cfg.database_url).await?;
-    db::seed(&pool, "ezymex").await?;
+    db::seed(&pool, "aetherismarkets").await?;
     let st = AppState::new(pool, cfg);
     if st.cfg.workers {
         workers::spawn(&st);

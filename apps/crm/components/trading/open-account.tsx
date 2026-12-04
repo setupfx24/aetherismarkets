@@ -7,8 +7,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, Copy, Info, KeyRound, Lock, RotateCw, TriangleAlert, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Card, CardHeader, Chip, EmptyState, Field, Icon3D, Input, KeyValue, PageHeader, Reveal, Skeleton, Stepper, Toggle, cn } from "@/components/kit";
-import { Trans, useT } from "@ezymex/i18n/react";
-import type { MessageKey } from "@ezymex/i18n";
+import { Trans, useT } from "@aetherismarkets/i18n/react";
+import type { MessageKey } from "@aetherismarkets/i18n";
 import { PasswordInput } from "@/components/accounts/security";
 import { ApiError, modeLabel, productOf, serverOf, tradingApi, useAccounts, useGroups, type AccountKind, type AccountProduct, type EngineAccount, type EngineGroup, type OpenResult } from "./api";
 import { EngineGroupCard, commissionText, groupPhoto, spreadType } from "./group-card";
@@ -200,7 +200,7 @@ function Summary({ cfg, g, step, total, showProduct }: { cfg: Cfg; g: EngineGrou
 
 function Created({ res, cfg, g }: { res: OpenResult; cfg: Cfg; g: EngineGroup }) {
   const t = useT();
-  // the engine reports the product with the account (its group's); an Options account opens SwissCresta Trader in options mode
+  // the engine reports the product with the account (its group's); an Options account opens AetherisMarkets Trader in options mode
   const a = { ...res.account, product: res.account.product ?? productOf(g) };
   const options = productOf(a) === "options";
   const c = res.credentials;

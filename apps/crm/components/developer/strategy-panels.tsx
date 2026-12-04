@@ -5,9 +5,9 @@ import Link from "next/link";
 import { ChevronDown, FlaskConical, Plus, Save, Server, ShieldAlert, Check } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Card, CardHeader, Chip, Field, Icon3D, Input, Menu, Money, Sparkline, StatusChip, SymbolAvatar, Toggle, cn } from "@/components/kit";
-import { ACCOUNTS } from "@ezymex/mock";
+import { ACCOUNTS } from "@aetherismarkets/mock";
 import { productOf } from "@/components/trading/api";
-import { LIVE_SIGNALS, MY_STRATEGIES, TEMPLATES, type StrategyRules } from "@ezymex/mock/algo";
+import { LIVE_SIGNALS, MY_STRATEGIES, TEMPLATES, type StrategyRules } from "@aetherismarkets/mock/algo";
 
 /* ------------------------------------------------------------------ */
 /* Templates + my strategies (left column)                             */
@@ -165,7 +165,7 @@ export function DeployCard({ rules, initialRunning, initialLogin }: { rules: Str
                   </span>
                 </span>
               ),
-              hint: a.login === login ? <Check className="size-3.5 text-ember" /> : a.server.replace("SwissCresta-", ""),
+              hint: a.login === login ? <Check className="size-3.5 text-ember" /> : a.server.replace("AetherisMarkets-", ""),
               onSelect: () => {
                 setLogin(a.login);
                 if (running) toast(`Strategy moved to #${a.login}`, { description: `${a.server} · restarts on next bar` });

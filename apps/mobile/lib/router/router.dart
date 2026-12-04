@@ -1,10 +1,10 @@
 // Routes. The Client Area pages use the web's own paths, so links in notifications, e-mails and deep links
-// (ezymex://app/<path>, https://app.ezymex.com/<path>) open the same page as on the web:
+// (aetherismarkets://app/<path>, https://app.aetherismarkets.com/<path>) open the same page as on the web:
 //   /login /register /forgot                     sign-in (signed out only)
 //   /unlock                                       biometric unlock of a stored session
 //   / … (StatefulShellRoute)                      the Client Area: five tabs (Dashboard · Accounts · Wallet · Portfolio
 //                                                 · More), each with its own stack; module pages under More
-//   /trader?login=                                SwissCresta Trader, full screen above the shell (any Trade button)
+//   /trader?login=                                AetherisMarkets Trader, full screen above the shell (any Trade button)
 //   /maintenance /update                          system states
 //   /unavailable                                  a page of a module the broker switched off (web /unavailable)
 // Sub-pages of a module are siblings that share one page, the module pager (a finger slides between them, the URL
@@ -135,15 +135,15 @@ final ModuleScreens _c1Screens = {
   '/wallet/transfer': (s) => TransferScreen(query: s.uri.queryParameters),
   '/wallet/history': (s) => WalletHistoryScreen(query: s.uri.queryParameters),
   '/portfolio': (s) => PortfolioScreen(query: s.uri.queryParameters),
-  // the Overview's web URL (app.ezymex.com links open in the app)
+  // the Overview's web URL (app.aetherismarkets.com links open in the app)
   '/overview': (s) => PortfolioScreen(query: s.uri.queryParameters),
   '/portfolio/performance': (s) => AnalyticsScreen(query: s.uri.queryParameters),
-  // the page's old web URL (app.ezymex.com links open in the app)
+  // the page's old web URL (app.aetherismarkets.com links open in the app)
   '/portfolio/analytics': (s) => AnalyticsScreen(query: s.uri.queryParameters),
   '/portfolio/history': (s) => TradeHistoryScreen(query: s.uri.queryParameters),
   '/portfolio/ledger': (s) => LedgerScreen(query: s.uri.queryParameters),
   '/portfolio/statements': (s) => StatementsScreen(query: s.uri.queryParameters),
-  // the pages' web URLs (app.ezymex.com links open in the app)
+  // the pages' web URLs (app.aetherismarkets.com links open in the app)
   '/performance': (s) => AnalyticsScreen(query: s.uri.queryParameters),
   '/history': (s) => TradeHistoryScreen(query: s.uri.queryParameters),
   '/ledger': (s) => LedgerScreen(query: s.uri.queryParameters),
@@ -163,7 +163,7 @@ String _loc(Uri uri) => '${uri.path.isEmpty ? '/' : uri.path}${uri.hasQuery ? '?
 /// Decides where a location may go, from the sign-in state, maintenance, the minimum app version and the broker's
 /// module switches and flags (`config`; none: everything on).
 String? redirectFor({required AuthState auth, required bool maintenance, required bool updateRequired, required Uri uri, AppConfig? config}) {
-  // https://trade.ezymex.com/… (SwissCresta Trader links) -> the terminal
+  // https://trade.aetherismarkets.com/… (AetherisMarkets Trader links) -> the terminal
   if (uri.host.startsWith('trade.')) return '/trader';
   final path = uri.path.isEmpty ? '/' : uri.path;
   if (updateRequired) return path == '/update' ? null : '/update';

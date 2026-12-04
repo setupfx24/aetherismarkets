@@ -1,20 +1,20 @@
 import type { IPanePrimitive, IPanePrimitivePaneView, IPrimitivePaneRenderer, PaneAttachedParameter, Time } from "lightweight-charts";
 
 /**
- * Broker branding inside a chart pane: only the small SwissCresta K in the bottom-left corner of the plot (as TradingView
+ * Broker branding inside a chart pane: only the small AetherisMarkets K in the bottom-left corner of the plot (as TradingView
  * shows its logo); no symbol watermark, so the plot stays clean (docs/TERMINAL-DESIGN.md §2.2). Drawn on the chart
  * canvas (bottom z-order): never takes pointer events, stays inside the pane (never on the axes) and is part of
  * `chart.takeScreenshot()`. The symbol / timeframe / name options are kept for callers but no longer drawn.
  */
 
 /**
- * SwissCresta glyph (public/assets/brand/swisscresta-glyph.png), 836 x 659.
+ * AetherisMarkets glyph (public/assets/brand/aetherismarkets-glyph.png), 836 x 659.
  *
  * The mark is raster artwork, so it is drawn with drawImage rather than as the Path2D the monochrome mark used.
  * The file carries shape in its alpha channel only, which keeps the old behaviour available: it is tinted to the
  * watermark colour through a `source-in` composite and the result cached per colour and size.
  */
-const MARK_SRC = "/assets/brand/swisscresta-glyph.png";
+const MARK_SRC = "/assets/brand/aetherismarkets-glyph.png";
 const MARK_W = 836;
 const MARK_H = 659;
 
@@ -76,7 +76,7 @@ class Renderer implements IPrimitivePaneRenderer {
     target.useMediaCoordinateSpace(({ context: ctx, mediaSize }) => {
       const { width: w, height: h } = mediaSize;
       if (w < 120 || h < 80) return;
-      // the SwissCresta glyph in the plot's bottom-left corner, the way TradingView shows its logo: small, subtle,
+      // the AetherisMarkets glyph in the plot's bottom-left corner, the way TradingView shows its logo: small, subtle,
       // inside the pane (never on the price or time scale), drawn on the canvas so screenshots carry it
       const markH = h < 220 ? 14 : 18;
       const markW = (markH * MARK_W) / MARK_H;

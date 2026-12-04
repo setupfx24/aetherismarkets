@@ -9,7 +9,7 @@
 //! | `GET /v1/admin/oxapay/strays` | staff | finance.read |
 //! | `POST /v1/admin/oxapay/strays/{id}/resolve` | staff | finance.approve |
 //!
-//! The callback sits behind the same `X-Ezymex-Internal` guard as everything else: it reaches us through the
+//! The callback sits behind the same `X-AetherisMarkets-Internal` guard as everything else: it reaches us through the
 //! Client Area's public BFF route, which adds that header and passes OxaPay's bytes through untouched. The
 //! body must stay byte-for-byte what OxaPay signed, so this handler takes `Bytes` and never a parsed `Json`.
 

@@ -2,15 +2,15 @@
 
 // A chart slot on TradingView Advanced Charts (docs/TERMINAL-DESIGN.md Part 7). The library brings its header (symbol,
 // resolutions, chart type, indicators, templates, undo / redo, settings, screenshot), its drawing toolbar and its bottom
-// bar (date ranges, the server clock, %, log, auto) in SwissCresta colours; New order, alerts, layout and Full chart are our
+// bar (date ranges, the server clock, %, log, auto) in AetherisMarkets colours; New order, alerts, layout and Full chart are our
 // buttons in its header. Our trading sits on top (trade-overlay.tsx): chips with TP / SL handles, the one-click box,
 // trade lines drawn as locked library shapes (so screenshots carry them), Buy / Sell Limit / Stop and alerts in the
 // library's context menu. One widget per slot stays alive while the slot's tab, symbol or timeframe change.
 import * as React from "react";
 import { useTheme } from "next-themes";
-import { priceFeed } from "@ezymex/mock";
-import { cn, useBrand } from "@ezymex/ui";
-import { useLocale, useT } from "@ezymex/i18n/react";
+import { priceFeed } from "@aetherismarkets/mock";
+import { cn, useBrand } from "@aetherismarkets/ui";
+import { useLocale, useT } from "@aetherismarkets/i18n/react";
 import { toast } from "@/lib/notify";
 import { openRegister } from "@/lib/guest";
 import { lotOf, useTerminal, type ChartTab } from "@/lib/store";
@@ -62,11 +62,11 @@ const RANGES = [
   { text: "1d", title: "1D", resolution: "1", tip: "chart.range.1d" },
 ] as const;
 
-/** public/tv/ezymex.css is loaded inside the library's iframe, where a reload of the page does not refetch it:
+/** public/tv/aetherismarkets.css is loaded inside the library's iframe, where a reload of the page does not refetch it:
  *  the browser keeps serving the cached copy and new rules never arrive. **Bump this whenever that file changes.** */
 const CSS_VERSION = "2";
 
-/** Room left under the legend's symbol line for the one-click box (public/tv/ezymex.css). */
+/** Room left under the legend's symbol line for the one-click box (public/tv/aetherismarkets.css). */
 const BOX_GAP = 50;
 
 const ICON = {
@@ -111,7 +111,7 @@ export function TvChart({ tab, active, onActivate, compact, variant = "desktop",
   const cm = useContextMenu(248);
   const layoutItems = useLayoutItems();
 
-  const broker = useBrand()?.name || "SwissCresta";
+  const broker = useBrand()?.name || "AetherisMarkets";
   // the latest of everything the library's callbacks read (they are registered once per widget)
   const live = React.useRef({ T, t, tab, onActivate, layoutItems, cm, broker });
   live.current = { T, t, tab, onActivate, layoutItems, cm, broker };
@@ -171,7 +171,7 @@ export function TvChart({ tab, active, onActivate, compact, variant = "desktop",
         timezone: "Etc/UTC",
         saved_data: saved,
         auto_save_delay: 2,
-        custom_css_url: `/tv/ezymex.css?v=${CSS_VERSION}`,
+        custom_css_url: `/tv/aetherismarkets.css?v=${CSS_VERSION}`,
         custom_font_family: chartFont(),
         loading_screen: loadingScreen(c),
         overrides: chartOverrides(c),
@@ -386,7 +386,7 @@ export function TvChart({ tab, active, onActivate, compact, variant = "desktop",
       live.current.onActivate();
       openTicket(Tm);
       // the ticket takes this whether it is already mounted or opening with the column (order-ticket.tsx)
-      window.dispatchEvent(new CustomEvent("ezymex:ticket", { detail: { symbol: tb.symbol, side } }));
+      window.dispatchEvent(new CustomEvent("aetherismarkets:ticket", { detail: { symbol: tb.symbol, side } }));
     };
     const sell = make("right", `<span>${esc(tr("common.sell"))}</span><span class="ezx-px">\u2014</span>`, tr("common.sell"), () => quick("sell"));
     sell.dataset.tone = "sell";

@@ -1,7 +1,7 @@
 "use client";
 
-import { ComingSoon } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { ComingSoon } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveWalletSettingsPage } from "@/components/finance-live/settings";
 
 /** Wallet settings: company addresses, confirmations, limits and fees (live builds; the demo has no mock for it). */

@@ -1,4 +1,4 @@
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { AuthSection } from "@/components/ui/auth-section";
 import { FeaturesProvider } from "@/components/tenant-config";
 import { tenantConfig } from "@/lib/tenant-config";

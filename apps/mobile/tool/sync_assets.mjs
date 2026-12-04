@@ -1,20 +1,20 @@
-// Copies the shared SwissCresta assets into the Flutter app and draws its brand images. Run from the repo root after the
+// Copies the shared AetherisMarkets assets into the Flutter app and draws its brand images. Run from the repo root after the
 // repo's `pnpm install` (sharp, geist and flag-icons come from the root node_modules):
 //
 //   node apps/mobile/tool/sync_assets.mjs
 //   cd apps/mobile && dart run flutter_launcher_icons && dart run flutter_native_splash:create
 //
 // Writes (everything below apps/mobile, rewritten on every run):
-// - assets/brand/: the logos (swisscresta-logo-on-light.png, swisscresta-logo-on-dark.png, swisscresta-mark.png,
-//   swisscresta-mark-tile.png, swisscresta-glyph.png, swisscresta_logo_black.png, swisscresta_logo_white.png) and
-//   the images drawn from the SwissCresta mark (the red tile on the canvas #07070A), after the old Expo app's
+// - assets/brand/: the logos (aetherismarkets-logo-on-light.png, aetherismarkets-logo-on-dark.png, aetherismarkets-mark.png,
+//   aetherismarkets-mark-tile.png, aetherismarkets-glyph.png, aetherismarkets_logo_black.png, aetherismarkets_logo_white.png) and
+//   the images drawn from the AetherisMarkets mark (the red tile on the canvas #07070A), after the old Expo app's
 //   recipe (git show df273f4^:apps/mobile/scripts/brand-assets.mjs):
 //     icon.png                     1024 px, opaque: the launcher icon (legacy Android, web)
 //     adaptive-icon.png            1024 px, transparent: the adaptive icon's foreground (background is #07070A)
 //     adaptive-icon-monochrome.png 1024 px, white on transparent: Android 13 themed icons
 //     splash.png                   600 px wide ember mark: the launch screen before Android 12 (xxxhdpi)
 //     splash-android12.png         1152 px, the mark inside the 768 px circle Android 12+ shows
-// - android/app/src/main/res/drawable-*dpi/ic_stat_ezymex.png: the status-bar notification icon (white mark on
+// - android/app/src/main/res/drawable-*dpi/ic_stat_aetherismarkets.png: the status-bar notification icon (white mark on
 //   transparent, 24 dp)
 // - assets/coins/*.svg, assets/stocks/*.svg, assets/people/*.jpg: copies of the repo assets/
 // - assets/flags/<cc>.png: round-ready square flags (flag-icons 1x1, the web's `fi fis`) as 72 px PNGs
@@ -42,19 +42,19 @@ const fresh = (dir) => {
 
 const brandDir = out("assets", "brand");
 fresh(brandDir);
-// The SwissCresta artwork is raster and full colour: the wordmark ships in two inks (the app picks one by theme),
+// The AetherisMarkets artwork is raster and full colour: the wordmark ships in two inks (the app picks one by theme),
 // the mark is the red tile, and `glyph` is the knocked-out shape in alpha only, which is what still takes a tint.
-for (const f of ["swisscresta-logo-on-light.png", "swisscresta-logo-on-dark.png", "swisscresta-mark.png", "swisscresta-mark-tile.png", "swisscresta-glyph.png"]) {
+for (const f of ["aetherismarkets-logo-on-light.png", "aetherismarkets-logo-on-dark.png", "aetherismarkets-mark.png", "aetherismarkets-mark-tile.png", "aetherismarkets-glyph.png"]) {
   copyFileSync(join(root, "assets", "brand", f), join(brandDir, f));
 }
-for (const f of ["swisscresta_logo_black.png", "swisscresta_logo_white.png"]) copyFileSync(join(root, "brand", f), join(brandDir, f));
+for (const f of ["aetherismarkets_logo_black.png", "aetherismarkets_logo_white.png"]) copyFileSync(join(root, "brand", f), join(brandDir, f));
 
-const TILE = join(root, "assets", "brand", "swisscresta-mark-tile.png");
-const GLYPH = join(root, "assets", "brand", "swisscresta-glyph.png");
+const TILE = join(root, "assets", "brand", "aetherismarkets-mark-tile.png");
+const GLYPH = join(root, "assets", "brand", "aetherismarkets-glyph.png");
 
 // The chart's watermark is drawn by assets/chart/chart.html, and the loopback server behind that page serves
 // assets/chart/ and nothing else — so the glyph needs its own copy there (small size: it draws at ~18 px).
-copyFileSync(join(root, "assets", "brand", "swisscresta-glyph-128.png"), out("assets", "chart", "swisscresta-glyph.png"));
+copyFileSync(join(root, "assets", "brand", "aetherismarkets-glyph-128.png"), out("assets", "chart", "aetherismarkets-glyph.png"));
 
 /** `art` scaled to `scale` of `size` and centred on a `size` square of `bg`. */
 async function onSquare(size, bg, art, scale) {
@@ -91,7 +91,7 @@ const DENSITIES = { mdpi: 24, hdpi: 36, xhdpi: 48, xxhdpi: 72, xxxhdpi: 96 };
 for (const [d, px] of Object.entries(DENSITIES)) {
   const dir = out("android", "app", "src", "main", "res", `drawable-${d}`);
   mkdirSync(dir, { recursive: true });
-  await (await onSquare(px, CLEAR, whiteGlyph, 0.8)).toFile(join(dir, "ic_stat_ezymex.png"));
+  await (await onSquare(px, CLEAR, whiteGlyph, 0.8)).toFile(join(dir, "ic_stat_aetherismarkets.png"));
 }
 
 /* ---------------- shared pictures ---------------- */

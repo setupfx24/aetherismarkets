@@ -150,7 +150,7 @@ async fn session(url: &str, symbols: &[String], market: &Market, mut stop: Stop)
             }
         }
     }
-    let _ = ws.send(Message::Close(Some(CloseFrame { code: CloseCode::Normal, reason: "ezymex market-data shutting down".into() }))).await;
+    let _ = ws.send(Message::Close(Some(CloseFrame { code: CloseCode::Normal, reason: "aetherismarkets market-data shutting down".into() }))).await;
     Ok(())
 }
 

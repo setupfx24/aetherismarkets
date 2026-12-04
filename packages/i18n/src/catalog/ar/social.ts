@@ -68,8 +68,8 @@ const social: NsMessages<"social"> = {
   master: "مزوّد الاستراتيجية",
   // {r} = score 1-10, {level} = Low / Medium / High
   "riskBadge.tooltip": "درجة مخاطرة النظام {r}/10 · مخاطرة {level} (بناءً على أقصى تراجع والتقلب)",
-  "house.disclosure": "استراتيجية تديرها SwissCresta: حساب حقيقي مملوك للوسيط يشغّل استراتيجية آلية. إحصاءاتها تقتصر على صفقاتها الحقيقية منذ بدء التشغيل؛ لا شيء محاكى أو مضاف بأثر رجعي.",
-  "house.badge": "استراتيجية الشركة · تديرها SwissCresta",
+  "house.disclosure": "استراتيجية تديرها AetherisMarkets: حساب حقيقي مملوك للوسيط يشغّل استراتيجية آلية. إحصاءاتها تقتصر على صفقاتها الحقيقية منذ بدء التشغيل؛ لا شيء محاكى أو مضاف بأثر رجعي.",
+  "house.badge": "استراتيجية الشركة · تديرها AetherisMarkets",
   // Program tag chips (PAMM stays as is)
   "program.copy": "نسخ",
   "errorState.title": "نسخ التداول غير متاح",
@@ -131,7 +131,7 @@ const social: NsMessages<"social"> = {
   "lb.empty.text": "يظهر مزوّدو الاستراتيجيات هنا بعد اعتمادهم من فريقنا. تداول على حساب حقيقي وقدّم طلبك لتكون الأول.",
   "lb.searchPlaceholder": "الاسم المستعار أو الاستراتيجية…",
   "lb.disclaimer": "العوائد مرجّحة زمنيًا بناءً على حقوق الملكية في نهاية اليوم مع استبعاد الإيداعات والسحوبات. الأداء السابق لا يضمن النتائج المستقبلية. ينطوي نسخ التداول والاستثمار في PAMM على مخاطر الخسارة.",
-  "lb.houseNote": "مزوّدو الاستراتيجيات الموسومون بـ «استراتيجية الشركة · تديرها SwissCresta» هم حسابات حقيقية مملوكة للوسيط تشغّل استراتيجية آلية. إحصاءاتها تقتصر على صفقاتها الحقيقية منذ بدء التشغيل؛ لا شيء محاكى أو مضاف بأثر رجعي.",
+  "lb.houseNote": "مزوّدو الاستراتيجيات الموسومون بـ «استراتيجية الشركة · تديرها AetherisMarkets» هم حسابات حقيقية مملوكة للوسيط تشغّل استراتيجية آلية. إحصاءاتها تقتصر على صفقاتها الحقيقية منذ بدء التشغيل؛ لا شيء محاكى أو مضاف بأثر رجعي.",
   allocation: "التخصيص",
   equityStop: "إيقاف حقوق الملكية",
   maxLot: "أقصى لوت",
@@ -141,7 +141,7 @@ const social: NsMessages<"social"> = {
   lotsUnit: "لوت",
   lotsValue: "{lots} لوت",
   minAmount: "الحد الأدنى {amount}",
-  openInTrader: "فتح في SwissCresta Trader",
+  openInTrader: "فتح في AetherisMarkets Trader",
 
   // Follow (copy a master) dialog
   "follow.step.sizing": "تحديد الحجم",
@@ -163,13 +163,13 @@ const social: NsMessages<"social"> = {
   "follow.toast.createdDesc": "لم يكتمل التمويل من المحفظة. يمكنك تمويله من المحفظة.",
   "follow.toast.failed": "تعذّر بدء النسخ",
   "follow.done.createdTitle": "تم إنشاء حساب النسخ",
-  "follow.done.description": "حساب النسخ #{login} · SwissCresta-Live",
+  "follow.done.description": "حساب النسخ #{login} · AetherisMarkets-Live",
   // <acc>…</acc> wraps the account number
   "follow.done.okText": "تم تحويل {amount} من محفظتك إلى حساب النسخ <acc>#{login}</acc>. ستُنسخ الصفقات الجديدة من {name} اعتبارًا من الآن.",
   // Followed by the server's reason (": …") or a full stop
   "follow.done.failText": "تم إنشاء حساب النسخ <acc>#{login}</acc>، لكن التحويل من المحفظة لم يكتمل",
   "follow.done.failHint": "يمكنك تمويله من المحفظة؛ يبدأ النسخ بمجرد وجود رصيد فيه.",
-  "follow.done.exitNote": "لا يمكن إغلاق الصفقات المنسوخة واحدة تلو الأخرى في SwissCresta Trader. للخروج، أوقف النسخ من نسخ التداول ← اشتراكاتي: تُغلق كل المراكز المنسوخة ويمكن إعادة الرصيد إلى محفظتك.",
+  "follow.done.exitNote": "لا يمكن إغلاق الصفقات المنسوخة واحدة تلو الأخرى في AetherisMarkets Trader. للخروج، أوقف النسخ من نسخ التداول ← اشتراكاتي: تُغلق كل المراكز المنسوخة ويمكن إعادة الرصيد إلى محفظتك.",
   "follow.title": "نسخ {name}",
   "follow.description": "يعمل كل اشتراك في حساب نسخ مخصص له، يُموَّل من محفظتك.",
   "follow.confirm": "تأكيد وبدء النسخ",
@@ -210,7 +210,7 @@ const social: NsMessages<"social"> = {
   // {amount} = a sum like "$500" or the words "the amount"
   "follow.amountNote": "يُفتح حساب نسخ جديد لهذا الاشتراك ويُحوَّل إليه {amount} من محفظتك. تعدّل الإيداعات والسحوبات اللاحقة على حساب النسخ أعلى قيمة مسجّلة لديك، لذا تُحتسب الرسوم على أرباح التداول فقط.",
   "follow.theAmount": "المبلغ",
-  "follow.reviewBanner": "سيُفتح حساب نسخ مخصص على SwissCresta-Live ويُموَّل من محفظتك.",
+  "follow.reviewBanner": "سيُفتح حساب نسخ مخصص على AetherisMarkets-Live ويُموَّل من محفظتك.",
   "follow.excludedSymbols": "الرموز المستبعدة",
   // {period} = daily / weekly / monthly (lower case)
   "follow.feeTerms": "{fee}% فوق أعلى قيمة مسجّلة · تسوية {period}",
@@ -549,7 +549,7 @@ const social: NsMessages<"social"> = {
   "subs.stop.moveBack": "إعادة الرصيد إلى محفظتي",
   "subs.stop.closeAll": "إغلاق كل شيء الآن",
   "subs.stop.keepOpen": "إبقاء مراكزي مفتوحة",
-  "subs.stop.keepText": "يتوقف النسخ. تبقى المراكز والأوامر المنسوخة المفتوحة في حساب النسخ #{login} وتصبح صفقات عادية تديرها بنفسك في SwissCresta Trader.",
+  "subs.stop.keepText": "يتوقف النسخ. تبقى المراكز والأوامر المنسوخة المفتوحة في حساب النسخ #{login} وتصبح صفقات عادية تديرها بنفسك في AetherisMarkets Trader.",
   "subs.stop.keepFunds": "ما دامت المراكز مفتوحة، لا يمكن نقل سوى الهامش الحر إلى محفظتك، ونقله يترك لها مساحة أقل قبل نداء الهامش.",
   "subs.stop.confirmKeep": "إيقاف النسخ",
   "subs.stop.kept": "تبقى المراكز المنسوخة مفتوحة في حساب النسخ #{login}؛ وأنت تديرها بنفسك الآن.",
@@ -798,7 +798,7 @@ const social: NsMessages<"social"> = {
   "md.fund.credsCopied": "تم نسخ بيانات الدخول",
   "md.fund.credsCopiedDesc": "احفظها في مدير كلمات المرور.",
   "md.fund.copyFailed": "تعذّر النسخ، يرجى نسخ كل حقل على حدة",
-  "md.fund.credsDesc": "تداول على حساب الصندوق في SwissCresta Trader باستخدام بيانات الدخول هذه.",
+  "md.fund.credsDesc": "تداول على حساب الصندوق في AetherisMarkets Trader باستخدام بيانات الدخول هذه.",
   "md.fund.trade": "تداول الصندوق",
   "md.fund.creds": "بيانات دخول حساب الصندوق",
   "md.fund.copyAll": "نسخ الكل",
@@ -854,7 +854,7 @@ const social: NsMessages<"social"> = {
   "md.performanceSub": "تحتسبه المنصة من حساب استراتيجيتك",
   "md.pamm.notInProgramme": "ليس جزءًا من برنامجك",
   "md.pamm.copyOnly": "برنامجك يقتصر على نسخ التداول. يتطلب التحول إلى PAMM مراجعة جديدة؛ تواصل مع الدعم.",
-  "md.pamm.openText": "افتح صندوقًا مجمّعًا يشتري فيه المستثمرون عند الترحيل. تتداول عليه في SwissCresta Trader.",
+  "md.pamm.openText": "افتح صندوقًا مجمّعًا يشتري فيه المستثمرون عند الترحيل. تتداول عليه في AetherisMarkets Trader.",
   "md.pamm.create": "إنشاء صندوق PAMM",
   "md.yourFunds": "صناديقك",
   "md.yourFundsSub": "المستثمرون والطلبات المعلقة وحساب الصندوق",
@@ -947,7 +947,7 @@ const social: NsMessages<"social"> = {
     many: "إغلاق صفقات MAM المفتوحة وعددها {count} الآن بسعر السوق",
     other: "إغلاق صفقات MAM المفتوحة وعددها {count} الآن بسعر السوق",
   },
-  "mam.revoke.keepNote": "إذا احتفظت بها، تصبح صفقات عادية تديرها بنفسك في SwissCresta Trader.",
+  "mam.revoke.keepNote": "إذا احتفظت بها، تصبح صفقات عادية تديرها بنفسك في AetherisMarkets Trader.",
   "mam.revoke.noTrades": "لا توجد صفقات MAM مفتوحة على هذا الحساب.",
   "mam.programme": "برنامج MAM",
   "mam.revoked": "ملغى",
@@ -962,7 +962,7 @@ const social: NsMessages<"social"> = {
   "mam.page.title": "الحسابات المُدارة",
   "mam.page.subtitle": "امنح مدير MAM معتمدًا صلاحية التداول على أحد حساباتك الحقيقية. يبقى الحساب والأموال ملكًا لك؛ ويمكنك الإلغاء في أي وقت.",
   "mam.page.run": "إدارة برنامج MAM",
-  "mam.page.info": "يمكن للمدير فتح الصفقات وتعديلها وإغلاقها على الحساب المرتبط فقط. لا يمكنه أبدًا الإيداع أو السحب أو تحويل الأموال، ولا يمكن سحب أي مبلغ دون هامش الصفقات المفتوحة. ترى كل صفقة في SwissCresta Trader موسومة بـ MAM.",
+  "mam.page.info": "يمكن للمدير فتح الصفقات وتعديلها وإغلاقها على الحساب المرتبط فقط. لا يمكنه أبدًا الإيداع أو السحب أو تحويل الأموال، ولا يمكن سحب أي مبلغ دون هامش الصفقات المفتوحة. ترى كل صفقة في AetherisMarkets Trader موسومة بـ MAM.",
   "mam.page.yours": "حساباتك المُدارة",
   "mam.page.activeLinks": {
     zero: "لا روابط نشطة",
@@ -1065,7 +1065,7 @@ const social: NsMessages<"social"> = {
   "mm.noLinks": "لا توجد حسابات مرتبطة بعد. يجد العملاء برنامجك في التداول الاجتماعي ← الحسابات المُدارة.",
   "mm.audit": "تدقيق التوزيع",
   "mm.auditSub": "كل كتلة على الحساب الرئيسي وكيفية تقسيمها",
-  "mm.noBlocks": "لا توجد كتل بعد. تداول على الحساب الرئيسي في SwissCresta Trader؛ تُوزَّع كل صفقة فتح على الحسابات المرتبطة.",
+  "mm.noBlocks": "لا توجد كتل بعد. تداول على الحساب الرئيسي في AetherisMarkets Trader؛ تُوزَّع كل صفقة فتح على الحسابات المرتبطة.",
   "mm.edit.title": "تعديل البرنامج",
   "mm.edit.description": "تنطبق تغييرات الرسوم على الحسابات المرتبطة من الآن فصاعدًا.",
   "mm.termsTitle": "الشروط التي يوافق عليها العملاء",
@@ -1361,6 +1361,6 @@ const social: NsMessages<"social"> = {
   "md.ann.err": "أدخل عنوانًا من 3 أحرف على الأقل.",
   "md.ann.past": "المُرسلة",
   "md.ann.empty": "لا توجد إعلانات بعد.",
-  "md.ann.rules": "تصل الإعلانات إلى كل متابع ينسخك الآن، في إشعاراته وعبر البريد الإلكتروني إذا اختار ذلك. لا تعد أبدًا بعوائد ولا تطلب من المتابعين التواصل معك خارج SwissCresta.",
+  "md.ann.rules": "تصل الإعلانات إلى كل متابع ينسخك الآن، في إشعاراته وعبر البريد الإلكتروني إذا اختار ذلك. لا تعد أبدًا بعوائد ولا تطلب من المتابعين التواصل معك خارج AetherisMarkets.",
 };
 export default social;

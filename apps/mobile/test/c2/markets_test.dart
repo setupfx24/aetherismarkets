@@ -3,18 +3,18 @@
 // options terms, and without an Options account the call to open one).
 import 'dart:async';
 
-import 'package:ezymex/core/models/account.dart';
-import 'package:ezymex/data/client_data.dart';
-import 'package:ezymex/features/accounts/open_account_screen.dart';
-import 'package:ezymex/features/calendar/calendar_screen.dart';
-import 'package:ezymex/features/markets/markets_feed.dart';
-import 'package:ezymex/features/markets/markets_screen.dart';
-import 'package:ezymex/features/news/news_screen.dart';
-import 'package:ezymex/features/options_intro/options_screen.dart';
-import 'package:ezymex/features/terminal/preview/preview_server.dart';
-import 'package:ezymex/preview/c2/options.dart';
-import 'package:ezymex/preview/preview_data.dart';
-import 'package:ezymex/router/router.dart';
+import 'package:aetherismarkets/core/models/account.dart';
+import 'package:aetherismarkets/data/client_data.dart';
+import 'package:aetherismarkets/features/accounts/open_account_screen.dart';
+import 'package:aetherismarkets/features/calendar/calendar_screen.dart';
+import 'package:aetherismarkets/features/markets/markets_feed.dart';
+import 'package:aetherismarkets/features/markets/markets_screen.dart';
+import 'package:aetherismarkets/features/news/news_screen.dart';
+import 'package:aetherismarkets/features/options_intro/options_screen.dart';
+import 'package:aetherismarkets/features/terminal/preview/preview_server.dart';
+import 'package:aetherismarkets/preview/c2/options.dart';
+import 'package:aetherismarkets/preview/preview_data.dart';
+import 'package:aetherismarkets/router/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -116,7 +116,7 @@ void main() {
     c.read(routerProvider).go('/options');
     await settle(tester);
     expect(find.byType(OptionsScreen), findsOneWidget);
-    expect(find.text('SwissCresta FX Options'), findsOneWidget);
+    expect(find.text('AetherisMarkets FX Options'), findsOneWidget);
     expect(find.text('Get started'), findsOneWidget);
     final page = _page<OptionsScreen>();
     await _scrollTo(tester, find.text('Options in three simple ideas'), page);
@@ -131,12 +131,12 @@ void main() {
     await tester.tap(find.text('I understand how options work'));
     await settle(tester, frames: 3);
     await _scrollTo(tester, find.text('Start trading options'), page);
-    // SwissCresta Trader's sample trade server ticks on a periodic timer with no stop: start it under real async, so it
+    // AetherisMarkets Trader's sample trade server ticks on a periodic timer with no stop: start it under real async, so it
     // isn't a fake timer left pending when this test ends
     await tester.runAsync(() async => PreviewServer.instance.answer('GET', 'trade/symbols', const {}, const {}, null));
     await tester.tap(find.text('Start trading options'));
     await settle(tester);
-    // SwissCresta Trader (agent D's screen) opens next; its chart is a WebView, which widget tests can't host: its errors
+    // AetherisMarkets Trader (agent D's screen) opens next; its chart is a WebView, which widget tests can't host: its errors
     // are not this page's
     final original = FlutterError.onError;
     final foreign = <FlutterErrorDetails>[];

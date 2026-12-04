@@ -6,14 +6,14 @@ import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, CandlestickChart, Check, Info, Lock, Moon, Server, ShieldCheck, Wallet } from "lucide-react";
 import { toast } from "sonner";
-import { Trans, useT } from "@ezymex/i18n/react";
+import { Trans, useT } from "@aetherismarkets/i18n/react";
 import { Button, Card, CardHeader, Chip, Field, Icon3D, Input, KeyValue, PageHeader, Reveal, Starfield, Stepper, Toggle, cn } from "@/components/kit";
-import { ACCOUNT_GROUPS } from "@ezymex/mock";
-import { DEMO_RULES } from "@ezymex/mock/accounts-extra";
+import { ACCOUNT_GROUPS } from "@aetherismarkets/mock";
+import { DEMO_RULES } from "@aetherismarkets/mock/accounts-extra";
 import { GroupCard } from "@/components/accounts/group-card";
 import { CredentialField, PasswordInput, PasswordStrength, generatePassword, isPasswordValid } from "@/components/accounts/security";
-import { IS_DEMO as DEMO_BUILD } from "@ezymex/mock/mode";
-import type { MessageKey } from "@ezymex/i18n";
+import { IS_DEMO as DEMO_BUILD } from "@aetherismarkets/mock/mode";
+import type { MessageKey } from "@aetherismarkets/i18n";
 import { LiveOpenAccount, ProductCard, stepNote } from "@/components/trading/open-account";
 import { productOf, type AccountProduct } from "@/components/trading/api";
 import { traderHref } from "@/components/account-row";
@@ -127,7 +127,7 @@ function Summary({ cfg, step, total, showProduct }: { cfg: Cfg; step: number; to
         <KeyValue
           rows={[
             ...(showProduct ? [[t("accounts.label.product"), options ? t("accounts.product.optionsTitle") : t("accounts.product.cfdTitle")] as [string, string]] : []),
-            [t("accounts.label.server"), <span key="s" className="font-mono">{cfg.kind === "live" ? (g.cent ? "SwissCresta-Live02" : "SwissCresta-Live01") : "SwissCresta-Demo"}</span>],
+            [t("accounts.label.server"), <span key="s" className="font-mono">{cfg.kind === "live" ? (g.cent ? "AetherisMarkets-Live02" : "AetherisMarkets-Live01") : "AetherisMarkets-Demo"}</span>],
             [t("common.currency"), g.cent ? t("accounts.currency.uscCent") : "USD"],
             ...(options
               ? []
@@ -204,7 +204,7 @@ function Wizard() {
     }, 900);
   };
 
-  const server = cfg.kind === "live" ? (g.cent ? "SwissCresta-Live02" : "SwissCresta-Live01") : "SwissCresta-Demo";
+  const server = cfg.kind === "live" ? (g.cent ? "AetherisMarkets-Live02" : "AetherisMarkets-Live01") : "AetherisMarkets-Demo";
   const done = key === "done";
   const types = ACCOUNT_GROUPS.filter((x) => productOf(x) === cfg.product);
 

@@ -143,9 +143,9 @@ impl Http {
     /// GET on the wallet (`wallet = true`) or the engine. Errors: "not reachable" or "<message> (HTTP <status>)".
     async fn get(&self, wallet: bool, tenant: &str, path: &str, user: Option<i64>) -> Result<Value, String> {
         let (base, token) = if wallet { (&self.wallet_url, &self.wallet_token) } else { (&self.trading_url, &self.trading_token) };
-        let mut rb = self.http.get(format!("{base}{path}")).header("x-ezymex-internal", token).header("x-ezymex-tenant", tenant).header("user-agent", "ezymex-gateway");
+        let mut rb = self.http.get(format!("{base}{path}")).header("x-aetherismarkets-internal", token).header("x-aetherismarkets-tenant", tenant).header("user-agent", "aetherismarkets-gateway");
         if let Some(u) = user {
-            rb = rb.header("x-ezymex-user-id", u.to_string());
+            rb = rb.header("x-aetherismarkets-user-id", u.to_string());
         }
         let r = rb.send().await.map_err(|_| "not reachable".to_string())?;
         let status = r.status().as_u16();
@@ -222,12 +222,12 @@ impl Finance for Http {
         let r = self
             .http
             .post(format!("{}/v1/admin/accounts/{}/archive", self.trading_url, account.login))
-            .header("x-ezymex-internal", &self.trading_token)
-            .header("x-ezymex-tenant", tenant)
-            .header("x-ezymex-staff-id", staff.id.to_string())
-            .header("x-ezymex-staff-name", name)
-            .header("x-ezymex-staff-role", &staff.role)
-            .header("user-agent", "ezymex-gateway")
+            .header("x-aetherismarkets-internal", &self.trading_token)
+            .header("x-aetherismarkets-tenant", tenant)
+            .header("x-aetherismarkets-staff-id", staff.id.to_string())
+            .header("x-aetherismarkets-staff-name", name)
+            .header("x-aetherismarkets-staff-role", &staff.role)
+            .header("user-agent", "aetherismarkets-gateway")
             .json(&body)
             .send()
             .await
@@ -266,7 +266,7 @@ mod tests {
             .route(
                 "/v1/accounts",
                 get(|h: HeaderMap, Query(q): Query<HashMap<String, String>>| async move {
-                    assert_eq!((h["x-ezymex-internal"].to_str().unwrap(), h["x-ezymex-tenant"].to_str().unwrap()), ("t", "ezymex"));
+                    assert_eq!((h["x-aetherismarkets-internal"].to_str().unwrap(), h["x-aetherismarkets-tenant"].to_str().unwrap()), ("t", "aetherismarkets"));
                     assert_eq!(q["user_id"], "42");
                     Json(json!({ "accounts": [
                         { "login": 10000042, "type": "live", "status": "active", "group": "standard", "currency": "USD", "balance": 0, "equity": 0, "credit": 0, "bonus": 0, "positions": 0, "orders": 0 },
@@ -281,7 +281,7 @@ mod tests {
             .route(
                 "/v1/admin/accounts/{login}/archive",
                 post(|Path(login): Path<i64>, h: HeaderMap, Json(b): Json<Value>| async move {
-                    assert_eq!((h["x-ezymex-staff-role"].to_str().unwrap(), h["x-ezymex-staff-name"].to_str().unwrap()), ("admin", "Jos%C3%A9%20Ruiz"));
+                    assert_eq!((h["x-aetherismarkets-staff-role"].to_str().unwrap(), h["x-aetherismarkets-staff-name"].to_str().unwrap()), ("admin", "Jos%C3%A9%20Ruiz"));
                     assert_eq!((b["reasonCode"].as_str().unwrap().starts_with("ARC-06"), b["empty"].as_bool()), (true, Some(false)));
                     if login == 1 {
                         return (StatusCode::UNPROCESSABLE_ENTITY, Json(json!({ "error": { "code": "not_empty", "message": "Close all positions first." } })));
@@ -294,9 +294,9 @@ mod tests {
     #[tokio::test]
     async fn reads_the_wallet_and_the_engine() {
         let f = client(&serve(stand_in()).await);
-        let w = f.wallet("ezymex", 42).await.unwrap();
+        let w = f.wallet("aetherismarkets", 42).await.unwrap();
         assert_eq!((w.balances[0].locked.as_str(), w.open_withdrawals, w.pending_deposits, w.ledger_entries), ("12.500000", 1, 0, 4));
-        let t = f.trading("ezymex", 42).await.unwrap();
+        let t = f.trading("aetherismarkets", 42).await.unwrap();
         let (live, demo) = (&t.accounts[0], &t.accounts[1]);
         assert_eq!((live.login, live.live, live.deals, live.ledger_entries), (10_000_042, true, 3, 2));
         assert_eq!(live.engine_blockers, vec![("copy_subscription".to_string(), "Stop copying first.".to_string())]);
@@ -305,8 +305,8 @@ mod tests {
         assert_eq!((t.investments[0].fund.as_str(), t.investments[0].value), ("Gold Swing", 997.9));
 
         let staff = EngineStaff { id: 7, name: "José Ruiz".into(), role: "admin".into() };
-        f.archive("ezymex", &staff, live, "Client #42 deleted").await.unwrap();
-        let refused = f.archive("ezymex", &staff, &Account { login: 1, live: true, ..Default::default() }, "x").await.unwrap_err();
+        f.archive("aetherismarkets", &staff, live, "Client #42 deleted").await.unwrap();
+        let refused = f.archive("aetherismarkets", &staff, &Account { login: 1, live: true, ..Default::default() }, "x").await.unwrap_err();
         assert_eq!(refused, "Close all positions first (HTTP 422)");
     }
 
@@ -317,8 +317,8 @@ mod tests {
             .route("/v1/wallets/{id}/ledger", get(|| async { Json(json!({ "items": [] })) }))
             .route("/v1/accounts", get(|| async { (StatusCode::FORBIDDEN, Json(json!({ "error": { "code": "forbidden", "message": "Missing internal token." } }))) }));
         let f = client(&serve(odd).await);
-        assert_eq!(f.wallet("ezymex", 1).await.unwrap_err(), "unexpected answer (pending_deposits missing)");
-        assert_eq!(f.trading("ezymex", 1).await.unwrap_err(), "Missing internal token (HTTP 403)");
-        assert_eq!(client("http://127.0.0.1:9").wallet("ezymex", 1).await.unwrap_err(), "not reachable");
+        assert_eq!(f.wallet("aetherismarkets", 1).await.unwrap_err(), "unexpected answer (pending_deposits missing)");
+        assert_eq!(f.trading("aetherismarkets", 1).await.unwrap_err(), "Missing internal token (HTTP 403)");
+        assert_eq!(client("http://127.0.0.1:9").wallet("aetherismarkets", 1).await.unwrap_err(), "not reachable");
     }
 }

@@ -8,10 +8,10 @@
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { Button, Delta, Menu, PriceText, SymbolAvatar, useQuotes } from "@/components/kit";
-import { INSTRUMENTS, topMovers } from "@ezymex/mock";
+import { INSTRUMENTS, topMovers } from "@aetherismarkets/mock";
 import { FeedGuard } from "@/components/feed-guard";
 import { TERMINAL_URL } from "@/lib/live";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { SectionBar } from "./my-accounts";
 
 type ListKey = "popular" | "gainers" | "losers";

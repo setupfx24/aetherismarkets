@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Pannelli di sinistra di SwissCresta Trader: Osservazione del mercato, segmenti e Navigatore.
+// Pannelli di sinistra di AetherisMarkets Trader: Osservazione del mercato, segmenti e Navigatore.
 const market: NsMessages<"market"> = {
   // Intestazione e schede
   title: "Osservazione del mercato",
@@ -72,7 +72,7 @@ const market: NsMessages<"market"> = {
   "nav.guest": "ospite",
   "nav.noAccount": "Ancora nessun conto di trading",
   "nav.openAccount": "Apri conto",
-  "nav.openAccountTitle": "Crea il tuo account SwissCresta (apre l'Area Clienti)",
+  "nav.openAccountTitle": "Crea il tuo account AetherisMarkets (apre l'Area Clienti)",
   "nav.signIn": "Accedi",
   "nav.signInTitle": "Accedi all'Area Clienti",
   "nav.accountType.live": "reale",

@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowLeftRight, ArrowUpFromLine, Check, Loader2, Smartphone } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Card, CardHeader, CoinIcon, EmptyState, Field, Illustration, Input, PageHeader, Progress, Skeleton, cn, formatDateTime, shortHash } from "@/components/kit";
-import { Trans, tr, useT } from "@ezymex/i18n/react";
+import { Trans, tr, useT } from "@aetherismarkets/i18n/react";
 import { useSession } from "@/components/session";
 import { STEPUP_CODES, StepUpDialog } from "@/components/stepup";
 import {

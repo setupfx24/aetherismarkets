@@ -2,23 +2,23 @@ import { preconnect } from "react-dom";
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { getI18n } from "@ezymex/i18n/server";
-// subpath imports: a server layout importing the "@ezymex/ui" barrel ships every client module of it on every page
-import { BrandProvider } from "@ezymex/ui/brand";
-import { brandCss, isCustomBrand } from "@ezymex/ui/brand-vars";
+import { getI18n } from "@aetherismarkets/i18n/server";
+// subpath imports: a server layout importing the "@aetherismarkets/ui" barrel ships every client module of it on every page
+import { BrandProvider } from "@aetherismarkets/ui/brand";
+import { brandCss, isCustomBrand } from "@aetherismarkets/ui/brand-vars";
 import { tenantBrand, tenantFeatures } from "@/lib/tenant-brand";
 import { FeaturesProvider } from "@/lib/features";
 import { TerminalProviders } from "./providers";
 import "./globals.css";
 
-// The broker brand of the host (gateway tenant_domains); SwissCresta keeps its stock look.
+// The broker brand of the host (gateway tenant_domains); AetherisMarkets keeps its stock look.
 export async function generateMetadata(): Promise<Metadata> {
   const b = await tenantBrand();
-  const name = isCustomBrand(b) ? b.name : "SwissCresta";
+  const name = isCustomBrand(b) ? b.name : "AetherisMarkets";
   return {
     title: { default: `${name} Trader`, template: `%s · ${name} Trader` },
     description: `${name} professional trading room`,
-    icons: { icon: isCustomBrand(b) && b.logo_url ? b.logo_url : "/assets/brand/swisscresta-mark-192.png" },
+    icons: { icon: isCustomBrand(b) && b.logo_url ? b.logo_url : "/assets/brand/aetherismarkets-mark-192.png" },
   };
 }
 
@@ -37,7 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // quotes, candles and the stream come from the market-data origin: start its DNS + TCP + TLS handshake while the
   // page loads instead of after hydration (the browser fetches it without credentials, hence "anonymous")
   if (MARKET_DATA_ORIGIN) preconnect(MARKET_DATA_ORIGIN, { crossOrigin: "anonymous" });
-  // same language cookie as the Client Area (ezymex_locale), else the browser's Accept-Language; the brand and the
+  // same language cookie as the Client Area (aetherismarkets_locale), else the browser's Accept-Language; the brand and the
   // broker's module switches come from one cached gateway call
   const [{ locale, dir, messages }, brand, features] = await Promise.all([getI18n(), tenantBrand(), tenantFeatures()]);
   const css = brandCss(brand);

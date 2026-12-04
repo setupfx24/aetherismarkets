@@ -5,7 +5,7 @@
 // Symbol and timeframe stay in the terminal workspace (lib/store.tsx), which owns the tabs.
 import type { TvSaveLoadAdapter } from "./types";
 
-const PREFIX = "ezymex.terminal.tv.";
+const PREFIX = "aetherismarkets.terminal.tv.";
 const TEMPLATES = `${PREFIX}templates`;
 
 const read = <T>(key: string): T | undefined => {

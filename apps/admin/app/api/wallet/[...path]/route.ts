@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { buildTablePdf } from "@ezymex/ui/table-pdf";
+import { buildTablePdf } from "@aetherismarkets/ui/table-pdf";
 import { clientIp, gateway } from "@/lib/gateway";
 import { apiError, mutationAllowed, requireStaff } from "@/lib/bff";
 import { walletConfigured, walletRaw, walletService } from "@/lib/wallet";
@@ -12,7 +12,7 @@ import { tradingAllows } from "@/lib/trading-perms";
 //   GET names?ids=1,2  -> client names / emails from the gateway (needs clients.read in the gateway)
 // Balance & credit (adjustments/*): a route lists the permissions of which any one is enough here; the wallet
 // service then enforces the exact key (finance.adjust for add / deduct, finance.credit for credit,
-// finance.adjust_force to force, finance.adjust_approve to approve) from the forwarded x-ezymex-staff-perms.
+// finance.adjust_force to force, finance.adjust_approve to approve) from the forwarded x-aetherismarkets-staff-perms.
 // Manual payments (manual/*: bank / UPI / crypto paid outside the platform):
 //   GET manual/methods, manual/deposits, manual/deposits/<id>            finance.read
 //   GET manual/media/<24 hex>  a QR code or payment screenshot           finance.read     (the image bytes, streamed)
@@ -211,7 +211,7 @@ async function exportCsv(req: NextRequest) {
     const text = (await res.text()).replace(/^﻿/, "");
     const table = parseCsv(text);
     const head = table.shift() ?? [];
-    const { bytes } = buildTablePdf(head, table, { title: "Manual deposits", subtitle: `${table.length} requests · times in UTC`, footer: "SwissCresta Back Office" });
+    const { bytes } = buildTablePdf(head, table, { title: "Manual deposits", subtitle: `${table.length} requests · times in UTC`, footer: "AetherisMarkets Back Office" });
     h.set("content-type", "application/pdf");
     h.set("content-disposition", (res.headers.get("content-disposition") ?? 'attachment; filename="manual-deposits.csv"').replace(/\.csv"/, '.pdf"'));
     return new NextResponse(bytes, { status: 200, headers: h });

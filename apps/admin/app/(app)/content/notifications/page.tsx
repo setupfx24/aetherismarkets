@@ -3,9 +3,9 @@
 import * as React from "react";
 import { Bell, BellRing, Mail, MousePointerClick, Plus, Save, Send, Smartphone, Sparkles, Zap } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Card, CardHeader, Chip, Field, Icon3D, Input, KpiCard, LogoMark, PageHeader, Reveal, Segmented, Toggle, type ChipTone, cn } from "@ezymex/ui";
-import { CNT_NOTIF_SAMPLES, CNT_NOTIF_TEMPLATES, type CntNotifTemplate } from "@ezymex/mock/admin-growth-content";
-import { IS_DEMO as IS_DEMO_MODE } from "@ezymex/mock/mode";
+import { Button, Card, CardHeader, Chip, Field, Icon3D, Input, KpiCard, LogoMark, PageHeader, Reveal, Segmented, Toggle, type ChipTone, cn } from "@aetherismarkets/ui";
+import { CNT_NOTIF_SAMPLES, CNT_NOTIF_TEMPLATES, type CntNotifTemplate } from "@aetherismarkets/mock/admin-growth-content";
+import { IS_DEMO as IS_DEMO_MODE } from "@aetherismarkets/mock/mode";
 import { LiveBroadcasts } from "@/components/support-live/broadcast";
 
 type Priority = "low" | "normal" | "high" | "critical";
@@ -265,7 +265,7 @@ function DemoNotificationsPage() {
                       </span>
                       <div className="min-w-0 flex-1 text-white">
                         <div className="flex justify-between text-[11px] text-white/60">
-                          <span>SWISSCRESTA</span>
+                          <span>AETHERISMARKETS</span>
                           <span>now</span>
                         </div>
                         <div className="truncate text-[12.5px] font-semibold">{fill(cur.title)}</div>

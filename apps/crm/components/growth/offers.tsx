@@ -8,7 +8,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, BadgePercent, CalendarClock, X } from "lucide-react";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { Button, Card, Chip, PageHeader, cn } from "@/components/kit";
 import type { OfferView } from "./api";
 import { fmtDate } from "./api";

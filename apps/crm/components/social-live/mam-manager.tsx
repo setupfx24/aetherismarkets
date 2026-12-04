@@ -9,7 +9,7 @@ import Link from "next/link";
 import { Briefcase, Calculator, Clock, FileText, Layers, Loader2, Pencil, Percent, Plus, ShieldAlert, Users, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Card, CardHeader, Chip, DataTable, Dialog, Field, Input, KpiCard, Money, PageHeader, Segmented, StatusChip, cn, type Column } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { RadioCard } from "@/components/social/controls";
 import { SecretField, TradeButton } from "@/components/trading/ui";
 import { fmtDate, serverTime } from "@/components/trading/api";

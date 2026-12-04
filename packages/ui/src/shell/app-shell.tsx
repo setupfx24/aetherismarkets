@@ -9,7 +9,7 @@ import { LogOut, MoreHorizontal } from "lucide-react";
 import { cn } from "../lib/cn";
 import { Logo, LogoMark } from "./logo";
 import { Tooltip, TooltipProvider, Menu } from "../components/overlays";
-import { useLocale, useT } from "@ezymex/i18n/react";
+import { useLocale, useT } from "@aetherismarkets/i18n/react";
 
 /**
  * The count on a nav item, with a ring that draws the eye to it.

@@ -25,12 +25,12 @@ import {
   cn,
   formatNumber,
   type Column,
-} from "@ezymex/ui";
-import { ANL_BOOK_SPLIT, ANL_CLIENT_PNL, ANL_PNL_DAILY, ANL_PNL_GROUPS, ANL_PNL_SOURCES, ANL_PNL_SYMBOLS, type AnlClientPnl } from "@ezymex/mock/admin-growth-analytics";
+} from "@aetherismarkets/ui";
+import { ANL_BOOK_SPLIT, ANL_CLIENT_PNL, ANL_PNL_DAILY, ANL_PNL_GROUPS, ANL_PNL_SOURCES, ANL_PNL_SYMBOLS, type AnlClientPnl } from "@aetherismarkets/mock/admin-growth-analytics";
 import { StackedBars, compactMoney } from "@/components/analytics/stacked-bars";
 import { ExportActions, RANGE_DAYS, RANGES, dayLabel, weekday, type Range } from "@/components/analytics/common";
 import { Meter, MiniStat, SplitMeter } from "@/components/analytics/meter";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveBrokerPnl } from "@/components/reports/live-pnl";
 
 type Totals = { spread: number; commission: number; swap: number; bbook: number; ibCost: number; net: number; lots: number };

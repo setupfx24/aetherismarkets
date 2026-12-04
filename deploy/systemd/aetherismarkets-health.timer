@@ -1,5 +1,5 @@
 [Unit]
-Description=Run the Ezymex watchdog every minute
+Description=Run the Aetheris Markets watchdog every minute
 
 [Timer]
 OnBootSec=2min

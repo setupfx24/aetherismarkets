@@ -12,7 +12,7 @@ import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, ChevronLeft, Lock, ShieldCheck, Smartphone } from "lucide-react";
 import { Button, CoinIcon, Dialog, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 
 export type WithdrawVia = "usdt" | "upi";
 

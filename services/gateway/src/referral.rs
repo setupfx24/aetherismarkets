@@ -186,9 +186,9 @@ impl Upstream for Http {
         let r = self
             .http
             .get(format!("{}/v1/internal/users/{user_id}/funded", self.wallet_url))
-            .header("x-ezymex-internal", &self.wallet_token)
-            .header("x-ezymex-tenant", tenant)
-            .header("user-agent", "ezymex-gateway")
+            .header("x-aetherismarkets-internal", &self.wallet_token)
+            .header("x-aetherismarkets-tenant", tenant)
+            .header("user-agent", "aetherismarkets-gateway")
             .send()
             .await
             .map_err(|_| "not reachable".to_string())?;
@@ -211,7 +211,7 @@ impl Upstream for Http {
         let (http, url, token, tenant) = (self.http.clone(), format!("{}/v1/notify", self.support_url), self.support_token.clone(), tenant.to_string());
         let body = inactive_notice(referrer, &Utc::now().format("%Y-%m-%d").to_string());
         tokio::spawn(async move {
-            let r = http.post(url).header("x-ezymex-internal", token).header("x-ezymex-tenant", tenant).header("x-ezymex-service", "gateway").json(&body).send().await;
+            let r = http.post(url).header("x-aetherismarkets-internal", token).header("x-aetherismarkets-tenant", tenant).header("x-aetherismarkets-service", "gateway").json(&body).send().await;
             match r {
                 Ok(r) if r.status().is_success() => {}
                 Ok(r) => tracing::warn!(referrer, status = %r.status(), "referral notice refused by the support service"),

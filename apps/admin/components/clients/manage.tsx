@@ -10,14 +10,14 @@
  *   deleted permanently (never funded or traded), personal data erased with the financial records kept (history),
  *   or "Can't delete yet" with what to clear. Then a reason and the client's email typed again.
  *
- * Demo builds answer from @ezymex/mock/admin-client-lifecycle and change nothing.
+ * Demo builds answer from @aetherismarkets/mock/admin-client-lifecycle and change nothing.
  */
 import * as React from "react";
 import { Archive, Ban, Eye, EyeOff, Info, MoreHorizontal, RefreshCw, Settings2, ShieldCheck, Trash2, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Chip, Dialog, Field, Input, Menu, Skeleton, cn } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
-import { demoDeleteCheck } from "@ezymex/mock/admin-client-lifecycle";
+import { Button, Chip, Dialog, Field, Input, Menu, Skeleton, cn } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import { demoDeleteCheck } from "@aetherismarkets/mock/admin-client-lifecycle";
 import { useCan } from "@/components/staff-session";
 import { TextArea } from "@/components/config/kit";
 import { ErrorState, Mono, sendJson, useApi } from "@/components/live/kit";

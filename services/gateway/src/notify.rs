@@ -70,7 +70,7 @@ pub fn send(st: &AppState, tenant_id: i64, user_id: i64, n: Notice) {
             "severity": n.severity, "data": n.data, "dedupeKey": n.dedupe,
         });
         let s = support();
-        let r = s.http.post(format!("{}/v1/notify", s.url)).header("x-ezymex-internal", &s.token).header("x-ezymex-tenant", slug).header("x-ezymex-service", "gateway").json(&body).send().await;
+        let r = s.http.post(format!("{}/v1/notify", s.url)).header("x-aetherismarkets-internal", &s.token).header("x-aetherismarkets-tenant", slug).header("x-aetherismarkets-service", "gateway").json(&body).send().await;
         match r {
             Ok(r) if r.status().is_success() => {}
             Ok(r) => tracing::warn!(user_id, kind = n.kind, status = %r.status(), "notice refused by the support service"),
@@ -81,12 +81,12 @@ pub fn send(st: &AppState, tenant_id: i64, user_id: i64, n: Notice) {
 
 /* ---------- the device, in words ---------- */
 
-/// "Chrome on Windows", "Safari on iPhone", "SwissCresta app on Android" - from the user agent, for a notice.
+/// "Chrome on Windows", "Safari on iPhone", "AetherisMarkets app on Android" - from the user agent, for a notice.
 pub fn describe_device(ua: &str) -> String {
     let u = ua.to_ascii_lowercase();
-    let app = u.contains("ezymex") || u.contains("dart/") || u.contains("okhttp");
+    let app = u.contains("aetherismarkets") || u.contains("dart/") || u.contains("okhttp");
     let browser = if app {
-        "SwissCresta app"
+        "AetherisMarkets app"
     } else if u.contains("edg/") {
         "Edge"
     } else if u.contains("opr/") || u.contains("opera") {
@@ -138,7 +138,7 @@ pub fn new_device(st: &AppState, ctx: &Ctx, tenant_id: i64, user_id: i64, via: &
     send(st, tenant_id, user_id, Notice {
         kind: "security.new_device",
         title: "New sign-in to your account".into(),
-        body: format!("Your SwissCresta account was signed in to on {device} from {place} on {}.\n\n{WASNT_YOU}", stamp()),
+        body: format!("Your AetherisMarkets account was signed in to on {device} from {place} on {}.\n\n{WASNT_YOU}", stamp()),
         link: Some("/profile/security"),
         severity: "warning",
         data: json!({"device": device, "ip": ctx.ip, "country": country, "via": via}),
@@ -152,7 +152,7 @@ pub fn password_changed(st: &AppState, ctx: &Ctx, tenant_id: i64, user_id: i64, 
     send(st, tenant_id, user_id, Notice {
         kind: "security.password_changed",
         title: "Your password was changed".into(),
-        body: format!("The password of your SwissCresta account was changed on {} from {} ({}).{others}\n\n{WASNT_YOU}", stamp(), describe_device(&ctx.user_agent), ctx.ip),
+        body: format!("The password of your AetherisMarkets account was changed on {} from {} ({}).{others}\n\n{WASNT_YOU}", stamp(), describe_device(&ctx.user_agent), ctx.ip),
         link: Some("/profile/security"),
         severity: "info",
         data: json!({"sessions_revoked": sessions_revoked}),
@@ -165,7 +165,7 @@ pub fn password_reset(st: &AppState, ctx: &Ctx, tenant_id: i64, user_id: i64) {
     send(st, tenant_id, user_id, Notice {
         kind: "security.password_reset",
         title: "Your password was reset".into(),
-        body: format!("A new password was set for your SwissCresta account on {} from {} ({}).\n\n{WASNT_YOU}", stamp(), describe_device(&ctx.user_agent), ctx.ip),
+        body: format!("A new password was set for your AetherisMarkets account on {} from {} ({}).\n\n{WASNT_YOU}", stamp(), describe_device(&ctx.user_agent), ctx.ip),
         link: Some("/profile/security"),
         severity: "info",
         data: json!({}),
@@ -179,7 +179,7 @@ pub fn locked(st: &AppState, ctx: &Ctx, tenant_id: i64, user_id: i64, failures: 
         kind: "security.locked",
         title: "Sign-in temporarily locked".into(),
         body: format!(
-            "There were {failures} failed sign-in attempts on your SwissCresta account, the last from {} on {}. Sign-in is locked for {minutes} minutes.\n\nIf this wasn't you, reset your password once the lock has passed.",
+            "There were {failures} failed sign-in attempts on your AetherisMarkets account, the last from {} on {}. Sign-in is locked for {minutes} minutes.\n\nIf this wasn't you, reset your password once the lock has passed.",
             ctx.ip,
             stamp()
         ),
@@ -195,9 +195,9 @@ pub fn restricted(st: &AppState, tenant_id: i64, user_id: i64, kind: &str, label
     let until = expires_at.map(|t| format!(" until {}", t.format("%d %b %Y, %H:%M UTC"))).unwrap_or_default();
     let why = if reason.trim().is_empty() { String::new() } else { format!("\n\nReason: {}", reason.trim()) };
     let (title, lead) = match kind {
-        "login" => ("Your account has been suspended".to_string(), format!("Sign-in to your SwissCresta account is blocked{until}.")),
-        "freeze" => ("Your account has been frozen".to_string(), format!("Trading, deposits, withdrawals and transfers are paused on your SwissCresta account{until}.")),
-        _ => (format!("{label} on your account"), format!("{label}{until} on your SwissCresta account.")),
+        "login" => ("Your account has been suspended".to_string(), format!("Sign-in to your AetherisMarkets account is blocked{until}.")),
+        "freeze" => ("Your account has been frozen".to_string(), format!("Trading, deposits, withdrawals and transfers are paused on your AetherisMarkets account{until}.")),
+        _ => (format!("{label} on your account"), format!("{label}{until} on your AetherisMarkets account.")),
     };
     send(st, tenant_id, user_id, Notice {
         kind: "account.restricted",
@@ -213,9 +213,9 @@ pub fn restricted(st: &AppState, tenant_id: i64, user_id: i64, kind: &str, label
 /// A restriction lifted by staff (`account.restriction_lifted`): a lifted sign-in block reads as reactivation.
 pub fn restriction_lifted(st: &AppState, tenant_id: i64, user_id: i64, kind: &str, label: &str) {
     let (title, body) = match kind {
-        "login" => ("Your account is active again".to_string(), "Sign-in to your SwissCresta account has been restored. Welcome back.".to_string()),
-        "freeze" => ("Your account is no longer frozen".to_string(), "Trading, deposits, withdrawals and transfers are available again on your SwissCresta account.".to_string()),
-        _ => (format!("{label} lifted"), format!("The restriction \"{label}\" has been lifted from your SwissCresta account.")),
+        "login" => ("Your account is active again".to_string(), "Sign-in to your AetherisMarkets account has been restored. Welcome back.".to_string()),
+        "freeze" => ("Your account is no longer frozen".to_string(), "Trading, deposits, withdrawals and transfers are available again on your AetherisMarkets account.".to_string()),
+        _ => (format!("{label} lifted"), format!("The restriction \"{label}\" has been lifted from your AetherisMarkets account.")),
     };
     send(st, tenant_id, user_id, Notice {
         kind: "account.restriction_lifted",
@@ -234,7 +234,7 @@ pub fn closure_requested(st: &AppState, tenant_id: i64, user_id: i64) {
         kind: "account.closure_requested",
         title: "We received your account closure request".into(),
         body: format!(
-            "You asked us to close your SwissCresta account on {}. Our team will review it: open positions must be closed and any balance withdrawn first, and we will write to you when it is done. You can cancel the request from Profile › Security while it is open.\n\nIf you did not make this request, change your password now.",
+            "You asked us to close your AetherisMarkets account on {}. Our team will review it: open positions must be closed and any balance withdrawn first, and we will write to you when it is done. You can cancel the request from Profile › Security while it is open.\n\nIf you did not make this request, change your password now.",
             stamp()
         ),
         link: Some("/profile/security"),
@@ -274,7 +274,7 @@ mod tests {
         assert_eq!(describe_device("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0 Safari/537.36"), "Chrome on Windows");
         assert_eq!(describe_device("Mozilla/5.0 (iPhone; CPU iPhone OS 26_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1"), "Safari on iPhone");
         assert_eq!(describe_device("Mozilla/5.0 (iPhone; CPU iPhone OS 26_5_2 like Mac OS X) AppleWebKit/605.1.15 CriOS/154.0 Mobile/15E148 Safari/604.1"), "Chrome on iPhone");
-        assert_eq!(describe_device("SwissCresta/1.0.27 (Android 15; Pixel 8) Dart/3.9"), "SwissCresta app on Android");
+        assert_eq!(describe_device("AetherisMarkets/1.0.27 (Android 15; Pixel 8) Dart/3.9"), "AetherisMarkets app on Android");
         assert_eq!(describe_device(""), "a browser");
     }
 }

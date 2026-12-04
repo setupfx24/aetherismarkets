@@ -13,7 +13,7 @@ import Link from "next/link";
 import { ChevronRight, Handshake, LifeBuoy, Lightbulb, LogOut, Settings, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Avatar, Chip, Dialog, cn } from "@/components/kit";
 import { KYC_CHIP } from "@/components/session";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 
 // the caller passes kyc_status through as a plain string, so look the chip up loosely and let an unknown status
 // degrade to a neutral pill instead of crashing the drawer

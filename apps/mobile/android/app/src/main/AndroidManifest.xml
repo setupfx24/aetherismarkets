@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
 
     <application
-        android:label="SwissCresta"
+        android:label="Aetheris Markets"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:enableOnBackInvokedCallback="true"
@@ -39,14 +39,14 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Deep links: ezymex://<web path> (e.g. ezymex://app/wallet/deposit) opens the same page as the web. -->
+            <!-- Deep links: aetherismarkets://<web path> (e.g. aetherismarkets://app/wallet/deposit) opens the same page as the web. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="ezymex"/>
+                <data android:scheme="aetherismarkets"/>
             </intent-filter>
-            <!-- Web links of the Client Area and SwissCresta Trader. Verified App Links (autoVerify): both hosts serve
+            <!-- Web links of the Client Area and Aetheris Markets Trader. Verified App Links (autoVerify): both hosts serve
                  /.well-known/assetlinks.json (apps/crm/public and apps/terminal/public, the same file twice) with the
                  fingerprint of every key a build of this app is signed with - the website's APK key, and Play's
                  app-signing key for the Play release. A key missing there and Android 12+ opens the link in the
@@ -55,8 +55,8 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https" android:host="app.ezymex.com"/>
-                <data android:scheme="https" android:host="trade.ezymex.com"/>
+                <data android:scheme="https" android:host="app.aetherismarkets.com"/>
+                <data android:scheme="https" android:host="trade.aetherismarkets.com"/>
             </intent-filter>
         </activity>
         <!-- go_router handles the deep links above -->

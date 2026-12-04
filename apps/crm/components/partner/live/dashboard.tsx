@@ -40,10 +40,10 @@ import {
   formatMoney,
 } from "@/components/kit";
 import type { SeriesPoint } from "@/components/kit";
-import { tr, useFormat, useT } from "@ezymex/i18n/react";
-import { intlTag } from "@ezymex/i18n/locales";
+import { tr, useFormat, useT } from "@aetherismarkets/i18n/react";
+import { intlTag } from "@aetherismarkets/i18n/locales";
 import { ShareButtons } from "@/components/partner/share-buttons";
-// readable names for engine symbols, including SwissCresta FX Options series codes
+// readable names for engine symbols, including AetherisMarkets FX Options series codes
 import { symbolLabel } from "@/components/trading/instrument";
 import {
   fmtDate,
@@ -446,7 +446,7 @@ function ReferralCard({ d }: { d: Dashboard }) {
         onOpenChange={setQr}
         value={link}
         title={t("partner.dash.referralQr")}
-        fileBase={`ezymex-${d.member.code}-qr`}
+        fileBase={`aetherismarkets-${d.member.code}-qr`}
       />
     </Card>
   );

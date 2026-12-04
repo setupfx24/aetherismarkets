@@ -1,10 +1,10 @@
--- Suitability for complex products (Ezymex FX Options, O41): before the first options trade a client needs
+-- Suitability for complex products (Aetheris Markets FX Options, O41): before the first options trade a client needs
 -- verified identity (users.kyc_status = 'verified'), the current options risk disclosure accepted and a passed
 -- knowledge quiz. The trading engine asks GET /v1/internal/suitability/{user_id}?product=options (suitability.rs).
 --
 -- * disclosures: versioned risk disclosures per tenant and product. Append-only (a change is a new version, so the
 --   exact text a client accepted is always on record). The current disclosure is the highest version published
---   by now. A broker created later gets a copy of the platform's current version (tenant `ezymex`) on first use.
+--   by now. A broker created later gets a copy of the platform's current version (tenant `aetherismarkets`) on first use.
 -- * suitability: one row per client and product: the accepted disclosure version with time, IP and user agent,
 --   and the knowledge quiz result. Every acceptance and every quiz attempt is also written to audit_log.
 
@@ -52,18 +52,18 @@ CREATE INDEX suitability_tenant_idx ON suitability (tenant_id, product, updated_
 -- ---------- options risk disclosure v1, for every existing broker ----------
 
 INSERT INTO disclosures (tenant_id, product, version, title, body_md, published_at)
-SELECT t.id, 'options', 1, 'Ezymex FX Options: risk disclosure', btrim($md$
-Options are complex instruments and carry a high level of risk. Read this disclosure in full before you trade Ezymex FX Options, and only trade with money you can afford to lose.
+SELECT t.id, 'options', 1, 'Aetheris Markets FX Options: risk disclosure', btrim($md$
+Options are complex instruments and carry a high level of risk. Read this disclosure in full before you trade Aetheris Markets FX Options, and only trade with money you can afford to lose.
 
 ## 1. What you are trading
 
-Ezymex FX Options are European-style options on 13 underlyings: forex major and cross pairs, gold, silver and crude oil (WTI and Brent). They are over-the-counter contracts between you and Ezymex. They are not traded on an exchange and cannot be transferred to another broker. Options use the same trading account and the same funds as your CFD positions.
+Aetheris Markets FX Options are European-style options on 13 underlyings: forex major and cross pairs, gold, silver and crude oil (WTI and Brent). They are over-the-counter contracts between you and Aetheris Markets. They are not traded on an exchange and cannot be transferred to another broker. Options use the same trading account and the same funds as your CFD positions.
 
-## 2. Ezymex is your counterparty and sets the prices
+## 2. Aetheris Markets is your counterparty and sets the prices
 
-- Ezymex quotes every option and takes the other side of every trade. When you make money on an option, Ezymex loses the same amount, and when you lose, Ezymex gains. This is a conflict of interest.
-- Option prices (premiums) are set by Ezymex with its own pricing models and volatility inputs, plus a spread. They are not set by an exchange or by other market participants. The price you can sell at (bid) is always lower than the price you can buy at (ask).
-- You can close an option before expiry only at the price Ezymex quotes at that moment. In fast markets, close to the expiry cut, or when trading is halted, spreads can widen and new trades can be refused.
+- Aetheris Markets quotes every option and takes the other side of every trade. When you make money on an option, Aetheris Markets loses the same amount, and when you lose, Aetheris Markets gains. This is a conflict of interest.
+- Option prices (premiums) are set by Aetheris Markets with its own pricing models and volatility inputs, plus a spread. They are not set by an exchange or by other market participants. The price you can sell at (bid) is always lower than the price you can buy at (ask).
+- You can close an option before expiry only at the price Aetheris Markets quotes at that moment. In fast markets, close to the expiry cut, or when trading is halted, spreads can widen and new trades can be refused.
 
 ## 3. Buying options: you can lose 100% of the premium
 
@@ -90,19 +90,19 @@ Ezymex FX Options are European-style options on 13 underlyings: forex major and 
 - Options are exercised automatically at the expiry cut (by default 10:00 New York time). The settlement price is the time-weighted average of the mid price over the 30 minutes before the cut. It can differ from the price at the moment of the cut and from prices at other providers.
 - An option that is in the money at settlement pays the difference between the settlement price and the strike, multiplied by the contract size. An option that is out of the money expires worthless.
 - New positions cannot be opened in the last minutes before the cut, and closing can be restricted shortly before it.
-- If a settlement price turns out to be wrong, Ezymex may correct it within one hour of the cut. Settlement proceeds can be held for that hour before you can withdraw them.
+- If a settlement price turns out to be wrong, Aetheris Markets may correct it within one hour of the cut. Settlement proceeds can be held for that hour before you can withdraw them.
 
 ## 7. Other risks
 
 - Volatility: small moves in the underlying can cause large percentage changes in an option's price.
-- Liquidity: you can only trade while Ezymex is quoting. Trading can be halted, set to close-only, or limited per client.
+- Liquidity: you can only trade while Aetheris Markets is quoting. Trading can be halted, set to close-only, or limited per client.
 - Technology: outages, delays or errors in prices, platforms or connections can affect your ability to open or close positions.
 - Erroneous trades: trades executed at a clearly wrong price can be cancelled or corrected.
 - Tax: you are responsible for any taxes on your results.
 
 ## 8. Your confirmation
 
-By accepting this disclosure you confirm that you have read and understood it; that you understand how options work; that you can lose all the money you pay for options and, when you sell options, much more than the premium you receive; and that trading options is appropriate for you given your knowledge, experience and financial situation. Past performance is not a guide to future results. Nothing Ezymex provides is investment advice.
+By accepting this disclosure you confirm that you have read and understood it; that you understand how options work; that you can lose all the money you pay for options and, when you sell options, much more than the premium you receive; and that trading options is appropriate for you given your knowledge, experience and financial situation. Past performance is not a guide to future results. Nothing Aetheris Markets provides is investment advice.
 $md$, E' \n'), now()
 FROM tenants t
 ON CONFLICT (tenant_id, product, version) DO NOTHING;
@@ -116,13 +116,13 @@ BEGIN
     FOREACH tbl IN ARRAY ARRAY['disclosures', 'suitability'] LOOP
         EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', tbl);
         EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', tbl);
-        EXECUTE format('CREATE POLICY tenant_isolation ON %I USING (ezymex_tenant_row(tenant_id)) WITH CHECK (ezymex_tenant_row(tenant_id))', tbl);
-        IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ezymex_tenant') THEN
-            EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON %I TO ezymex_tenant', tbl);
+        EXECUTE format('CREATE POLICY tenant_isolation ON %I USING (aetherismarkets_tenant_row(tenant_id)) WITH CHECK (aetherismarkets_tenant_row(tenant_id))', tbl);
+        IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'aetherismarkets_tenant') THEN
+            EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON %I TO aetherismarkets_tenant', tbl);
         END IF;
     END LOOP;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ezymex_tenant') THEN
-        EXECUTE 'GRANT USAGE, SELECT ON SEQUENCE disclosures_id_seq TO ezymex_tenant';
-        EXECUTE 'GRANT USAGE, SELECT ON SEQUENCE suitability_id_seq TO ezymex_tenant';
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'aetherismarkets_tenant') THEN
+        EXECUTE 'GRANT USAGE, SELECT ON SEQUENCE disclosures_id_seq TO aetherismarkets_tenant';
+        EXECUTE 'GRANT USAGE, SELECT ON SEQUENCE suitability_id_seq TO aetherismarkets_tenant';
     END IF;
 END $$;

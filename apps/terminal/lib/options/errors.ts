@@ -1,6 +1,6 @@
 // Engine / options-service rejections → what the client reads. The codes come from the engine's options API
 // (services/trading) and the options service (services/options); unknown codes fall back to the server's message.
-import { tr } from "@ezymex/i18n/react";
+import { tr } from "@aetherismarkets/i18n/react";
 import type { EngineErr } from "@/lib/engine/map";
 import { CLIENT_AREA } from "@/lib/guest";
 import { productMismatchText } from "./mode";
@@ -48,7 +48,7 @@ export const OPTION_ERROR_CODES = [
   "series_cancel_only",
   "series_closed",
   "rfq_underlyings",
-  "ezymex_quoted",
+  "aetherismarkets_quoted",
   "mixed_venue",
   "book_venue",
 ] as const;

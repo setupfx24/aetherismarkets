@@ -7,7 +7,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarClock, HandCoins, Lock, PieChart, PiggyBank, Undo2 } from "lucide-react";
 import { AnimIcon, Button, Card, CardHeader, Chip, EmptyState, PageHeader, Reveal, Skeleton, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useStaking, type Plan, type PlansDoc } from "./api";
 import { LoadError, RiskNote, useStakingFormat } from "./ui";
 import { SubscribeDialog } from "./subscribe";

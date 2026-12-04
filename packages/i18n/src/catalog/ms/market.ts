@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader left panels: Pemerhatian Pasaran (Market Watch), segment chips and Navigator.
+// AetherisMarkets Trader left panels: Pemerhatian Pasaran (Market Watch), segment chips and Navigator.
 const market: NsMessages<"market"> = {
   // Market Watch header and tabs
   title: "Pemerhatian Pasaran",
@@ -72,7 +72,7 @@ const market: NsMessages<"market"> = {
   "nav.guest": "tetamu",
   "nav.noAccount": "Belum ada akaun dagangan",
   "nav.openAccount": "Buka akaun",
-  "nav.openAccountTitle": "Cipta akaun SwissCresta anda (membuka Kawasan Pelanggan)",
+  "nav.openAccountTitle": "Cipta akaun AetherisMarkets anda (membuka Kawasan Pelanggan)",
   "nav.signIn": "Log masuk",
   "nav.signInTitle": "Log masuk ke Kawasan Pelanggan",
   "nav.accountType.live": "sebenar",

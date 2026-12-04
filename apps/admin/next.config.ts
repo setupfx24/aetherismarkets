@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  transpilePackages: ["@ezymex/ui", "@ezymex/mock", "@ezymex/i18n"],
+  transpilePackages: ["@aetherismarkets/ui", "@aetherismarkets/mock", "@aetherismarkets/i18n"],
   devIndicators: false,
   // development only: broker domains resolved from the Host (tenant_domains) can be tried locally on
-  // *.test / *.localhost hosts (plus EZYMEX_DEV_ORIGINS, comma-separated) without Next blocking its dev assets
-  allowedDevOrigins: ["*.localhost", "*.*.localhost", "*.test", "*.*.test", ...(process.env.EZYMEX_DEV_ORIGINS?.split(",").map((s) => s.trim()).filter(Boolean) ?? [])],
+  // *.test / *.localhost hosts (plus AETHERIS_DEV_ORIGINS, comma-separated) without Next blocking its dev assets
+  allowedDevOrigins: ["*.localhost", "*.*.localhost", "*.test", "*.*.test", ...(process.env.AETHERIS_DEV_ORIGINS?.split(",").map((s) => s.trim()).filter(Boolean) ?? [])],
   agentRules: false,
   images: { unoptimized: true },
   // Client router cache: pages here are client components whose server payload carries no user data, so a page

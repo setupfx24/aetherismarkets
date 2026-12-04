@@ -4,10 +4,10 @@
 // expiry-kind badges, a call/put tag, the flashing number cell, the "launching soon", error and "switched off" panels.
 import * as React from "react";
 import { ArrowUpRight, BookOpen, ChevronDown, Clock3, Hourglass, Layers, RefreshCw, TriangleAlert } from "lucide-react";
-import { INSTRUMENT_MAP } from "@ezymex/mock";
-import { OPTION_SPEC } from "@ezymex/mock/options";
-import { SymbolAvatar, cn, useTickGlow } from "@ezymex/ui";
-import { useT } from "@ezymex/i18n/react";
+import { INSTRUMENT_MAP } from "@aetherismarkets/mock";
+import { OPTION_SPEC } from "@aetherismarkets/mock/options";
+import { SymbolAvatar, cn, useTickGlow } from "@aetherismarkets/ui";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useTerminal } from "@/lib/store";
 import { useModule } from "@/lib/features";
 import { DropMenu } from "@/components/ui/menu";

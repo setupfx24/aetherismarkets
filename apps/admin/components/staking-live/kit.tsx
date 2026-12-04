@@ -7,7 +7,7 @@ import * as React from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { Info, ShieldCheck } from "lucide-react";
-import { Button, Card, Dialog, DialogClose, Money, cn, formatNumber, type ChipTone } from "@ezymex/ui";
+import { Button, Card, Dialog, DialogClose, Money, cn, formatNumber, type ChipTone } from "@aetherismarkets/ui";
 import { ErrorState, useApi, type ApiErr } from "@/components/live/kit";
 import { ErrorBanner } from "@/components/trading-desk/kit";
 import { EmptyNote, ReadOnlyNote, StatusPill, useUrlParam } from "@/components/partners-live/kit";

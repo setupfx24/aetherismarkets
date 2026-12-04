@@ -1,9 +1,9 @@
 @import "tailwindcss";
-@import "@ezymex/ui/styles.css";
+@import "@aetherismarkets/ui/styles.css";
 @source "../../../packages/ui/src";
 
 /* ------------------------------------------------------------------ */
-/* SwissCresta Trader: trading-room tokens layered on the SwissCresta design system */
+/* Aetheris Markets Trader: trading-room tokens layered on the Aetheris Markets design system */
 /* ------------------------------------------------------------------ */
 
 /* Design tokens: docs/TERMINAL-DESIGN.md §2.3. Text colours are tuned for WCAG AA (4.5:1) on the panels; brand
@@ -15,7 +15,7 @@
   --t-panel-2: #15151a;
   --t-grid: rgba(255, 255, 255, 0.065);
   --t-chart-bg: #0a0a0d;
-  /* tertiary text: 5.8:1 on the panel (the SwissCresta default #63636e is 3.3:1) */
+  /* tertiary text: 5.8:1 on the panel (the Aetheris Markets default #63636e is 3.3:1) */
   --k-fg-3: #8b8b96;
   /* the chart's buy colour (TradingView style: buy / rising candles blue, sell / falling red): position lines and
      chips, rising candles and volume, the chart's Buy prices. Not a brand colour, so tenants never replace it.

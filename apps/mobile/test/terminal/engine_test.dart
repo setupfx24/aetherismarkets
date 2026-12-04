@@ -2,10 +2,10 @@
 // orders (a triggered stop-limit is a limit, which way the market has to move to reach one), closed trades from deals
 // (commission share of the entry), equity frames, option entries kept apart; and the rejection texts
 // (symbol_demo_only, stale_price, market_closed…).
-import 'package:ezymex/core/api/api_error.dart';
-import 'package:ezymex/features/terminal/core/models.dart';
-import 'package:ezymex/features/terminal/core/trade_errors.dart';
-import 'package:ezymex/i18n/t.dart';
+import 'package:aetherismarkets/core/api/api_error.dart';
+import 'package:aetherismarkets/features/terminal/core/models.dart';
+import 'package:aetherismarkets/features/terminal/core/trade_errors.dart';
+import 'package:aetherismarkets/i18n/t.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fixtures.dart';
@@ -18,7 +18,7 @@ void main() {
     expect(a.equity, closeTo(5123.45, 1e-9));
     expect(a.margin, 100);
     expect(a.freeMargin, closeTo(5023.45, 1e-9));
-    expect(a.server, 'SwissCresta-Demo');
+    expect(a.server, 'AetherisMarkets-Demo');
     expect(a.refillsLeft, 2);
     expect(a.spreadGroup, 'standard');
     expect(a.group, 'Cent');

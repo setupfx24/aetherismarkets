@@ -3,8 +3,8 @@
 import * as React from "react";
 import { Download, Loader2, Share2 } from "lucide-react";
 import { Button, CopyButton, Dialog, IconButton, Skeleton, Toggle, cn, type ButtonProps } from "@/components/kit";
-import { IS_DEMO } from "@ezymex/mock/mode";
-import { useT } from "@ezymex/i18n/react";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useFlag } from "@/components/tenant-config";
 import { errorToast, growthApi, linkBase, optionStrikeLabel, type Share } from "./api";
 

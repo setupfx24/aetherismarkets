@@ -5,9 +5,9 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { Bell, CandlestickChart, Star } from "lucide-react";
 import { Button, Chip, Delta, Dialog, EquityChart, IconButton, PriceText, Segmented, SymbolAvatar, cn, formatNumber, useFeedMode, useQuote } from "@/components/kit";
-import { ASSET_CLASS_LABEL, IS_DEMO, candles, fetchCandles, getInstrument, isMarketOpen, priceFeed, serverOffset, type Candle, type Instrument } from "@ezymex/mock";
-import { CONTRACT_SPECS } from "@ezymex/mock/markets-extra";
-import { tr, useT } from "@ezymex/i18n/react";
+import { ASSET_CLASS_LABEL, IS_DEMO, candles, fetchCandles, getInstrument, isMarketOpen, priceFeed, serverOffset, type Candle, type Instrument } from "@aetherismarkets/mock";
+import { CONTRACT_SPECS } from "@aetherismarkets/mock/markets-extra";
+import { tr, useT } from "@aetherismarkets/i18n/react";
 import { TERMINAL_URL } from "@/lib/live";
 
 const RANGES = { "1M": 30, "3M": 90, "6M": 180 } as const;

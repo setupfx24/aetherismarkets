@@ -211,9 +211,9 @@ async fn post(app: &App, tenant: &str, payload: &Value) -> anyhow::Result<()> {
     let r = app
         .http
         .post(format!("{}/v1/notify", app.cfg.support_url))
-        .header("x-ezymex-internal", &app.cfg.support_token)
-        .header("x-ezymex-tenant", tenant)
-        .header("x-ezymex-service", "reports")
+        .header("x-aetherismarkets-internal", &app.cfg.support_token)
+        .header("x-aetherismarkets-tenant", tenant)
+        .header("x-aetherismarkets-service", "reports")
         .timeout(std::time::Duration::from_secs(8))
         .json(payload)
         .send()

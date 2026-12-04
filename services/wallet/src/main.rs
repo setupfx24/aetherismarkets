@@ -1,4 +1,4 @@
-//! SwissCresta wallet service (:8095). See services/wallet/README.md.
+//! AetherisMarkets wallet service (:8095). See services/wallet/README.md.
 
 use std::collections::HashMap;
 use std::sync::Arc;

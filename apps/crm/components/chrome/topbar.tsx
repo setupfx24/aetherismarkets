@@ -12,7 +12,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { ChevronDown, CreditCard, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Avatar, Menu, cn, type NavModule, type SubNavItem } from "@/components/kit";
-import { useLocale, useT } from "@ezymex/i18n/react";
+import { useLocale, useT } from "@aetherismarkets/i18n/react";
 import { fmt, useWallet, usdtAvailable, type Overview } from "@/components/wallet-live/api";
 import { activeSub } from "./nav-utils";
 

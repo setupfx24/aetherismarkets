@@ -1,10 +1,10 @@
--- Ezymex staking (Earn): plans with admin-set monthly returns, client positions locked until the end of the term,
+-- Aetheris Markets staking (Earn): plans with admin-set monthly returns, client positions locked until the end of the term,
 -- monthly settlements approved by a second staff member, principal returned to the wallet at maturity.
 -- Every amount is NUMERIC in the plan's currency; periods are server-time calendar months "YYYY-MM".
 
 CREATE TABLE plans (
     id                    BIGSERIAL PRIMARY KEY,
-    tenant                TEXT NOT NULL DEFAULT 'ezymex',
+    tenant                TEXT NOT NULL DEFAULT 'aetherismarkets',
     name                  TEXT NOT NULL,
     currency              TEXT NOT NULL DEFAULT 'USDT',
     min_amount            NUMERIC NOT NULL CHECK (min_amount > 0),
@@ -32,7 +32,7 @@ CREATE INDEX plans_tenant ON plans (tenant, sort, id);
 -- The return of one plan for one month, set by the admin once the month is under way (never in advance).
 CREATE TABLE monthly_rates (
     id          BIGSERIAL PRIMARY KEY,
-    tenant      TEXT NOT NULL DEFAULT 'ezymex',
+    tenant      TEXT NOT NULL DEFAULT 'aetherismarkets',
     plan_id     BIGINT NOT NULL REFERENCES plans(id),
     period      TEXT NOT NULL CHECK (period ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'),
     rate_pct    NUMERIC NOT NULL CHECK (rate_pct >= 0 AND rate_pct <= 100),
@@ -47,7 +47,7 @@ CREATE TABLE monthly_rates (
 -- start day to the maturity day (server time) and is credited back by the maturity worker. No early withdrawal.
 CREATE TABLE positions (
     id                BIGSERIAL PRIMARY KEY,
-    tenant            TEXT NOT NULL DEFAULT 'ezymex',
+    tenant            TEXT NOT NULL DEFAULT 'aetherismarkets',
     user_id           BIGINT NOT NULL,
     user_name         TEXT NOT NULL DEFAULT '',
     plan_id           BIGINT NOT NULL REFERENCES plans(id),
@@ -83,7 +83,7 @@ CREATE INDEX positions_due ON positions (matures_at) WHERE status = 'active';
 -- Wallet calls with their idempotency keys (retried with the same key when the outcome is unknown).
 CREATE TABLE wallet_ops (
     key         TEXT PRIMARY KEY,
-    tenant      TEXT NOT NULL DEFAULT 'ezymex',
+    tenant      TEXT NOT NULL DEFAULT 'aetherismarkets',
     user_id     BIGINT NOT NULL,
     direction   TEXT NOT NULL CHECK (direction IN ('debit', 'credit')),
     kind        TEXT NOT NULL,
@@ -100,7 +100,7 @@ CREATE TABLE wallet_ops (
 -- One month's returns, created from the rates and approved by a different staff member (four-eyes).
 CREATE TABLE settlements (
     id               BIGSERIAL PRIMARY KEY,
-    tenant           TEXT NOT NULL DEFAULT 'ezymex',
+    tenant           TEXT NOT NULL DEFAULT 'aetherismarkets',
     period           TEXT NOT NULL CHECK (period ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'),
     status           TEXT NOT NULL DEFAULT 'pending_approval' CHECK (status IN ('pending_approval', 'approved', 'paid', 'partially_paid', 'rejected')),
     total            NUMERIC NOT NULL,
@@ -128,7 +128,7 @@ CREATE INDEX settlements_tenant ON settlements (tenant, id DESC);
 -- wallet key `staking:reward:<tenant>:<period>:<position>`.
 CREATE TABLE settlement_lines (
     id               BIGSERIAL PRIMARY KEY,
-    tenant           TEXT NOT NULL DEFAULT 'ezymex',
+    tenant           TEXT NOT NULL DEFAULT 'aetherismarkets',
     settlement_id    BIGINT NOT NULL REFERENCES settlements(id),
     period           TEXT NOT NULL,
     position_id      BIGINT NOT NULL REFERENCES positions(id),

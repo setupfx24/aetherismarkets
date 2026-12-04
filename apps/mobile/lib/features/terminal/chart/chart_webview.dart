@@ -1,5 +1,5 @@
 // The chart on Android, in a WebView. Commands go in through `window.K.recv(...)` / `window.K.batch(...)` (one
-// call per frame), events come back on the `EzymexChart` JavaScript channel.
+// call per frame), events come back on the `AetherisMarketsChart` JavaScript channel.
 //
 // Two pages answer that bridge and the app does not care which: the licensed TradingView library
 // (assets/chart/tv-chart.html, the same chart the web terminal runs) when the build has it, and
@@ -41,7 +41,7 @@ class _WebViewChartState extends State<_WebViewChart> {
     _web = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0x00000000))
-      ..addJavaScriptChannel('EzymexChart', onMessageReceived: (m) => _onMessage(m.message))
+      ..addJavaScriptChannel('AetherisMarketsChart', onMessageReceived: (m) => _onMessage(m.message))
       // The page's own console and any file it fails to load, on the app's log. A chart that stops drawing says
       // why in here and nowhere else, and a blank pane on a handset is otherwise a blank pane.
       ..setOnConsoleMessage((m) => debugPrint('chart ${m.level.name}: ${m.message}'))

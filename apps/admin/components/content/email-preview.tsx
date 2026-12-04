@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@ezymex/ui";
+import { cn } from "@aetherismarkets/ui";
 
 /** Replace {{var}} with sample values; unknown variables render as a red token. */
 function renderInline(text: string, samples: Record<string, string>, raw: boolean) {
@@ -30,7 +30,7 @@ export function substitute(text: string, samples: Record<string, string>) {
 }
 
 /**
- * The email as the client receives it: dark SwissCresta shell, masked logo,
+ * The email as the client receives it: dark AetherisMarkets shell, masked logo,
  * ember CTA pill and a regulatory footer. `rtl` flips direction for Arabic/Urdu.
  */
 export function EmailPreview({
@@ -42,7 +42,7 @@ export function EmailPreview({
   rtl,
   raw,
   width = "desktop",
-  brand = "SwissCresta Markets",
+  brand = "AetherisMarkets",
 }: {
   subject: string;
   preheader: string;
@@ -62,7 +62,7 @@ export function EmailPreview({
         <div className="flex items-center gap-2.5">
           <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-[#111114] ring-1 ring-white/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/brand/swisscresta-mark-tile.png" alt="" aria-hidden className="block h-4 w-auto object-contain" />
+            <img src="/assets/brand/aetherismarkets-mark-tile.png" alt="" aria-hidden className="block h-4 w-auto object-contain" />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2 text-[12px]">
@@ -87,8 +87,8 @@ export function EmailPreview({
             {/* The email shell is dark, so the wordmark is always the light-ink artwork — it never follows the admin's theme. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/assets/brand/swisscresta-logo-on-dark.png"
-              alt="SwissCresta"
+              src="/assets/brand/aetherismarkets-logo-on-dark.png"
+              alt="AetherisMarkets"
               className={cn("relative block h-[22px] w-auto object-contain", rtl ? "object-right" : "object-left")}
             />
           </div>
@@ -130,7 +130,7 @@ export function EmailPreview({
                 ? "عقود الفروقات أدوات معقدة وتنطوي على مخاطر عالية لفقدان الأموال بسرعة بسبب الرافعة المالية. يجب أن تفكر فيما إذا كنت تستطيع تحمل مخاطر خسارة أموالك."
                 : "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. 74% of retail investor accounts lose money when trading CFDs. You should consider whether you can afford to take the high risk of losing your money."}
             </p>
-            <p className="mt-2">SwissCresta Markets Ltd · FSA Seychelles SD142 · CT House, Providence, Mahé, Seychelles</p>
+            <p className="mt-2">AetherisMarkets Ltd · FSA Seychelles SD142 · CT House, Providence, Mahé, Seychelles</p>
             <p className="mt-2 flex flex-wrap gap-x-3 text-[#8a8a94]">
               <span className="underline decoration-white/20">{rtl ? "إعدادات البريد" : "Email preferences"}</span>
               <span className="underline decoration-white/20">{rtl ? "سياسة الخصوصية" : "Privacy policy"}</span>

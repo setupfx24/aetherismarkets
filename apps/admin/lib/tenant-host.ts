@@ -1,5 +1,5 @@
 // Server-only: the browser host of the current request. The gateway resolves the broker (tenant) from it
-// (tenant_domains; X-Ezymex-Host wins over X-Ezymex-Tenant, unknown hosts such as localhost fall back to SwissCresta).
+// (tenant_domains; X-AetherisMarkets-Host wins over X-AetherisMarkets-Tenant, unknown hosts such as localhost fall back to AetherisMarkets).
 // Behind Caddy the Host header is the domain the visitor opened; Caddy only routes configured domains here.
 
 import { headers } from "next/headers";
@@ -24,7 +24,7 @@ export async function requestHost(): Promise<string | undefined> {
  *
  * `new URL(path, req.url)` is not that. The app is started with `next start -H 127.0.0.1`, so behind the edge
  * Next builds `req.url` from the bind address and the browser is sent to localhost:3000. The edge forwards
- * the real Host (deploy/nginx/ezymex-proxy.conf), so that is what we build on, falling back to `req.url`
+ * the real Host (deploy/nginx/aetherismarkets-proxy.conf), so that is what we build on, falling back to `req.url`
  * when there is no usable host (tests, direct access).
  */
 export function publicUrl(req: { url: string; headers: Headers }, path: string): URL {

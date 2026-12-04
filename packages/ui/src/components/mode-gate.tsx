@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import { usePathname } from "next/navigation";
-import { IS_DEMO, pathAllowed } from "@ezymex/mock";
+import { IS_DEMO, pathAllowed } from "@aetherismarkets/mock";
 import { EmptyState } from "./data";
 
 /** Shown in live builds for modules that aren't backed by a real service yet. */
-export function ComingSoon({ title = "Coming soon", text = "This part of SwissCresta is being connected to live data and will be available shortly.", action }: { title?: string; text?: string; action?: React.ReactNode }) {
+export function ComingSoon({ title = "Coming soon", text = "This part of AetherisMarkets is being connected to live data and will be available shortly.", action }: { title?: string; text?: string; action?: React.ReactNode }) {
   return (
     <div className="grid min-h-[60vh] place-items-center px-4">
       <EmptyState illustration="hourglass_not_done" title={title} text={text} action={action} />

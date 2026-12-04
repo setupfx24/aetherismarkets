@@ -1,7 +1,7 @@
 "use client";
 
 /** Live-build helpers for the trading pages that talk to the engine outside the dealing desk (accounts, groups). */
-import { Chip } from "@ezymex/ui";
+import { Chip } from "@aetherismarkets/ui";
 import { sendJson } from "@/components/live/kit";
 import { PRODUCT_LABEL, type AuditEntry, type DeskResult, type Product, type Reason, type RestTradingDesk } from "@/lib/trading-desk";
 

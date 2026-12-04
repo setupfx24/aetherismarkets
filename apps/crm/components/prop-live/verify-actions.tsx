@@ -4,7 +4,7 @@ import * as React from "react";
 import { toast } from "sonner";
 import { Download, Link2 } from "lucide-react";
 import { Button } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 
 /** Copy-link and download buttons on the public verify page. */
 export function VerifyActions({ code }: { code: string }) {
@@ -21,7 +21,7 @@ export function VerifyActions({ code }: { code: string }) {
       <Button variant="surface" onClick={copy}>
         <Link2 /> {t("prop.verify.copyLink")}
       </Button>
-      <a href={`/verify/${code}/image?download=1`} download={`ezymex-certificate-${code}.png`}>
+      <a href={`/verify/${code}/image?download=1`} download={`aetherismarkets-certificate-${code}.png`}>
         <Button variant="ember">
           <Download /> {t("prop.verify.downloadPng")}
         </Button>

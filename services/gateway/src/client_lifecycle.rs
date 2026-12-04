@@ -482,7 +482,7 @@ pub async fn delete_with<F: Finance>(st: &AppState, ctx: &Ctx, me: &Staff, id: i
         exec("DELETE FROM users WHERE id = $1").execute(&mut *tx).await?;
     } else {
         // D92 locks name and date of birth once identity is verified; erasure is the deliberate exception
-        sqlx::query("SELECT set_config('ezymex.identity_unlock', 'on', true)").execute(&mut *tx).await?;
+        sqlx::query("SELECT set_config('aetherismarkets.identity_unlock', 'on', true)").execute(&mut *tx).await?;
         sqlx::query(
             "UPDATE users SET email = 'deleted-' || id || '@deleted.invalid', first_name = 'Deleted', last_name = 'Client', phone_dial = '', phone = '',
                     date_of_birth = DATE '1900-01-01', password_hash = '!deleted-no-login', google_sub = NULL, google_linked_at = NULL, avatar_url = NULL,

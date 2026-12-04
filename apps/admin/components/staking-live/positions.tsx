@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Download, RefreshCw, Search, ShieldCheck, X } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Card, Chip, DataTable, Dialog, PageHeader, Progress, Reveal, Segmented, Skeleton, type Column } from "@ezymex/ui";
+import { Button, Card, Chip, DataTable, Dialog, PageHeader, Progress, Reveal, Segmented, Skeleton, type Column } from "@aetherismarkets/ui";
 import { MiniStat, Section } from "@/components/config/kit";
 import { FilterSelect, Pager, TableSkeleton, ago, day, downloadCsv, downloadPdf, qs, useApi, useDebounced, useNow, when } from "@/components/live/kit";
 import { S, stakingGet, type PlansDoc, type Position, type PositionDetail, type PositionReturn, type PositionStatus, type PositionsDoc } from "./api";

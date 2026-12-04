@@ -1,7 +1,7 @@
 "use client";
 
-import { Card, EmptyState, PageHeader } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { Card, EmptyState, PageHeader } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LivePayoutBatches } from "@/components/partners-live/payouts";
 
 /** Read from the IB service; the demo showcase has no mock for this page. */

@@ -9,7 +9,7 @@ pub const MAX_MEDIA_BYTES: usize = 5 * 1024 * 1024;
 pub struct Config {
     pub bind: String,
     pub database_url: String,
-    /// Shared secret callers send in `X-Ezymex-Internal`. Empty = check disabled (development only).
+    /// Shared secret callers send in `X-AetherisMarkets-Internal`. Empty = check disabled (development only).
     pub internal_token: String,
     pub production: bool,
     pub gateway_url: String,
@@ -103,7 +103,7 @@ impl Config {
         }
         Ok(Self {
             bind: var("GROWTH_BIND", "127.0.0.1:8101"),
-            database_url: var("GROWTH_DATABASE_URL", "postgres://postgres@127.0.0.1:5433/ezymex_growth"),
+            database_url: var("GROWTH_DATABASE_URL", "postgres://postgres@127.0.0.1:5433/aetherismarkets_growth"),
             internal_token,
             production,
             gateway_url: var("GATEWAY_URL", "http://127.0.0.1:8080").trim_end_matches('/').to_string(),
@@ -117,7 +117,7 @@ impl Config {
             reports_url: var("REPORTS_URL", "http://127.0.0.1:8102").trim_end_matches('/').to_string(),
             reports_token: var("REPORTS_INTERNAL_TOKEN", ""),
             instruments_file: var("INSTRUMENTS_FILE", concat!(env!("CARGO_MANIFEST_DIR"), "/../../config/instruments.json")),
-            storage_dir: var("GROWTH_STORAGE_DIR", &format!("{}/.ezymex-data/growth", home())),
+            storage_dir: var("GROWTH_STORAGE_DIR", &format!("{}/.aetherismarkets-data/growth", home())),
             max_media_bytes: MAX_MEDIA_BYTES,
             workers: var("GROWTH_WORKERS", "true") != "false",
             sync_secs: var("GROWTH_SYNC_SECS", "30").parse().unwrap_or(30).max(1),
@@ -147,7 +147,7 @@ impl Config {
             reports_url: "http://127.0.0.1:9".into(),
             reports_token: String::new(),
             instruments_file: concat!(env!("CARGO_MANIFEST_DIR"), "/../../config/instruments.json").into(),
-            storage_dir: std::env::temp_dir().join(format!("ezymex-growth-test-{}", std::process::id())).to_string_lossy().into_owned(),
+            storage_dir: std::env::temp_dir().join(format!("aetherismarkets-growth-test-{}", std::process::id())).to_string_lossy().into_owned(),
             max_media_bytes: MAX_MEDIA_BYTES,
             workers: false,
             sync_secs: 30,

@@ -5,8 +5,8 @@ import { useTheme } from "next-themes";
 import { LineStyle, type IPriceLine, type UTCTimestamp } from "lightweight-charts";
 import { toast } from "@/lib/notify";
 import { ArrowDownRight, ArrowUpRight, Bell, Camera, CandlestickChart, Crosshair, Layers, Minus, Plus, ShoppingCart, SlidersHorizontal, X } from "lucide-react";
-import { getInstrument, priceFeed } from "@ezymex/mock";
-import { cn } from "@ezymex/ui";
+import { getInstrument, priceFeed } from "@aetherismarkets/mock";
+import { cn } from "@aetherismarkets/ui";
 import { lotOf, useTerminal, type Anchor, type ChartTab, type Drawing } from "@/lib/store";
 import { CHART_TYPES, TF_SECONDS, TIMEFRAMES, fmtPrice, fmtVol, roundPrice } from "@/lib/trading";
 import { useContextMenu, type MenuItem } from "@/components/ui/menu";
@@ -18,8 +18,8 @@ import { OneClickPanel } from "./one-click";
 import { TradeChips, lineColor, useTradeLineState, type LineDrag, type TLine } from "./trade-overlay";
 import { clearDrawings, drawPrefs, editDrawings, setDrawPrefs, useDrawPrefs } from "./drawings";
 import { openRegister } from "@/lib/guest";
-import { useT } from "@ezymex/i18n/react";
-import type { MessageKey } from "@ezymex/i18n";
+import { useT } from "@aetherismarkets/i18n/react";
+import type { MessageKey } from "@aetherismarkets/i18n";
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 

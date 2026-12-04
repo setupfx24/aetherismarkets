@@ -23,7 +23,7 @@ function useCtx() {
   return c;
 }
 
-/** Header action: "Log in as client" (Client Area or SwissCresta Trader). */
+/** Header action: "Log in as client" (Client Area or AetherisMarkets Trader). */
 export function ClientStaffActions() {
   const { id, name, controls } = useCtx();
   return <ImpersonateButton id={id} name={name} controls={controls.data} />;

@@ -1,18 +1,18 @@
-// A SwissCresta Trader test harness: a provider container on the preview trade server (lib/features/terminal/preview), with
+// A AetherisMarkets Trader test harness: a provider container on the preview trade server (lib/features/terminal/preview), with
 // the account stream on a fake socket the test drives, notifications recorded instead of shown, and English texts.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:ezymex/core/api/api_providers.dart';
-import 'package:ezymex/core/app_info.dart';
-import 'package:ezymex/core/auth/secure_store.dart';
-import 'package:ezymex/core/notifications/notifications.dart';
-import 'package:ezymex/core/prefs.dart';
-import 'package:ezymex/features/terminal/core/market.dart';
-import 'package:ezymex/features/terminal/core/terminal_controller.dart';
-import 'package:ezymex/i18n/i18n.dart';
-import 'package:ezymex/preview/preview_adapter.dart';
+import 'package:aetherismarkets/core/api/api_providers.dart';
+import 'package:aetherismarkets/core/app_info.dart';
+import 'package:aetherismarkets/core/auth/secure_store.dart';
+import 'package:aetherismarkets/core/notifications/notifications.dart';
+import 'package:aetherismarkets/core/prefs.dart';
+import 'package:aetherismarkets/features/terminal/core/market.dart';
+import 'package:aetherismarkets/features/terminal/core/terminal_controller.dart';
+import 'package:aetherismarkets/i18n/i18n.dart';
+import 'package:aetherismarkets/preview/preview_adapter.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -96,7 +96,7 @@ class Harness {
   RecordingNotifications get notes => container.read(notificationsProvider.notifier) as RecordingNotifications;
 
   static Future<Harness> create({List<Override> extra = const []}) async {
-    SharedPreferences.setMockInitialValues({'ezymex.locale': 'en'});
+    SharedPreferences.setMockInitialValues({'aetherismarkets.locale': 'en'});
     final prefs = await Prefs.open();
     final en = catalog('en');
     final engines = <FakeChannel>[];
@@ -105,7 +105,7 @@ class Harness {
         prefsProvider.overrideWithValue(prefs),
         i18nBootProvider.overrideWithValue(I18nBundle(locale: 'en', english: en, messages: en)),
         appInfoProvider.overrideWithValue(const AppInfo(version: '1.0.0', build: '1', osVersion: 'Android 15', model: 'Pixel 8')),
-        secureStoreProvider.overrideWithValue(MemorySecureStore({'ezymex.device': 'test-device-0000000000'})),
+        secureStoreProvider.overrideWithValue(MemorySecureStore({'aetherismarkets.device': 'test-device-0000000000'})),
         httpAdapterProvider.overrideWithValue(PreviewAdapter(latency: Duration.zero)),
         notificationsProvider.overrideWith(RecordingNotifications.new),
         engineConnectorProvider.overrideWithValue((uri) {

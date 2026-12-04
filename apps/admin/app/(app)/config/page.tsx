@@ -4,11 +4,11 @@ import * as React from "react";
 import Link from "next/link";
 import { Archive, Copy, History, Layers, MoreHorizontal, Pencil, Plus, Route as RouteIcon, Users, Wallet } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Card, CardHeader, Chip, IconButton, KpiCard, Menu, Money, PageHeader, Reveal, Segmented, cn, formatCompact, formatDateTime, type ChipTone } from "@ezymex/ui";
-import { ADMIN_GROUPS, type AdminGroup } from "@ezymex/mock/admin-config";
+import { Button, Card, CardHeader, Chip, IconButton, KpiCard, Menu, Money, PageHeader, Reveal, Segmented, cn, formatCompact, formatDateTime, type ChipTone } from "@aetherismarkets/ui";
+import { ADMIN_GROUPS, type AdminGroup } from "@aetherismarkets/mock/admin-config";
 import { GroupEditor, ROUTE_LABEL, CHARGE_LABEL, blankGroup } from "@/components/config/group-editor";
 import { auditToast, useReason } from "@/components/config/kit";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveGroupsPage } from "@/components/trading-live/groups";
 import { ProductChip } from "@/components/trading-live/kit";
 

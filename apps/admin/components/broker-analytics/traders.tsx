@@ -2,15 +2,15 @@
 
 // Analytics → Traders: who wins and who loses against the book, by day, week or month. Live builds read the
 // reports service (GET /api/reports/traders → /v1/admin/traders); demo builds compute the same report from the
-// mock book (@ezymex/mock/admin-broker-analytics).
+// mock book (@aetherismarkets/mock/admin-broker-analytics).
 
 import * as React from "react";
 import Link from "next/link";
 import { CalendarRange, Coins, Flame, PieChart, RefreshCw, RotateCcw, Scale, Sigma, TrendingDown, TrendingUp, Trophy, Users } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Card, CardHeader, DataTable, Donut, Input, KpiCard, Money, PageHeader, Reveal, Segmented, cn, formatNumber, type Column } from "@ezymex/ui";
-import { ANL_TODAY } from "@ezymex/mock/admin-growth-analytics";
-import { baDefaultRange, baTraders, type TraderPeriod, type TraderRow, type TradersReport } from "@ezymex/mock/admin-broker-analytics";
+import { Button, Card, CardHeader, DataTable, Donut, Input, KpiCard, Money, PageHeader, Reveal, Segmented, cn, formatNumber, type Column } from "@aetherismarkets/ui";
+import { ANL_TODAY } from "@aetherismarkets/mock/admin-growth-analytics";
+import { baDefaultRange, baTraders, type TraderPeriod, type TraderRow, type TradersReport } from "@aetherismarkets/mock/admin-broker-analytics";
 import { StackedBars } from "@/components/analytics/stacked-bars";
 import { LineChart } from "@/components/analytics/line-chart";
 import { ExportActions } from "@/components/analytics/common";

@@ -1,4 +1,4 @@
-// Server-only client for the SwissCresta wallet service (services/wallet, 127.0.0.1:8095).
+// Server-only client for the AetherisMarkets wallet service (services/wallet, 127.0.0.1:8095).
 // The browser never sees the service or WALLET_INTERNAL_TOKEN: route handlers under /api/wallet resolve the
 // signed-in client from the gateway session cookie and pass that user id. Contract: services/wallet/README.md.
 
@@ -15,9 +15,9 @@ export async function wallet<T = Record<string, unknown>>(
   init: { method?: "GET" | "POST"; body?: unknown; user: GatewayUser; req: NextRequest },
 ): Promise<WalletResult<T>> {
   const headers: Record<string, string> = {
-    "x-ezymex-internal": WALLET_TOKEN,
-    "x-ezymex-tenant": init.user.tenant?.slug || "ezymex",
-    "x-ezymex-service": "crm",
+    "x-aetherismarkets-internal": WALLET_TOKEN,
+    "x-aetherismarkets-tenant": init.user.tenant?.slug || "aetherismarkets",
+    "x-aetherismarkets-service": "crm",
     "x-forwarded-for": clientIp(init.req.headers),
   };
   const ua = init.req.headers.get("user-agent");
@@ -41,9 +41,9 @@ export async function wallet<T = Record<string, unknown>>(
 /** Identity headers of a wallet call for the signed-in client (the user id itself goes into the path / query). */
 function clientHeaders(user: GatewayUser, req: NextRequest): Record<string, string> {
   const headers: Record<string, string> = {
-    "x-ezymex-internal": WALLET_TOKEN,
-    "x-ezymex-tenant": user.tenant?.slug || "ezymex",
-    "x-ezymex-service": "crm",
+    "x-aetherismarkets-internal": WALLET_TOKEN,
+    "x-aetherismarkets-tenant": user.tenant?.slug || "aetherismarkets",
+    "x-aetherismarkets-service": "crm",
     "x-forwarded-for": clientIp(req.headers),
   };
   const ua = req.headers.get("user-agent");
@@ -95,8 +95,8 @@ export async function walletImage(path: string, init: { user: GatewayUser; req: 
  */
 export async function walletCallback(path: string, raw: ArrayBuffer, hmac: string | null): Promise<WalletResult> {
   const headers: Record<string, string> = {
-    "x-ezymex-internal": WALLET_TOKEN,
-    "x-ezymex-service": "oxapay",
+    "x-aetherismarkets-internal": WALLET_TOKEN,
+    "x-aetherismarkets-service": "oxapay",
     "content-type": "application/json",
   };
   if (hmac) headers.hmac = hmac;

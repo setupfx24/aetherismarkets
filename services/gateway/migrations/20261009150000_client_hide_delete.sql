@@ -31,10 +31,10 @@ CREATE INDEX deleted_users_changed_idx ON deleted_users (deleted_at, id);
 -- tenant isolation, like every tenant-scoped table (20260929180000_tenant_domains_rls.sql)
 ALTER TABLE deleted_users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE deleted_users FORCE ROW LEVEL SECURITY;
-CREATE POLICY tenant_isolation ON deleted_users USING (ezymex_tenant_row(tenant_id)) WITH CHECK (ezymex_tenant_row(tenant_id));
+CREATE POLICY tenant_isolation ON deleted_users USING (aetherismarkets_tenant_row(tenant_id)) WITH CHECK (aetherismarkets_tenant_row(tenant_id));
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ezymex_tenant') THEN
-        EXECUTE 'GRANT SELECT, INSERT, UPDATE, DELETE ON deleted_users TO ezymex_tenant';
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'aetherismarkets_tenant') THEN
+        EXECUTE 'GRANT SELECT, INSERT, UPDATE, DELETE ON deleted_users TO aetherismarkets_tenant';
     END IF;
 END $$;

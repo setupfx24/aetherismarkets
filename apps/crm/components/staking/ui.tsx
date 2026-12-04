@@ -7,7 +7,7 @@ import * as React from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, RotateCw, ShieldAlert } from "lucide-react";
 import { Button, Card, Chip, EmptyState, cn } from "@/components/kit";
-import { useFormat, useT } from "@ezymex/i18n/react";
+import { useFormat, useT } from "@aetherismarkets/i18n/react";
 import { ERROR_LINK, STATUS_TONE, StakingError, periodDate, type PositionStatus } from "./api";
 
 /** Money, month, rate and date formatting for the staking pages. */

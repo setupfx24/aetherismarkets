@@ -3,16 +3,16 @@
 // manager's dashboard with a per-account percent).
 import 'dart:async';
 
-import 'package:ezymex/features/social/copy_screen.dart';
-import 'package:ezymex/features/social/discover_screen.dart';
-import 'package:ezymex/features/social/investments_screen.dart';
-import 'package:ezymex/features/social/mam_screen.dart';
-import 'package:ezymex/features/social/managed_screen.dart';
-import 'package:ezymex/features/social/master_profile_screen.dart';
-import 'package:ezymex/features/social/pamm_screen.dart';
-import 'package:ezymex/preview/c2/social.dart';
-import 'package:ezymex/router/router.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/features/social/copy_screen.dart';
+import 'package:aetherismarkets/features/social/discover_screen.dart';
+import 'package:aetherismarkets/features/social/investments_screen.dart';
+import 'package:aetherismarkets/features/social/mam_screen.dart';
+import 'package:aetherismarkets/features/social/managed_screen.dart';
+import 'package:aetherismarkets/features/social/master_profile_screen.dart';
+import 'package:aetherismarkets/features/social/pamm_screen.dart';
+import 'package:aetherismarkets/preview/c2/social.dart';
+import 'package:aetherismarkets/router/router.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

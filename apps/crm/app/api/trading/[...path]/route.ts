@@ -6,12 +6,12 @@ import { tenantConfig } from "@/lib/tenant-config";
 import { Memo } from "@/lib/memo";
 import { wallet } from "@/lib/wallet";
 import { reportsFetch } from "@/lib/reports";
-import { buildTablePdf } from "@ezymex/ui/table-pdf";
+import { buildTablePdf } from "@aetherismarkets/ui/table-pdf";
 import { dealCommission, dealPremiumsUsd, isOptionTrade, matchesInstrument, optionTerms, usdFactorOf, type DealOption } from "@/components/trading/option-deal";
 
 // Client Area trading BFF. Browser -> /api/trading/<route> (same origin) -> trading engine /v1/…
 // The client is resolved from the HttpOnly gateway session cookie (gateway /v1/auth/me); the engine gets
-// that user id in X-Ezymex-User-Id and returns 404 for accounts the user doesn't own. A user id sent by the
+// that user id in X-AetherisMarkets-User-Id and returns 404 for accounts the user doesn't own. A user id sent by the
 // browser is never used. CSRF: cookies are SameSite=Lax, POSTs must be JSON with a same-origin Origin.
 //
 //   GET  groups                              open-account groups and their specs (with `product`: cfd | options)
@@ -20,7 +20,7 @@ import { dealCommission, dealPremiumsUsd, isOptionTrade, matchesInstrument, opti
 //                                            group only while the broker's Options module is on
 //   GET  accounts/{login}                    {account, positions[], orders[]}
 //   GET  accounts/{login}/history?from&to&page&limit[&instrument=option|cfd]
-//                                            instrument: only SwissCresta FX Options deals (or only CFD deals); the BFF pages
+//                                            instrument: only AetherisMarkets FX Options deals (or only CFD deals); the BFF pages
 //                                            through the period itself so the paging and totals match the filter
 //   GET  accounts/{login}/ledger?from&to&page&limit
 //   GET  accounts/{login}/export?kind=history|ledger&from&to[&instrument=option|cfd]   CSV download (times in UTC)
@@ -30,7 +30,7 @@ import { dealCommission, dealPremiumsUsd, isOptionTrade, matchesInstrument, opti
 //
 // Passwords and leverage need an emailed-code confirmation (D20): the browser gets a step-up token from
 // /api/auth/stepup-verify (action trading_password | investor_password | leverage, target = login) and sends it
-// as `stepup_token` (or X-Ezymex-Stepup). It is checked against the account first, then redeemed once with the
+// as `stepup_token` (or X-AetherisMarkets-Stepup). It is checked against the account first, then redeemed once with the
 // gateway, and only then does the engine make the change.
 //   POST accounts/{login}/sso                {url, expiresAt}: url = NEXT_PUBLIC_TERMINAL_URL + "/?sso=<token>"
 //   GET  accounts/{login}/archive-check      {canArchive, needsEmpty, positions, orders, balance, credit, bonus, blockers[]}
@@ -177,7 +177,7 @@ export async function GET(req: NextRequest, { params }: Ctx) {
     if (!r.ok) return reply(r.status, await r.json().catch(() => ({ error: { code: "unavailable", message: "The history could not be prepared." } })));
     return new NextResponse(r.body, {
       status: 200,
-      headers: { ...NO_STORE, "content-type": "application/zip", "content-disposition": r.headers.get("content-disposition") ?? `attachment; filename="ezymex-${login}-history.zip"`, "x-content-type-options": "nosniff" },
+      headers: { ...NO_STORE, "content-type": "application/zip", "content-disposition": r.headers.get("content-disposition") ?? `attachment; filename="aetherismarkets-${login}-history.zip"`, "x-content-type-options": "nosniff" },
     });
   }
 
@@ -526,7 +526,7 @@ async function exportCsv(req: NextRequest, user: GatewayUser, login: string) {
   let table: (string | number | null | undefined)[][];
   let textCols: ReadonlySet<number>;
   if (kind === "history") {
-    // SwissCresta FX Options deals: Volume = contracts, Price / Open price = premium per unit of the underlying (quote
+    // AetherisMarkets FX Options deals: Volume = contracts, Price / Open price = premium per unit of the underlying (quote
     // currency); the option columns give the terms and the premiums in USD per contract
     const usdFactor = rows.some((d) => isOptionTrade(d as unknown as DealRow)) ? await accountUsdFactor(req, user, login) : 1;
     head = ["Time (UTC)", "Deal", "Position", "Order", "Symbol", "Type", "Direction", "Volume", "Price", "Open price", "Open time (UTC)", "Commission", "Swap", "Profit", "Reason", "Comment", "Instrument", "Underlying", "Call/Put", "Strike", "Expiry", "Quote currency", "Premium per contract (USD)", "Open premium per contract (USD)"];
@@ -549,14 +549,14 @@ async function exportCsv(req: NextRequest, user: GatewayUser, login: string) {
   }
 
   const span = [range.get("from"), range.get("to")].filter(Boolean).map((s) => s!.slice(0, 10)).join("_");
-  const stem = `ezymex-${login}-${kind === "history" ? (inst === "option" ? "options" : inst === "cfd" ? "cfd-trades" : "trades") : "ledger"}${span ? `-${span}` : ""}`;
+  const stem = `aetherismarkets-${login}-${kind === "history" ? (inst === "option" ? "options" : inst === "cfd" ? "cfd-trades" : "trades") : "ledger"}${span ? `-${span}` : ""}`;
 
   if (sp.get("format") === "pdf") {
     const period = span ? span.replace("_", " to ") : "all time";
     const { bytes } = buildTablePdf(head, table, {
       title: kind === "history" ? "Trade history" : "Ledger",
       subtitle: `Account ${login} · ${period} · times in UTC`,
-      footer: "SwissCresta",
+      footer: "AetherisMarkets",
     });
     return new NextResponse(bytes, {
       status: 200,

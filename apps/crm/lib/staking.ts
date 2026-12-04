@@ -14,12 +14,12 @@ const UNAVAILABLE = { error: { code: "unavailable", message: "Staking is unavail
 
 export async function staking<T = Record<string, unknown>>(path: string, init: { method?: "GET" | "POST"; body?: unknown; user: GatewayUser; timeoutMs?: number }): Promise<StakingResult<T>> {
   const headers: Record<string, string> = {
-    "x-ezymex-internal": STAKING_TOKEN,
-    "x-ezymex-tenant": init.user.tenant?.slug || "ezymex",
-    "x-ezymex-user-id": String(init.user.id),
+    "x-aetherismarkets-internal": STAKING_TOKEN,
+    "x-aetherismarkets-tenant": init.user.tenant?.slug || "aetherismarkets",
+    "x-aetherismarkets-user-id": String(init.user.id),
   };
   const name = `${init.user.first_name ?? ""} ${init.user.last_name ?? ""}`.trim();
-  if (name) headers["x-ezymex-name"] = encodeURIComponent(name);
+  if (name) headers["x-aetherismarkets-name"] = encodeURIComponent(name);
   if (init.body !== undefined) headers["content-type"] = "application/json";
   try {
     const res = await fetch(`${STAKING_URL}${path}`, {

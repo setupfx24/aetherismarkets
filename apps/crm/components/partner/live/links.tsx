@@ -54,7 +54,7 @@ import {
   type Campaign,
   type CampaignsResp,
 } from "./api";
-import { Trans, useFormat, useT } from "@ezymex/i18n/react";
+import { Trans, useFormat, useT } from "@aetherismarkets/i18n/react";
 import { CardEmpty, InactiveLinkNote, PageFallback, SkeletonGrid } from "./ui";
 import { QrDialog, useQrCode, type QrTheme } from "./qr";
 
@@ -349,7 +349,7 @@ function QrCard({
     size: px,
     theme,
     logo,
-    fileBase: `ezymex-${code}${c.slug ? `-${c.slug}` : ""}-qr`,
+    fileBase: `aetherismarkets-${code}${c.slug ? `-${c.slug}` : ""}-qr`,
   });
   return (
     <Card className="flex h-full flex-col">
@@ -872,7 +872,7 @@ export function LivePartnerLinks() {
                   : undefined
               }
               searchPlaceholder={t("partner.links.search")}
-              exportName={own ? "ezymex-campaign-links" : undefined}
+              exportName={own ? "aetherismarkets-campaign-links" : undefined}
             />
             {own === 0 && (
               <CardEmpty
@@ -932,8 +932,8 @@ export function LivePartnerLinks() {
         }
         fileBase={
           qrFor
-            ? `ezymex-${code}${qrFor.slug ? `-${qrFor.slug}` : ""}-qr`
-            : "ezymex-qr"
+            ? `aetherismarkets-${code}${qrFor.slug ? `-${qrFor.slug}` : ""}-qr`
+            : "aetherismarkets-qr"
         }
       />
     </div>

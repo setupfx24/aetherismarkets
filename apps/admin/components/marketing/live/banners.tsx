@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { BadgePercent, CalendarDays, CalendarRange, Eye, Image as ImageIcon, LayoutPanelTop, MapPin, Megaphone, MousePointerClick, Newspaper, Pencil, Plus, RefreshCw, Trash2, Users, Video, X } from "lucide-react";
-import { Button, Card, CardHeader, Chip, KpiCard, PageHeader, Reveal, Segmented, cn } from "@ezymex/ui";
+import { Button, Card, CardHeader, Chip, KpiCard, PageHeader, Reveal, Segmented, cn } from "@aetherismarkets/ui";
 import { TableSkeleton, day, qs, useApi, useDebounced } from "@/components/live/kit";
 import { M, imageSrc, mkSend, type AccountType, type Banner, type BannerInput, type BannerKind, type BannerLayout, type BannerView, type Kyc, type Overview, type Placement, type Tone } from "./api";
 import {

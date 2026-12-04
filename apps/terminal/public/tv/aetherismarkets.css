@@ -1,4 +1,4 @@
-/* Ezymex inside the TradingView Advanced Charts frame (custom_css_url; components/chart/tv-chart.tsx). The colours are
+/* Aetheris Markets inside the TradingView Advanced Charts frame (custom_css_url; components/chart/tv-chart.tsx). The colours are
    set at run time from the terminal's tokens (--tv-color-*, --ezx-*: lib/tv/style.ts), for the theme and the broker.
 
    This file is fetched inside the library's iframe, which a page reload does not refresh - the browser keeps the

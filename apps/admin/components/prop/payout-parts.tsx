@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Check, CheckCircle2, X, XCircle } from "lucide-react";
-import { Button, Chip, Dialog, StatusChip, Tooltip, cn } from "@ezymex/ui";
+import { Button, Chip, Dialog, StatusChip, Tooltip, cn } from "@aetherismarkets/ui";
 import { Addr, MiniStat, PersonCell, TxHash } from "@/components/config/kit";
 import { fmtDate, fmtDateTime, type PayoutRequest } from "./data";
 

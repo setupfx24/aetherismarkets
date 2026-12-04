@@ -436,7 +436,7 @@ class _AccrualsCardState extends State<_AccrualsCard> {
                     ? null
                     : () => shareCsv(
                         context,
-                        'ezymex-cashback',
+                        'aetherismarkets-cashback',
                         [
                           t('common.date'),
                           t('rewards.cashback.colDeal'),

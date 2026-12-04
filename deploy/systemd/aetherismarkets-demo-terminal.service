@@ -1,0 +1,16 @@
+[Unit]
+Description=Aetheris Markets DEMO Aetheris Markets Trader (:4002, mock showcase)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=aetherismarkets
+WorkingDirectory=/home/aetherismarkets/aetherismarkets-demo/apps/terminal
+Environment=NODE_ENV=production
+ExecStart=/home/aetherismarkets/aetherismarkets-demo/apps/terminal/node_modules/.bin/next start -p 4002 -H 127.0.0.1
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

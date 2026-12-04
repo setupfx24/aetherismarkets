@@ -22,11 +22,11 @@ import {
   formatNumber,
   shortHash,
   type Column,
-} from "@ezymex/ui";
-import { PEOPLE } from "@ezymex/mock";
-import { ANL_REG_HISTORY, ANL_REG_REPORTS, anlHash, type AnlRegHistory } from "@ezymex/mock/admin-growth-analytics";
+} from "@aetherismarkets/ui";
+import { PEOPLE } from "@aetherismarkets/mock";
+import { ANL_REG_HISTORY, ANL_REG_REPORTS, anlHash, type AnlRegHistory } from "@aetherismarkets/mock/admin-growth-analytics";
 import { RegReportCard, type GeneratedExport } from "@/components/analytics/reg-report-card";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveRegulatory } from "@/components/reports/live-ops";
 
 const FMT_TONE = { CSV: "neutral", XML: "info", XLSX: "up" } as const;

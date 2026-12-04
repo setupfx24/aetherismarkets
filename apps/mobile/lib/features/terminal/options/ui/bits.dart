@@ -631,9 +631,9 @@ class OrderStatusChip extends StatelessWidget {
   }
 }
 
-/// Barrier legs and house positions are priced by SwissCresta, not traded on the order book.
-class EzymexQuotedTag extends StatelessWidget {
-  const EzymexQuotedTag({super.key});
+/// Barrier legs and house positions are priced by AetherisMarkets, not traded on the order book.
+class AetherisMarketsQuotedTag extends StatelessWidget {
+  const AetherisMarketsQuotedTag({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -647,12 +647,12 @@ class EzymexQuotedTag extends StatelessWidget {
         borderRadius: BorderRadius.circular(3),
         border: Border.all(color: k.gold.withValues(alpha: 0.35)),
       ),
-      child: Text(context.t('trader.opt.rfq.ezymexQuoted'), style: context.text.micro.copyWith(fontSize: 9, color: k.gold)),
+      child: Text(context.t('trader.opt.rfq.aetherismarketsQuoted'), style: context.text.micro.copyWith(fontSize: 9, color: k.gold)),
     );
   }
 }
 
-/// The ticket's "SwissCresta-quoted" note while the book is on.
+/// The ticket's "AetherisMarkets-quoted" note while the book is on.
 class HouseRouteNote extends StatelessWidget {
   const HouseRouteNote({super.key});
 
@@ -669,7 +669,7 @@ class HouseRouteNote extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const EzymexQuotedTag(),
+          const AetherisMarketsQuotedTag(),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

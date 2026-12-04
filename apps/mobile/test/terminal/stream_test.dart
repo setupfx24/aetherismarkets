@@ -1,8 +1,8 @@
 // The account on screen over the engine stream (web store.tsx engine mode): the terminal opens the client's own
 // account (`trade/sessions`), loads `trade/state`, then every frame keeps it current. Option entries stay apart for
 // the options mode; engine notifications become banners in the bell; resync / ended reconnect with a fresh ticket.
-import 'package:ezymex/features/terminal/core/sessions.dart';
-import 'package:ezymex/features/terminal/core/terminal_controller.dart';
+import 'package:aetherismarkets/features/terminal/core/sessions.dart';
+import 'package:aetherismarkets/features/terminal/core/terminal_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fixtures.dart';
@@ -201,7 +201,7 @@ void main() {
     expect(await s.activate('20017734'), isTrue);
     expect(c.read(activeTradeSessionProvider)!.login, '20017734');
     expect(c.read(tradeSessionsProvider).sessions.keys, containsAll(['10042817', '20017734']));
-    final inv = await s.loginWithPassword(login: '10051123', password: 'investor-pass', server: 'SwissCresta-Live');
+    final inv = await s.loginWithPassword(login: '10051123', password: 'investor-pass', server: 'AetherisMarkets-Live');
     expect(inv.readOnly, isTrue);
     expect(inv.own, isFalse);
     expect(c.read(activeTradeSessionProvider)!.login, '10051123');

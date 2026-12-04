@@ -7,7 +7,7 @@
 //! again (`Tries`), and a second relay takes over when `SMTP_FALLBACK_HOST` names one. Sign-in codes went
 //! missing on 11, 16 and 17 November 2026 because one broken TLS connection was the end of the matter.
 //!
-//! Every email has a plain-text and an HTML part. The SwissCresta logo is embedded inline (cid:), so it shows
+//! Every email has a plain-text and an HTML part. The AetherisMarkets logo is embedded inline (cid:), so it shows
 //! without remote images and without the web apps being publicly reachable.
 
 use lettre::message::{header::ContentType, Attachment, Mailbox, MultiPart, SinglePart};
@@ -19,7 +19,7 @@ use crate::identity::Purpose;
 use crate::mail_i18n;
 
 const LOGO_PNG: &[u8] = include_bytes!("../assets/email-logo.png");
-const LOGO_CID: &str = "ezymex-logo";
+const LOGO_CID: &str = "aetherismarkets-logo";
 
 // Brand palette (matches the apps' dark theme).
 const BG: &str = "#0b0b0e";
@@ -159,7 +159,7 @@ impl Mailer {
             Purpose::Confirm => {
                 let lead = if lang == "en" {
                     confirm_lead = format!(
-                        "You asked to {} in the SwissCresta Client Area. Enter this code to confirm it.",
+                        "You asked to {} in the AetherisMarkets Client Area. Enter this code to confirm it.",
                         detail.unwrap_or("make a change to your account")
                     );
                     confirm_lead.as_str()
@@ -321,7 +321,7 @@ impl Mailer {
     async fn send_in(&self, lang: &str, to: &str, subject: &str, preheader: &str, text: &str, body_html: &str, tag: &str) -> anyhow::Result<()> {
         let html = self.layout(lang, preheader, body_html, tag);
         let logo = Attachment::new_inline(LOGO_CID.to_string()).body(LOGO_PNG.to_vec(), "image/png".parse()?);
-        let reply_to: Mailbox = format!("SwissCresta Support <{}>", self.links.support_email).parse()?;
+        let reply_to: Mailbox = format!("AetherisMarkets Support <{}>", self.links.support_email).parse()?;
         let msg = Message::builder()
             .from(self.from.clone())
             .reply_to(reply_to)
@@ -410,7 +410,7 @@ impl Mailer {
             button: None,
             footer_html: &footer,
             site_url: site,
-            brand: "SwissCresta",
+            brand: "AetherisMarkets",
             year: chrono::Utc::now().format("%Y").to_string().parse().unwrap_or(2026),
             bg_src: Some(&bg),
         })
@@ -421,21 +421,21 @@ impl Mailer {
     }
 
     fn text_footer_in(&self, lang: &str) -> String {
-        format!("SwissCresta · {} · {}\n{}", self.links.site, self.links.support_email, mail_i18n::texts(lang).risk_warning_text)
+        format!("AetherisMarkets · {} · {}\n{}", self.links.site, self.links.support_email, mail_i18n::texts(lang).risk_warning_text)
     }
 }
 
 // ---------- marketing emails (journeys, D144) ----------
 
-/// Tenant brand used by marketing emails. SwissCresta uses the inline logo; other tenants their https logo or name.
+/// Tenant brand used by marketing emails. AetherisMarkets uses the inline logo; other tenants their https logo or name.
 #[derive(Clone, Debug)]
 pub struct MailBrand {
     pub name: String,
     pub primary: String,
     pub accent: String,
-    /// https:// logo URL (other tenants); None = inline SwissCresta logo when `ezymex_logo`, else the name as text.
+    /// https:// logo URL (other tenants); None = inline AetherisMarkets logo when `aetherismarkets_logo`, else the name as text.
     pub logo_url: Option<String>,
-    pub ezymex_logo: bool,
+    pub aetherismarkets_logo: bool,
     pub site_url: String,
     pub support_email: String,
 }
@@ -485,7 +485,7 @@ pub fn render_marketing(b: &MailBrand, m: &MarketingMail) -> (String, String) {
         })
         .unwrap_or_default();
     let name = html_escape(&b.name);
-    let logo = match (&b.logo_url, b.ezymex_logo) {
+    let logo = match (&b.logo_url, b.aetherismarkets_logo) {
         (Some(u), _) => format!(r#"<img src="{}" height="36" alt="{name}" style="display:block;border:0;outline:none;height:36px;max-width:180px">"#, html_escape(u)),
         // 216x40 keeps the wordmark's own 1947:361 — the artwork is wider than the 3:1 mark it replaced, so the
         // box had to grow with it rather than squash it.
@@ -520,14 +520,14 @@ You get this email because you allowed news and offers from {name}. <a href="{un
 }
 
 impl Mailer {
-    /// Sends a rendered marketing email (inline SwissCresta logo attached when the template uses it).
+    /// Sends a rendered marketing email (inline AetherisMarkets logo attached when the template uses it).
     pub async fn send_marketing(&self, to: &str, b: &MailBrand, m: &MarketingMail) -> anyhow::Result<()> {
         let (text, html) = render_marketing(b, m);
         let from = Mailbox::new(Some(b.name.clone()), self.from.email.clone());
         let reply_to: Mailbox = format!("{} Support <{}>", b.name.replace(['<', '>', '"', ','], ""), b.support_email).parse().unwrap_or_else(|_| self.from.clone());
         let html_part = SinglePart::builder().header(ContentType::TEXT_HTML).body(html);
         let alt = MultiPart::alternative().singlepart(SinglePart::builder().header(ContentType::TEXT_PLAIN).body(text));
-        let alt = if b.logo_url.is_none() && b.ezymex_logo {
+        let alt = if b.logo_url.is_none() && b.aetherismarkets_logo {
             let logo = Attachment::new_inline(LOGO_CID.to_string()).body(LOGO_PNG.to_vec(), "image/png".parse()?);
             alt.multipart(MultiPart::related().singlepart(html_part).singlepart(logo))
         } else {
@@ -630,7 +630,7 @@ pub fn kyc_content(mail: &KycMail, _first_name: &str, app: &str) -> KycContent {
         },
         KycMail::Approved { reference } => KycContent {
             subject: "Your identity is verified".into(),
-            preheader: "Withdrawals are now unlocked on your SwissCresta account.".into(),
+            preheader: "Withdrawals are now unlocked on your AetherisMarkets account.".into(),
             title: "You're verified".into(),
             paragraphs: vec![
                 "Good news: we've verified your identity. Withdrawals, partner payouts and higher limits are now unlocked on your account.".into(),

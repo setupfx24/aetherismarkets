@@ -8,7 +8,7 @@
 import * as React from "react";
 import { ArrowUpRight, CalendarDays, ImagePlus, Link2, MapPin, Trash2, Upload, Video, X } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Chip, cn } from "@ezymex/ui";
+import { Button, Chip, cn } from "@aetherismarkets/ui";
 import { parseBlocks, Inline } from "@/components/academy-live/markdown";
 import { MAX_IMAGE_BYTES, errText, mkUpload, type BannerKind, type BannerLayout, type Tone } from "./api";
 

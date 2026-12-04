@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader AI Trader tab: strategy composer, list, strategy card, log and activation dialog.
+// AetherisMarkets Trader AI Trader tab: strategy composer, list, strategy card, log and activation dialog.
 // "Paper" = dagangan simulasi (kertas), tiada pesanan sebenar dihantar.
 const aiTrader: NsMessages<"aiTrader"> = {
   // Tab header

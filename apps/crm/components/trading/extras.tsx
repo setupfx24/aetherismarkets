@@ -15,7 +15,7 @@ import * as React from "react";
 import { ArrowRight, Check, HeartPulse, Loader2, Star } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Card, CardHeader, Chip, Dialog, Field, Input, Skeleton, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { StepUpDialog } from "@/components/stepup";
 import { curOf, errorToast, isArchived, productOf, toUsd, tradingApi, usePoll, useAccounts, type AccountProduct, type EngineAccount } from "./api";
 import { isPropAccount } from "./ui";

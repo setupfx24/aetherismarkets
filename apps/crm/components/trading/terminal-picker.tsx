@@ -1,6 +1,6 @@
 "use client";
 
-// "SwissCresta Terminal" in the navigation: pick which account to trade, then hand off to the terminal.
+// "AetherisMarkets Terminal" in the navigation: pick which account to trade, then hand off to the terminal.
 //
 // The terminal opens signed in to one account, so something has to choose it. Asking here, in a dialog, keeps the
 // client where they were - a page would cost them their place for one click - and it is also the only honest
@@ -14,7 +14,7 @@ import * as React from "react";
 import Link from "next/link";
 import { CandlestickChart, Loader2, Plus } from "lucide-react";
 import { Button, Chip, Dialog, Skeleton, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { curOf, isArchived, openTerminal, productOf, usePoll, type EngineAccount } from "@/components/trading/api";
 
 type Ctx = { open: () => void };

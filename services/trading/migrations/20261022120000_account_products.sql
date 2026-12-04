@@ -1,12 +1,12 @@
--- CFD and Ezymex FX Options become separate account types (README "Account products").
+-- CFD and Aetheris Markets FX Options become separate account types (README "Account products").
 --
 -- Every group (account type) trades one product: `cfd` (every group so far) or `options`. A CFD account trades CFDs
--- only and an options account Ezymex FX Options only; the engine refuses the other product with `product_mismatch`
+-- only and an options account Aetheris Markets FX Options only; the engine refuses the other product with `product_mismatch`
 -- and an account never changes product (group changes stay within it). Accounts carry the product of their group.
 
 ALTER TABLE groups ADD COLUMN IF NOT EXISTS product TEXT NOT NULL DEFAULT 'cfd' CHECK (product IN ('cfd', 'options'));
 
--- The Ezymex market maker's accounts quote the options order book only.
+-- The Aetheris Markets market maker's accounts quote the options order book only.
 UPDATE groups SET product = 'options' WHERE code = 'options-mm';
 
 -- The Options account type, live and demo, for every broker: the Standard group's risk levels, deposits, limits and

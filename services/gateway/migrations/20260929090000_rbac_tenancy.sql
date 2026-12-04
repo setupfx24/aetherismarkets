@@ -67,9 +67,9 @@ ALTER TABLE tenants
     ADD COLUMN ip_allowlist_enabled  BOOLEAN NOT NULL DEFAULT false,
     ADD COLUMN ip_owner_bypass       BOOLEAN NOT NULL DEFAULT true;
 
-UPDATE tenants SET legal_name = name, domains = ARRAY['ezymex.com', 'app.ezymex.com', 'admin.ezymex.com', 'trade.ezymex.com'],
+UPDATE tenants SET legal_name = name, domains = ARRAY['aetherismarkets.com', 'app.aetherismarkets.com', 'admin.aetherismarkets.com', 'trade.aetherismarkets.com'],
                    brand = '{"primary": "#ff5a1f", "accent": "#e9b949"}'::jsonb, plan = 'owner'
- WHERE slug = 'ezymex';
+ WHERE slug = 'aetherismarkets';
 
 CREATE TABLE tenant_ip_allowlist (
     id          BIGSERIAL PRIMARY KEY,

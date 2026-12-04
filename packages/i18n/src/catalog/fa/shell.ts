@@ -21,7 +21,7 @@ const shell: NsMessages<"shell"> = {
   security: "امنیت",
   verification: "احراز هویت",
   preferences: "تنظیمات",
-  ezymexTrader: "SwissCresta Trader",
+  aetherismarketsTrader: "AetherisMarkets Trader",
   deposit: "واریز",
   // Client Area navigation
   "nav.dashboard": "داشبورد",
@@ -92,7 +92,7 @@ const shell: NsMessages<"shell"> = {
   "gate.title": "هنوز برای حساب شما فعال نشده است",
   "gate.text": "این بخش هنوز برای حساب شما فعال نشده است. در صورت نیاز به دسترسی با {email} تماس بگیرید.",
   "gate.backToDashboard": "بازگشت به داشبورد",
-  "gate.launchTrader": "اجرای SwissCresta Trader",
+  "gate.launchTrader": "اجرای AetherisMarkets Trader",
   // market sessions clock
   "sessions.title": "سشن‌های بازار",
   "sessions.openLeft": "باز · {h}س {m}د مانده",

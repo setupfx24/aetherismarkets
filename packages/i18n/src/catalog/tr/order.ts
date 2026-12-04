@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
+// AetherisMarkets Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
 // MT5 Turkish terms: Stop Loss = Zarar Durdur, Take Profit = Kâr Al, Trailing stop = İz süren stop.
 const order: NsMessages<"order"> = {
   // Order types (ticket type switcher)
@@ -270,9 +270,9 @@ const order: NsMessages<"order"> = {
 
   // Specification / About dialogs
   "spec.title": "Özellikler · {symbol}",
-  "about.title": "SwissCresta Trader Hakkında",
+  "about.title": "AetherisMarkets Trader Hakkında",
   "about.version": "Sürüm {version} · derleme {build} · Web x64",
-  "about.text": "SwissCresta Global Markets için çoklu varlık işlem odası. Kotasyonlar SwissCresta fiyat ağ geçidinden akar; sunucu saati GMT+3'tür.",
+  "about.text": "AetherisMarkets Global Markets için çoklu varlık işlem odası. Kotasyonlar AetherisMarkets fiyat ağ geçidinden akar; sunucu saati GMT+3'tür.",
 
   // Rejection reasons (MT5 journal wording)
   "reject.market_closed": "Piyasa kapalı",

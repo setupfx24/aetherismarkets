@@ -1,7 +1,7 @@
-//! HTTP API on 127.0.0.1:8105. Every route except `GET /health` needs `X-Ezymex-Internal: $STAKING_INTERNAL_TOKEN`.
-//! Client routes take the signed-in gateway user in `X-Ezymex-User-Id` (plus the display name) from the Client Area
+//! HTTP API on 127.0.0.1:8105. Every route except `GET /health` needs `X-AetherisMarkets-Internal: $STAKING_INTERNAL_TOKEN`.
+//! Client routes take the signed-in gateway user in `X-AetherisMarkets-User-Id` (plus the display name) from the Client Area
 //! BFF; admin routes take the staff identity headers the admin BFF verified with the gateway, and the `staking.*`
-//! permissions it resolved in `X-Ezymex-Staff-Perms`.
+//! permissions it resolved in `X-AetherisMarkets-Staff-Perms`.
 
 pub mod admin;
 pub mod client;
@@ -56,7 +56,7 @@ async fn health(State(st): State<AppState>) -> impl IntoResponse {
 async fn internal_only(State(st): State<AppState>, req: Request, next: Next) -> Response {
     let expected = st.cfg.internal_token.as_bytes();
     if !expected.is_empty() {
-        let got = req.headers().get("x-ezymex-internal").map(|v| v.as_bytes()).unwrap_or_default();
+        let got = req.headers().get("x-aetherismarkets-internal").map(|v| v.as_bytes()).unwrap_or_default();
         if got.len() != expected.len() || !bool::from(got.ct_eq(expected)) {
             return ApiError::Forbidden("Missing or wrong internal token.".into()).into_response();
         }
@@ -69,7 +69,7 @@ fn header(parts: &Parts, name: &str) -> Option<String> {
 }
 
 fn tenant_of(parts: &Parts) -> ApiResult<String> {
-    let t = header(parts, "x-ezymex-tenant").unwrap_or_else(|| "ezymex".into()).to_lowercase();
+    let t = header(parts, "x-aetherismarkets-tenant").unwrap_or_else(|| "aetherismarkets".into()).to_lowercase();
     if t.len() > 40 || !t.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
         return Err(ApiError::BadRequest("Invalid tenant.".into()));
     }
@@ -105,8 +105,8 @@ pub struct UserCtx {
 impl<S: Send + Sync> FromRequestParts<S> for UserCtx {
     type Rejection = ApiError;
     async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> {
-        let user_id = header(parts, "x-ezymex-user-id").and_then(|v| v.parse::<i64>().ok()).filter(|v| *v > 0).ok_or(ApiError::Unauthorized)?;
-        let name = header(parts, "x-ezymex-name").map(|n| percent_decode(&n).trim().chars().take(120).collect()).unwrap_or_default();
+        let user_id = header(parts, "x-aetherismarkets-user-id").and_then(|v| v.parse::<i64>().ok()).filter(|v| *v > 0).ok_or(ApiError::Unauthorized)?;
+        let name = header(parts, "x-aetherismarkets-name").map(|n| percent_decode(&n).trim().chars().take(120).collect()).unwrap_or_default();
         Ok(UserCtx { tenant: tenant_of(parts)?, user_id, name })
     }
 }
@@ -117,7 +117,7 @@ pub struct StaffCtx {
     pub id: String,
     pub name: String,
     pub role: String,
-    /// `staking.*` permissions the admin BFF resolved from the gateway RBAC (`X-Ezymex-Staff-Perms`). When present
+    /// `staking.*` permissions the admin BFF resolved from the gateway RBAC (`X-AetherisMarkets-Staff-Perms`). When present
     /// they decide; the role lists below are the fallback.
     pub perms: Option<Vec<String>>,
 }
@@ -153,13 +153,13 @@ impl StaffCtx {
 impl<S: Send + Sync> FromRequestParts<S> for StaffCtx {
     type Rejection = ApiError;
     async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> {
-        let id = header(parts, "x-ezymex-staff-id").ok_or(ApiError::Unauthorized)?;
-        let role = header(parts, "x-ezymex-staff-role").ok_or(ApiError::Unauthorized)?;
+        let id = header(parts, "x-aetherismarkets-staff-id").ok_or(ApiError::Unauthorized)?;
+        let role = header(parts, "x-aetherismarkets-staff-role").ok_or(ApiError::Unauthorized)?;
         if id.len() > 64 || role.len() > 32 {
             return Err(ApiError::BadRequest("Invalid staff headers.".into()));
         }
-        let name = header(parts, "x-ezymex-staff-name").map(|n| percent_decode(&n)).unwrap_or_else(|| format!("Staff {id}"));
-        let perms = header(parts, "x-ezymex-staff-perms").map(|p| p.split(',').map(|x| x.trim().to_string()).filter(|x| x.starts_with("staking.")).collect());
+        let name = header(parts, "x-aetherismarkets-staff-name").map(|n| percent_decode(&n)).unwrap_or_else(|| format!("Staff {id}"));
+        let perms = header(parts, "x-aetherismarkets-staff-perms").map(|p| p.split(',').map(|x| x.trim().to_string()).filter(|x| x.starts_with("staking.")).collect());
         Ok(StaffCtx { tenant: tenant_of(parts)?, id, name: name.chars().take(80).collect(), role, perms })
     }
 }
@@ -187,7 +187,7 @@ mod tests {
         assert!(role_allows("finance", APPROVE) && role_allows("finance", READ) && !role_allows("finance", WRITE));
         assert!(role_allows("admin", WRITE) && role_allows("super_admin", EXPORT));
         assert!(!role_allows("support", READ) && !role_allows("marketing", APPROVE));
-        let s = StaffCtx { tenant: "ezymex".into(), id: "7".into(), name: "A".into(), role: "admin".into(), perms: Some(vec![READ.into()]) };
+        let s = StaffCtx { tenant: "aetherismarkets".into(), id: "7".into(), name: "A".into(), role: "admin".into(), perms: Some(vec![READ.into()]) };
         // the resolved permissions decide over the role
         assert!(s.require(READ).is_ok() && s.require(WRITE).is_err());
     }

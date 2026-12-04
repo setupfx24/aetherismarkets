@@ -55,11 +55,11 @@ impl T {
         let mut b = [0u8; 5];
         getrandom::fill(&mut b).unwrap();
         let suffix: String = b.iter().map(|x| format!("{x:02x}")).collect();
-        let name = format!("ezymex_wallet_test_{suffix}");
+        let name = format!("aetherismarkets_wallet_test_{suffix}");
         let url = admin.clone().database(&name).to_url_lossy().to_string();
         let pool = db::connect(&url).await.expect("create + migrate test db");
         let mut cfg = Config::for_tests(&url);
-        cfg.storage_dir = std::env::temp_dir().join(format!("ezymex-wallet-media-{suffix}")).to_string_lossy().into_owned();
+        cfg.storage_dir = std::env::temp_dir().join(format!("aetherismarkets-wallet-media-{suffix}")).to_string_lossy().into_owned();
         wallet::media::ensure_dir(&cfg.storage_dir).await.unwrap();
         wallet::settings::seed(&pool, &cfg).await.unwrap();
         let mut chains: HashMap<ChainId, Arc<dyn Chain>> = HashMap::new();
@@ -93,7 +93,7 @@ impl T {
             "PUT" => self.http.put(url),
             _ => self.http.post(url),
         };
-        rb.header("x-ezymex-internal", "test-internal-token").header("x-forwarded-for", "203.0.113.9")
+        rb.header("x-aetherismarkets-internal", "test-internal-token").header("x-forwarded-for", "203.0.113.9")
     }
 
     async fn send(rb: reqwest::RequestBuilder) -> (u16, Value) {
@@ -103,7 +103,7 @@ impl T {
 
     /// Staff call with a forwarded permission list.
     async fn staff(&self, id: &str, perms: &str, method: &str, path: &str, body: Option<Value>) -> (u16, Value) {
-        let mut rb = self.req(method, path).header("x-ezymex-staff-id", id).header("x-ezymex-staff-name", format!("Staff%20{id}")).header("x-ezymex-staff-role", "finance").header("x-ezymex-staff-perms", perms);
+        let mut rb = self.req(method, path).header("x-aetherismarkets-staff-id", id).header("x-aetherismarkets-staff-name", format!("Staff%20{id}")).header("x-aetherismarkets-staff-role", "finance").header("x-aetherismarkets-staff-perms", perms);
         if let Some(b) = body {
             rb = rb.json(&b);
         }
@@ -125,14 +125,14 @@ impl T {
     async fn upload(&self, path: &str, bytes: Vec<u8>, staff: bool) -> (u16, Value) {
         let mut rb = self.req("POST", path).header("content-type", "application/octet-stream").body(bytes);
         if staff {
-            rb = rb.header("x-ezymex-staff-id", "1").header("x-ezymex-staff-role", "admin").header("x-ezymex-staff-perms", ADMIN);
+            rb = rb.header("x-aetherismarkets-staff-id", "1").header("x-aetherismarkets-staff-role", "admin").header("x-aetherismarkets-staff-perms", ADMIN);
         }
         Self::send(rb).await
     }
     async fn get_raw(&self, path: &str, staff: bool) -> (u16, Option<String>, Vec<u8>) {
         let mut rb = self.req("GET", path);
         if staff {
-            rb = rb.header("x-ezymex-staff-id", "1").header("x-ezymex-staff-role", "admin").header("x-ezymex-staff-perms", ADMIN);
+            rb = rb.header("x-aetherismarkets-staff-id", "1").header("x-aetherismarkets-staff-role", "admin").header("x-aetherismarkets-staff-perms", ADMIN);
         }
         let r = rb.send().await.unwrap();
         let status = r.status().as_u16();
@@ -166,7 +166,7 @@ impl T {
                 "/v1/admin/manual/methods",
                 Some(json!({
                     "kind": "bank", "name": "HDFC Bank · UPI", "currency": "inr", "rate": "88", "min_amount": "500", "max_amount": "200000",
-                    "details": {"account_name": "SwissCresta Markets Ltd", "bank_name": "HDFC Bank", "account_number": "50200012345678", "ifsc": "hdfc0001234", "upi_id": "ezymex@hdfcbank"},
+                    "details": {"account_name": "AetherisMarkets Ltd", "bank_name": "HDFC Bank", "account_number": "50200012345678", "ifsc": "hdfc0001234", "upi_id": "aetherismarkets@hdfcbank"},
                     "instructions": "Pay from an account in your own name."
                 })),
             )
@@ -317,7 +317,7 @@ async fn images_are_sniffed_limited_and_private() {
     assert_eq!(s, 404);
 
     // a method takes the QR; a proof id is not a QR
-    let base = json!({"kind": "bank", "name": "UPI", "currency": "INR", "rate": "88", "details": {"upi_id": "ezymex@ybl", "account_name": "SwissCresta"}});
+    let base = json!({"kind": "bank", "name": "UPI", "currency": "INR", "rate": "88", "details": {"upi_id": "aetherismarkets@ybl", "account_name": "AetherisMarkets"}});
     let mut with_proof = base.clone();
     with_proof["qr_media_id"] = json!(proof);
     let (s, v) = t.admin_("POST", "/v1/admin/manual/methods", Some(with_proof)).await;
@@ -479,10 +479,10 @@ async fn review_credits_once_and_needs_reasons() {
         let url = format!("{}/v1/admin/manual/deposits/{a}/approve", t.base);
         hs.push(tokio::spawn(async move {
             http.post(url)
-                .header("x-ezymex-internal", "test-internal-token")
-                .header("x-ezymex-staff-id", "5")
-                .header("x-ezymex-staff-role", "finance")
-                .header("x-ezymex-staff-perms", FINANCE)
+                .header("x-aetherismarkets-internal", "test-internal-token")
+                .header("x-aetherismarkets-staff-id", "5")
+                .header("x-aetherismarkets-staff-role", "finance")
+                .header("x-aetherismarkets-staff-perms", FINANCE)
                 .json(&json!({}))
                 .send()
                 .await
@@ -539,9 +539,9 @@ async fn review_credits_once_and_needs_reasons() {
     // CSV export (finance.export), audited
     let r = t
         .req("GET", "/v1/admin/manual/deposits/export?status=approved")
-        .header("x-ezymex-staff-id", "5")
-        .header("x-ezymex-staff-role", "finance")
-        .header("x-ezymex-staff-perms", FINANCE)
+        .header("x-aetherismarkets-staff-id", "5")
+        .header("x-aetherismarkets-staff-role", "finance")
+        .header("x-aetherismarkets-staff-perms", FINANCE)
         .send()
         .await
         .unwrap();

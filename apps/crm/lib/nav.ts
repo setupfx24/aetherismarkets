@@ -56,9 +56,9 @@ import {
   ChartSpline,
   PiggyBank,
 } from "lucide-react";
-import type { NavModule } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
-import type { MessageKey, T } from "@ezymex/i18n";
+import type { NavModule } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import type { MessageKey, T } from "@aetherismarkets/i18n";
 import { LIVE_GATED } from "@/lib/live";
 
 export const CRM_NAV: NavModule[] = [
@@ -74,7 +74,7 @@ export const CRM_NAV: NavModule[] = [
       { href: "/accounts", label: "My accounts", icon: Layers },
       { href: "/accounts/new", label: "Open account", icon: PlusCircle },
       // opens the account picker rather than a page: the terminal signs in to one account, so one has to be chosen
-      { href: "/terminal", label: "SwissCresta Terminal", icon: CandlestickChart, action: "terminal" },
+      { href: "/terminal", label: "AetherisMarkets Terminal", icon: CandlestickChart, action: "terminal" },
       { href: "/options", label: "Options", icon: ChartSpline },
       { href: "/overview", label: "Portfolio", icon: PieChart },
       { href: "/performance", label: "Performance", icon: BarChart3 },
@@ -156,7 +156,7 @@ export const CRM_NAV: NavModule[] = [
   },
   {
     key: "earn",
-    label: "SwissCresta SIP",
+    label: "AetherisMarkets SIP",
     icon: PiggyBank,
     href: "/staking",
     match: ["/staking"],

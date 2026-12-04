@@ -20,8 +20,8 @@
 import * as React from "react";
 import { ArrowUpRight, CircleAlert, Loader2, RefreshCw, Search } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Card, DataTable, EmptyState, Input, KpiCard, PageHeader, type Column } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { Button, Card, DataTable, EmptyState, Input, KpiCard, PageHeader, type Column } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { ErrorState, FilterSelect, Pager, TableSkeleton, ago, qs, useApi, useDebounced, useNow } from "@/components/live/kit";
 import { useCan } from "@/components/staff-session";
 import { ClientCell, Status, usd2, walletWrite } from "./kit";

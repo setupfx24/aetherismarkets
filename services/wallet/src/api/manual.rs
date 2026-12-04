@@ -1,5 +1,5 @@
 //! Manual payments routes (see `ops::manual`): the client side (CRM BFF, `user_id` from the session) and the Back
-//! Office (staff identity headers from the admin BFF; permissions from `X-Ezymex-Staff-Perms`, else the role).
+//! Office (staff identity headers from the admin BFF; permissions from `X-AetherisMarkets-Staff-Perms`, else the role).
 //!
 //! | Route | Who | Permission |
 //! |---|---|---|

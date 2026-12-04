@@ -3,10 +3,10 @@
 //   flutter test test_shots/c1_accounts_shots_test.dart --update-goldens
 import 'dart:math' as math;
 
-import 'package:ezymex/app.dart';
-import 'package:ezymex/preview/c1/preview_accounts.dart';
-import 'package:ezymex/router/router.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/app.dart';
+import 'package:aetherismarkets/preview/c1/preview_accounts.dart';
+import 'package:aetherismarkets/router/router.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -150,7 +150,7 @@ void main() {
       before: (t) async {
         // a fresh demo account (no positions, so the leverage can change)
         previewAccounts('POST', 'trading/accounts', {'type': 'demo', 'group': 'standard', 'leverage': 500, 'initialBalance': 10000}, const {});
-        ProviderScope.containerOf(t.element(find.byType(EzymexApp))).read(routerProvider).go('/accounts/20020001?tab=settings');
+        ProviderScope.containerOf(t.element(find.byType(AetherisMarketsApp))).read(routerProvider).go('/accounts/20020001?tab=settings');
         await settle(t);
         await t.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, -500));
         await settle(t, frames: 4);

@@ -764,7 +764,7 @@ const _qrNightFg = Colors.white;
 const _qrNightBg = Color(0xFF111114);
 const int kQrExportPx = 1024;
 
-/// A QR code for a link on its own tile (web useQrCode view): light or dark, the SwissCresta mark in the centre.
+/// A QR code for a link on its own tile (web useQrCode view): light or dark, the AetherisMarkets mark in the centre.
 class PartnerQr extends StatelessWidget {
   const PartnerQr({super.key, required this.value, this.size = 180, this.dark = false, this.logo = true, this.boundaryKey});
   final String value;
@@ -841,7 +841,7 @@ Future<String> qrSvg(String value, {bool dark = false, bool logo = true}) async 
     try {
       // The mark is full-colour raster now, so it is embedded as PNG bytes rather than tinted to `fg`:
       // the red tile reads on either QR theme.
-      final bytes = (await rootBundle.load('assets/brand/swisscresta-mark-tile.png')).buffer.asUint8List();
+      final bytes = (await rootBundle.load('assets/brand/aetherismarkets-mark-tile.png')).buffer.asUint8List();
       final h = box * 940 / 1048;
       mark =
           '<image href="data:image/png;base64,${base64Encode(bytes)}" x="${lo.toStringAsFixed(3)}" y="${(lo + (box - h) / 2).toStringAsFixed(3)}" '

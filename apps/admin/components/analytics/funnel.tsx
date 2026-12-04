@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion } from "motion/react";
 import { ChevronRight } from "lucide-react";
-import { cn, formatNumber } from "@ezymex/ui";
+import { cn, formatNumber } from "@aetherismarkets/ui";
 
 export interface FunnelStage {
   key: string;

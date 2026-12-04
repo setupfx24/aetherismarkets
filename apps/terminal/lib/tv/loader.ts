@@ -2,12 +2,12 @@
 
 // Loads the licensed TradingView Advanced Charts library (docs/INTEGRATIONS.md) from the terminal's own origin. The
 // build records whether scripts/sync-assets.mjs put it in public/charting_library (next.config.ts →
-// EZYMEX_TV_LIBRARY); without it, or when the script can't load, the terminal draws its own chart (ChartView).
+// AETHERIS_TV_LIBRARY); without it, or when the script can't load, the terminal draws its own chart (ChartView).
 import * as React from "react";
 import type { TvLibrary } from "./types";
 
 export const TV_LIBRARY_PATH = "/charting_library/";
-const BUILT_WITH_TV = process.env.EZYMEX_TV_LIBRARY === "1";
+const BUILT_WITH_TV = process.env.AETHERIS_TV_LIBRARY === "1";
 
 export type TvStatus = "loading" | "ready" | "missing";
 

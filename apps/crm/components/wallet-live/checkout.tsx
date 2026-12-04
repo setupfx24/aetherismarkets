@@ -13,7 +13,7 @@
 import * as React from "react";
 import { ArrowUpRight, Check, Clock, CircleAlert, Loader2, TriangleAlert, Wallet } from "lucide-react";
 import { Button, Card, CardHeader, Field, Input, Skeleton, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { WalletError, fmt, useWallet, walletApi } from "./api";
 import { InlineError, WalletUnavailable, cleanAmount } from "./ui";
 import { GatewayBanner, OXAPAY_BRAND } from "./brand-logos";

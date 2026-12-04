@@ -1,4 +1,4 @@
-//! End-to-end programme tests against a throw-away database `ezymex_ib_test_<pid>_<n>` on the local
+//! End-to-end programme tests against a throw-away database `aetherismarkets_ib_test_<pid>_<n>` on the local
 //! PostgreSQL (IB_TEST_DATABASE_URL, default :5433). Skipped when PostgreSQL is unreachable.
 //! The wallet is a mock HTTP server, so payout retries and idempotency are exercised for real.
 
@@ -35,7 +35,7 @@ async fn env(wallet_url: Option<String>) -> Option<Env> {
         eprintln!("skipping IB DB tests: no PostgreSQL at {base}");
         return None;
     }
-    let name = format!("ezymex_ib_test_{}_{}", std::process::id(), N.fetch_add(1, Ordering::SeqCst));
+    let name = format!("aetherismarkets_ib_test_{}_{}", std::process::id(), N.fetch_add(1, Ordering::SeqCst));
     let url = admin.clone().database(&name).to_url_lossy().to_string();
     let pool = db::connect(&url).await.expect("create + migrate");
     let mut cfg = Config::for_tests(&url);
@@ -56,7 +56,7 @@ impl Env {
     async fn member(&self, id: i64, parent: Option<i64>, level: &str) {
         sqlx::query(
             "INSERT INTO members (user_id, tenant, email, first_name, last_name, country, referral_code, parent_id, signup_parent_id, level_key, joined_at, changed_at, devices, identity)
-             VALUES ($1, 'ezymex', $2, $3, 'Test', 'IN', $4, $5, $5, $6, now() - interval '10 days', now(), $7, $8)",
+             VALUES ($1, 'aetherismarkets', $2, $3, 'Test', 'IN', $4, $5, $5, $6, now() - interval '10 days', now(), $7, $8)",
         )
         .bind(id)
         .bind(format!("u{id}@example.com"))
@@ -85,7 +85,7 @@ fn deal(id: i64, user: i64, symbol: &str, lots: &str, secs: i64) -> DealInput {
     DealInput {
         source: "engine".into(),
         deal_id: id,
-        tenant: "ezymex".into(),
+        tenant: "aetherismarkets".into(),
         login: Some(10_000_000 + user),
         user_id: user,
         symbol: symbol.into(),
@@ -100,7 +100,7 @@ fn deal(id: i64, user: i64, symbol: &str, lots: &str, secs: i64) -> DealInput {
     }
 }
 
-/// A SwissCresta FX Options closing deal: volume = contracts.
+/// A AetherisMarkets FX Options closing deal: volume = contracts.
 fn option_deal(id: i64, user: i64, contracts: &str, secs: i64) -> DealInput {
     DealInput { symbol: "EURUSD-20261009-1.1650-C".into(), option: true, ..deal(id, user, "EURUSD-20261009-1.1650-C", contracts, secs) }
 }
@@ -122,8 +122,8 @@ async fn option_deals_earn_per_contract_at_the_options_rate_never_per_lot() {
     assert_eq!(row, ("option".into(), D::ZERO, dec("5"), Some("options".into())), "contracts are never lots");
 
     // the broker sets per-contract rates in the Back Office (PUT levels); a level sent without the field keeps it
-    let staff = || ib::api::StaffCtx { tenant: "ezymex".into(), id: "1".into(), name: "Partner manager".into(), role: "partner_manager".into() };
-    let mut levels = serde_json::to_value(db::levels(&e.st.pool, "ezymex").await.unwrap()).unwrap();
+    let staff = || ib::api::StaffCtx { tenant: "aetherismarkets".into(), id: "1".into(), name: "Partner manager".into(), role: "partner_manager".into() };
+    let mut levels = serde_json::to_value(db::levels(&e.st.pool, "aetherismarkets").await.unwrap()).unwrap();
     for l in levels.as_array_mut().unwrap() {
         let rate = match l["key"].as_str().unwrap() {
             "silver" => json!(2),
@@ -142,7 +142,7 @@ async fn option_deals_earn_per_contract_at_the_options_rate_never_per_lot() {
     }
     let body = serde_json::from_value(json!({"levels": stripped, "reason": "Edit by an older Back Office build"})).unwrap();
     let _ = ib::api::admin::put_levels(State(e.st.clone()), staff(), Json(body)).await.unwrap();
-    let lv = db::levels(&e.st.pool, "ezymex").await.unwrap();
+    let lv = db::levels(&e.st.pool, "aetherismarkets").await.unwrap();
     assert_eq!(lv.iter().find(|l| l.key == "gold").unwrap().option_rate(), dec("3"), "kept, never reset to 0");
 
     // 4 contracts: B (tier 1, silver $2) 4 × 2 × 100% = 8, of which 10% (0.80) rebated to C; A (tier 2, gold $3) 4 × 3 × 20% = 2.40
@@ -161,7 +161,7 @@ async fn option_deals_earn_per_contract_at_the_options_rate_never_per_lot() {
     let mut demo = option_deal(9604, 62, "4", 600);
     demo.account.as_mut().unwrap().kind = "demo".into();
     assert!(matches!(deals::ingest(&e.st, &demo).await.unwrap(), Outcome::Recorded { qualified: false, .. }));
-    deals::reverse_deal(&e.st, "ezymex", "engine", 9602).await.unwrap();
+    deals::reverse_deal(&e.st, "aetherismarkets", "engine", 9602).await.unwrap();
     assert_eq!(e.count("SELECT count(*) FROM commissions WHERE deal_id = 9602 AND status = 'void'").await, 3);
 
     // a CFD deal of the same client still earns per lot (fx-major: silver $7, gold $9 × 20%)
@@ -170,7 +170,7 @@ async fn option_deals_earn_per_contract_at_the_options_rate_never_per_lot() {
 
     // level upgrades count lots only: the option contracts never add to the network's monthly lots
     let (m0, m1) = ib::calc::month_bounds(Utc::now());
-    assert_eq!(ib::stats::network_lots(&e.st.pool, "ezymex", 61, 3, m0 - Duration::days(1), m1).await.unwrap(), dec("1"));
+    assert_eq!(ib::stats::network_lots(&e.st.pool, "aetherismarkets", 61, 3, m0 - Duration::days(1), m1).await.unwrap(), dec("1"));
     // an option series pushed through the PAMM / copy lots route is treated as contracts too
     let mut pushed = option_deal(9606, 62, "3", 600);
     pushed.source = "copy".into();
@@ -260,18 +260,18 @@ async fn self_referral_blocks_until_cleared_and_wash_pairs_are_flagged() {
     e.member(12, Some(10), "bronze").await;
     // client 11 signs in from the IB's device
     sqlx::query("UPDATE members SET devices = ARRAY['dev-10'] WHERE user_id = 11").execute(&e.st.pool).await.unwrap();
-    let s = db::settings(&e.st.pool, "ezymex").await.unwrap();
-    sync::check_self_referral(&e.st, "ezymex", 11, &s).await.unwrap();
+    let s = db::settings(&e.st.pool, "aetherismarkets").await.unwrap();
+    sync::check_self_referral(&e.st, "aetherismarkets", 11, &s).await.unwrap();
     assert_eq!(e.count("SELECT count(*) FROM fraud_flags WHERE kind = 'self_referral_device' AND client_id = 11").await, 1);
     let blocked = deals::ingest(&e.st, &deal(9101, 11, "EURUSD", "1", 600)).await.unwrap();
     assert_eq!(blocked, Outcome::Recorded { qualified: false, reason: Some("self_referral".into()), lines: 0 });
     // shared loopback IPs are not a signal
     sqlx::query("UPDATE members SET ips = ARRAY['127.0.0.1'] WHERE user_id IN (10, 12)").execute(&e.st.pool).await.unwrap();
-    sync::check_self_referral(&e.st, "ezymex", 12, &s).await.unwrap();
+    sync::check_self_referral(&e.st, "aetherismarkets", 12, &s).await.unwrap();
     assert_eq!(e.count("SELECT count(*) FROM fraud_flags WHERE client_id = 12").await, 0);
     // an admin dismisses the flag: the block lifts and stays lifted on the next sync
     sqlx::query("UPDATE members SET abuse_cleared = true WHERE user_id = 11").execute(&e.st.pool).await.unwrap();
-    sync::check_self_referral(&e.st, "ezymex", 11, &s).await.unwrap();
+    sync::check_self_referral(&e.st, "aetherismarkets", 11, &s).await.unwrap();
     assert!(matches!(deals::ingest(&e.st, &deal(9102, 11, "EURUSD", "1", 600)).await.unwrap(), Outcome::Recorded { qualified: true, .. }));
 
     // ... and the deals the block had already rejected are paid too, not only the ones that come after it.
@@ -304,15 +304,15 @@ async fn cpa_needs_deposit_and_trade_once() {
     e.member(20, None, "gold").await;
     e.member(21, Some(20), "bronze").await;
     // deposit below the minimum: no CPA
-    deals::record_deposit(&e.st, "ezymex", 21, Utc::now() - Duration::days(2), dec("100")).await.unwrap();
+    deals::record_deposit(&e.st, "aetherismarkets", 21, Utc::now() - Duration::days(2), dec("100")).await.unwrap();
     deals::ingest(&e.st, &deal(9201, 21, "EURUSD", "1", 600)).await.unwrap();
     assert_eq!(e.count("SELECT count(*) FROM commissions WHERE kind = 'cpa'").await, 0);
     // an earlier, larger first deposit replaces it; trade already done → CPA $300 (gold), held 30 days
-    deals::record_deposit(&e.st, "ezymex", 21, Utc::now() - Duration::days(3), dec("600")).await.unwrap();
+    deals::record_deposit(&e.st, "aetherismarkets", 21, Utc::now() - Duration::days(3), dec("600")).await.unwrap();
     assert_eq!(e.sum("SELECT sum(amount) FROM commissions WHERE kind = 'cpa' AND beneficiary_id = 20").await, dec("300"));
     assert_eq!(e.count("SELECT count(*) FROM commissions WHERE kind = 'cpa' AND available_at > now() + interval '29 days'").await, 1);
     // never twice
-    assert!(!deals::maybe_cpa(&e.st, "ezymex", 21).await.unwrap());
+    assert!(!deals::maybe_cpa(&e.st, "aetherismarkets", 21).await.unwrap());
     e.drop().await;
 }
 
@@ -354,14 +354,14 @@ async fn batch_approval_pays_wallet_with_retry_and_reversal_claws_back() {
     e.member(33, Some(32), "bronze").await;
     deals::ingest(&e.st, &deal(9303, 33, "EURUSD", "0.1", 600)).await.unwrap(); // 0.50 < $10 minimum
 
-    let batch = payouts::create_batch(&e.st, "ezymex", &Actor::system(), None, Utc::now() + Duration::seconds(1)).await.unwrap().expect("batch");
+    let batch = payouts::create_batch(&e.st, "aetherismarkets", &Actor::system(), None, Utc::now() + Duration::seconds(1)).await.unwrap().expect("batch");
     assert_eq!(e.count(&format!("SELECT count(*) FROM payouts WHERE batch_id = {batch}")).await, 1);
     assert_eq!(e.sum(&format!("SELECT total FROM payout_batches WHERE id = {batch}")).await, dec("33.5"));
     assert_eq!(e.count("SELECT count(*) FROM commissions WHERE beneficiary_id = 32 AND batch_id IS NULL").await, 1);
     // nothing left to batch
-    assert!(payouts::create_batch(&e.st, "ezymex", &Actor::system(), None, Utc::now() + Duration::seconds(1)).await.unwrap().is_none());
+    assert!(payouts::create_batch(&e.st, "aetherismarkets", &Actor::system(), None, Utc::now() + Duration::seconds(1)).await.unwrap().is_none());
 
-    payouts::approve(&e.st, "ezymex", batch, &Actor { id: "staff:1".into(), name: Some("Finance".into()) }, None).await.unwrap();
+    payouts::approve(&e.st, "aetherismarkets", batch, &Actor { id: "staff:1".into(), name: Some("Finance".into()) }, None).await.unwrap();
     // first attempt: wallet down → stays pending transfer with backoff
     assert_eq!(payouts::transfer_tick(&e.st).await.unwrap(), (0, 1, 0));
     assert_eq!(e.count("SELECT count(*) FROM payouts WHERE status = 'transfer_pending' AND attempts = 1 AND next_attempt_at > now()").await, 1);
@@ -388,7 +388,7 @@ async fn batch_approval_pays_wallet_with_retry_and_reversal_claws_back() {
         axum::routing::post(move |h: axum::http::HeaderMap, Json(body): Json<Value>| {
             let notes = n2.clone();
             async move {
-                notes.lock().unwrap().push((h.get("x-ezymex-service").and_then(|v| v.to_str().ok()).unwrap_or("").to_string(), body));
+                notes.lock().unwrap().push((h.get("x-aetherismarkets-service").and_then(|v| v.to_str().ok()).unwrap_or("").to_string(), body));
                 Json(json!({"results": []}))
             }
         }),
@@ -413,10 +413,10 @@ async fn batch_approval_pays_wallet_with_retry_and_reversal_claws_back() {
         assert!(b["dedupeKey"].as_str().unwrap().starts_with("ib:payout:"));
     }
     // a paid deal reopened by the dealing desk is clawed back with a negative pending line
-    deals::reverse_deal(&e.st, "ezymex", "engine", 9301).await.unwrap();
+    deals::reverse_deal(&e.st, "aetherismarkets", "engine", 9301).await.unwrap();
     assert_eq!(e.sum("SELECT sum(amount) FROM commissions WHERE kind = 'clawback' AND beneficiary_id = 30").await, dec("-30"));
     // an unpaid pending line of a reopened deal is voided instead
-    deals::reverse_deal(&e.st, "ezymex", "engine", 9303).await.unwrap();
+    deals::reverse_deal(&e.st, "aetherismarkets", "engine", 9303).await.unwrap();
     assert_eq!(e.count("SELECT count(*) FROM commissions WHERE deal_id = 9303 AND status = 'void'").await, 1);
     e.drop().await;
 }
@@ -427,16 +427,16 @@ async fn batch_reject_releases_lines_and_clicks_are_tracked() {
     e.member(40, None, "bronze").await;
     e.member(41, Some(40), "bronze").await;
     deals::ingest(&e.st, &deal(9401, 41, "XAUUSD", "2", 600)).await.unwrap(); // 16
-    let b = payouts::create_batch(&e.st, "ezymex", &Actor::system(), None, Utc::now() + Duration::seconds(1)).await.unwrap().unwrap();
-    payouts::reject(&e.st, "ezymex", b, &Actor::system(), "wrong period").await.unwrap();
+    let b = payouts::create_batch(&e.st, "aetherismarkets", &Actor::system(), None, Utc::now() + Duration::seconds(1)).await.unwrap().unwrap();
+    payouts::reject(&e.st, "aetherismarkets", b, &Actor::system(), "wrong period").await.unwrap();
     assert_eq!(e.count("SELECT count(*) FROM commissions WHERE status = 'pending' AND batch_id IS NULL").await, 1);
-    assert!(payouts::approve(&e.st, "ezymex", b, &Actor::system(), None).await.is_err(), "a rejected batch can't be approved");
+    assert!(payouts::approve(&e.st, "aetherismarkets", b, &Actor::system(), None).await.is_err(), "a rejected batch can't be approved");
 
-    sqlx::query("INSERT INTO campaigns (tenant, user_id, slug, name) VALUES ('ezymex', 40, 'yt', 'YouTube')").execute(&e.st.pool).await.unwrap();
+    sqlx::query("INSERT INTO campaigns (tenant, user_id, slug, name) VALUES ('aetherismarkets', 40, 'yt', 'YouTube')").execute(&e.st.pool).await.unwrap();
     let click = |code: &str, camp: Option<&str>, ip: &str| {
         let st = e.st.clone();
         let body: ib::api::public::ClickReq = serde_json::from_value(json!({"code": code, "campaign": camp, "ip": ip, "userAgent": "UA"})).unwrap();
-        async move { ib::api::public::click(State(st), Tenant("ezymex".into()), Json(body)).await.unwrap().0 }
+        async move { ib::api::public::click(State(st), Tenant("aetherismarkets".into()), Json(body)).await.unwrap().0 }
     };
     let v = click("code40", Some("YT"), "198.51.100.7").await;
     assert_eq!(v["valid"], true);
@@ -454,7 +454,7 @@ async fn old_referral_codes_still_count_after_the_switch_to_name_free_codes() {
     let Some(e) = env(None).await else { return };
     // the gateway feed after its re-code: the new EZ code plus the old first-name code
     let u: ib::clients::GwUser = serde_json::from_value(json!({
-        "id": 70, "tenant": "ezymex", "email": "shivam@example.com", "first_name": "Shivam", "last_name": "Singh", "country": "IN",
+        "id": 70, "tenant": "aetherismarkets", "email": "shivam@example.com", "first_name": "Shivam", "last_name": "Singh", "country": "IN",
         "referral_code": "EZ7KQ4MX", "referral_code_legacy": "SHIVAM4821", "referred_by": null, "kyc_status": "verified", "status": "active",
         "email_verified": true, "created_at": "2026-09-01T10:00:00Z", "changed_at": "2026-10-10T10:00:00Z",
     }))
@@ -462,11 +462,11 @@ async fn old_referral_codes_still_count_after_the_switch_to_name_free_codes() {
     sync::upsert_member(&e.st, &u).await.unwrap();
     let stored: (String, Option<String>) = sqlx::query_as("SELECT referral_code, referral_code_legacy FROM members WHERE user_id = 70").fetch_one(&e.st.pool).await.unwrap();
     assert_eq!(stored, ("EZ7KQ4MX".into(), Some("SHIVAM4821".into())));
-    sqlx::query("INSERT INTO campaigns (tenant, user_id, slug, name) VALUES ('ezymex', 70, 'yt', 'YouTube')").execute(&e.st.pool).await.unwrap();
+    sqlx::query("INSERT INTO campaigns (tenant, user_id, slug, name) VALUES ('aetherismarkets', 70, 'yt', 'YouTube')").execute(&e.st.pool).await.unwrap();
     let click = |code: &str, camp: Option<&str>, ip: &str| {
         let st = e.st.clone();
         let body: ib::api::public::ClickReq = serde_json::from_value(json!({"code": code, "campaign": camp, "ip": ip, "userAgent": "UA"})).unwrap();
-        async move { ib::api::public::click(State(st), Tenant("ezymex".into()), Json(body)).await.unwrap().0 }
+        async move { ib::api::public::click(State(st), Tenant("aetherismarkets".into()), Json(body)).await.unwrap().0 }
     };
     // a link shared before the change (old code + campaign) still tracks, under the partner's current code
     let v = click("shivam4821", Some("yt"), "198.51.100.20").await;
@@ -494,7 +494,7 @@ async fn a_clients_disqualified_trading_is_separate_from_no_trading() {
         let out = deals::ingest(&e.st, &deal(id, 61, "XAUUSD", "1.5", secs)).await.unwrap();
         assert!(matches!(out, Outcome::Recorded { qualified: false, .. }), "{id} should not qualify: {out:?}");
     }
-    let u = || UserCtx { tenant: "ezymex".into(), user_id: 60 };
+    let u = || UserCtx { tenant: "aetherismarkets".into(), user_id: 60 };
     let list = c::clients(State(e.st.clone()), u(), Query(serde_json::from_value(json!({})).unwrap())).await.unwrap().0;
     let net = c::network(State(e.st.clone()), u()).await.unwrap().0;
 
@@ -535,7 +535,7 @@ async fn partners_see_referred_clients_masked_by_default() {
     use ib::api::client as c;
     let Some(e) = env(None).await else { return };
     // a fresh broker gets masked visibility
-    assert_eq!(db::settings(&e.st.pool, "ezymex").await.unwrap().client_visibility, "masked");
+    assert_eq!(db::settings(&e.st.pool, "aetherismarkets").await.unwrap().client_visibility, "masked");
     // partner 50 ← direct client 51 ← sub-client 52 (tier 2)
     e.member(50, None, "bronze").await;
     e.member(51, Some(50), "bronze").await;
@@ -552,16 +552,16 @@ async fn partners_see_referred_clients_masked_by_default() {
     }
     deals::ingest(&e.st, &deal(9701, 51, "XAUUSD", "2", 600)).await.unwrap();
     deals::ingest(&e.st, &deal(9702, 52, "XAUUSD", "1", 600)).await.unwrap();
-    let me = || UserCtx { tenant: "ezymex".into(), user_id: 50 };
+    let me = || UserCtx { tenant: "aetherismarkets".into(), user_id: 50 };
     let st = || State(e.st.clone());
     let clients = |q: Value| {
         let st = e.st.clone();
-        async move { c::clients(State(st), UserCtx { tenant: "ezymex".into(), user_id: 50 }, Query(serde_json::from_value(q).unwrap())).await.unwrap().0 }
+        async move { c::clients(State(st), UserCtx { tenant: "aetherismarkets".into(), user_id: 50 }, Query(serde_json::from_value(q).unwrap())).await.unwrap().0 }
     };
     let everything = |e: &Env| {
         let st = e.st.clone();
         async move {
-            let u = || UserCtx { tenant: "ezymex".into(), user_id: 50 };
+            let u = || UserCtx { tenant: "aetherismarkets".into(), user_id: 50 };
             let dash = c::dashboard(State(st.clone()), u()).await.unwrap().0;
             let list = c::clients(State(st.clone()), u(), Query(serde_json::from_value(json!({})).unwrap())).await.unwrap().0;
             let net = c::network(State(st.clone()), u()).await.unwrap().0;
@@ -600,7 +600,7 @@ async fn partners_see_referred_clients_masked_by_default() {
     assert!(c::client_trades(st(), me(), Path(51)).await.is_err());
 
     // the broker can switch full details back on (Back Office setting): then names, emails and trades show
-    sqlx::query("UPDATE settings SET data = jsonb_set(data, '{clientVisibility}', '\"full\"') WHERE tenant = 'ezymex'").execute(&e.st.pool).await.unwrap();
+    sqlx::query("UPDATE settings SET data = jsonb_set(data, '{clientVisibility}', '\"full\"') WHERE tenant = 'aetherismarkets'").execute(&e.st.pool).await.unwrap();
     let (_, list, net, _) = everything(&e).await;
     let a = list["items"].as_array().unwrap().iter().find(|x| x["id"] == 51).unwrap().clone();
     assert_eq!((a["name"].as_str(), a["email"].as_str()), (Some("Amit Mehta"), Some("amit.mehta@example.com")));
@@ -610,7 +610,7 @@ async fn partners_see_referred_clients_masked_by_default() {
 
     // the one-off migration switches brokers still on full details to masked (and audits it)
     sqlx::raw_sql(include_str!("../migrations/0004_referral_privacy.sql")).execute(&e.st.pool).await.unwrap();
-    assert_eq!(db::settings(&e.st.pool, "ezymex").await.unwrap().client_visibility, "masked");
+    assert_eq!(db::settings(&e.st.pool, "aetherismarkets").await.unwrap().client_visibility, "masked");
     assert_eq!(e.count("SELECT count(*) FROM audit_log WHERE action = 'settings.update' AND after->>'clientVisibility' = 'masked' AND actor = 'system'").await, 1);
     e.drop().await;
 }

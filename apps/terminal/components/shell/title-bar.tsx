@@ -1,6 +1,6 @@
 "use client";
 
-// Top bar of SwissCresta Trader on desktop (docs/TERMINAL-DESIGN.md §2.2): ☰ · brand · the open charts as tabs ·
+// Top bar of AetherisMarkets Trader on desktop (docs/TERMINAL-DESIGN.md §2.2): ☰ · brand · the open charts as tabs ·
 // search (⌘K) · account switcher with equity · hide balances (eye) · Deposit / Top up demo · notifications
 // · profile. The tabs live here rather than in the chart card so the candles start one row higher; the card
 // renders them itself in Full chart, where this bar is hidden. The ☰ menu (MT5 web style)
@@ -9,9 +9,9 @@
 // opens the options workspace.
 import * as React from "react";
 import { ArrowUpRight, ChevronDown, LogIn, LogOut, Menu, RefreshCw, Search, UserPlus, UserRound, Wallet } from "lucide-react";
-import { ME } from "@ezymex/mock";
-import { Avatar, LogoMark, cn } from "@ezymex/ui";
-import { useT } from "@ezymex/i18n/react";
+import { ME } from "@aetherismarkets/mock";
+import { Avatar, LogoMark, cn } from "@aetherismarkets/ui";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useMetrics, useTerminal } from "@/lib/store";
 import { accCcy, accMoney } from "@/lib/trading";
 import { productOf } from "@/lib/options/mode";

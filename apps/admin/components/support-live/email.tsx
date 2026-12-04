@@ -7,7 +7,7 @@
 import * as React from "react";
 import { toast } from "sonner";
 import { AlertTriangle, CheckCircle2, Clock, Eye, Mail, MailX, RefreshCw, RotateCcw, Save, Search, Send, Settings2, SlidersHorizontal } from "lucide-react";
-import { Button, Card, CardHeader, Chip, Dialog, EmptyState, Field, Input, KpiCard, Segmented, Tabs, Toggle, type ChipTone } from "@ezymex/ui";
+import { Button, Card, CardHeader, Chip, Dialog, EmptyState, Field, Input, KpiCard, Segmented, Tabs, Toggle, type ChipTone } from "@aetherismarkets/ui";
 import { TextArea } from "@/components/config/kit";
 import { useConfirm } from "@/components/confirm";
 import { ago, errMsg, sapi, usePerms } from "./common";

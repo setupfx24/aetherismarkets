@@ -1,13 +1,13 @@
 // The Dashboard's opening picture and sheet (dashboard_hero.dart + the shell's floating controls): the picture and
 // the round controls at the top, the greeting and the sections in the sheet, the module's pages as pills, the frosted
 // header once the sheet is up, and the plain header for a white-label broker.
-import 'package:ezymex/core/config/app_config.dart';
-import 'package:ezymex/features/dashboard/dashboard_hero.dart';
-import 'package:ezymex/features/dashboard/dashboard_screen.dart';
-import 'package:ezymex/features/updates/widgets/hero_carousel.dart';
-import 'package:ezymex/router/router.dart';
-import 'package:ezymex/shell/app_shell.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/core/config/app_config.dart';
+import 'package:aetherismarkets/features/dashboard/dashboard_hero.dart';
+import 'package:aetherismarkets/features/dashboard/dashboard_screen.dart';
+import 'package:aetherismarkets/features/updates/widgets/hero_carousel.dart';
+import 'package:aetherismarkets/router/router.dart';
+import 'package:aetherismarkets/shell/app_shell.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,7 +21,7 @@ void main() {
     expect(find.byType(DashboardHeroPicture), findsOneWidget);
     expect(find.byType(DashboardHeroCopy), findsOneWidget);
     expect(find.text('Trade like a sovereign.'), findsOneWidget);
-    expect(find.text('EZYMEX FX OPTIONS'), findsOneWidget);
+    expect(find.text('AETHERISMARKETS FX OPTIONS'), findsOneWidget);
     expect(find.text('Start trading options'), findsOneWidget);
     // the floating controls, not the frosted header
     expect(find.byKey(kShellHeroControls), findsOneWidget);
@@ -78,7 +78,7 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('a white-label broker keeps the plain header and no SwissCresta picture', (tester) async {
+  testWidgets('a white-label broker keeps the plain header and no AetherisMarkets picture', (tester) async {
     final cfg = AppConfig.fromJson(const {
       'apiVersion': 1,
       'urls': {'app': 'https://app.acme.example', 'terminal': 'https://trade.acme.example'},

@@ -1,12 +1,12 @@
 [Unit]
-Description=Ezymex staking (Earn): plans, monthly settlements, maturities (:8105)
-After=network-online.target postgresql.service ezymex-gateway.service ezymex-wallet.service ezymex-support.service
+Description=Aetheris Markets staking (Earn): plans, monthly settlements, maturities (:8105)
+After=network-online.target postgresql.service aetherismarkets-gateway.service aetherismarkets-wallet.service aetherismarkets-support.service
 Wants=network-online.target
 
 [Service]
-User=ezymex
-WorkingDirectory=/home/ezymex/ezymex/services/staking
-EnvironmentFile=/home/ezymex/ezymex/.env.local
+User=aetherismarkets
+WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/staking
+EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
 Environment=RUST_LOG=info
 Environment=STAKING_ENV=production
 Environment=STAKING_BIND=127.0.0.1:8105
@@ -14,7 +14,7 @@ Environment=STAKING_BIND=127.0.0.1:8105
 Environment=GATEWAY_URL=http://127.0.0.1:8080
 Environment=WALLET_URL=http://127.0.0.1:8095
 Environment=NOTIFY_URL=http://127.0.0.1:8100
-ExecStart=/home/ezymex/ezymex/target/release/staking
+ExecStart=/home/aetherismarkets/aetherismarkets/target/release/staking
 Restart=always
 RestartSec=3
 KillSignal=SIGINT

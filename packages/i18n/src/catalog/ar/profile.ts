@@ -4,7 +4,7 @@ const profile: NsMessages<"profile"> = {
   // Profile page (shared)
   title: "الملف الشخصي",
   subtitle: "بياناتك الشخصية وتفضيلات حسابك.",
-  liveSubtitle: "بياناتك الشخصية كما هي مسجّلة لدى SwissCresta.",
+  liveSubtitle: "بياناتك الشخصية كما هي مسجّلة لدى AetherisMarkets.",
   memberSince: "عضو منذ {date}",
   notVerified: "غير موثّق",
   "photo.upload": "رفع صورة جديدة",
@@ -59,7 +59,7 @@ const profile: NsMessages<"profile"> = {
   "data.exportRequested": "تم طلب تصدير البيانات",
   "data.exportRequestedHint": "ستتلقى رابط التنزيل عبر البريد الإلكتروني خلال 72 ساعة.",
   "data.export": "تصدير بياناتي",
-  "closure.title": "إغلاق حسابك في SwissCresta",
+  "closure.title": "إغلاق حسابك في AetherisMarkets",
   "closure.description": "يجب أن يكون رصيد جميع حسابات التداول صفرًا ودون صفقات مفتوحة.",
   "closure.request": "طلب إغلاق الحساب",
   "closure.submitted": "تم إرسال طلب الإغلاق",

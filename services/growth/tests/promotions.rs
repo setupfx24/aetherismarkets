@@ -1,5 +1,5 @@
 //! Brand promotions over HTTP (the real router on a local port) against a throw-away database
-//! `ezymex_growth_ptest_<pid>_<n>` (GROWTH_TEST_DATABASE_URL, default :5433; skipped without PostgreSQL): image
+//! `aetherismarkets_growth_ptest_<pid>_<n>` (GROWTH_TEST_DATABASE_URL, default :5433; skipped without PostgreSQL): image
 //! uploads (sniffed type, size limit, private 0600 files, dedupe, immutable public reads), banners / events / posts
 //! written by staff (validation, partial updates, removal), and what a client sees (hero + card banners, the Events &
 //! updates list in order, targeting, the detail page).
@@ -32,12 +32,12 @@ async fn env() -> Option<Env> {
         return None;
     }
     let n = N.fetch_add(1, Ordering::SeqCst);
-    let name = format!("ezymex_growth_ptest_{}_{n}", std::process::id());
+    let name = format!("aetherismarkets_growth_ptest_{}_{n}", std::process::id());
     let url = admin.clone().database(&name).to_url_lossy().to_string();
     let pool = db::connect(&url).await.expect("create + migrate");
-    db::seed(&pool, "ezymex").await.unwrap();
+    db::seed(&pool, "aetherismarkets").await.unwrap();
     let mut cfg = Config::for_tests(&url);
-    cfg.storage_dir = std::env::temp_dir().join(format!("ezymex-growth-ptest-{}-{n}", std::process::id())).to_string_lossy().into_owned();
+    cfg.storage_dir = std::env::temp_dir().join(format!("aetherismarkets-growth-ptest-{}-{n}", std::process::id())).to_string_lossy().into_owned();
     growth::media::ensure_dir(&cfg.storage_dir).await.unwrap();
     let st = AppState::new(pool, cfg);
     let l = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -57,7 +57,7 @@ impl Env {
     }
 
     fn staff(&self, method: reqwest::Method, path: &str, role: &str) -> reqwest::RequestBuilder {
-        self.http.request(method, format!("{}{path}", self.base)).header("x-ezymex-staff-id", "7").header("x-ezymex-staff-role", role).header("x-ezymex-staff-name", "Mira%20Shah")
+        self.http.request(method, format!("{}{path}", self.base)).header("x-aetherismarkets-staff-id", "7").header("x-aetherismarkets-staff-role", role).header("x-aetherismarkets-staff-name", "Mira%20Shah")
     }
 
     async fn upload(&self, bytes: Vec<u8>, role: &str) -> (u16, Value) {
@@ -75,10 +75,10 @@ impl Env {
         let r = self
             .http
             .get(format!("{}/v1/growth/me/{path}", self.base))
-            .header("x-ezymex-user-id", user.to_string())
-            .header("x-ezymex-country", country)
-            .header("x-ezymex-kyc", "verified")
-            .header("x-ezymex-created-at", (Utc::now() - Duration::days(40)).to_rfc3339())
+            .header("x-aetherismarkets-user-id", user.to_string())
+            .header("x-aetherismarkets-country", country)
+            .header("x-aetherismarkets-kyc", "verified")
+            .header("x-aetherismarkets-created-at", (Utc::now() - Duration::days(40)).to_rfc3339())
             .send()
             .await
             .unwrap();
@@ -110,7 +110,7 @@ async fn image_uploads_are_sniffed_private_deduped_and_served_immutable() {
 
     // stored privately: 0600 file under GROWTH_STORAGE_DIR/<tenant>/<yyyymm>/
     let path: String = sqlx::query_scalar("SELECT path FROM growth_media WHERE id = $1").bind(&id).fetch_one(&e.st.pool).await.unwrap();
-    assert!(path.starts_with("ezymex/") && path.ends_with(&format!("{id}.png")), "{path}");
+    assert!(path.starts_with("aetherismarkets/") && path.ends_with(&format!("{id}.png")), "{path}");
     let file = std::path::Path::new(&e.st.cfg.storage_dir).join(&path);
     #[cfg(unix)]
     {

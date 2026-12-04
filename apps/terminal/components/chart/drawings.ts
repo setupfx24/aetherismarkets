@@ -5,7 +5,7 @@
 // the change on that chart's undo stack. The stacks live outside the workspace (they are not saved) and start over when
 // a chart changes market or timeframe: drawings are anchored to the bars of one series.
 import * as React from "react";
-import { tr } from "@ezymex/i18n/react";
+import { tr } from "@aetherismarkets/i18n/react";
 import { toast } from "@/lib/notify";
 import type { ChartTab, Drawing, useTerminal } from "@/lib/store";
 
@@ -101,7 +101,7 @@ export interface DrawPrefs {
   /** drawings aren't shown (picking a drawing tool shows them again) */
   hidden: boolean;
 }
-const PREFS_KEY = "ezymex.terminal.drawPrefs";
+const PREFS_KEY = "aetherismarkets.terminal.drawPrefs";
 const NO_PREFS: DrawPrefs = { magnet: false, locked: false, hidden: false };
 let prefs: DrawPrefs | null = null;
 

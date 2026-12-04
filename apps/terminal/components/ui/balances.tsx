@@ -4,8 +4,8 @@
 // amount goes through (balance, equity, credit, floating P&L, margin, free margin).
 import * as React from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { cn } from "@ezymex/ui";
-import { useT } from "@ezymex/i18n/react";
+import { cn } from "@aetherismarkets/ui";
+import { useT } from "@aetherismarkets/i18n/react";
 import { MASK, setBalancesHidden, useBalancesHidden } from "@/lib/hide-balances";
 import { IconButton } from "./kit";
 

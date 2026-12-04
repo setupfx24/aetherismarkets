@@ -1,6 +1,6 @@
 # growth
 
-SwissCresta rewards and marketing (D29, D121, D135, D136, D144, O36): loyalty points per lot with tiers and a redemption catalogue, cashback programmes, trading contests (CFD or SwissCresta FX Options) with live leaderboards and prizes, deposit / credit bonus campaigns with per-lot release, promo codes, targeted banners, brand events and posts (the dashboard's hero carousel and Events & updates), and share P&L cards (incl. options share cards). It is a Rust service (axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8101`, database `ezymex_growth`.
+Aetheris Markets rewards and marketing (D29, D121, D135, D136, D144, O36): loyalty points per lot with tiers and a redemption catalogue, cashback programmes, trading contests (CFD or Aetheris Markets FX Options) with live leaderboards and prizes, deposit / credit bonus campaigns with per-lot release, promo codes, targeted banners, brand events and posts (the dashboard's hero carousel and Events & updates), and share P&L cards (incl. options share cards). It is a Rust service (axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8101`, database `aetherismarkets_growth`.
 
 - [Run locally](#run-locally)
 - [How it works](#how-it-works)
@@ -18,12 +18,12 @@ PostgreSQL on `127.0.0.1:5433`, the gateway on `:8080`, the trading engine on `:
 
 ```bash
 cargo build -p growth
-(cd services/growth && GROWTH_LOG_FORMAT=pretty nohup ../../target/debug/growth > ~/.ezymex-local/growth.log 2>&1 &)
+(cd services/growth && GROWTH_LOG_FORMAT=pretty nohup ../../target/debug/growth > ~/.aetherismarkets-local/growth.log 2>&1 &)
 curl -s localhost:8101/health
 cargo test -p growth
 ```
 
-On first start it creates `ezymex_growth`, runs `migrations/`, and seeds tenant `ezymex` with default settings, tiers (Bronze → Platinum), earning rules per asset class and a starter catalogue. It reads `GROWTH_*`, `GATEWAY_INTERNAL_TOKEN`, `TRADING_INTERNAL_TOKEN` and `WALLET_INTERNAL_TOKEN` from the repo-root `.env.local`.
+On first start it creates `aetherismarkets_growth`, runs `migrations/`, and seeds tenant `aetherismarkets` with default settings, tiers (Bronze → Platinum), earning rules per asset class and a starter catalogue. It reads `GROWTH_*`, `GATEWAY_INTERNAL_TOKEN`, `TRADING_INTERNAL_TOKEN` and `WALLET_INTERNAL_TOKEN` from the repo-root `.env.local`.
 
 ## How it works
 
@@ -70,7 +70,7 @@ Every engine / wallet write carries an idempotency key derived from a row id (`g
 | Prizes | Admin finalizes after the end (ranks frozen), then pays: `wallet` = wallet credit (`adjustment`), `credit` = engine `credit` on the entered live account (or the client's first live account) |
 | Banners (D121) | Placement `dashboard` / `wallet` / `rewards` / `terminal`. Targeting: countries (ISO-2, empty = all), KYC statuses, account types (`live`, `demo`, `none` = no account), new users within N days. Active inside the window, highest priority first, dismissed ones hidden for that client |
 | Brand promotions | One table, three kinds: `banner` (the banner slots), `event` (a start / optional end time and a place or an `https://` link) and `post` (a brand post). Events and posts live on the dashboard: they are listed in Events & updates (`/v1/growth/me/posts`: upcoming and running events first, soonest first, then posts by publish time and ended events by their end, newest first) and open a detail page with a markdown body (`content`, ≤ 20,000 characters; the apps render a markdown subset as text, never HTML). Layout `card` or `hero`: hero items (dashboard only, an image required, 1600 × 400) are the dashboard's full-width carousel; a hero event / post is served in the banner slot as well. The same targeting, window, priority and dismissal as banners. Images: uploaded PNG / JPEG / WEBP (type sniffed from the bytes, ≤ 5 MB, `GROWTH_STORAGE_DIR`, files 0600, deduplicated per tenant) or an image URL (`/path` or `https://`). Staff removal hides the item at once and keeps the row (audit, stats) |
-| SwissCresta FX Options (O34) | Option deals (`instrument: "option"` / an `option` object in the engine feed, or an option series symbol such as `EURUSD-20261009-1.1650-C`) earn **no** points, cashback or bonus lot-release, and never count in a CFD contest. They are recorded once with 0 lots (`deals.instrument = 'option'`, plus `premium` = opening premium in USD and `fill_id` = the order-book fill when the engine sends one). CFD contests use CFD P&L only: floating = equity − balance − credit − bonus − `optionValue`, and the start / minimum equity exclude the options. `option_premium` / `option_settlement` ledger postings are trading flows: never a contest balance change, a deposit (deposit bonus) or a withdrawal (bonus forfeiture). Share cards show option contracts as `contracts`, never as lots |
+| Aetheris Markets FX Options (O34) | Option deals (`instrument: "option"` / an `option` object in the engine feed, or an option series symbol such as `EURUSD-20261009-1.1650-C`) earn **no** points, cashback or bonus lot-release, and never count in a CFD contest. They are recorded once with 0 lots (`deals.instrument = 'option'`, plus `premium` = opening premium in USD and `fill_id` = the order-book fill when the engine sends one). CFD contests use CFD P&L only: floating = equity − balance − credit − bonus − `optionValue`, and the start / minimum equity exclude the options. `option_premium` / `option_settlement` ledger postings are trading flows: never a contest balance change, a deposit (deposit bonus) or a withdrawal (bonus forfeiture). Share cards show option contracts as `contracts`, never as lots |
 | Options contests (O36) | `instrument: "options"` (default `cfd`). Only option exits count (manual closes, stop-outs, expiry settlements, knock-outs) closed inside the window on the entered account and opened at or after the start; CFD deals on that account don't. Scoring `return_pct` = realised option P&L ÷ start equity × 100, `profit` = realised option P&L (net of commission, USD), `contracts` = contracts of the trades that count (no floating part: no model prices). Join: the client must be options-eligible (gateway `GET /v1/internal/suitability/{user}?product=options` → `eligible`, else 409 `options_intro_required`; gateway down = 503) and a live account must not be in a copy / PAMM / MAM / prop group (the engine never lets those trade options). Anti-abuse: `minPremium` (USD per trade, admin-set) = a trade whose opening premium (|price P&L − exit cash|) is below it adds no contracts and no trade count, but its P&L still counts so a loss can't be hidden; **self-trades** between the client's own accounts of the same type (live / demo) count for nothing and raise a `self_trade` flag (high): the same order-book fill on both accounts, the opposite side of the same series held at the same time (a hedge), or the opposite direction in the same series within 2 s of this trade's open or close (a cross). Closed legs come from the deals feed (re-checked every refresh); legs still open are read from the engine (`GET /v1/dealing/positions?login=`) once the contest has ended and before finalize (an engine error stops the refresh, so finalize answers 503 rather than freeze unchecked scores). `minTrades` counts only trades that fully count |
 | Share cards (D136) | Snapshot of one closed trade or a period on one account. Without `showAmounts` only the symbol, side, prices, % move / % return, trade count and win rate are stored; money amounts are stored only when the client opts in. Carries the client's referral code; the public page and image are at `/s/<code>` on the Client Area |
 | Options share cards (O36) | A closed option trade's card also stores `option`: underlying, strike, call / put, expiry, side, contracts, entry → exit premium in USD per contract (entry = |price P&L − exit cash| ÷ contracts, exit = |exit cash| ÷ contracts), `pnlPct` = price P&L ÷ opening premium (also the card's `movePct`), why it closed (`closed`, `expired`, `knocked_out`, `stop_out`, `sl`, `tp`), and `breakeven` / `settle` (fixing or spot) for the payoff sketch. Never the account balance; the USD P&L only with `showAmounts` |
@@ -103,11 +103,11 @@ The runner leases due enrolments (`next_run_at + 5 min`, `FOR UPDATE SKIP LOCKED
 
 ## API
 
-Every route except `GET /health` needs `X-Ezymex-Internal: $GROWTH_INTERNAL_TOKEN` and takes `X-Ezymex-Tenant` (default `ezymex`). JSON in and out, camelCase, money in USD as JSON numbers, times RFC 3339. Errors: `{"error": {"code", "message", "field"?}}` with 400 `bad_request`, 401 `unauthorized`, 403 `forbidden`, 404 `not_found`, 409 (`limit_reached`, `already_joined`, `already_claimed`, `insufficient_points`, `out_of_stock`, `not_eligible`, `contest_closed`, `state`), 422 `validation` (+`field`), 503 `unavailable`.
+Every route except `GET /health` needs `X-Aetheris Markets-Internal: $GROWTH_INTERNAL_TOKEN` and takes `X-Aetheris Markets-Tenant` (default `aetherismarkets`). JSON in and out, camelCase, money in USD as JSON numbers, times RFC 3339. Errors: `{"error": {"code", "message", "field"?}}` with 400 `bad_request`, 401 `unauthorized`, 403 `forbidden`, 404 `not_found`, 409 (`limit_reached`, `already_joined`, `already_claimed`, `insufficient_points`, `out_of_stock`, `not_eligible`, `contest_closed`, `state`), 422 `validation` (+`field`), 503 `unavailable`.
 
 ### Client routes (Client Area BFF)
 
-Headers: `X-Ezymex-User-Id` (gateway user id, required), plus segment headers the BFF takes from the gateway session: `X-Ezymex-Country`, `X-Ezymex-Kyc` (`unverified|pending|verified|rejected`), `X-Ezymex-Created-At` (RFC 3339), `X-Ezymex-Name` (percent-encoded "First Last"), `X-Ezymex-Referral-Code`. They also refresh the client's profile row.
+Headers: `X-Aetheris Markets-User-Id` (gateway user id, required), plus segment headers the BFF takes from the gateway session: `X-Aetheris Markets-Country`, `X-Aetheris Markets-Kyc` (`unverified|pending|verified|rejected`), `X-Aetheris Markets-Created-At` (RFC 3339), `X-Aetheris Markets-Name` (percent-encoded "First Last"), `X-Aetheris Markets-Referral-Code`. They also refresh the client's profile row.
 
 | Method & path | Body / query | Response |
 |---|---|---|
@@ -176,7 +176,7 @@ BannerView = { id, kind: "banner"|"event"|"post", layout: "card"|"hero", title, 
 Share = { code, kind: "trade"|"period", login, showAmounts, createdAt, views, url: "/s/<code>", data: ShareData }
 ShareData = { name, symbol|null, side|null, openPrice|null, closePrice|null, openTime|null, closeTime|null, movePct|null,
               returnPct|null, trades|null, winRate|null, lots|null, profit|null (only with showAmounts), currency, from|null, to|null,
-              referralCode|null, brand: "SwissCresta",
+              referralCode|null, brand: "Aetheris Markets",
               // option trades (O36): instrument: "option", contracts, lots: null, and
               option?: { series, underlying, right: "call"|"put", strike, expiry, style, side, contracts, entryPremium, exitPremium (USD per contract),
                          pnlPct, reason, openPremiumUnit, closePremiumUnit, breakeven, settle } }
@@ -197,7 +197,7 @@ ShareData = { name, symbol|null, side|null, openPrice|null, closePrice|null, ope
 
 ### Back Office routes
 
-Headers: `X-Ezymex-Staff-Id`, `X-Ezymex-Staff-Name` (percent-encoded), `X-Ezymex-Staff-Role` and `X-Ezymex-Staff-Perms`, set by the admin BFF after it verified the staff session. Writes are audited.
+Headers: `X-Aetheris Markets-Staff-Id`, `X-Aetheris Markets-Staff-Name` (percent-encoded), `X-Aetheris Markets-Staff-Role` and `X-Aetheris Markets-Staff-Perms`, set by the admin BFF after it verified the staff session. Writes are audited.
 
 | Method & path | Perm | Body / query | Response |
 |---|---|---|---|
@@ -252,7 +252,7 @@ Headers: `X-Ezymex-Staff-Id`, `X-Ezymex-Staff-Name` (percent-encoded), `X-Ezymex
 
 ## Permissions
 
-The gateway RBAC (`services/gateway/src/rbac.rs`) defines `marketing.read`, `marketing.write` and `marketing.approve`. The Back Office BFF (`apps/admin/lib/marketing-perms.ts`) checks them per route and forwards the resolved list in `X-Ezymex-Staff-Perms`; the service checks it again. Without that header (older sessions, other callers) the service falls back to these role lists:
+The gateway RBAC (`services/gateway/src/rbac.rs`) defines `marketing.read`, `marketing.write` and `marketing.approve`. The Back Office BFF (`apps/admin/lib/marketing-perms.ts`) checks them per route and forwards the resolved list in `X-Aetheris Markets-Staff-Perms`; the service checks it again. Without that header (older sessions, other callers) the service falls back to these role lists:
 
 | permission | allows | fallback roles |
 |---|---|---|
@@ -265,17 +265,17 @@ The gateway RBAC (`services/gateway/src/rbac.rs`) defines `marketing.read`, `mar
 | App | Integration |
 |---|---|
 | Client Area | BFF `app/api/growth/[[...path]]` → `/v1/growth/me/*` with the session user and segment headers; `media/{id}` is public (no session) → `/v1/growth/public/media/{id}`. Pages: `/rewards` (contests, with an OPTIONS badge, contracts and the options rules on options contests), `/rewards/contests/[id]`, `/rewards/loyalty`, `/rewards/cashback`, `/rewards/promotions`, `/updates` (all events and posts) and `/updates/[id]`. Banner slots (`components/growth/banner-slot.tsx`) on the dashboard and wallet; on the dashboard the hero carousel (`components/growth/hero-carousel.tsx`) and Events & updates (`components/growth/updates.tsx`), module `promotions`. The mobile app shows the same through the `/api/mobile/growth/*` rewrite. "Share P&L" on trade history. Public share page `/s/[code]` and PNG `/s/[code]/image` (next/og; option trades get the contract, premiums per contract and a payoff sketch). |
-| SwissCresta Trader | `POST /api/growth/shares {dealId, showAmounts}` (owner of the acting engine session; not investor or staff sessions) → `POST /v1/growth/me/shares`. The Share button on closed option trades (Options › Closed, History option rows) opens the card, served by the Client Area. |
+| Aetheris Markets Trader | `POST /api/growth/shares {dealId, showAmounts}` (owner of the acting engine session; not investor or staff sessions) → `POST /v1/growth/me/shares`. The Share button on closed option trades (Options › Closed, History option rows) opens the card, served by the Client Area. |
 | Back Office | BFF `app/api/marketing/[...path]` → `/v1/growth/admin/*` with permissions from `lib/marketing-perms.ts` (`media` upload: raw body ≤ 5 MB, `media/{id}`: the image for previews). Pages under `/marketing`: bonuses, promo codes, banners (banners, events and posts: type, layout, image upload, event time and place, markdown body), contests, rewards (rules, tiers, catalogue, redemptions), cashback, reports, automation (journeys) and campaigns (UTM attribution, served by the reports service `GET /v1/admin/campaigns`). |
 | Other services | `POST /v1/growth/internal/vouchers/redeem` for fee-discount vouchers (prop checkout, commission rebates). |
-| Notifications | Best effort `POST $NOTIFY_URL/v1/notify` `{userId, type, title, body, link}` (header `X-Ezymex-Service: growth`) for bonus granted / released / forfeited, prize paid, redemption completed; journeys' in-app steps. |
+| Notifications | Best effort `POST $NOTIFY_URL/v1/notify` `{userId, type, title, body, link}` (header `X-Aetheris Markets-Service: growth`) for bonus granted / released / forfeited, prize paid, redemption completed; journeys' in-app steps. |
 
 ## Environment
 
 | Variable | Default | |
 |---|---|---|
 | `GROWTH_BIND` | `127.0.0.1:8101` | |
-| `GROWTH_DATABASE_URL` | `postgres://postgres@127.0.0.1:5433/ezymex_growth` | created and migrated on first start |
+| `GROWTH_DATABASE_URL` | `postgres://postgres@127.0.0.1:5433/aetherismarkets_growth` | created and migrated on first start |
 | `GROWTH_INTERNAL_TOKEN` | – | required when `GROWTH_ENV=production` |
 | `GROWTH_ENV` | `development` | |
 | `GROWTH_WORKERS` | `true` | tests turn the loops off |
@@ -288,9 +288,9 @@ The gateway RBAC (`services/gateway/src/rbac.rs`) defines `marketing.read`, `mar
 | `PLATFORM_TZ_OFFSET_MINUTES` / `BIRTHDAY_HOUR` | `180` / `9` | the platform's clock for "today" and the hour the birthday greeting (`birthday.wish`, once a year per client, 29 Feb on 28 Feb in a common year) is sent; claimed in `birthday_sends` |
 | `REPORTS_URL` / `REPORTS_INTERNAL_TOKEN` | `http://127.0.0.1:8102` | client facts for journey triggers |
 | `INSTRUMENTS_FILE` | `config/instruments.json` | symbol → asset class |
-| `GROWTH_STORAGE_DIR` | `~/.ezymex-data/growth` | uploaded images (created 0700 on start; files 0600). Back it up with the database |
+| `GROWTH_STORAGE_DIR` | `~/.aetherismarkets-data/growth` | uploaded images (created 0700 on start; files 0600). Back it up with the database |
 
-Production runs `deploy/systemd/ezymex-growth.service`. `deploy/deploy.sh` builds it, generates `GROWTH_INTERNAL_TOKEN` once, derives `GROWTH_DATABASE_URL` (database `ezymex_growth`) from the gateway's, and writes `GROWTH_URL` / `GROWTH_INTERNAL_TOKEN` into the Client Area and Back Office env files.
+Production runs `deploy/systemd/aetherismarkets-growth.service`. `deploy/deploy.sh` builds it, generates `GROWTH_INTERNAL_TOKEN` once, derives `GROWTH_DATABASE_URL` (database `aetherismarkets_growth`) from the gateway's, and writes `GROWTH_URL` / `GROWTH_INTERNAL_TOKEN` into the Client Area and Back Office env files.
 
 ## Tests
 
@@ -301,7 +301,7 @@ cargo test -p growth
 - Unit (`src/calc.rs`): points per lot with rule matching, tier multiplier and cent lots; cashback with the monthly cap; bonus amount (pct + cap, min deposit) and release per lot (partial, capped, completion); promo eligibility (window, limits, per-user, segments); contest scoring, ranking (min trades, ties, disqualified) and prize allocation; anti-cheat flags; options contests: scoring per instrument, system groups, opening premium of an exit, exclusions (self-trade over minimum premium, unknown premium) and self-trade detection (shared fill, hedge, cross within 2 s, and what is not one).
 - Journeys (`tests/journeys.rs`, gateway mailer and support notify mocked): enrolment once per client after `live_since`, email → condition → in-app → wait, suppressed email for an unsubscribed client, retry after a mailer outage, per-step stats, paused journeys don't move, `no_deposit` after N days.
 - Promotions (`tests/promotions.rs`, the HTTP router on a local port, throw-away database): image uploads (type sniffed from the bytes, GIF / SVG / HTML refused, 5 MB limit, read-only roles refused, 0600 files in a 0700 directory, one row per identical file, immutable public reads with 304); banners / events / posts (validation of kind, layout, hero image, event times, `https://` links, unknown images, markdown length), the banner slot with hero items, Events & updates in order with targeting and paging, the detail page (404 when not targeted, inactive or a plain banner), partial updates that keep everything else, removal (hidden for clients and staff, audited, no more edits).
-- Integration (`tests/growth.rs`, throw-away database `ezymex_growth_test_<pid>_<n>`, skipped without PostgreSQL; engine and wallet are mock HTTP servers): deal ingest → points / cashback / bonus release / contest trades once per deal; promo limits under 20 concurrent redemptions; bonus grant → release legs → completion; redemption → wallet credit with idempotent retry; option deals earn no points / cashback / bonus release / CFD-contest trade (also when only the series code identifies them), contest floating and start equity exclude `optionValue`, and option premium / settlement postings neither disqualify a contest entry nor forfeit a bonus; options contests (eligibility via the gateway suitability mock and the prop group, realised option P&L, contracts, the minimum premium, self-trades by hedge / shared fill / a leg still open at the end, CFD trades kept out, ranks and prizes after finalize); options share cards (terms, premiums per contract, P&L on premium, expiry of a short put from the series code only, no balance, amounts only on opt-in).
+- Integration (`tests/growth.rs`, throw-away database `aetherismarkets_growth_test_<pid>_<n>`, skipped without PostgreSQL; engine and wallet are mock HTTP servers): deal ingest → points / cashback / bonus release / contest trades once per deal; promo limits under 20 concurrent redemptions; bonus grant → release legs → completion; redemption → wallet credit with idempotent retry; option deals earn no points / cashback / bonus release / CFD-contest trade (also when only the series code identifies them), contest floating and start equity exclude `optionValue`, and option premium / settlement postings neither disqualify a contest entry nor forfeit a bonus; options contests (eligibility via the gateway suitability mock and the prop group, realised option P&L, contracts, the minimum premium, self-trades by hedge / shared fill / a leg still open at the end, CFD trades kept out, ranks and prizes after finalize); options share cards (terms, premiums per contract, P&L on premium, expiry of a short put from the series code only, no balance, amounts only on opt-in).
 
 ## Known gaps
 

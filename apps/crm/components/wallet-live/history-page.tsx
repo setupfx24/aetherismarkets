@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button, Card, EmptyState, IconButton, PageHeader, Skeleton, Tabs } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useWallet, type ActivityItem, type Page } from "./api";
 import { ActivityRow, WalletUnavailable } from "./ui";
 

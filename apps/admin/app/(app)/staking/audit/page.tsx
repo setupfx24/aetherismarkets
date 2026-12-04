@@ -1,7 +1,7 @@
 "use client";
 
-import { Card, EmptyState, PageHeader } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { Card, EmptyState, PageHeader } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveStakingAudit } from "@/components/staking-live/audit";
 
 /** Read from the staking service; the demo showcase has no mock for this page. */

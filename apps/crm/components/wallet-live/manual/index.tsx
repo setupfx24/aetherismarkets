@@ -6,7 +6,7 @@
 import * as React from "react";
 import { ArrowUpRight, Check, Landmark, Wallet, Zap } from "lucide-react";
 import { Card, CardHeader, CoinIcon, EmptyState, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { checkAmount, type ManualDeposit, type ManualKind, type PaymentMethod } from "./api";
 import { MethodDetails, MethodPicker } from "./details";
 import { RequestForm, RequestSent } from "./form";

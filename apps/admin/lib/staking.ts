@@ -15,13 +15,13 @@ type Method = "GET" | "POST" | "PATCH";
 
 export async function staking<T = unknown>(path: string, init: { method?: Method; body?: unknown; staff: GatewayStaff; timeoutMs?: number }): Promise<{ status: number; data: T }> {
   const headers: Record<string, string> = {
-    "x-ezymex-internal": STAKING_TOKEN,
-    "x-ezymex-tenant": init.staff.tenant?.slug || "ezymex",
-    "x-ezymex-staff-id": String(init.staff.id),
-    "x-ezymex-staff-name": encodeURIComponent(init.staff.name || init.staff.email),
-    "x-ezymex-staff-role": init.staff.role,
+    "x-aetherismarkets-internal": STAKING_TOKEN,
+    "x-aetherismarkets-tenant": init.staff.tenant?.slug || "aetherismarkets",
+    "x-aetherismarkets-staff-id": String(init.staff.id),
+    "x-aetherismarkets-staff-name": encodeURIComponent(init.staff.name || init.staff.email),
+    "x-aetherismarkets-staff-role": init.staff.role,
     // the staking permissions the BFF resolved (gateway RBAC, custom roles included); the service honours them
-    "x-ezymex-staff-perms": STAKING_PERMS.filter((p) => stakingAllow(init.staff, p)).join(",") || "none",
+    "x-aetherismarkets-staff-perms": STAKING_PERMS.filter((p) => stakingAllow(init.staff, p)).join(",") || "none",
   };
   if (init.body !== undefined) headers["content-type"] = "application/json";
   try {

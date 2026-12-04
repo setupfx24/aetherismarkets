@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AppShell, Avatar, Tooltip, type NavModule } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { AppShell, Avatar, Tooltip, type NavModule } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { NAV } from "@/lib/live";
 import { navFor } from "@/lib/access";
 import { AdminTopRight } from "@/components/topbar";

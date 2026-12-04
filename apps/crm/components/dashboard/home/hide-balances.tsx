@@ -6,10 +6,10 @@
 
 import * as React from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { cn } from "@/components/kit";
 
-const KEY = "ezymex.dashboard.hideBalances";
+const KEY = "aetherismarkets.dashboard.hideBalances";
 const subscribers = new Set<() => void>();
 
 /** What a hidden amount shows instead of the number. */

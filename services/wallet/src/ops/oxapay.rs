@@ -253,7 +253,7 @@ pub struct NewInvoice {
     pub user_id: i64,
     #[serde(deserialize_with = "crate::money::de_dec")]
     pub amount: D,
-    /// The public origin of the app the client is on, e.g. `https://app.ezymex.com`. The BFF forwards it so
+    /// The public origin of the app the client is on, e.g. `https://app.aetherismarkets.com`. The BFF forwards it so
     /// the callback and return links come back to that broker's own host.
     pub origin: String,
 }
@@ -344,7 +344,7 @@ pub async fn create(st: &AppState, ctx: &Ctx, n: NewInvoice) -> ApiResult<Value>
         "callback_url": format!("{origin}/api/wallet/oxapay/callback"),
         "return_url": format!("{origin}/wallet/deposit?checkout={order_id}"),
         "order_id": order_id,
-        "description": format!("SwissCresta wallet deposit · {order_id}"),
+        "description": format!("AetherisMarkets wallet deposit · {order_id}"),
         "sandbox": cfg.oxapay_sandbox,
     });
     let res = http()?
@@ -1231,11 +1231,11 @@ mod tests {
 
     #[test]
     fn only_https_origins_are_accepted() {
-        assert_eq!(clean_origin("https://app.ezymex.com/").unwrap(), "https://app.ezymex.com");
+        assert_eq!(clean_origin("https://app.aetherismarkets.com/").unwrap(), "https://app.aetherismarkets.com");
         assert_eq!(clean_origin(" https://my.broker.io ").unwrap(), "https://my.broker.io");
         // surrounding whitespace is trimmed, so that alone is no reason to refuse
         assert_eq!(clean_origin("https://a.com\n").unwrap(), "https://a.com");
-        for bad in ["http://app.ezymex.com", "https://a.com/path", "https://a.com?x=1", "ftp://a.com", "", "https://a.com\nEvil", "https://a\tb.com"] {
+        for bad in ["http://app.aetherismarkets.com", "https://a.com/path", "https://a.com?x=1", "ftp://a.com", "", "https://a.com\nEvil", "https://a\tb.com"] {
             assert!(clean_origin(bad).is_err(), "{bad} must be refused");
         }
     }

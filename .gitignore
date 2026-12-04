@@ -15,7 +15,7 @@ next-env.d.ts
 apps/*/public/assets/
 
 # TradingView Advanced Charts: licensed, never committed (this repository is public). The package sits next to the
-# code (on the server /srv/ezymex-src/charting_library-master) and scripts/sync-assets.mjs copies it into the terminal.
+# code (on the server /srv/aetherismarkets-src/charting_library-master) and scripts/sync-assets.mjs copies it into the terminal.
 /charting_library-master/
 apps/terminal/public/charting_library/
 

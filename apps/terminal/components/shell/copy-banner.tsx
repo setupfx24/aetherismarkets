@@ -9,7 +9,7 @@
  */
 import * as React from "react";
 import { Copy, ExternalLink } from "lucide-react";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useTerminal } from "@/lib/store";
 import { CLIENT_AREA } from "@/lib/guest";
 import { useModule } from "@/lib/features";

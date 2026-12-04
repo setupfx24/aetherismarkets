@@ -3,9 +3,9 @@
 import * as React from "react";
 import { ArrowDownToLine, ArrowLeftRight, ArrowUpFromLine, BadgePercent, CandlestickChart, Coins, Download, Gift, Handshake, Moon, Receipt, Search, X } from "lucide-react";
 import { Button, Card, Chip, DataTable, Menu, Money, PageHeader, Reveal, Segmented, cn, type ChipTone, type Column } from "@/components/kit";
-import { LEDGER, LEDGER_TYPE_LABEL, LIVE_ACCOUNTS, PORTFOLIO_NOW, type LedgerEntry, type LedgerType } from "@ezymex/mock/portfolio-extra";
+import { LEDGER, LEDGER_TYPE_LABEL, LIVE_ACCOUNTS, PORTFOLIO_NOW, type LedgerEntry, type LedgerType } from "@aetherismarkets/mock/portfolio-extra";
 import { downloadCsv, downloadPdf, serverTime } from "@/components/portfolio/export";
-import { IS_DEMO as DEMO_BUILD } from "@ezymex/mock/mode";
+import { IS_DEMO as DEMO_BUILD } from "@aetherismarkets/mock/mode";
 import { LiveLedgerPage } from "@/components/trading/portfolio";
 
 const TYPE_META: Record<LedgerType, { tone: ChipTone; icon: React.ReactNode }> = {
@@ -109,7 +109,7 @@ function DemoLedgerPage() {
   // one shape for both files, so the CSV and the PDF never drift apart
   const exportRows = () =>
     rows.map((e) => ({ id: e.id, time: serverTime(e.time, true), account: e.login, type: LEDGER_TYPE_LABEL[e.type], reference: e.ref, description: e.note, amount: e.amount, balance: account === "all" ? e.total : e.balance }));
-  const exportName = `ezymex-ledger-${preset.toLowerCase()}`;
+  const exportName = `aetherismarkets-ledger-${preset.toLowerCase()}`;
   const exportSub = `${account === "all" ? "All accounts" : `#${account}`} · ${preset} · times in GMT+3`;
 
   return (

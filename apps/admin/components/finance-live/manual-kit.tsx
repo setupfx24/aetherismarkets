@@ -8,8 +8,8 @@ import * as React from "react";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import { Bitcoin, Landmark, Smartphone } from "lucide-react";
-import { Chip, cn, type ChipTone } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { Chip, cn, type ChipTone } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { useClientName, usd, type AuditItem } from "./kit";
 
 export type ManualKind = "bank" | "crypto";

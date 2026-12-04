@@ -1,14 +1,14 @@
 "use client";
 
 // Browser side of the trading BFF (app/api/trading/[...path]/route.ts). Live builds only: demo builds keep
-// the mock accounts from @ezymex/mock.
+// the mock accounts from @aetherismarkets/mock.
 
 import * as React from "react";
 import { toast } from "sonner";
-import { tr } from "@ezymex/i18n/react";
-import { intlTag } from "@ezymex/i18n/locales";
-import type { MessageKey } from "@ezymex/i18n";
-import { readCached, writeCached } from "@ezymex/ui/swr-cache";
+import { tr } from "@aetherismarkets/i18n/react";
+import { intlTag } from "@aetherismarkets/i18n/locales";
+import type { MessageKey } from "@aetherismarkets/i18n";
+import { readCached, writeCached } from "@aetherismarkets/ui/swr-cache";
 import type { DealOption, InstrumentFilter, PositionOption } from "./option-deal";
 
 /* ------------------------------------------------------------------ */
@@ -16,7 +16,7 @@ import type { DealOption, InstrumentFilter, PositionOption } from "./option-deal
 /* ------------------------------------------------------------------ */
 
 export type AccountKind = "live" | "demo";
-/** What an account trades, from its group: CFDs, or SwissCresta FX Options only (never both). Missing (older engine) = cfd. */
+/** What an account trades, from its group: CFDs, or AetherisMarkets FX Options only (never both). Missing (older engine) = cfd. */
 export type AccountProduct = "cfd" | "options";
 
 export interface EngineAccount {
@@ -105,7 +105,7 @@ export interface EnginePosition {
   source: string;
   platform: string;
   comment: string;
-  /** SwissCresta FX Options position: `symbol` is the series code, `volume` the contracts, prices are premiums per unit
+  /** AetherisMarkets FX Options position: `symbol` is the series code, `volume` the contracts, prices are premiums per unit
    *  of the underlying (null on CFD positions). */
   option?: PositionOption | null;
   /** Options: value now and signed premium booked at open, both in the account currency. */
@@ -130,7 +130,7 @@ export interface EngineOrder {
   doneAt?: string | null;
   fillPrice?: number | null;
   reason?: string | null;
-  /** SwissCresta FX Options pending order (`symbol` = the first leg's series code). */
+  /** AetherisMarkets FX Options pending order (`symbol` = the first leg's series code). */
   option?: { legs?: { series: string; side: "buy" | "sell"; contracts: number; option?: PositionOption }[]; limitPremium?: number | null } | null;
 }
 
@@ -155,7 +155,7 @@ export interface EngineDeal {
   source: string;
   comment: string;
   reversed?: boolean;
-  /** "option" for SwissCresta FX Options deals (volume = contracts, price = premium per unit), "cfd" otherwise. */
+  /** "option" for AetherisMarkets FX Options deals (volume = contracts, price = premium per unit), "cfd" otherwise. */
   instrument?: "option" | "cfd" | null;
   option?: DealOption | null;
 }
@@ -256,7 +256,7 @@ export function errorToast(title: string, e: unknown) {
 }
 
 /** Polls `path` every `ms` while the tab is visible. `reload()` refetches at once.
- *  A page opened again starts from this tab's last answer while it refetches (@ezymex/ui/swr-cache: per session,
+ *  A page opened again starts from this tab's last answer while it refetches (@aetherismarkets/ui/swr-cache: per session,
  *  cleared by any write, so nothing from before a change the client just made is shown). */
 export function usePoll<T>(path: string | null, ms: number) {
   const [data, setData] = React.useState<T | null>(() => (path ? (readCached<T>(`trading:${path}`) ?? null) : null));
@@ -324,7 +324,7 @@ export function withOptionsMode(url: string): string {
 }
 
 /**
- * Trade button: asks for a one-time SSO token and opens SwissCresta Trader at `/?sso=<token>`, an Options account in
+ * Trade button: asks for a one-time SSO token and opens AetherisMarkets Trader at `/?sso=<token>`, an Options account in
  * options mode. The tab is opened synchronously (inside the click) so popup blockers let it through.
  */
 export async function openTerminal(login: number, product: AccountProduct = "cfd") {
@@ -359,7 +359,7 @@ export const modeLabel = (m: string) => (m === "netting" ? "Netting" : "Hedging"
 export const accountTitle = (a: Pick<EngineAccount, "groupName" | "mode">) => `${a.groupName} · ${modeLabel(a.mode)}`;
 
 /** MT5-style server name shown next to the login (D4). */
-export const serverOf = (a: { type: AccountKind }) => (a.type === "live" ? "SwissCresta-Live" : "SwissCresta-Demo");
+export const serverOf = (a: { type: AccountKind }) => (a.type === "live" ? "AetherisMarkets-Live" : "AetherisMarkets-Demo");
 
 export function levelTone(ml: number | null | undefined): "up" | "warn" | "down" | undefined {
   if (ml === null || ml === undefined || !Number.isFinite(ml)) return undefined;

@@ -22,7 +22,7 @@ import {
   cn,
   formatMoney,
 } from "@/components/kit";
-import { HISTORY, equitySeries, seeded } from "@ezymex/mock";
+import { HISTORY, equitySeries, seeded } from "@aetherismarkets/mock";
 import {
   CHARGES_BREAKDOWN,
   INSIGHTS,
@@ -34,9 +34,9 @@ import {
   groupPnl,
   serverParts,
   tradeStats,
-} from "@ezymex/mock/portfolio-extra";
+} from "@aetherismarkets/mock/portfolio-extra";
 import { ColumnBars, DrawdownChart, MultiLineChart, PnlBars, PnlCalendar, Waterfall, fmtCalendarDay } from "@/components/portfolio/charts";
-import { IS_DEMO as DEMO_BUILD } from "@ezymex/mock/mode";
+import { IS_DEMO as DEMO_BUILD } from "@aetherismarkets/mock/mode";
 import { LiveAnalyticsPage } from "@/components/reports/live-analytics";
 import { TERMINAL_URL } from "@/lib/live";
 

@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Brand and network names stay as they are: SwissCresta, USDT, TRC20, BEP20, TRON, BNB Smart Chain, BNB Chain,
+// Brand and network names stay as they are: AetherisMarkets, USDT, TRC20, BEP20, TRON, BNB Smart Chain, BNB Chain,
 // MetaMask, TronLink, Tronscan, USD, USC, KYC.
 const wallet: NsMessages<"wallet"> = {
   // Shared labels
@@ -391,17 +391,17 @@ const wallet: NsMessages<"wallet"> = {
   "demo.linkCopied": "Kiungo kimenakiliwa kwenye ubao wa kunakili",
   "demo.sendOnlyWarning": "<b>Tuma USDT pekee kupitia TRON (TRC20).</b> Kutuma tokeni nyingine yoyote, au kutumia ERC20 / BEP20, kutasababisha kupoteza fedha kwa kudumu.",
   "demo.arrival": "Kufika",
-  "demo.ezymexFee": "Ada ya SwissCresta",
+  "demo.aetherismarketsFee": "Ada ya AetherisMarkets",
   "demo.noKycDeposit": "Huhitaji KYC ili kuweka pesa. Uthibitishaji unahitajika tu kabla ya utoaji wako wa kwanza.",
   // Withdraw
   "demo.addrStartT": "Anwani za TRC20 huanza na “T”",
   "demo.addrLength": "Lazima iwe herufi 34 ({length}/34)",
   "demo.addrChars": "Ina herufi zisizo sahihi (0, O, I, l haziruhusiwi)",
-  "demo.addrOwn": "Hii ni anwani yako mwenyewe ya kuweka ya SwissCresta",
+  "demo.addrOwn": "Hii ni anwani yako mwenyewe ya kuweka ya AetherisMarkets",
   "demo.justNow": "Sasa hivi",
   "demo.codeConfirmed": "Msimbo umethibitishwa kupitia {email}",
   "demo.financeReviews": "Timu ya fedha hukagua kila utoaji · kwa kawaida chini ya saa 2",
-  "demo.sentFromHot": "Hutumwa kutoka pochi ya moto ya SwissCresta ukishaidhinishwa",
+  "demo.sentFromHot": "Hutumwa kutoka pochi ya moto ya AetherisMarkets ukishaidhinishwa",
   "demo.arriveAfter": "Fedha hufika kwenye anwani yako baada ya uthibitisho 20",
   "demo.pendingTitle": "Utoaji unaosubiri",
   "demo.awaitingCompletion": "{count} zinasubiri kukamilika",
@@ -460,7 +460,7 @@ const wallet: NsMessages<"wallet"> = {
   "demo.alwaysReviewed": "Hukaguliwa kila wakati na timu ya fedha",
   "demo.unrecoverable": "Utoaji kwenda masoko ya kubadilishana yasiyounga mkono USDT ya TRC20, au kwenda anwani za mikataba-erevu, hauwezi kurejeshwa.",
   // Transfer
-  "demo.ezymexWallet": "Pochi ya SwissCresta",
+  "demo.aetherismarketsWallet": "Pochi ya AetherisMarkets",
   "demo.freeMargin": "Margin huru",
   "demo.assetAvailable": "{amount} {asset} inapatikana · {network}",
   "demo.throughWallet": "Uhamisho daima hupitia pochi yako.",
@@ -495,7 +495,7 @@ const wallet: NsMessages<"wallet"> = {
   "demo.rule4Title": "Margin huru imelindwa",
   "demo.rule4Text": "Unaweza kuhamisha tu kile margin huru yako inaruhusu, ili biashara zilizo wazi zibaki salama.",
   "demo.into": "kwenda",
-  "demo.intoEzymexWallet": "kwenda Pochi yako ya SwissCresta",
+  "demo.intoAetherisMarketsWallet": "kwenda Pochi yako ya AetherisMarkets",
   "demo.freeMarginAfter": "Margin huru baadaye",
   "demo.marginLevelAfter": "Kiwango cha margin baadaye",
   "demo.convertedNote": "{asset} hubadilishwa kuwa USD kwa kiwango cha moja kwa moja ukitoa nyongeza ya {markup}%. Kiwango husasishwa kila tiki hadi uthibitishe.",

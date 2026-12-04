@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { CalendarClock, Download, FileSpreadsheet, FileText, Mail } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Menu } from "@ezymex/ui";
+import { Button, Menu } from "@aetherismarkets/ui";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -45,7 +45,7 @@ export function ExportActions({ name, scheduleHref = "/analytics/scheduled" }: {
           { label: "Excel", icon: <FileSpreadsheet />, hint: ".xlsx", onSelect: () => done("XLSX") },
           { label: "PDF report", icon: <FileText />, hint: ".pdf", onSelect: () => done("PDF") },
           "sep",
-          { label: "Email to me", icon: <Mail />, onSelect: () => toast.success("Report queued", { description: "Sending to priya.nair@ezymex.com within 2 minutes" }) },
+          { label: "Email to me", icon: <Mail />, onSelect: () => toast.success("Report queued", { description: "Sending to priya.nair@aetherismarkets.com within 2 minutes" }) },
         ]}
       />
     </>

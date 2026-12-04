@@ -1,7 +1,7 @@
 // The iOS-style banner (KBannerHost / KBannerController): the app name, title, body, time and tone dot; a swipe up
 // dismisses, a short drag snaps back, a pull down opens the body; a tap opens and closes; a newer banner replaces the
 // current one with no gap (after it has been readable); auto-hide; the terminal's own theme; one haptic tick per second.
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,15 +38,15 @@ void main() {
     final c = await _pumpHost(tester);
     c.show(const KBannerData(title: 'Order filled', body: _body, time: 'Just now'));
     await _animate(tester);
-    expect(find.text('EZYMEX'), findsOneWidget);
+    expect(find.text('AETHERISMARKETS'), findsOneWidget);
     expect(find.text('Order filled'), findsOneWidget);
     expect(find.text(_body), findsOneWidget);
     expect(find.text('Just now'), findsOneWidget);
-    // the SwissCresta launcher icon, no coloured icon tile
+    // the AetherisMarkets launcher icon, no coloured icon tile
     expect(find.byType(KLogoMark), findsOneWidget);
     expect(find.byType(KIconTile), findsNothing);
     // the live region reads the whole notification
-    final s = tester.getSemantics(find.bySemanticsLabel(RegExp('SwissCresta. Order filled')));
+    final s = tester.getSemantics(find.bySemanticsLabel(RegExp('AetherisMarkets. Order filled')));
     expect(s.flagsCollection.isLiveRegion, isTrue);
     await _done(tester, c);
   });

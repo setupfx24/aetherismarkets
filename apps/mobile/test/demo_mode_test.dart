@@ -1,14 +1,14 @@
 // The in-app demo: "Try the demo" on the sign-in page opens the Dashboard as the sample client on the sample-data
 // transport (never the browser, never the network); Log out ends it and clears the flag. The app keeps its own
 // transport choice here (sampleTransport: false), so the switch itself is under test.
-import 'package:ezymex/core/api/api_providers.dart';
-import 'package:ezymex/core/auth/auth_controller.dart';
-import 'package:ezymex/core/auth/secure_store.dart';
-import 'package:ezymex/core/prefs.dart';
-import 'package:ezymex/features/auth/login_screen.dart';
-import 'package:ezymex/features/dashboard/dashboard_screen.dart';
-import 'package:ezymex/preview/preview_adapter.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/core/api/api_providers.dart';
+import 'package:aetherismarkets/core/auth/auth_controller.dart';
+import 'package:aetherismarkets/core/auth/secure_store.dart';
+import 'package:aetherismarkets/core/prefs.dart';
+import 'package:aetherismarkets/features/auth/login_screen.dart';
+import 'package:aetherismarkets/features/dashboard/dashboard_screen.dart';
+import 'package:aetherismarkets/preview/preview_adapter.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/test_app.dart';
@@ -42,8 +42,8 @@ void main() {
     expect(c.read(apiProvider).dio.httpClientAdapter, isA<PreviewAdapter>());
     // the session store is seeded like a real sign-in (a restart lands in the demo again)
     final store = c.read(secureStoreProvider) as MemorySecureStore;
-    expect(store.values['ezymex.session'], contains('preview_'));
-    expect(store.values['ezymex.user'], contains('arjun.mehta@example.com'));
+    expect(store.values['aetherismarkets.session'], contains('preview_'));
+    expect(store.values['aetherismarkets.user'], contains('arjun.mehta@example.com'));
     await unmount(tester);
   });
 
@@ -68,8 +68,8 @@ void main() {
     expect(c.read(prefsProvider).demo, isFalse);
     expect(c.read(httpAdapterProvider), isNull);
     final store = c.read(secureStoreProvider) as MemorySecureStore;
-    expect(store.values.containsKey('ezymex.session'), isFalse);
-    expect(store.values.containsKey('ezymex.user'), isFalse);
+    expect(store.values.containsKey('aetherismarkets.session'), isFalse);
+    expect(store.values.containsKey('aetherismarkets.user'), isFalse);
     await unmount(tester);
   });
 

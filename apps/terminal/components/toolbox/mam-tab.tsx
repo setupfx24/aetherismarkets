@@ -8,7 +8,7 @@
 
 import * as React from "react";
 import { Briefcase } from "lucide-react";
-import { cn } from "@ezymex/ui";
+import { cn } from "@aetherismarkets/ui";
 import { useTerminal } from "@/lib/store";
 import { useModule } from "@/lib/features";
 import { engineApi, type MamInfo } from "@/lib/engine/client";

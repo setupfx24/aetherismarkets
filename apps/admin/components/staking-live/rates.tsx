@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, CalendarClock, ChevronLeft, ChevronRight, Lock, RefreshCw } from "lucide-react";
-import { Button, Card, CardHeader, IconButton, PageHeader, Reveal, Skeleton, cn } from "@ezymex/ui";
+import { Button, Card, CardHeader, IconButton, PageHeader, Reveal, Skeleton, cn } from "@aetherismarkets/ui";
 import { MiniStat } from "@/components/config/kit";
 import { ago, useApi, useNow, when } from "@/components/live/kit";
 import { S, stakingSend, type RateItem, type RatesMonth } from "./api";

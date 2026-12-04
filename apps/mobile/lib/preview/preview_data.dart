@@ -1,4 +1,4 @@
-// Sample data for development previews (`--dart-define=EZYMEX_PREVIEW=true`): web screenshots of the design system and
+// Sample data for development previews (`--dart-define=AETHERIS_PREVIEW=true`): web screenshots of the design system and
 // golden tests run without a server or an account. The shapes are the real API's (docs/MOBILE-API.md); the values
 // are made up. The in-app demo ("Try the demo" on the sign-in page, demoModeProvider) runs on the same data.
 //
@@ -11,7 +11,7 @@ import '../env.dart';
 Map<String, String> get _query => Env.preview ? Uri.base.queryParameters : const {};
 
 /// Start signed in as the sample client.
-bool get previewSignedIn => const bool.fromEnvironment('EZYMEX_PREVIEW_SIGNED_IN') || _query['signedIn'] == '1';
+bool get previewSignedIn => const bool.fromEnvironment('AETHERIS_PREVIEW_SIGNED_IN') || _query['signedIn'] == '1';
 
 /// Start on the biometric lock screen (?locked=1).
 bool get previewLocked => _query['locked'] == '1';
@@ -37,7 +37,7 @@ final Map<String, dynamic> previewMe = {
     'email_verified': true,
     'referral_code': 'ARJUN24',
     'created_at': '2026-03-02T09:00:00Z',
-    'tenant': {'slug': 'ezymex', 'name': 'SwissCresta'},
+    'tenant': {'slug': 'aetherismarkets', 'name': 'AetherisMarkets'},
   },
   'viewer': null,
   'session': {'id': 1, 'idle_minutes': 60, 'expires_at': DateTime.now().add(const Duration(days: 7)).toIso8601String()},
@@ -49,24 +49,24 @@ final Map<String, dynamic> previewConfig = {
   'apiVersion': 1,
   'minAppVersion': null,
   'urls': {
-    'app': 'https://app.ezymex.com',
-    'terminal': 'https://trade.ezymex.com',
-    'marketData': {'http': 'https://api.ezymex.com', 'ws': 'wss://api.ezymex.com/v1/stream'},
+    'app': 'https://app.aetherismarkets.com',
+    'terminal': 'https://trade.aetherismarkets.com',
+    'marketData': {'http': 'https://api.aetherismarkets.com', 'ws': 'wss://api.aetherismarkets.com/v1/stream'},
     'streams': {
-      'engine': 'wss://trade.ezymex.com/engine/stream',
-      'options': 'wss://trade.ezymex.com/options/stream',
-      'support': 'wss://app.ezymex.com/support/stream',
+      'engine': 'wss://trade.aetherismarkets.com/engine/stream',
+      'options': 'wss://trade.aetherismarkets.com/options/stream',
+      'support': 'wss://app.aetherismarkets.com/support/stream',
     },
   },
   'tenant': {
-    'slug': 'ezymex',
-    'name': 'SwissCresta Markets',
+    'slug': 'aetherismarkets',
+    'name': 'AetherisMarkets',
     'default': true,
     'logoUrl': null,
     'primary': '#ff5a1f',
     'accent': '#e9b949',
-    'supportEmail': 'support@ezymex.com',
-    'website': 'https://ezymex.com',
+    'supportEmail': 'support@aetherismarkets.com',
+    'website': 'https://aetherismarkets.com',
   },
   'modules': {
     'academy': true,
@@ -139,7 +139,7 @@ final Map<String, dynamic> previewAccounts = {
     _account(10042817, 'live', 'pro', 'Pro', 12480.55, 12893.4, positions: 3, margin: 1840, name: 'Main'),
     _account(10051123, 'live', 'cent', 'Cent', 254300, 251980.2, cent: true, positions: 1, margin: 12000),
     _account(20017734, 'demo', 'standard', 'Standard', 10000, 10342.75, positions: 2, margin: 640),
-    // an Options account (an account trades CFDs or options): SwissCresta Trader opens it in options mode
+    // an Options account (an account trades CFDs or options): AetherisMarkets Trader opens it in options mode
     _account(20031150, 'demo', 'options', 'Options', 10000, 10000, product: 'options'),
   ],
 };

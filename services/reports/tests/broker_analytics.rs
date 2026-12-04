@@ -1,5 +1,5 @@
 //! Trader analytics, broker risk, scenarios and the broker capital setting end to end, against a throw-away
-//! database `ezymex_reports_test_<pid>` (REPORTS_TEST_DATABASE_URL, default :5433; skipped without PostgreSQL) and
+//! database `aetherismarkets_reports_test_<pid>` (REPORTS_TEST_DATABASE_URL, default :5433; skipped without PostgreSQL) and
 //! a fake trading engine on a local port serving `/v1/admin/accounts` and `/v1/dealing/positions`.
 
 use std::str::FromStr;
@@ -58,7 +58,7 @@ async fn traders_risk_scenarios_and_capital_end_to_end() {
     let addr = listener.local_addr().unwrap();
     tokio::spawn(async move { axum::serve(listener, engine).await.unwrap() });
 
-    let name = format!("ezymex_reports_test_ba_{}", std::process::id());
+    let name = format!("aetherismarkets_reports_test_ba_{}", std::process::id());
     let url = admin.clone().database(&name).to_url_lossy().to_string();
     let pool = db::connect(&url).await.expect("create + migrate");
     let mut cfg = Config::from_env().unwrap();
@@ -72,7 +72,7 @@ async fn traders_risk_scenarios_and_capital_end_to_end() {
 
     let now = Utc::now();
     for (u, first, country) in [(1i64, "Ana", "ae"), (2, "Ben", "ng"), (3, "Pat", "gb")] {
-        sqlx::query("INSERT INTO clients (tenant, user_id, email, first_name, last_name, country, created_at, changed_at) VALUES ('ezymex', $1, $2, $3, 'Test', $4, $5, $5)")
+        sqlx::query("INSERT INTO clients (tenant, user_id, email, first_name, last_name, country, created_at, changed_at) VALUES ('aetherismarkets', $1, $2, $3, 'Test', $4, $5, $5)")
             .bind(u)
             .bind(format!("{}@example.com", first.to_lowercase()))
             .bind(first)
@@ -83,7 +83,7 @@ async fn traders_risk_scenarios_and_capital_end_to_end() {
             .unwrap();
     }
     for (login, user, group) in [(20000001i64, 1i64, "standard"), (20000002, 2, "standard"), (20000003, 3, "prop-phase1")] {
-        sqlx::query("INSERT INTO accounts (tenant, login, user_id, kind, group_code, currency, leverage, created_at) VALUES ('ezymex', $1, $2, 'live', $3, 'USD', 500, $4)")
+        sqlx::query("INSERT INTO accounts (tenant, login, user_id, kind, group_code, currency, leverage, created_at) VALUES ('aetherismarkets', $1, $2, 'live', $3, 'USD', 500, $4)")
             .bind(login)
             .bind(user)
             .bind(group)
@@ -104,11 +104,11 @@ async fn traders_risk_scenarios_and_capital_end_to_end() {
         exit_deal(6, 20000003, 5000.0, "B", day(1), 60),
     ];
     for d in &deals {
-        sync::upsert_deal(&app, "ezymex", d).await.unwrap();
+        sync::upsert_deal(&app, "aetherismarkets", d).await.unwrap();
     }
 
     let (from, to, g) = traders::range(Some(now - Duration::days(10)), Some(now + Duration::hours(1)), Some(Gran::Day)).unwrap();
-    let (v, files) = traders::report(&app, "ezymex", from, to, g, &Filters::default()).await.unwrap();
+    let (v, files) = traders::report(&app, "aetherismarkets", from, to, g, &Filters::default()).await.unwrap();
     let t = &v["totals"];
     assert_eq!((t["traders"].as_u64(), t["profitable"].as_u64(), t["losing"].as_u64()), (Some(2), Some(1), Some(1)), "{t}");
     assert_eq!((t["clientNet"].as_f64(), t["clientFloating"].as_f64(), t["bbook"].as_f64()), (Some(100.0), Some(100.0), Some(-100.0)), "{t}");
@@ -119,20 +119,20 @@ async fn traders_risk_scenarios_and_capital_end_to_end() {
     assert_eq!(v["topLosers"][0]["userId"], 2);
     assert_eq!(files.len(), 4);
     // filters: Nigeria only
-    let (only_ng, _) = traders::report(&app, "ezymex", from, to, g, &Filters { country: Some("NG".into()), ..Default::default() }).await.unwrap();
+    let (only_ng, _) = traders::report(&app, "aetherismarkets", from, to, g, &Filters { country: Some("NG".into()), ..Default::default() }).await.unwrap();
     assert_eq!((only_ng["totals"]["traders"].as_u64(), only_ng["totals"]["clientNet"].as_f64()), (Some(1), Some(-250.0)));
 
     // broker capital: a reason is required, every change is audited
     let staff = Actor { id: "staff:7".into(), name: "Risk Lead".into(), role: "admin".into() };
-    assert!(risk::set_capital(&app, "ezymex", &staff, risk::CapitalIn { amount: 1000.0, reason: " ".into() }).await.is_err());
-    assert!(risk::set_capital(&app, "ezymex", &staff, risk::CapitalIn { amount: -1.0, reason: "Wrong".into() }).await.is_err());
-    let c = risk::set_capital(&app, "ezymex", &staff, risk::CapitalIn { amount: 250_000.0, reason: "Audited capital Q3".into() }).await.unwrap();
+    assert!(risk::set_capital(&app, "aetherismarkets", &staff, risk::CapitalIn { amount: 1000.0, reason: " ".into() }).await.is_err());
+    assert!(risk::set_capital(&app, "aetherismarkets", &staff, risk::CapitalIn { amount: -1.0, reason: "Wrong".into() }).await.is_err());
+    let c = risk::set_capital(&app, "aetherismarkets", &staff, risk::CapitalIn { amount: 250_000.0, reason: "Audited capital Q3".into() }).await.unwrap();
     assert_eq!((c["amount"].as_f64(), c["updatedBy"].as_str()), (Some(250_000.0), Some("Risk Lead")));
     let audited: i64 = sqlx::query_scalar("SELECT count(*) FROM audit_log WHERE action = 'settings.capital' AND detail->>'reason' = 'Audited capital Q3'").fetch_one(&pool).await.unwrap();
     assert_eq!(audited, 1);
 
     // live risk: prop excluded, B-book floating is the mirror of the clients' floating
-    let (r, rfiles) = risk::report(&app, "ezymex").await.unwrap();
+    let (r, rfiles) = risk::report(&app, "aetherismarkets").await.unwrap();
     let rt = &r["totals"];
     assert_eq!((rt["accounts"].as_u64(), rt["positions"].as_u64(), rt["bbookFloating"].as_f64()), (Some(2), Some(2), Some(-100.0)), "{rt}");
     assert_eq!(r["bySymbol"][0]["netLots"].as_f64(), Some(11.0));
@@ -142,7 +142,7 @@ async fn traders_risk_scenarios_and_capital_end_to_end() {
     assert_eq!(rfiles.len(), 7);
 
     // −1 % on EURUSD: Ana −1 160, Ben −11 600 → equity −9 100, stopped out, 9 100 written off
-    let s = risk::scenario(&app, "ezymex", risk::ScenarioIn { shocks: Some(vec![risk::Shock { scope: "symbol".into(), target: "EURUSD".into(), pct: -1.0 }]), ..Default::default() }).await.unwrap();
+    let s = risk::scenario(&app, "aetherismarkets", risk::ScenarioIn { shocks: Some(vec![risk::Shock { scope: "symbol".into(), target: "EURUSD".into(), pct: -1.0 }]), ..Default::default() }).await.unwrap();
     let st = &s["totals"];
     assert_eq!((st["clientPnl"].as_f64(), st["stopOuts"].as_u64(), st["negativeBalance"].as_f64()), (Some(-12_760.0), Some(1), Some(9100.0)), "{st}");
     assert_eq!((st["brokerImpact"].as_f64(), st["capitalAfter"].as_f64()), (Some(3660.0), Some(253_660.0)), "{st}");

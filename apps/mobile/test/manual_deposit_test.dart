@@ -9,16 +9,16 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:ezymex/core/api/api_providers.dart';
-import 'package:ezymex/features/wallet/deposit_screen.dart';
-import 'package:ezymex/features/wallet/manual_api.dart';
-import 'package:ezymex/features/wallet/wallet_api.dart';
-import 'package:ezymex/features/wallet/widgets/manual_form.dart';
-import 'package:ezymex/i18n/t.dart';
-import 'package:ezymex/preview/c1/preview_manual.dart';
-import 'package:ezymex/preview/c1/preview_wallet.dart';
-import 'package:ezymex/router/router.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/core/api/api_providers.dart';
+import 'package:aetherismarkets/features/wallet/deposit_screen.dart';
+import 'package:aetherismarkets/features/wallet/manual_api.dart';
+import 'package:aetherismarkets/features/wallet/wallet_api.dart';
+import 'package:aetherismarkets/features/wallet/widgets/manual_form.dart';
+import 'package:aetherismarkets/i18n/t.dart';
+import 'package:aetherismarkets/preview/c1/preview_manual.dart';
+import 'package:aetherismarkets/preview/c1/preview_wallet.dart';
+import 'package:aetherismarkets/router/router.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,7 +37,7 @@ Map<String, dynamic> _bankJson({Map<String, dynamic> details = const {}, Object?
   'rate': '88',
   'min_amount': '500',
   'max_amount': max,
-  'details': {'account_name': 'SwissCresta Markets Pvt Ltd', 'account_number': '50200071234567', 'ifsc': 'HDFC0001234', 'upi_id': 'ezymex@hdfcbank', ...details},
+  'details': {'account_name': 'AetherisMarkets Pvt Ltd', 'account_number': '50200071234567', 'ifsc': 'HDFC0001234', 'upi_id': 'aetherismarkets@hdfcbank', ...details},
   'evm': null,
   'qr_media_id': null,
   'qr_url': qrUrl,
@@ -83,14 +83,14 @@ class _Adapter implements HttpClientAdapter {
 }
 
 ApiClient _client(_Adapter adapter) => ApiClient(
-  baseUrl: 'https://app.ezymex.com/api/mobile',
+  baseUrl: 'https://app.aetherismarkets.com/api/mobile',
   adapter: adapter,
   context: ApiContext(
     token: () => 't' * 43,
     deviceId: () async => 'device-1234567890abcdef',
     locale: () => 'en',
     appVersion: '1.0.0+1',
-    userAgent: 'EzymexApp/1.0.0 (Android 15; Pixel 8)',
+    userAgent: 'AetherisMarketsApp/1.0.0 (Android 15; Pixel 8)',
   ),
 );
 
@@ -172,7 +172,7 @@ void main() {
       expect(b.rate, '88');
       expect(b.minAmount, '500');
       expect(b.maxAmount, '200000');
-      expect(b.details.upiId, 'ezymex@hdfcbank');
+      expect(b.details.upiId, 'aetherismarkets@hdfcbank');
       expect(b.details.swift, isNull);
       expect(b.instructions, 'Pay from your own account.');
       expect(list.byId(2)!.maxAmount, isNull);
@@ -191,7 +191,7 @@ void main() {
             'id': 1031,
             'method_id': 1,
             'kind': 'bank',
-            'method': {'kind': 'bank', 'name': 'HDFC Bank · UPI', 'currency': 'INR', 'rate': '88', 'destination': '50200071234567', 'upi_id': 'ezymex@hdfcbank'},
+            'method': {'kind': 'bank', 'name': 'HDFC Bank · UPI', 'currency': 'INR', 'rate': '88', 'destination': '50200071234567', 'upi_id': 'aetherismarkets@hdfcbank'},
             'currency': 'INR',
             'amount': '44000',
             'rate': '88',
@@ -235,7 +235,7 @@ void main() {
       expect((page.page, page.limit, page.total, page.pending, page.maxPending), (1, 10, 12, 2, 5));
       final a = page.items.first;
       expect(a.method.name, 'HDFC Bank · UPI');
-      expect(a.method.upiId, 'ezymex@hdfcbank');
+      expect(a.method.upiId, 'aetherismarkets@hdfcbank');
       expect(a.credited, '499.5');
       expect(a.pending, isFalse);
       expect(manualMediaId(a.proofUrl), '0123456789abcdef01234567');
@@ -332,7 +332,7 @@ void main() {
 
   group('QR codes and images', () {
     test('a UPI link for bank methods with a UPI ID, the address for crypto, nothing for a plain account', () {
-      expect(manualQrData(_bank()), 'upi://pay?pa=ezymex@hdfcbank&pn=SwissCresta%20Markets%20Pvt%20Ltd&cu=INR');
+      expect(manualQrData(_bank()), 'upi://pay?pa=aetherismarkets@hdfcbank&pn=AetherisMarkets%20Markets%20Pvt%20Ltd&cu=INR');
       expect(upiLink('shop@okaxis'), 'upi://pay?pa=shop@okaxis&cu=INR');
       expect(upiLink('a b@x', name: 'R&D Ltd'), 'upi://pay?pa=a%20b@x&pn=R%26D%20Ltd&cu=INR');
       expect(manualQrData(_bank(details: {'upi_id': null})), isNull);
@@ -357,7 +357,7 @@ void main() {
       expect(bytes, png);
       final o = adapter.requests.single;
       expect(o.method, 'GET');
-      expect(o.uri.toString(), 'https://app.ezymex.com/api/mobile/wallet/manual/media/${'ab' * 12}');
+      expect(o.uri.toString(), 'https://app.aetherismarkets.com/api/mobile/wallet/manual/media/${'ab' * 12}');
       expect(o.headers['Authorization'], 'Bearer ${'t' * 43}');
     });
 
@@ -496,7 +496,7 @@ void main() {
       expect(find.text('Pay to this account'), findsOneWidget);
       expect(find.text('50200071234567'), findsOneWidget);
       expect(find.text('HDFC0001234'), findsOneWidget);
-      expect(find.text('ezymex@hdfcbank'), findsOneWidget);
+      expect(find.text('aetherismarkets@hdfcbank'), findsOneWidget);
       expect(find.text('Pay from a bank account or UPI app in your own name. Third-party payments are returned.'), findsOneWidget);
       // what you would pay to is held back until the amount is known: the QR is blurred behind the minimum and the
       // copy button does nothing
@@ -511,7 +511,7 @@ void main() {
       // …and an acceptable amount reveals them
       expect(find.text('Scan with any UPI app'), findsOneWidget);
       final qr = tester.widget<KQrCode>(find.byType(KQrCode));
-      expect(qr.data, 'upi://pay?pa=ezymex@hdfcbank&pn=SwissCresta%20Markets%20Pvt%20Ltd&cu=INR');
+      expect(qr.data, 'upi://pay?pa=aetherismarkets@hdfcbank&pn=AetherisMarkets%20Markets%20Pvt%20Ltd&cu=INR');
       await _tap(tester, copy);
       expect(find.text('Copied to clipboard'), findsWidgets);
       expect(find.text('The final amount is confirmed by the broker.'), findsOneWidget);

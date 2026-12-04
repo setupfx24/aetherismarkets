@@ -6,7 +6,7 @@ import { ArrowUpRight, BarChart3, BookOpen, ChartSpline, Check, ChevronLeft, Lan
 import { Button, Card, EmptyState, Skeleton, cn } from "@/components/kit";
 import { productOf, useAccounts, openTerminal, type AccountProduct } from "@/components/trading/api";
 import { TERMINAL_URL } from "@/lib/live";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { isTrack, type AcademyError, type Track, type TrackKey } from "./api";
 
 const TRACK_ICON: Record<Track, LucideIcon> = { fundamental: Landmark, technical: BarChart3, options: ChartSpline };
@@ -106,7 +106,7 @@ export function StatusDot({ state, n }: { state: "done" | "open" | "locked"; n?:
 export const OPTIONS_PHASE = "phase-9";
 
 /**
- * "Practise in SwissCresta Trader": opens the learner's demo account in the terminal (one-time SSO), or sends them to
+ * "Practise in AetherisMarkets Trader": opens the learner's demo account in the terminal (one-time SSO), or sends them to
  * open a free demo account first. An account trades one product: the options course practises on a demo Options
  * account (terminal in options mode), every other lesson on a demo CFD account.
  */

@@ -1,0 +1,24 @@
+[Unit]
+Description=Aetheris Markets reports service: statements, analytics, broker reports (:8102)
+After=network-online.target postgresql.service aetherismarkets-trading.service aetherismarkets-gateway.service
+Wants=network-online.target
+
+[Service]
+User=aetherismarkets
+WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/reports
+EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+Environment=RUST_LOG=info
+Environment=REPORTS_ENV=production
+Environment=REPORTS_BIND=127.0.0.1:8102
+Environment=REPORTS_COMPANY_SITE=aetherismarkets.com
+ExecStart=/home/aetherismarkets/aetherismarkets/target/release/reports
+Restart=always
+RestartSec=3
+# every mirrored row is an idempotent upsert; a stop mid-pass is picked up by the next pass
+KillSignal=SIGINT
+TimeoutStopSec=20
+NoNewPrivileges=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

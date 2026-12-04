@@ -1,4 +1,4 @@
-//! The one HTML frame every SwissCresta email is sent in: a dark card on the brand's volcanic ground, the logo and a
+//! The one HTML frame every AetherisMarkets email is sent in: a dark card on the brand's volcanic ground, the logo and a
 //! category tag at the top, a big title with its last words in the brand red, the hero coin beside the words, an
 //! optional strip of facts, an optional green note, the orange button, and the reason the email was sent.
 //!
@@ -216,16 +216,16 @@ mod tests {
             body_html: "<p>body</p>",
             facts: &facts,
             note: Some("Open positions are not affected & safe"),
-            button: Some(("Open SwissCresta", "https://app.example/?a=1&b=2")),
+            button: Some(("Open AetherisMarkets", "https://app.example/?a=1&b=2")),
             footer_html: "why",
-            site_url: "https://ezymex.com",
-            brand: "SwissCresta",
+            site_url: "https://aetherismarkets.com",
+            brand: "AetherisMarkets",
             year: 2026,
             bg_src: Some("https://app.example/bg.jpg"),
             ..Default::default()
         };
         let h = html(&f);
-        for part in ["pre &lt;x&gt;", "cid:logo", "Platform notice", r##"<span style="color:#ff3b3b">on Sunday</span>"##, "hero.png", "<p>body</p>", "Sunday, 9 Nov", "not affected &amp; safe", "?a=1&amp;b=2", "Open SwissCresta &rarr;", "why", "ezymex.com", "&copy; 2026 SwissCresta", "bg.jpg"] {
+        for part in ["pre &lt;x&gt;", "cid:logo", "Platform notice", r##"<span style="color:#ff3b3b">on Sunday</span>"##, "hero.png", "<p>body</p>", "Sunday, 9 Nov", "not affected &amp; safe", "?a=1&amp;b=2", "Open AetherisMarkets &rarr;", "why", "aetherismarkets.com", "&copy; 2026 AetherisMarkets", "bg.jpg"] {
             assert!(h.contains(part), "missing {part}");
         }
         assert!(!h.contains("<x>"));

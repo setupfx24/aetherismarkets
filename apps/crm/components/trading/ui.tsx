@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowDownToLine, ArrowLeftRight, CandlestickChart, Check, Coins, KeyRound, Layers, Loader2, Lock, MoreHorizontal, MoreVertical, PencilLine, RefreshCcw, Gauge as GaugeIcon, Star, StarOff, Trash2, Users, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Chip, CopyButton, Dialog, IconButton, Menu, Money, cn, type ButtonProps } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useReadOnly } from "@/components/session";
 import { useModule, usePageOn } from "@/components/tenant-config";
 import { STATUS_LABEL, curOf, errorToast, fmtLevel, levelTone, openTerminal, productOf, serverOf, tradingApi, type AccountProduct, type EngineAccount } from "./api";
@@ -60,7 +60,7 @@ export function StatusBadge({ a }: { a: Pick<EngineAccount, "status"> }) {
   );
 }
 
-/** Opens SwissCresta Trader signed in to this account (one-time SSO token); an Options account opens in options mode. */
+/** Opens AetherisMarkets Trader signed in to this account (one-time SSO token); an Options account opens in options mode. */
 export function TradeButton({ a, size = "sm", label, ...rest }: { a: Pick<EngineAccount, "login" | "status" | "product"> } & Omit<ButtonProps, "onClick"> & { label?: string }) {
   const t = useT();
   const [busy, setBusy] = React.useState(false);
@@ -250,7 +250,7 @@ export function AccountActions({ a, onChanged, vertical }: { a: EngineAccount; o
   );
 }
 
-/** SwissCresta Trader for a copy-trading account: the copy service trades it, the client watches P&L and manages the copy. */
+/** AetherisMarkets Trader for a copy-trading account: the copy service trades it, the client watches P&L and manages the copy. */
 function CopyActions({ a }: { a: EngineAccount }) {
   const t = useT();
   const copyOn = usePageOn()("/social/copy");

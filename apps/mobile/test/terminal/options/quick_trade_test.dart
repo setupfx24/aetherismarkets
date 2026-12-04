@@ -2,17 +2,17 @@
 // chain), the bottom bar shows Markets · Chart · Chain · Trade · Positions, and Quick trade buys an option: Up → the
 // strike → contracts → "What happens" → confirm, the order reaches the preview server, the trader sees "Done" and the
 // position count in the bottom bar.
-import 'package:ezymex/core/notifications/notifications.dart';
-import 'package:ezymex/features/terminal/chart/terminal_chart.dart';
-import 'package:ezymex/features/terminal/core/market.dart';
-import 'package:ezymex/features/terminal/core/sessions.dart';
-import 'package:ezymex/features/terminal/core/terminal_controller.dart';
-import 'package:ezymex/features/terminal/options/core/store.dart';
-import 'package:ezymex/features/terminal/options/options_preview.dart';
-import 'package:ezymex/features/terminal/options/options_terminal.dart';
-import 'package:ezymex/features/terminal/widgets/kit.dart';
-import 'package:ezymex/i18n/i18n.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/core/notifications/notifications.dart';
+import 'package:aetherismarkets/features/terminal/chart/terminal_chart.dart';
+import 'package:aetherismarkets/features/terminal/core/market.dart';
+import 'package:aetherismarkets/features/terminal/core/sessions.dart';
+import 'package:aetherismarkets/features/terminal/core/terminal_controller.dart';
+import 'package:aetherismarkets/features/terminal/options/core/store.dart';
+import 'package:aetherismarkets/features/terminal/options/options_preview.dart';
+import 'package:aetherismarkets/features/terminal/options/options_terminal.dart';
+import 'package:aetherismarkets/features/terminal/widgets/kit.dart';
+import 'package:aetherismarkets/i18n/i18n.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

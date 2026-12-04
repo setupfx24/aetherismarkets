@@ -7,7 +7,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CalendarDays, Clock, MapPin, Megaphone, Newspaper, Video } from "lucide-react";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { Button, Card, Chip, EmptyState, PageHeader, Reveal, Segmented, Skeleton, buttonVariants, cn } from "@/components/kit";
 import { LoadError } from "./ui";
 import { SectionTitle } from "@/components/dashboard/home/overview";

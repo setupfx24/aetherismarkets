@@ -1,4 +1,4 @@
-// Accounts of SwissCresta Trader: the list used by the Account tab and the header's switcher (web MAccountRow: Live / Demo,
+// Accounts of AetherisMarkets Trader: the list used by the Account tab and the header's switcher (web MAccountRow: Live / Demo,
 // login, CFD / Options, group · mode · leverage, equity; one tap switches, opening the client's own account if needed,
 // and the terminal's mode follows its product), and the MT5-style "Login to trade account" sheet (web EngineLoginForm:
 // login, password, server; the investor password opens a read-only session).
@@ -246,7 +246,7 @@ Future<void> showAddAccountSheet(BuildContext context, {String? login}) => showK
 );
 
 /// Demo logins start at 50 000 001, live at 10 000 001 (web serverForLogin).
-String? serverForLogin(String login) => RegExp(r'^\d{8}$').hasMatch(login) ? (login.startsWith('5') ? 'SwissCresta-Demo' : 'SwissCresta-Live') : null;
+String? serverForLogin(String login) => RegExp(r'^\d{8}$').hasMatch(login) ? (login.startsWith('5') ? 'AetherisMarkets-Demo' : 'AetherisMarkets-Live') : null;
 
 class _AddAccountForm extends ConsumerStatefulWidget {
   const _AddAccountForm({this.initialLogin});
@@ -259,7 +259,7 @@ class _AddAccountForm extends ConsumerStatefulWidget {
 class _AddAccountFormState extends ConsumerState<_AddAccountForm> {
   late final TextEditingController _login = TextEditingController(text: widget.initialLogin ?? '');
   final TextEditingController _password = TextEditingController();
-  late String _server = serverForLogin(widget.initialLogin ?? '') ?? 'SwissCresta-Live';
+  late String _server = serverForLogin(widget.initialLogin ?? '') ?? 'AetherisMarkets-Live';
   bool _show = false;
   bool _busy = false;
   String? _error;
@@ -355,14 +355,14 @@ class _AddAccountFormState extends ConsumerState<_AddAccountForm> {
           const SizedBox(height: 6),
           KSegmented<String>(
             plain: true,
-            values: const ['SwissCresta-Live', 'SwissCresta-Demo'],
-            labels: const ['SwissCresta-Live', 'SwissCresta-Demo'],
+            values: const ['AetherisMarkets-Live', 'AetherisMarkets-Demo'],
+            labels: const ['AetherisMarkets-Live', 'AetherisMarkets-Demo'],
             selected: _server,
             onChanged: (v) => setState(() => _server = v),
           ),
           const SizedBox(height: 5),
           Text(
-            _server == 'SwissCresta-Demo' ? t('trader.login.demoAccounts') : t('trader.login.realAccounts'),
+            _server == 'AetherisMarkets-Demo' ? t('trader.login.demoAccounts') : t('trader.login.realAccounts'),
             style: context.text.footnote.copyWith(color: k.fg3, fontSize: 11.5),
           ),
           const SizedBox(height: 8),

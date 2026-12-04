@@ -12,15 +12,15 @@ import 'i18n/i18n.dart';
 import 'router/router.dart';
 import 'ui/ui.dart';
 
-/// The app: one MaterialApp for the Client Area (pastel light by default) with SwissCresta Trader on its own themed route.
-class EzymexApp extends ConsumerStatefulWidget {
-  const EzymexApp({super.key});
+/// The app: one MaterialApp for the Client Area (pastel light by default) with AetherisMarkets Trader on its own themed route.
+class AetherisMarketsApp extends ConsumerStatefulWidget {
+  const AetherisMarketsApp({super.key});
 
   @override
-  ConsumerState<EzymexApp> createState() => _EzymexAppState();
+  ConsumerState<AetherisMarketsApp> createState() => _AetherisMarketsAppState();
 }
 
-class _EzymexAppState extends ConsumerState<EzymexApp> with WidgetsBindingObserver {
+class _AetherisMarketsAppState extends ConsumerState<AetherisMarketsApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -54,7 +54,7 @@ class _EzymexAppState extends ConsumerState<EzymexApp> with WidgetsBindingObserv
     final router = ref.watch(routerProvider);
     final banners = ref.watch(bannerProvider);
     return MaterialApp.router(
-      title: 'SwissCresta',
+      title: 'AetherisMarkets',
       debugShowCheckedModeBanner: false,
       routerConfig: router,
       theme: KTheme.client(Brightness.light, brand: brand),

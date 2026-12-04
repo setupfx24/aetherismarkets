@@ -27,8 +27,8 @@ pub async fn user(st: &AppState, tenant: &str, user_id: i64) -> Result<Option<Gw
     let r = st
         .http
         .get(format!("{}/v1/internal/users/{user_id}", st.cfg.gateway_url))
-        .header("x-ezymex-internal", &st.cfg.gateway_token)
-        .header("x-ezymex-tenant", tenant)
+        .header("x-aetherismarkets-internal", &st.cfg.gateway_token)
+        .header("x-aetherismarkets-tenant", tenant)
         .timeout(std::time::Duration::from_secs(8))
         .send()
         .await

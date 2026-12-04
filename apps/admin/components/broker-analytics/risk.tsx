@@ -3,7 +3,7 @@
 // Analytics → Broker risk: live client exposure, the broker's B-book floating P&L, concentration, margin levels,
 // accounts at risk, credit and negative balances, capital strength and a what-if scenario builder. Live builds read
 // the reports service (GET risk, POST scenarios, PUT settings/capital); demo builds compute the same shapes from the
-// mock book (@ezymex/mock/admin-broker-analytics).
+// mock book (@aetherismarkets/mock/admin-broker-analytics).
 
 import * as React from "react";
 import Link from "next/link";
@@ -30,8 +30,8 @@ import {
   formatDateTime,
   formatNumber,
   type Column,
-} from "@ezymex/ui";
-import { BA_CAPITAL, BA_CLASSES, BA_PRESETS, baRisk, baScenario, type CapitalInfo, type ExposureRow, type RiskAccount, type RiskReport, type ScenarioAccount, type ScenarioResult, type ShockInput, type ShockScope } from "@ezymex/mock/admin-broker-analytics";
+} from "@aetherismarkets/ui";
+import { BA_CAPITAL, BA_CLASSES, BA_PRESETS, baRisk, baScenario, type CapitalInfo, type ExposureRow, type RiskAccount, type RiskReport, type ScenarioAccount, type ScenarioResult, type ShockInput, type ShockScope } from "@aetherismarkets/mock/admin-broker-analytics";
 import { ExportActions } from "@/components/analytics/common";
 import { Meter, MiniStat } from "@/components/analytics/meter";
 import { ExportMenu, ReportFailed, ReportLoading, reportsApi, useReport } from "@/components/reports/common";

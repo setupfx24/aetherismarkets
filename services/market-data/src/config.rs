@@ -69,8 +69,8 @@ pub struct Config {
     pub keys: Arc<Keys>,
     pub infoway_rest: String,
     pub infoway_ws: String,
-    /// Relay mode (development): take quotes from another SwissCresta market-data stream instead of the provider,
-    /// e.g. wss://api.ezymex.com/v1/stream. The provider allows one connection per key, so only
+    /// Relay mode (development): take quotes from another AetherisMarkets market-data stream instead of the provider,
+    /// e.g. wss://api.aetherismarkets.com/v1/stream. The provider allows one connection per key, so only
     /// production connects to it. Backfill and reconciliation are off in relay mode.
     pub upstream: String,
     /// Max provider REST requests per second (keep under the plan limit).
@@ -175,7 +175,7 @@ impl Config {
         all.extend(var("INFOWAY_API_KEY_FALLBACKS", "").split(',').map(str::to_string));
         let keys = Arc::new(Keys::new(all));
         Ok(Self {
-            database_url: var("DATABASE_URL", "postgres://postgres@127.0.0.1:5433/ezymex"),
+            database_url: var("DATABASE_URL", "postgres://postgres@127.0.0.1:5433/aetherismarkets"),
             bind: var("MARKET_DATA_BIND", "127.0.0.1:8081"),
             binance_enabled: var("MARKET_DATA_BINANCE", "true") != "false",
             binance_ws: var("BINANCE_WS", "wss://stream.binance.com:9443/stream"),

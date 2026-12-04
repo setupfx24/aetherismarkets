@@ -1,4 +1,4 @@
--- Ezymex Academy (services/academy, database ezymex_academy).
+-- Aetheris Markets Academy (services/academy, database aetherismarkets_academy).
 --
 -- Content: one table for every node of the course tree (phase > section > chapter, the phase exam and glossary
 -- terms). tenant '*' holds the platform default seeded from content/academy/<lang>/ on every start (idempotent

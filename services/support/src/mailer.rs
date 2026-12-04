@@ -74,7 +74,7 @@ pub fn render(m: &Mail) -> (String, String) {
     if let Some((label, url)) = button {
         text.push_str(&format!("\n{label}: {url}\n"));
     }
-    text.push_str(&format!("\n{footer_note}\n\nSwissCresta · ezymex.com\n"));
+    text.push_str(&format!("\n{footer_note}\n\nAetherisMarkets · aetherismarkets.com\n"));
     let assets = format!("{}/assets/email", m.app_url.trim_end_matches('/'));
     let (logo, hero, bg) = (format!("{assets}/logo.png"), format!("{assets}/hero.png"), format!("{assets}/ground.jpg"));
     let html = mailframe::html(&mailframe::Frame {
@@ -90,8 +90,8 @@ pub fn render(m: &Mail) -> (String, String) {
         note: m.note,
         button,
         footer_html: &mailframe::escape(footer_note),
-        site_url: "https://ezymex.com",
-        brand: "SwissCresta",
+        site_url: "https://aetherismarkets.com",
+        brand: "AetherisMarkets",
         year: chrono::Utc::now().format("%Y").to_string().parse().unwrap_or(2026),
         bg_src: Some(&bg),
     });

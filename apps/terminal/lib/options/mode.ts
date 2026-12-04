@@ -1,17 +1,17 @@
 "use client";
 
-// CFD or Options: what SwissCresta Trader trades. Not a choice: an account trades one product (its account type decides),
+// CFD or Options: what AetherisMarkets Trader trades. Not a choice: an account trades one product (its account type decides),
 // so the mode is the active account's `product` (missing = CFD). lib/store.tsx sets it whenever the active account
 // changes; a guest (no account) follows the link that opened the terminal. A tiny external store (kept outside
 // lib/store.tsx) so the options chunks can read it without the terminal context.
 import * as React from "react";
-import { tr } from "@ezymex/i18n/react";
-import type { AccountProduct } from "@ezymex/mock";
+import { tr } from "@aetherismarkets/i18n/react";
+import type { AccountProduct } from "@aetherismarkets/mock";
 
 export type TradeMode = AccountProduct;
 
 /** Underlying asked for by a link (`?u=`), read once by the options workspace. */
-export const LINK_UNDERLYING_KEY = "ezymex.options.link-u";
+export const LINK_UNDERLYING_KEY = "aetherismarkets.options.link-u";
 
 /** The product of an account (engine JSON or mock): `"options"`, else CFD (older servers send none). */
 export const productOf = (a: { product?: string | null } | null | undefined): TradeMode => (a?.product === "options" ? "options" : "cfd");

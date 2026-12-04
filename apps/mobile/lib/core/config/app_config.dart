@@ -46,7 +46,7 @@ class AppConfig {
   final String appUrl, terminalUrl, marketDataHttp, marketDataWs, engineStream, optionsStream, supportStream;
   final String tenantSlug, tenantName;
 
-  /// The stock SwissCresta look (no white-label branding).
+  /// The stock AetherisMarkets look (no white-label branding).
   final bool tenantDefault;
   final String? logoUrl;
 
@@ -71,16 +71,16 @@ class AppConfig {
   static final AppConfig fallback = AppConfig.fromJson(const {
     'apiVersion': 1,
     'urls': {
-      'app': 'https://app.ezymex.com',
-      'terminal': 'https://trade.ezymex.com',
-      'marketData': {'http': 'https://api.ezymex.com', 'ws': 'wss://api.ezymex.com/v1/stream'},
+      'app': 'https://app.aetherismarkets.com',
+      'terminal': 'https://trade.aetherismarkets.com',
+      'marketData': {'http': 'https://api.aetherismarkets.com', 'ws': 'wss://api.aetherismarkets.com/v1/stream'},
       'streams': {
-        'engine': 'wss://trade.ezymex.com/engine/stream',
-        'options': 'wss://trade.ezymex.com/options/stream',
-        'support': 'wss://app.ezymex.com/support/stream',
+        'engine': 'wss://trade.aetherismarkets.com/engine/stream',
+        'options': 'wss://trade.aetherismarkets.com/options/stream',
+        'support': 'wss://app.aetherismarkets.com/support/stream',
       },
     },
-    'tenant': {'slug': 'ezymex', 'name': 'SwissCresta', 'default': true},
+    'tenant': {'slug': 'aetherismarkets', 'name': 'AetherisMarkets', 'default': true},
   });
 
   static AppConfig fromJson(Map<String, dynamic> j) {
@@ -95,15 +95,15 @@ class AppConfig {
     return AppConfig(
       apiVersion: (j['apiVersion'] as num?)?.toInt() ?? 1,
       minAppVersion: j['minAppVersion'] as String?,
-      appUrl: s(urls['app'], 'https://app.ezymex.com'),
-      terminalUrl: s(urls['terminal'], 'https://trade.ezymex.com'),
-      marketDataHttp: s(md['http'], 'https://api.ezymex.com'),
-      marketDataWs: s(md['ws'], 'wss://api.ezymex.com/v1/stream'),
-      engineStream: s(streams['engine'], 'wss://trade.ezymex.com/engine/stream'),
-      optionsStream: s(streams['options'], 'wss://trade.ezymex.com/options/stream'),
-      supportStream: s(streams['support'], 'wss://app.ezymex.com/support/stream'),
-      tenantSlug: s(tenant['slug'], 'ezymex'),
-      tenantName: s(tenant['name'], 'SwissCresta'),
+      appUrl: s(urls['app'], 'https://app.aetherismarkets.com'),
+      terminalUrl: s(urls['terminal'], 'https://trade.aetherismarkets.com'),
+      marketDataHttp: s(md['http'], 'https://api.aetherismarkets.com'),
+      marketDataWs: s(md['ws'], 'wss://api.aetherismarkets.com/v1/stream'),
+      engineStream: s(streams['engine'], 'wss://trade.aetherismarkets.com/engine/stream'),
+      optionsStream: s(streams['options'], 'wss://trade.aetherismarkets.com/options/stream'),
+      supportStream: s(streams['support'], 'wss://app.aetherismarkets.com/support/stream'),
+      tenantSlug: s(tenant['slug'], 'aetherismarkets'),
+      tenantName: s(tenant['name'], 'AetherisMarkets'),
       tenantDefault: tenant['default'] != false,
       logoUrl: tenant['logoUrl'] as String?,
       primary: parseHex(tenant['primary'] as String?),

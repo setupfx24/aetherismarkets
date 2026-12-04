@@ -1,6 +1,6 @@
 "use client";
 
-// "Hide balances" in SwissCresta Trader (the Client Area dashboard has the same switch:
+// "Hide balances" in AetherisMarkets Trader (the Client Area dashboard has the same switch:
 // apps/crm/components/dashboard/home/hide-balances.tsx). One eye masks every account-level amount (balance, equity,
 // credit, floating P&L, margin, free margin) in the top bar, the account health strip, the account menus, the phone
 // header and Trade tab, and the free margin / cash of the order summaries. Per-position P&L stays: traders need it to
@@ -8,7 +8,7 @@
 // components/ui/balances.tsx has the eye button and <AccountMoney>; dependency-free so lib/store.tsx can read it too.
 import * as React from "react";
 
-export const HIDE_BALANCES_KEY = "ezymex.terminal.hideBalances";
+export const HIDE_BALANCES_KEY = "aetherismarkets.terminal.hideBalances";
 
 /** What a hidden amount shows instead of the number. */
 export const MASK = "••••••";

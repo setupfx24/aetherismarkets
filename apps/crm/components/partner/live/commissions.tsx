@@ -36,10 +36,10 @@ import {
   formatMoney,
   type Column,
 } from "@/components/kit";
-// engine symbols include SwissCresta FX Options series codes, which @ezymex/ui SymbolAvatar / SymbolCell (static list) throw on
+// engine symbols include AetherisMarkets FX Options series codes, which @aetherismarkets/ui SymbolAvatar / SymbolCell (static list) throw on
 import { TradeSymbolAvatar as SymbolAvatar, symbolLabel } from "@/components/trading/instrument";
-import { Trans, tr, useT } from "@ezymex/i18n/react";
-import type { MessageKey } from "@ezymex/i18n";
+import { Trans, tr, useT } from "@aetherismarkets/i18n/react";
+import type { MessageKey } from "@aetherismarkets/i18n";
 import { RangeSlider } from "@/components/social/controls";
 import {
   errorToast,

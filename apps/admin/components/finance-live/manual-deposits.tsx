@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { BadgeCheck, Clock, Download, ExternalLink, ImageIcon, Inbox, Loader2, RefreshCw, Search, Settings2, TriangleAlert, XCircle } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Card, CopyButton, DataTable, Dialog, EmptyState, Field, Input, KpiCard, PageHeader, Tabs, buttonVariants, cn, type Column } from "@ezymex/ui";
+import { Button, Card, CopyButton, DataTable, Dialog, EmptyState, Field, Input, KpiCard, PageHeader, Tabs, buttonVariants, cn, type Column } from "@aetherismarkets/ui";
 import { ErrorState, FilterSelect, Pager, TableSkeleton, ago, useDebounced, useNow, when } from "@/components/live/kit";
 import { useCan } from "@/components/staff-session";
 import { Row, Status, usd, usd2 } from "./kit";
@@ -206,7 +206,7 @@ function DepositDrawer({ id, onClose, onChanged }: { id: number | null; onClose:
                 {earlier.map((s, i) => (
                   <span key={s.id}>
                     {i > 0 && ", "}
-                    <button type="button" className="font-medium underline-offset-2 hover:underline" onClick={() => window.dispatchEvent(new CustomEvent("ezymex:open-manual-deposit", { detail: s.id }))}>
+                    <button type="button" className="font-medium underline-offset-2 hover:underline" onClick={() => window.dispatchEvent(new CustomEvent("aetherismarkets:open-manual-deposit", { detail: s.id }))}>
                       #{s.id}
                     </button>{" "}
                     {MANUAL_STATUS[s.status]?.label.toLowerCase() ?? s.status}
@@ -359,8 +359,8 @@ export function LiveManualDepositsPage() {
     const id = p.get("id");
     if (id && /^\d{1,18}$/.test(id)) setOpen(Number(id));
     const onOpen = (e: Event) => setOpen(Number((e as CustomEvent).detail));
-    window.addEventListener("ezymex:open-manual-deposit", onOpen);
-    return () => window.removeEventListener("ezymex:open-manual-deposit", onOpen);
+    window.addEventListener("aetherismarkets:open-manual-deposit", onOpen);
+    return () => window.removeEventListener("aetherismarkets:open-manual-deposit", onOpen);
   }, []);
 
   const filters = { status: tab, kind, method_id: method, q: dq };

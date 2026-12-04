@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { ChevronRight, LayoutGrid, LogOut, Moon, Settings, Sun } from "lucide-react";
 import { Dialog, LanguageMenu, cn, type NavModule } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useTerminalPicker } from "@/components/trading/terminal-picker";
 import { activeSub, isActive } from "./nav-utils";
 

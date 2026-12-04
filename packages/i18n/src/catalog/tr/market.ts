@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader left panels: Piyasa Gözlemi (quotes list), segment chips and Gezgin.
+// AetherisMarkets Trader left panels: Piyasa Gözlemi (quotes list), segment chips and Gezgin.
 const market: NsMessages<"market"> = {
   // Market Watch header and tabs
   title: "Piyasa Gözlemi",
@@ -72,7 +72,7 @@ const market: NsMessages<"market"> = {
   "nav.guest": "misafir",
   "nav.noAccount": "Henüz işlem hesabı yok",
   "nav.openAccount": "Hesap aç",
-  "nav.openAccountTitle": "SwissCresta hesabınızı oluşturun (Müşteri Alanını açar)",
+  "nav.openAccountTitle": "AetherisMarkets hesabınızı oluşturun (Müşteri Alanını açar)",
   "nav.signIn": "Giriş yap",
   "nav.signInTitle": "Müşteri Alanına giriş yapın",
   "nav.accountType.live": "gerçek",

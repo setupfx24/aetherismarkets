@@ -4,13 +4,13 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowDownLeft, ArrowLeft, ArrowUpRight, Clock, Download, Receipt } from "lucide-react";
 import { toast } from "sonner";
-import { downloadTablePdf } from "@ezymex/ui/table-pdf";
+import { downloadTablePdf } from "@aetherismarkets/ui/table-pdf";
 import { Button, Card, DataTable, KpiCard, Money, PageHeader, Reveal, Segmented, StatusChip, formatDateTime, formatNumber, type Column } from "@/components/kit";
-import { tr, useT } from "@ezymex/i18n/react";
-import { WALLET_TXS, type WalletTx } from "@ezymex/mock";
-import { TX_TYPE_LABEL, fullHash, txDirection } from "@ezymex/mock/wallet-extra";
+import { tr, useT } from "@aetherismarkets/i18n/react";
+import { WALLET_TXS, type WalletTx } from "@aetherismarkets/mock";
+import { TX_TYPE_LABEL, fullHash, txDirection } from "@aetherismarkets/mock/wallet-extra";
 import { HashLink, TxAmount, TxDetailDrawer, TxIcon, txCounterparty, txStatusLabel, txTypeLabel } from "@/components/wallet/wallet-ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveHistoryPage } from "@/components/wallet-live/history-page";
 
 type TypeF = "all" | "deposit" | "withdrawal" | "transfer" | "other";
@@ -26,7 +26,7 @@ function exportRows(rows: WalletTx[]): (string | number)[][] {
   return rows.map((t) => [t.id, formatDateTime(t.createdAt, { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }), TX_TYPE_LABEL[t.type], t.status, txDirection(t), t.amount.toFixed(2), t.asset, t.fee.toFixed(2), t.from, t.to, fullHash(t.hash)]);
 }
 
-const exportName = () => `ezymex-wallet-history-${new Date(NOW).toISOString().slice(0, 10)}`;
+const exportName = () => `aetherismarkets-wallet-history-${new Date(NOW).toISOString().slice(0, 10)}`;
 
 function downloadCsv(rows: WalletTx[]) {
   const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
@@ -45,7 +45,7 @@ function downloadPdf(rows: WalletTx[]) {
   const { dropped } = downloadTablePdf(exportName(), EXPORT_HEAD, exportRows(rows), {
     title: tr("wallet.history.title"),
     subtitle: tr("wallet.demo.transactionsCount", { count: rows.length }),
-    footer: "SwissCresta",
+    footer: "AetherisMarkets",
   });
   toast.success(tr("portfolio.export.done", { file: `${exportName()}.pdf` }), {
     description: dropped > 0 ? tr("portfolio.export.pdfDropped") : tr("wallet.demo.transactionsCount", { count: rows.length }),

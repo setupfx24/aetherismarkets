@@ -3,17 +3,17 @@
 // no payout request, so the page shows the accruing balance, the schedule, the history and a batch's details).
 import 'dart:async';
 
-import 'package:ezymex/core/models/user.dart';
-import 'package:ezymex/features/partner/partner_clients_screen.dart';
-import 'package:ezymex/features/partner/partner_commissions_screen.dart';
-import 'package:ezymex/features/partner/partner_dashboard_screen.dart';
-import 'package:ezymex/features/partner/partner_links_screen.dart';
-import 'package:ezymex/features/partner/partner_payouts_screen.dart';
-import 'package:ezymex/features/partner/widgets/partner_widgets.dart';
-import 'package:ezymex/preview/c2/partner.dart';
-import 'package:ezymex/preview/preview_data.dart';
-import 'package:ezymex/router/router.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/core/models/user.dart';
+import 'package:aetherismarkets/features/partner/partner_clients_screen.dart';
+import 'package:aetherismarkets/features/partner/partner_commissions_screen.dart';
+import 'package:aetherismarkets/features/partner/partner_dashboard_screen.dart';
+import 'package:aetherismarkets/features/partner/partner_links_screen.dart';
+import 'package:aetherismarkets/features/partner/partner_payouts_screen.dart';
+import 'package:aetherismarkets/features/partner/widgets/partner_widgets.dart';
+import 'package:aetherismarkets/preview/c2/partner.dart';
+import 'package:aetherismarkets/preview/preview_data.dart';
+import 'package:aetherismarkets/router/router.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -45,7 +45,7 @@ void main() {
     await tester.tap(find.text('Copy referral link'));
     await settle(tester, frames: 3);
     expect(find.text('Referral link copied'), findsWidgets);
-    expect(find.text('app.ezymex.com/r/ARJUN24'), findsWidgets);
+    expect(find.text('app.aetherismarkets.com/r/ARJUN24'), findsWidgets);
 
     // the referral card's QR sheet
     final page = _page<PartnerDashboardScreen>();
@@ -86,7 +86,7 @@ void main() {
     await tester.enterText(name, 'Instagram reels');
     await settle(tester, frames: 3);
     // the ending is made from the name
-    expect(find.text('app.ezymex.com/r/ARJUN24/instagram-reels'), findsOneWidget);
+    expect(find.text('app.aetherismarkets.com/r/ARJUN24/instagram-reels'), findsOneWidget);
     await tester.tap(create);
     await settle(tester);
 

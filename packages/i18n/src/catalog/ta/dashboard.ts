@@ -6,9 +6,9 @@ const dashboard: NsMessages<"dashboard"> = {
   "greeting.afternoon": "மதிய வணக்கம், {name}",
   "greeting.evening": "மாலை வணக்கம், {name}",
   "greeting.welcome": "வரவேற்கிறோம், {name}",
-  "subtitle.live": "SwissCresta க்கு வரவேற்கிறோம். உங்கள் கணக்கும் இன்றைய சந்தைகளும் இதோ.",
+  "subtitle.live": "AetherisMarkets க்கு வரவேற்கிறோம். உங்கள் கணக்கும் இன்றைய சந்தைகளும் இதோ.",
   "subtitle.demo": "இன்று உங்கள் கணக்குகள் எப்படிச் செயல்படுகின்றன என்பது இதோ.",
-  launchTrader: "SwissCresta Trader ஐத் தொடங்கு",
+  launchTrader: "AetherisMarkets Trader ஐத் தொடங்கு",
   openTerminal: "டிரேடிங் டெர்மினலைத் திற",
 
   // Getting started checklist
@@ -62,7 +62,7 @@ const dashboard: NsMessages<"dashboard"> = {
   "account.memberSince": "உறுப்பினரான தேதி",
   "account.profile": "சுயவிவரம்",
 
-  // SwissCresta Trader banner
+  // AetherisMarkets Trader banner
   "trader.chip": "லைவ் விலைகள்",
   "trader.text": "ஃபாரெக்ஸ், உலோகங்கள், குறியீடுகள், எரிசக்தி, கிரிப்டோ மற்றும் பங்குகளில் {count} கருவிகளுக்கான நிகழ்நேர விலைகள் மற்றும் சார்ட்கள். உங்கள் பிரவுசரில் இயங்கும், நிறுவ எதுவும் தேவையில்லை.",
 
@@ -214,7 +214,7 @@ const dashboard: NsMessages<"dashboard"> = {
   "home.marketsTitle": "சந்தைகள்",
   "home.moreTitle": "உங்களுக்காக மேலும்",
 
-  // Ask SwissCresta AI on the Overview
+  // Ask AetherisMarkets AI on the Overview
   "ai.title": "{name}-இடம் கேளுங்கள்",
   "ai.subtitle": "உங்கள் கணக்கு, டெபாசிட் மற்றும் வர்த்தகம் பற்றி உடனடி பதில்கள்.",
   "ai.placeholder": "உங்கள் கணக்கு அல்லது வர்த்தகம் பற்றி எதையும் கேளுங்கள்…",

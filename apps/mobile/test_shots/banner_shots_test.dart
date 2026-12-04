@@ -1,8 +1,8 @@
 // The iOS-style banner over the Dashboard: an engine fill and an error toast, light and dark. Run:
-//   flutter test test_shots/banner_shots_test.dart --update-goldens --dart-define=EZYMEX_PREVIEW=true
-import 'package:ezymex/app.dart';
-import 'package:ezymex/core/notifications/notifications.dart';
-import 'package:ezymex/router/router.dart';
+//   flutter test test_shots/banner_shots_test.dart --update-goldens --dart-define=AETHERIS_PREVIEW=true
+import 'package:aetherismarkets/app.dart';
+import 'package:aetherismarkets/core/notifications/notifications.dart';
+import 'package:aetherismarkets/router/router.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test/helpers/test_app.dart';
@@ -16,7 +16,7 @@ Future<void> _shot(WidgetTester tester, String name, String theme, void Function
   // the drop (420 ms) and the icon's SVG
   await tester.pump(const Duration(milliseconds: 500));
   await settle(tester, frames: 2);
-  await expectLater(find.byType(EzymexApp), matchesGoldenFile(Uri.file('$shotsDir/$name.png')));
+  await expectLater(find.byType(AetherisMarketsApp), matchesGoldenFile(Uri.file('$shotsDir/$name.png')));
   await unmount(tester);
 }
 

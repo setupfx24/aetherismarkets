@@ -5,7 +5,7 @@
 import * as React from "react";
 import { ArrowDownLeft, ArrowUpRight, CircleX, Undo2 } from "lucide-react";
 import { Button, Card, EmptyState, PageHeader, Reveal, Skeleton, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useStaking, type HistoryDoc, type HistoryItem, type HistoryKind } from "./api";
 import { LoadError, useStakingFormat } from "./ui";
 

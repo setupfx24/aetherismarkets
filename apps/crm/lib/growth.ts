@@ -14,13 +14,13 @@ const UNAVAILABLE = { error: { code: "unavailable", message: "The rewards servic
 
 /** Segment headers the growth service reads (and uses to refresh the client's profile row). */
 function userHeaders(user: GatewayUser): Record<string, string> {
-  const h: Record<string, string> = { "x-ezymex-user-id": String(user.id) };
-  if (user.country) h["x-ezymex-country"] = user.country;
-  if (user.kyc_status) h["x-ezymex-kyc"] = user.kyc_status;
-  if (user.created_at) h["x-ezymex-created-at"] = user.created_at;
+  const h: Record<string, string> = { "x-aetherismarkets-user-id": String(user.id) };
+  if (user.country) h["x-aetherismarkets-country"] = user.country;
+  if (user.kyc_status) h["x-aetherismarkets-kyc"] = user.kyc_status;
+  if (user.created_at) h["x-aetherismarkets-created-at"] = user.created_at;
   const name = `${user.first_name ?? ""} ${user.last_name ?? ""}`.trim();
-  if (name) h["x-ezymex-name"] = encodeURIComponent(name);
-  if (user.referral_code) h["x-ezymex-referral-code"] = user.referral_code;
+  if (name) h["x-aetherismarkets-name"] = encodeURIComponent(name);
+  if (user.referral_code) h["x-aetherismarkets-referral-code"] = user.referral_code;
   return h;
 }
 
@@ -28,7 +28,7 @@ export async function growth<T = Record<string, unknown>>(
   path: string,
   init: { method?: "GET" | "POST" | "PUT" | "PATCH"; body?: unknown; user?: GatewayUser; tenant?: string; timeoutMs?: number } = {},
 ): Promise<GrowthResult<T>> {
-  const headers: Record<string, string> = { "x-ezymex-internal": GROWTH_TOKEN, "x-ezymex-tenant": init.tenant || init.user?.tenant?.slug || "ezymex" };
+  const headers: Record<string, string> = { "x-aetherismarkets-internal": GROWTH_TOKEN, "x-aetherismarkets-tenant": init.tenant || init.user?.tenant?.slug || "aetherismarkets" };
   if (init.user) Object.assign(headers, userHeaders(init.user));
   if (init.body !== undefined) headers["content-type"] = "application/json";
   try {
@@ -51,7 +51,7 @@ export async function growth<T = Record<string, unknown>>(
  * when `ifNoneMatch` still matches, 404 unknown, 503 unavailable.
  */
 export async function growthImage(id: string, ifNoneMatch?: string | null): Promise<{ status: number; bytes?: ArrayBuffer; type: string; etag: string | null }> {
-  const headers: Record<string, string> = { "x-ezymex-internal": GROWTH_TOKEN };
+  const headers: Record<string, string> = { "x-aetherismarkets-internal": GROWTH_TOKEN };
   if (ifNoneMatch && ifNoneMatch.length <= 100) headers["if-none-match"] = ifNoneMatch;
   try {
     const res = await fetch(`${GROWTH_URL}/v1/growth/public/media/${encodeURIComponent(id)}`, { headers, cache: "no-store", signal: AbortSignal.timeout(15_000) });

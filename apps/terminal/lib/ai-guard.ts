@@ -10,7 +10,7 @@
 // Before all that, the broker must offer the AI assistant (module `ai_assistant`, lib/modules.ts): aiModuleOff.
 
 import type { NextRequest } from "next/server";
-import { IS_DEMO } from "@ezymex/mock";
+import { IS_DEMO } from "@aetherismarkets/mock";
 import { engine, readSessions, sameOrigin, sessionFor } from "@/lib/engine/server";
 import { clientIp } from "@/lib/gateway";
 import { moduleOn } from "@/lib/tenant-brand";

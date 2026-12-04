@@ -143,7 +143,7 @@ impl Instrument {
     }
 }
 
-/// Instrument catalogue with lookups in both directions (SwissCresta symbol ↔ provider market+code).
+/// Instrument catalogue with lookups in both directions (AetherisMarkets symbol ↔ provider market+code).
 #[derive(Clone, Debug)]
 pub struct Catalogue {
     pub list: Vec<Instrument>,

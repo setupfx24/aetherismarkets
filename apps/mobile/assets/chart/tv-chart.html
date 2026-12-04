@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>SwissCresta chart</title>
+<title>Aetheris Markets chart</title>
 <!--
   The licensed TradingView Advanced Charts, inside the app, behind the same bridge the app's own chart uses
   (lib/features/terminal/chart/chart_bridge.dart). It is the same library and version the web terminal runs,
@@ -14,7 +14,7 @@
   Flutter through window.K.recv / window.K.batch, so the prices on the chart are by construction the prices
   everywhere else in the app: the same market-data stream, in the same spread group.
 
-  Gestures go back on the EzymexChart channel, unchanged, so the Flutter side does not know which chart is
+  Gestures go back on the Aetheris MarketsChart channel, unchanged, so the Flutter side does not know which chart is
   drawing. When the library is missing from a build the app loads chart.html instead and nothing here runs.
 -->
 <style>
@@ -65,7 +65,7 @@
 (() => {
   "use strict";
 
-  const post = (m) => { try { window.EzymexChart.postMessage(JSON.stringify(m)); } catch (_) {} };
+  const post = (m) => { try { window.Aetheris MarketsChart.postMessage(JSON.stringify(m)); } catch (_) {} };
 
   /* ----------------------------------------------------------------- timeframes */
 

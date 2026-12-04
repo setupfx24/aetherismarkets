@@ -88,7 +88,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "Mở tài khoản đầu tiên để bắt đầu giao dịch.",
   "empty.noLive": "Chưa có tài khoản thực",
   "empty.noDemo": "Chưa có tài khoản demo",
-  "empty.liveText": "Mở tài khoản thực ngay và nhận thông tin đăng nhập cùng mật khẩu tức thì. Nạp tiền vào tài khoản từ ví SwissCresta của bạn.",
+  "empty.liveText": "Mở tài khoản thực ngay và nhận thông tin đăng nhập cùng mật khẩu tức thì. Nạp tiền vào tài khoản từ ví AetherisMarkets của bạn.",
   "empty.demoText": "Tài khoản demo đi kèm tiền ảo trên giá thời gian thực, giúp bạn luyện tập mà không gặp rủi ro.",
   "error.unavailableTitle": "Tài khoản giao dịch không khả dụng",
   "error.unavailableText": "Chúng tôi không thể kết nối với dịch vụ giao dịch. Tài khoản và số dư của bạn vẫn an toàn; vui lòng thử lại sau giây lát.",
@@ -110,13 +110,13 @@ const accounts: NsMessages<"accounts"> = {
   // Platforms card (demo build)
   "platform.mt5Compatible": "Tương thích MT5",
   "platform.title": "Giao dịch mọi nơi",
-  "platform.text": "SwissCresta WebTerminal, MetaTrader 5 trên máy tính và di động — một tài khoản, cùng thông tin đăng nhập.",
+  "platform.text": "AetherisMarkets WebTerminal, MetaTrader 5 trên máy tính và di động — một tài khoản, cùng thông tin đăng nhập.",
   "platform.downloading": "Đang tải MetaTrader 5",
   "platform.mt5Desktop": "MT5 máy tính",
 
   // Account types section on the accounts list
   "types.title": "Loại tài khoản",
-  "types.subtitle": "Cùng công cụ và SwissCresta Trader trên mọi loại. Chọn cách định giá và chế độ vị thế phù hợp với bạn.",
+  "types.subtitle": "Cùng công cụ và AetherisMarkets Trader trên mọi loại. Chọn cách định giá và chế độ vị thế phù hợp với bạn.",
   "types.footer": "Bảo vệ số dư âm trên mọi tài khoản · Chỉ đổi được đòn bẩy khi không có lệnh đang mở · Số dư demo có thể nạp lại vài lần mỗi ngày.",
   "compare.title": "So sánh loại tài khoản",
   "compare.subtitle": "Cùng công cụ, nền tảng và cơ chế bảo vệ — hãy chọn cách định giá phù hợp với phong cách của bạn.",
@@ -160,7 +160,7 @@ const accounts: NsMessages<"accounts"> = {
   // Account row and its actions menu
   "row.trade": "Giao dịch",
   "row.refill": "Nạp lại",
-  "row.cantOpenTrader": "Không thể mở tài khoản này trong SwissCresta Trader",
+  "row.cantOpenTrader": "Không thể mở tài khoản này trong AetherisMarkets Trader",
   "row.openPositions": { other: "{count} lệnh đang mở" },
   "row.pendingOrders": { other: "{count} lệnh chờ" },
   "row.floating": "thả nổi",
@@ -194,7 +194,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "tài khoản cent (USC)",
   "fund.depositUsdt": "Nạp USDT",
   "fund.transferFromWallet": "Chuyển từ ví",
-  "fund.fromWallet": "Nạp tiền từ ví SwissCresta của bạn",
+  "fund.fromWallet": "Nạp tiền từ ví AetherisMarkets của bạn",
   "fund.text": "Nạp USDT qua BNB Chain hoặc TRON vào ví, sau đó chuyển ngay sang tài khoản này. USDT được ghi có theo tỷ lệ 1:1 bằng USD.",
   "fund.textCent": "Nạp USDT qua BNB Chain hoặc TRON vào ví, sau đó chuyển ngay sang tài khoản này. USDT được ghi có theo tỷ lệ 1:1 bằng USD, hiển thị ×100 bằng USC trên tài khoản cent.",
 
@@ -250,7 +250,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "Tài khoản miễn swap (Hồi giáo)",
   "wizard.swapFreeText": "Không tính swap qua đêm. Có thể áp dụng phí quản lý cố định sau 5 đêm đối với một số công cụ.",
   "wizard.setPasswordTitle": "Đặt mật khẩu giao dịch",
-  "wizard.setPasswordSubtitle": "Mật khẩu chính cho MT5 và nền tảng SwissCresta. Mật khẩu nhà đầu tư (chỉ xem) được tạo tự động cho bạn.",
+  "wizard.setPasswordSubtitle": "Mật khẩu chính cho MT5 và nền tảng AetherisMarkets. Mật khẩu nhà đầu tư (chỉ xem) được tạo tự động cho bạn.",
   "wizard.agreeMock": "Tôi đồng ý với <client>Thỏa thuận khách hàng</client> và <risk>Công bố rủi ro</risk>, và hiểu rằng CFD có rủi ro cao mất tiền.",
   "wizard.clientAgreementOpened": "Đã mở Thỏa thuận khách hàng",
   "wizard.riskDisclosureOpened": "Đã mở Công bố rủi ro",
@@ -283,10 +283,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "Luyện tập không rủi ro trên giá thời gian thực.",
   "kind.liveTextMock": "Giao dịch thị trường thực bằng tiền thật. Nạp tiền tức thì từ ví USDT.",
   "kind.demoTextMock": "Luyện tập không rủi ro bằng tiền ảo trên giá thời gian thực.",
-  "kind.live.point1": "Khớp lệnh thực trên SwissCresta-Live",
+  "kind.live.point1": "Khớp lệnh thực trên AetherisMarkets-Live",
   "kind.live.point2": "Bắt đầu với số dư bằng 0; nạp tiền từ ví của bạn",
   "kind.live.point3": "Thông tin đăng nhập và mật khẩu được cấp ngay",
-  "kind.live.mock1": "Khớp lệnh thực trên máy chủ SwissCresta-Live",
+  "kind.live.mock1": "Khớp lệnh thực trên máy chủ AetherisMarkets-Live",
   "kind.live.mock2": "Nạp USDT tức thì, 1:1 sang USD",
   "kind.live.mock3": "Rút lợi nhuận bất cứ lúc nào (sau KYC)",
   "kind.demo.virtualFunds": "Tiền ảo (mặc định {amount})",
@@ -302,12 +302,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Open account wizard: account created
   "created.title": "Tài khoản của bạn đã sẵn sàng",
-  "created.liveText": "Tài khoản bắt đầu với số dư bằng 0. Nạp tiền từ ví SwissCresta của bạn, sau đó đăng nhập SwissCresta Trader bằng thông tin này.",
+  "created.liveText": "Tài khoản bắt đầu với số dư bằng 0. Nạp tiền từ ví AetherisMarkets của bạn, sau đó đăng nhập AetherisMarkets Trader bằng thông tin này.",
   "created.demoText": "Đã nạp {amount} tiền ảo.",
   "created.demoExpires": "Hết hạn sau {days} ngày không đăng nhập nền tảng.",
   "created.liveTextMock": "Nạp tiền từ ví USDT và bắt đầu giao dịch trong vài giây.",
   "created.demoTextMock": "Đã nạp {amount} tiền ảo. Hết hạn sau {days} ngày.",
-  "created.openInTrader": "Mở trong SwissCresta Trader",
+  "created.openInTrader": "Mở trong AetherisMarkets Trader",
   "created.openTerminal": "Mở nền tảng",
   "created.viewAccount": "Xem tài khoản",
   "created.credentials": "Thông tin đăng nhập",
@@ -328,7 +328,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "Bạn đã đạt số lượng tài khoản tối đa cho loại này.",
   "error.invalid_leverage": "Mức đòn bẩy này không khả dụng cho nhóm của tài khoản.",
   "error.unavailable": "Dịch vụ giao dịch không khả dụng. Vui lòng thử lại sau ít phút.",
-  "toast.openTraderFailed": "Không thể mở SwissCresta Trader",
+  "toast.openTraderFailed": "Không thể mở AetherisMarkets Trader",
   "toast.exportStarted": "Đã bắt đầu xuất sao kê",
   "toast.exportDesc": "#{login} · {kind} · CSV, giờ theo UTC",
   "export.trades": "giao dịch",
@@ -404,7 +404,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "Tài khoản đã đóng bạn không thể tự khôi phục. Nếu có thể cần dùng lại, hãy xóa (lưu trữ) tài khoản thay vì đóng.",
   "close.blocked": "Hiện không thể đóng tài khoản này",
   "close.finalTitle": "Đóng tài khoản là quyết định cuối cùng",
-  "close.final1": "Giao dịch, chuyển tiền và đăng nhập SwissCresta Trader sẽ dừng vĩnh viễn, và số đăng nhập sẽ không bao giờ được dùng lại.",
+  "close.final1": "Giao dịch, chuyển tiền và đăng nhập AetherisMarkets Trader sẽ dừng vĩnh viễn, và số đăng nhập sẽ không bao giờ được dùng lại.",
   "close.final2": "Sao kê và lịch sử vẫn xem được tại Tài khoản › Đã lưu trữ.",
   "close.final3": "Đội ngũ tuân thủ của chúng tôi sẽ xem xét yêu cầu và thông báo cho bạn qua email và trong phần thông báo.",
   "close.whyTitle": "Vì sao bạn đóng tài khoản này?",
@@ -512,7 +512,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "Không hoạt động",
   "history.zip": "Tải xuống toàn bộ lịch sử (ZIP)",
 
-  // SwissCresta FX Options in trade history, positions, orders and exports
+  // AetherisMarkets FX Options in trade history, positions, orders and exports
   "opt.tag": "Quyền chọn",
   "opt.call": "Call",
   "opt.put": "Put",
@@ -528,7 +528,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "Quyền chọn",
   "opt.emptyOptions": "Không có giao dịch quyền chọn trong khoảng thời gian này",
-  "opt.emptyOptionsText": "Các quyền chọn bạn mua hoặc bán trên SwissCresta Trader sẽ hiển thị tại đây, kèm cách mỗi quyền chọn kết thúc: đã đóng, đáo hạn hoặc bị knock-out.",
+  "opt.emptyOptionsText": "Các quyền chọn bạn mua hoặc bán trên AetherisMarkets Trader sẽ hiển thị tại đây, kèm cách mỗi quyền chọn kết thúc: đã đóng, đáo hạn hoặc bị knock-out.",
   "opt.emptyCfd": "Không có giao dịch CFD trong khoảng thời gian này",
   "opt.truncated": "Đang hiển thị {count} giao dịch phù hợp mới nhất. Chọn khoảng thời gian ngắn hơn để xem các giao dịch cũ hơn.",
   // How a deal was closed
@@ -550,7 +550,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "Thanh toán quyền chọn",
   "ledgerKind.option_rebate": "Hoàn phí maker",
 
-  // Products: an account trades CFDs or SwissCresta FX Options, never both
+  // Products: an account trades CFDs or AetherisMarkets FX Options, never both
   "label.product": "Sản phẩm",
   "product.cfd": "CFD",
   "product.options": "Quyền chọn",
@@ -563,7 +563,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "Biểu đồ, giao dịch một chạm và copy trading",
   "product.optionsPoint1": "Quyền chọn mua, quyền chọn bán, spread và quyền chọn rào cản",
   "product.optionsPoint2": "Đáo hạn theo ngày, tuần và tháng",
-  "product.optionsPoint3": "Mở SwissCresta Trader thẳng ở chế độ quyền chọn",
+  "product.optionsPoint3": "Mở AetherisMarkets Trader thẳng ở chế độ quyền chọn",
   "product.cfdOnly": "Đây là tài khoản CFD: quyền chọn được giao dịch trên tài khoản quyền chọn.",
   "product.optionsOnly": "Đây là tài khoản quyền chọn: không thể giao dịch CFD trên tài khoản này.",
   "product.noOptionsAccount": "Bạn chưa có tài khoản quyền chọn. Hãy mở một tài khoản trong khu vực khách hàng.",

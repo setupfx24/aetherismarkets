@@ -16,7 +16,7 @@ import {
   cn,
   type IllustrationName,
 } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useReadOnly, useSession } from "@/components/session";
 import { fmtDay, type ClientStatus, type PartnerApiError } from "./api";
 

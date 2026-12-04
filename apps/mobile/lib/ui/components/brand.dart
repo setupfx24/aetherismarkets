@@ -5,7 +5,7 @@ import '../illustrations.g.dart';
 import '../tokens.dart';
 import '../typography.dart';
 
-/// The SwissCresta glyph (assets/brand/swisscresta-glyph.png) in any colour.
+/// The AetherisMarkets glyph (assets/brand/aetherismarkets-glyph.png) in any colour.
 ///
 /// The artwork carries its shape in the alpha channel only, so a `srcIn` tint paints it in whatever colour the
 /// caller asks for — the same contract the monochrome SVG mark had. For the full-colour red tile use [KLogoTile].
@@ -16,17 +16,17 @@ class KLogoMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Image.asset(
-    'assets/brand/swisscresta-glyph.png',
+    'assets/brand/aetherismarkets-glyph.png',
     width: size,
     height: size * 659 / 836,
     color: color ?? context.k.ember,
     colorBlendMode: BlendMode.srcIn,
     fit: BoxFit.contain,
-    semanticLabel: 'SwissCresta',
+    semanticLabel: 'AetherisMarkets',
   );
 }
 
-/// The SwissCresta mark as it really looks: the red tile carrying the white glyph. It reads on light and dark alike,
+/// The AetherisMarkets mark as it really looks: the red tile carrying the white glyph. It reads on light and dark alike,
 /// so it takes no colour.
 class KLogoTile extends StatelessWidget {
   const KLogoTile({super.key, this.size = 24});
@@ -34,15 +34,15 @@ class KLogoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Image.asset(
-    'assets/brand/swisscresta-mark-tile.png',
+    'assets/brand/aetherismarkets-mark-tile.png',
     width: size,
     height: size * 940 / 1048,
     fit: BoxFit.contain,
-    semanticLabel: 'SwissCresta',
+    semanticLabel: 'AetherisMarkets',
   );
 }
 
-/// The full "SwissCresta" word mark.
+/// The full "AetherisMarkets" word mark.
 ///
 /// The wordmark is full colour, so it cannot be tinted the way the old monochrome one was: it ships in two inks and
 /// the theme picks one. `color` is kept for call-site compatibility but only its brightness is read — pass a colour
@@ -57,11 +57,11 @@ class KLogo extends StatelessWidget {
     // A light ink is asked for when the caller's foreground is light, which means the surface under it is dark.
     final onDark = color != null ? color!.computeLuminance() > 0.5 : context.k.dark;
     return Image.asset(
-      onDark ? 'assets/brand/swisscresta-logo-on-dark.png' : 'assets/brand/swisscresta-logo-on-light.png',
+      onDark ? 'assets/brand/aetherismarkets-logo-on-dark.png' : 'assets/brand/aetherismarkets-logo-on-light.png',
       height: height,
       width: height * 1947 / 361,
       fit: BoxFit.contain,
-      semanticLabel: 'SwissCresta',
+      semanticLabel: 'AetherisMarkets',
     );
   }
 }
@@ -72,7 +72,7 @@ class KBrandAvatar extends StatelessWidget {
   const KBrandAvatar({super.key, this.size = 40, this.letter});
   final double size;
 
-  /// The broker's initial (config.tenant.name) when it isn't the stock SwissCresta brand.
+  /// The broker's initial (config.tenant.name) when it isn't the stock AetherisMarkets brand.
   final String? letter;
 
   @override

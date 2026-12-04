@@ -14,7 +14,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { BadgeCheck, ChevronDown, Target, TrendingUp, X } from "lucide-react";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { Button, Card, Dialog, cn } from "@/components/kit";
 import { TERMINAL_URL } from "@/lib/live";
 import { useWallet } from "./api";

@@ -2,10 +2,10 @@
 
 // TradingView JS-API datafeed (docs/TERMINAL-DESIGN.md Part 7) over the terminal's own market data: candle history from
 // the market-data service (fetchCandles), the live forming bar and quotes from priceFeed(), the simulator's history and
-// ticks when the service is offline. Bars are drawn in server time like every Ezymex chart (lib/chart-time.ts): the
+// ticks when the service is offline. Bars are drawn in server time like every AetherisMarkets chart (lib/chart-time.ts): the
 // symbol's time zone is UTC and bar times are shifted to server time, so the axis, the clock and the countdown read
 // server time; sessions are written in server time too.
-import { INSTRUMENT_MAP, fetchCandles, getInstrument, priceFeed, type AssetClass, type Candle, type Instrument } from "@ezymex/mock";
+import { INSTRUMENT_MAP, fetchCandles, getInstrument, priceFeed, type AssetClass, type Candle, type Instrument } from "@aetherismarkets/mock";
 import { visibleInstruments, visibleSymbol } from "@/lib/scope";
 import { TF_SECONDS, TIMEFRAMES, type Timeframe } from "@/lib/trading";
 import { LiveChartBars, buildHistory, chartSeries, fromChartTime, toChartTime, type ChartSeries } from "@/lib/chart-time";

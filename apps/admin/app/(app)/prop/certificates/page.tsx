@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { Award } from "lucide-react";
-import { Card, CardHeader, Chip, PageHeader } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { Card, CardHeader, Chip, PageHeader } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveCertificatesPage } from "@/components/prop-live/certificates";
 
 export default function CertificatesPage() {
@@ -11,10 +11,10 @@ export default function CertificatesPage() {
 }
 
 const DEMO_CERTS = [
-  { code: "K7Q2M9TX4P", kind: "Funded trader", trader: "Aarav S.", plan: "SwissCresta Classic 2-Step", amount: "$100,000", issued: "22 Sep 2026" },
-  { code: "R3N8WJ5CZL", kind: "Payout", trader: "Lina M.", plan: "SwissCresta Rapid 1-Step", amount: "$4,812.50", issued: "21 Sep 2026" },
-  { code: "D9F4HB2QVE", kind: "Phase passed", trader: "Tomás R.", plan: "SwissCresta Classic 2-Step", amount: "$50,000", issued: "19 Sep 2026" },
-  { code: "P6Y1KX8MSA", kind: "Phase passed", trader: "Chen W.", plan: "SwissCresta Classic 2-Step", amount: "$25,000", issued: "17 Sep 2026" },
+  { code: "K7Q2M9TX4P", kind: "Funded trader", trader: "Aarav S.", plan: "AetherisMarkets Classic 2-Step", amount: "$100,000", issued: "22 Sep 2026" },
+  { code: "R3N8WJ5CZL", kind: "Payout", trader: "Lina M.", plan: "AetherisMarkets Rapid 1-Step", amount: "$4,812.50", issued: "21 Sep 2026" },
+  { code: "D9F4HB2QVE", kind: "Phase passed", trader: "Tomás R.", plan: "AetherisMarkets Classic 2-Step", amount: "$50,000", issued: "19 Sep 2026" },
+  { code: "P6Y1KX8MSA", kind: "Phase passed", trader: "Chen W.", plan: "AetherisMarkets Classic 2-Step", amount: "$25,000", issued: "17 Sep 2026" },
 ];
 
 function DemoCertificatesPage() {

@@ -12,12 +12,12 @@ export const reportsConfigured = () => TOKEN.length > 0 || process.env.NODE_ENV 
 
 export async function reportsFetch(path: string, init: { method?: "GET" | "POST" | "PUT" | "DELETE"; body?: unknown; staff: GatewayStaff; timeoutMs?: number; perms?: string[] }): Promise<Response | null> {
   const headers: Record<string, string> = {
-    "x-ezymex-internal": TOKEN,
-    "x-ezymex-tenant": init.staff.tenant?.slug || "ezymex",
-    "x-ezymex-staff-id": String(init.staff.id),
-    "x-ezymex-staff-name": encodeURIComponent(init.staff.name || init.staff.email),
-    "x-ezymex-staff-role": init.staff.role,
-    "x-ezymex-staff-perms": [...reportsPermsOf(init.staff), ...(init.perms ?? [])].join(","),
+    "x-aetherismarkets-internal": TOKEN,
+    "x-aetherismarkets-tenant": init.staff.tenant?.slug || "aetherismarkets",
+    "x-aetherismarkets-staff-id": String(init.staff.id),
+    "x-aetherismarkets-staff-name": encodeURIComponent(init.staff.name || init.staff.email),
+    "x-aetherismarkets-staff-role": init.staff.role,
+    "x-aetherismarkets-staff-perms": [...reportsPermsOf(init.staff), ...(init.perms ?? [])].join(","),
   };
   if (init.body !== undefined) headers["content-type"] = "application/json";
   try {

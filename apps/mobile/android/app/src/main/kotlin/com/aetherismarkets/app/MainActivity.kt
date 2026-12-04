@@ -1,4 +1,4 @@
-package com.ezymex.app
+package com.aetherismarkets.app
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

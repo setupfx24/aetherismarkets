@@ -1,4 +1,4 @@
-//! End-to-end staking tests against a throw-away database `ezymex_staking_test_<pid>_<n>` on the local PostgreSQL
+//! End-to-end staking tests against a throw-away database `aetherismarkets_staking_test_<pid>_<n>` on the local PostgreSQL
 //! (STAKING_TEST_DATABASE_URL, default :5433). Skipped when PostgreSQL is unreachable. The gateway, the wallet and
 //! the notifications service are one mock HTTP server, so idempotency keys, refusals and retries run for real.
 
@@ -117,7 +117,7 @@ async fn env() -> Option<Env> {
         eprintln!("skipping staking DB tests: no PostgreSQL at {base}");
         return None;
     }
-    let name = format!("ezymex_staking_test_{}_{}", std::process::id(), N.fetch_add(1, Ordering::SeqCst));
+    let name = format!("aetherismarkets_staking_test_{}_{}", std::process::id(), N.fetch_add(1, Ordering::SeqCst));
     let url = admin.clone().database(&name).to_url_lossy().to_string();
     let pool = db::connect(&url).await.expect("create + migrate");
     let (mock_url, m) = mock().await;
@@ -156,11 +156,11 @@ impl Env {
         for (k, v) in extra.as_object().unwrap() {
             b[k] = v.clone();
         }
-        plans::create(&self.st, "ezymex", &staff(1), &b).await.unwrap()
+        plans::create(&self.st, "aetherismarkets", &staff(1), &b).await.unwrap()
     }
 
     async fn subscribe(&self, user: i64, plan: i64, amount: &str, key: &str) -> Result<positions::Position, ApiError> {
-        positions::subscribe(&self.st, "ezymex", user, "Ana Lima", Subscribe { plan_id: plan, amount: Some(dec(amount)), key: key.into(), accept_terms: true, accept_risk: true }).await
+        positions::subscribe(&self.st, "aetherismarkets", user, "Ana Lima", Subscribe { plan_id: plan, amount: Some(dec(amount)), key: key.into(), accept_terms: true, accept_risk: true }).await
     }
 
     /// Moves a position's start back to `started` (server time), with its maturity recomputed.
@@ -214,9 +214,9 @@ async fn subscribe_checks_limits_and_charges_once() {
 
     // terms, risk, KYC, restrictions, unknown client
     let p2 = e.plan(json!({"name": "Open 6M", "termMonths": 6})).await;
-    let no_risk = positions::subscribe(&e.st, "ezymex", 42, "", Subscribe { plan_id: p2.id, amount: Some(dec("100")), key: "k-5".into(), accept_terms: true, accept_risk: false }).await;
+    let no_risk = positions::subscribe(&e.st, "aetherismarkets", 42, "", Subscribe { plan_id: p2.id, amount: Some(dec("100")), key: "k-5".into(), accept_terms: true, accept_risk: false }).await;
     assert_eq!(code(no_risk.unwrap_err()), "risk_ack_required");
-    let no_terms = positions::subscribe(&e.st, "ezymex", 42, "", Subscribe { plan_id: p2.id, amount: Some(dec("100")), key: "k-5".into(), accept_terms: false, accept_risk: true }).await;
+    let no_terms = positions::subscribe(&e.st, "aetherismarkets", 42, "", Subscribe { plan_id: p2.id, amount: Some(dec("100")), key: "k-5".into(), accept_terms: false, accept_risk: true }).await;
     assert_eq!(code(no_terms.unwrap_err()), "terms_required");
     e.client(44, "pending", "1000");
     assert_eq!(code(e.subscribe(44, p2.id, "100", "k-6").await.unwrap_err()), "kyc_required");
@@ -225,7 +225,7 @@ async fn subscribe_checks_limits_and_charges_once() {
     assert_eq!(code(e.subscribe(45, p2.id, "100", "k-7").await.unwrap_err()), "wallet_restricted");
     assert_eq!(code(e.subscribe(99, p2.id, "100", "k-8").await.unwrap_err()), "account_unavailable");
     // a paused plan isn't sold
-    plans::update(&e.st, "ezymex", p2.id, &staff(1), &json!({"status": "paused", "reason": "Review"})).await.unwrap();
+    plans::update(&e.st, "aetherismarkets", p2.id, &staff(1), &json!({"status": "paused", "reason": "Review"})).await.unwrap();
     assert_eq!(code(e.subscribe(42, p2.id, "100", "k-9").await.unwrap_err()), "plan_unavailable");
 
     // no funds: the position fails and nothing is booked
@@ -247,7 +247,7 @@ async fn subscribe_checks_limits_and_charges_once() {
     assert_eq!(e.balance(47), dec("700"));
 
     // plan currency is locked once clients hold it; drafts can't come back
-    let bad = plans::update(&e.st, "ezymex", plan.id, &staff(1), &json!({"status": "draft", "reason": "Oops"})).await;
+    let bad = plans::update(&e.st, "aetherismarkets", plan.id, &staff(1), &json!({"status": "draft", "reason": "Oops"})).await;
     assert_eq!(code(bad.unwrap_err()), "plan_in_use");
     let audit: i64 = sqlx::query_scalar("SELECT count(*) FROM audit_log WHERE action = 'position.subscribe'").fetch_one(&e.st.pool).await.unwrap();
     assert!(audit >= 4);
@@ -279,21 +279,21 @@ async fn monthly_settlement_four_eyes_and_idempotent_credits() {
     // rates: never for a future month, never above the ceiling; the month is locked by its settlement
     let r = |plan: i64, period: &str, rate: &str| json!({"planId": plan, "period": period, "ratePct": rate, "reason": "Monthly committee"});
     let next = Period::of(now).next().to_string();
-    assert_eq!(code(rates::set(&e.st, "ezymex", &staff(1), &r(plan.id, &next, "1")).await.unwrap_err()), "future_period");
-    assert_eq!(code(rates::set(&e.st, "ezymex", &staff(1), &r(plan.id, &pm, "3.5")).await.unwrap_err()), "above_ceiling");
-    assert_eq!(code(rates::set(&e.st, "ezymex", &staff(1), &json!({"planId": plan.id, "period": pm, "ratePct": 1})).await.unwrap_err()), "validation:reason");
-    rates::set(&e.st, "ezymex", &staff(1), &r(plan.id, &pm, "1.5")).await.unwrap();
+    assert_eq!(code(rates::set(&e.st, "aetherismarkets", &staff(1), &r(plan.id, &next, "1")).await.unwrap_err()), "future_period");
+    assert_eq!(code(rates::set(&e.st, "aetherismarkets", &staff(1), &r(plan.id, &pm, "3.5")).await.unwrap_err()), "above_ceiling");
+    assert_eq!(code(rates::set(&e.st, "aetherismarkets", &staff(1), &json!({"planId": plan.id, "period": pm, "ratePct": 1})).await.unwrap_err()), "validation:reason");
+    rates::set(&e.st, "aetherismarkets", &staff(1), &r(plan.id, &pm, "1.5")).await.unwrap();
 
     // the other plan has no rate yet
-    let pv = settlements::preview(&e.st, "ezymex", month).await.unwrap();
+    let pv = settlements::preview(&e.st, "aetherismarkets", month).await.unwrap();
     assert_eq!(pv["canCreate"], false);
     assert_eq!(pv["ratesMissing"][0]["planId"], other.id);
-    assert_eq!(code(settlements::create(&e.st, "ezymex", &staff(1), month, "September").await.unwrap_err()), "rates_missing");
-    rates::set(&e.st, "ezymex", &staff(1), &r(other.id, &pm, "0.8")).await.unwrap();
+    assert_eq!(code(settlements::create(&e.st, "aetherismarkets", &staff(1), month, "September").await.unwrap_err()), "rates_missing");
+    rates::set(&e.st, "aetherismarkets", &staff(1), &r(other.id, &pm, "0.8")).await.unwrap();
     // the open month can't be settled
-    assert_eq!(code(settlements::create(&e.st, "ezymex", &staff(1), Period::of(now), "Too early").await.unwrap_err()), "period_open");
+    assert_eq!(code(settlements::create(&e.st, "aetherismarkets", &staff(1), Period::of(now), "Too early").await.unwrap_err()), "period_open");
 
-    let pv = settlements::preview(&e.st, "ezymex", month).await.unwrap();
+    let pv = settlements::preview(&e.st, "aetherismarkets", month).await.unwrap();
     assert_eq!(pv["canCreate"], true);
     let dim = month.days();
     let a_days = period::days_active(a_start, period::maturity(a_start, 3), month);
@@ -306,21 +306,21 @@ async fn monthly_settlement_four_eyes_and_idempotent_credits() {
     assert_eq!(pv["totals"]["lines"], 3);
     assert_eq!(D::from_str(&pv["totals"]["amount"].to_string()).unwrap(), want_a + want_b + want_c);
     // the Back Office estimate is rounded line by line like the settlement
-    let mv = rates::month(&e.st, "ezymex", month).await.unwrap();
+    let mv = rates::month(&e.st, "aetherismarkets", month).await.unwrap();
     let item = mv["items"].as_array().unwrap().iter().find(|i| i["plan"]["id"] == plan.id).unwrap();
     assert_eq!(D::from_str(&item["estimate"].to_string()).unwrap(), want_a + want_b);
     assert_eq!((item["positions"].as_i64(), mv["editable"].as_bool()), (Some(2), Some(true)));
 
-    let id = settlements::create(&e.st, "ezymex", &staff(1), month, "Month closed").await.unwrap();
-    assert_eq!(code(settlements::create(&e.st, "ezymex", &staff(2), month, "Again").await.unwrap_err()), "settlement_exists");
-    assert_eq!(code(rates::set(&e.st, "ezymex", &staff(1), &r(plan.id, &pm, "1")).await.unwrap_err()), "period_locked");
+    let id = settlements::create(&e.st, "aetherismarkets", &staff(1), month, "Month closed").await.unwrap();
+    assert_eq!(code(settlements::create(&e.st, "aetherismarkets", &staff(2), month, "Again").await.unwrap_err()), "settlement_exists");
+    assert_eq!(code(rates::set(&e.st, "aetherismarkets", &staff(1), &r(plan.id, &pm, "1")).await.unwrap_err()), "period_locked");
     // four-eyes: the creator can't approve
-    assert_eq!(code(settlements::approve(&e.st, "ezymex", id, &staff(1), "Looks right").await.unwrap_err()), "forbidden");
+    assert_eq!(code(settlements::approve(&e.st, "aetherismarkets", id, &staff(1), "Looks right").await.unwrap_err()), "forbidden");
     assert!(sqlx::query("UPDATE settlements SET status = 'approved', decided_by = created_by WHERE id = $1").bind(id).execute(&e.st.pool).await.is_err(), "database CHECK");
     assert!(e.m.lock().unwrap().booked.iter().all(|b| b.3 == "staking_subscribe"), "nothing paid before approval");
 
     // approved; the wallet is down for the first line
-    settlements::approve(&e.st, "ezymex", id, &staff(2), "Checked against the committee minutes").await.unwrap();
+    settlements::approve(&e.st, "aetherismarkets", id, &staff(2), "Checked against the committee minutes").await.unwrap();
     e.m.lock().unwrap().fail_next = 1;
     let (paid, pending, failed) = settlements::transfer_tick(&e.st).await.unwrap();
     assert_eq!((paid, pending, failed), (2, 1, 0));
@@ -335,49 +335,49 @@ async fn monthly_settlement_four_eyes_and_idempotent_credits() {
         let g = e.m.lock().unwrap();
         let rewards: Vec<_> = g.booked.iter().filter(|b| b.3 == "staking_reward").collect();
         assert_eq!(rewards.len(), 3);
-        assert!(rewards.iter().any(|b| b.0 == format!("staking:reward:ezymex:{pm}:{}", a.id) && b.4 == want_a && b.1 == 42));
+        assert!(rewards.iter().any(|b| b.0 == format!("staking:reward:aetherismarkets:{pm}:{}", a.id) && b.4 == want_a && b.1 == 42));
         assert!(g.notices.iter().any(|n| n["type"] == "staking.reward_paid" && n["userId"] == 42));
     }
     let paid_a: D = sqlx::query_scalar("SELECT returns_paid FROM positions WHERE id = $1").bind(a.id).fetch_one(&e.st.pool).await.unwrap();
     assert_eq!(paid_a, want_a);
-    let pf = positions::portfolio(&e.st, "ezymex", 42).await.unwrap();
+    let pf = positions::portfolio(&e.st, "aetherismarkets", 42).await.unwrap();
     assert_eq!(D::from_str(&pf["summary"]["returnsPaid"].to_string()).unwrap(), want_a);
     assert_eq!(pf["monthly"][0]["period"], pm);
     // last month earned but isn't paid yet: it is the next payout
     assert_eq!(pf["summary"]["nextPayout"]["period"], month.next().to_string());
-    let h = positions::history(&e.st, "ezymex", 42, 0, 10).await.unwrap();
+    let h = positions::history(&e.st, "aetherismarkets", 42, 0, 10).await.unwrap();
     assert_eq!(h["total"], 2);
     assert_eq!(h["items"][0]["kind"], "reward");
 
     // the next month: a refused line, partly paid, retried
     let month2 = month.next();
-    rates::set(&e.st, "ezymex", &staff(1), &r(plan.id, &month2.to_string(), "1")).await.unwrap();
-    rates::set(&e.st, "ezymex", &staff(1), &r(other.id, &month2.to_string(), "0")).await.unwrap();
-    let id2 = settlements::create(&e.st, "ezymex", &staff(2), month2, "Month closed").await.unwrap();
+    rates::set(&e.st, "aetherismarkets", &staff(1), &r(plan.id, &month2.to_string(), "1")).await.unwrap();
+    rates::set(&e.st, "aetherismarkets", &staff(1), &r(other.id, &month2.to_string(), "0")).await.unwrap();
+    let id2 = settlements::create(&e.st, "aetherismarkets", &staff(2), month2, "Month closed").await.unwrap();
     // a 0 % month earns nothing: only plan 1's lines
     assert_eq!(e.line_status(id2).await.len(), 2);
     // rejected → can be created again
-    settlements::reject(&e.st, "ezymex", id2, &staff(1), "Wrong rate").await.unwrap();
+    settlements::reject(&e.st, "aetherismarkets", id2, &staff(1), "Wrong rate").await.unwrap();
     assert!(e.line_status(id2).await.iter().all(|s| s == "rejected"));
-    let id3 = settlements::create(&e.st, "ezymex", &staff(2), month2, "Second try").await.unwrap();
-    settlements::approve(&e.st, "ezymex", id3, &staff(3), "OK").await.unwrap();
+    let id3 = settlements::create(&e.st, "aetherismarkets", &staff(2), month2, "Second try").await.unwrap();
+    settlements::approve(&e.st, "aetherismarkets", id3, &staff(3), "OK").await.unwrap();
     e.m.lock().unwrap().reject_next = 1;
     assert_eq!(settlements::transfer_tick(&e.st).await.unwrap(), (1, 0, 1));
     let s: String = sqlx::query_scalar("SELECT status FROM settlements WHERE id = $1").bind(id3).fetch_one(&e.st.pool).await.unwrap();
     assert_eq!(s, "partially_paid");
-    settlements::retry(&e.st, "ezymex", id3, &staff(3), "Wallet fixed").await.unwrap();
+    settlements::retry(&e.st, "aetherismarkets", id3, &staff(3), "Wallet fixed").await.unwrap();
     assert_eq!(settlements::transfer_tick(&e.st).await.unwrap(), (1, 0, 0));
     let s: String = sqlx::query_scalar("SELECT status FROM settlements WHERE id = $1").bind(id3).fetch_one(&e.st.pool).await.unwrap();
     assert_eq!(s, "paid");
-    assert_eq!(code(settlements::retry(&e.st, "ezymex", id3, &staff(3), "Again").await.unwrap_err()), "invalid_state");
-    let pf = positions::portfolio(&e.st, "ezymex", 42).await.unwrap();
+    assert_eq!(code(settlements::retry(&e.st, "aetherismarkets", id3, &staff(3), "Again").await.unwrap_err()), "invalid_state");
+    let pf = positions::portfolio(&e.st, "aetherismarkets", 42).await.unwrap();
     assert_eq!(pf["summary"]["nextPayout"]["period"], Period::of(now).to_string());
 
     // past rates are shown to clients only for settled months
-    let hist = rates::settled_history(&e.st, "ezymex", 6).await.unwrap();
+    let hist = rates::settled_history(&e.st, "aetherismarkets", 6).await.unwrap();
     assert_eq!(hist[&plan.id].len(), 2);
     assert_eq!(hist[&plan.id][0], (month2.to_string(), dec("1")));
-    let month_view = rates::month(&e.st, "ezymex", month2).await.unwrap();
+    let month_view = rates::month(&e.st, "aetherismarkets", month2).await.unwrap();
     assert_eq!(month_view["editable"], false);
     e.drop().await;
 }
@@ -409,7 +409,7 @@ async fn principal_returns_at_maturity_once() {
         assert!(g.notices.iter().any(|n| n["type"] == "staking.matured"));
     }
     // the matured month still settles its last days
-    let h = positions::history(&e.st, "ezymex", 42, 0, 10).await.unwrap();
+    let h = positions::history(&e.st, "aetherismarkets", 42, 0, 10).await.unwrap();
     assert_eq!(h["items"][0]["kind"], "principal");
     e.drop().await;
 }
@@ -432,19 +432,19 @@ async fn http_routes_check_token_identity_and_permissions() {
 
     let r = http.get(format!("{base}/health")).send().await.unwrap();
     assert_eq!(r.status(), 200);
-    let r = http.get(format!("{base}/v1/staking/me/plans")).header("x-ezymex-user-id", "42").send().await.unwrap();
+    let r = http.get(format!("{base}/v1/staking/me/plans")).header("x-aetherismarkets-user-id", "42").send().await.unwrap();
     assert_eq!(r.status(), 403, "internal token required");
-    let r = http.get(format!("{base}/v1/staking/me/plans")).header("x-ezymex-internal", "secret").send().await.unwrap();
+    let r = http.get(format!("{base}/v1/staking/me/plans")).header("x-aetherismarkets-internal", "secret").send().await.unwrap();
     assert_eq!(r.status(), 401, "user required");
-    let v: Value = http.get(format!("{base}/v1/staking/me/plans")).header("x-ezymex-internal", "secret").header("x-ezymex-user-id", "42").send().await.unwrap().json().await.unwrap();
+    let v: Value = http.get(format!("{base}/v1/staking/me/plans")).header("x-aetherismarkets-internal", "secret").header("x-aetherismarkets-user-id", "42").send().await.unwrap().json().await.unwrap();
     assert_eq!(v["plans"][0]["id"], plan.id);
     assert!(v["plans"][0].get("maxMonthlyRatePct").is_none(), "the ceiling is never shown to clients");
     assert_eq!(v["plans"][0]["recentRates"], json!([]));
 
     let r = http
         .post(format!("{base}/v1/staking/me/positions"))
-        .header("x-ezymex-internal", "secret")
-        .header("x-ezymex-user-id", "42")
+        .header("x-aetherismarkets-internal", "secret")
+        .header("x-aetherismarkets-user-id", "42")
         .json(&json!({"planId": plan.id, "amount": "250.50", "idempotencyKey": "web-1", "acceptTerms": true, "acceptRisk": true}))
         .send()
         .await
@@ -453,13 +453,13 @@ async fn http_routes_check_token_identity_and_permissions() {
     let v: Value = r.json().await.unwrap();
     assert_eq!(v["position"]["status"], "active");
     assert_eq!(v["position"]["principal"], 250.5);
-    let pf: Value = http.get(format!("{base}/v1/staking/me/portfolio")).header("x-ezymex-internal", "secret").header("x-ezymex-user-id", "42").send().await.unwrap().json().await.unwrap();
+    let pf: Value = http.get(format!("{base}/v1/staking/me/portfolio")).header("x-aetherismarkets-internal", "secret").header("x-aetherismarkets-user-id", "42").send().await.unwrap().json().await.unwrap();
     assert_eq!(pf["summary"]["invested"], 250.5);
     // another client can't read the position
-    let r = http.get(format!("{base}/v1/staking/me/positions/{}", v["position"]["id"])).header("x-ezymex-internal", "secret").header("x-ezymex-user-id", "43").send().await.unwrap();
+    let r = http.get(format!("{base}/v1/staking/me/positions/{}", v["position"]["id"])).header("x-aetherismarkets-internal", "secret").header("x-aetherismarkets-user-id", "43").send().await.unwrap();
     assert_eq!(r.status(), 404);
 
-    let admin = |rb: reqwest::RequestBuilder, perms: &str| rb.header("x-ezymex-internal", "secret").header("x-ezymex-staff-id", "9").header("x-ezymex-staff-role", "admin").header("x-ezymex-staff-name", "Julia%20Novak").header("x-ezymex-staff-perms", perms);
+    let admin = |rb: reqwest::RequestBuilder, perms: &str| rb.header("x-aetherismarkets-internal", "secret").header("x-aetherismarkets-staff-id", "9").header("x-aetherismarkets-staff-role", "admin").header("x-aetherismarkets-staff-name", "Julia%20Novak").header("x-aetherismarkets-staff-perms", perms);
     let r = admin(http.get(format!("{base}/v1/staking/admin/overview")), "staking.read").send().await.unwrap();
     assert_eq!(r.status(), 200);
     let v: Value = r.json().await.unwrap();

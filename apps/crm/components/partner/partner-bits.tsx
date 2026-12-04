@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Avatar, Chip, Flag, cn } from "@/components/kit";
-import { REFERRED_CLIENTS, type CommissionStatus, type ReferredClient } from "@ezymex/mock/partner";
+import { REFERRED_CLIENTS, type CommissionStatus, type ReferredClient } from "@aetherismarkets/mock/partner";
 
 export function TierChip({ tier, className }: { tier: 1 | 2 | 3; className?: string }) {
   return (

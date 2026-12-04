@@ -21,7 +21,7 @@ const shell: NsMessages<"shell"> = {
   security: "Keselamatan",
   verification: "Pengesahan",
   preferences: "Keutamaan",
-  ezymexTrader: "SwissCresta Trader",
+  aetherismarketsTrader: "AetherisMarkets Trader",
   deposit: "Deposit",
   // Client Area navigation
   "nav.dashboard": "Papan pemuka",
@@ -92,7 +92,7 @@ const shell: NsMessages<"shell"> = {
   "gate.title": "Belum didayakan untuk akaun anda",
   "gate.text": "Bahagian ini belum didayakan untuk akaun anda. Hubungi {email} jika anda memerlukan akses.",
   "gate.backToDashboard": "Kembali ke papan pemuka",
-  "gate.launchTrader": "Lancarkan SwissCresta Trader",
+  "gate.launchTrader": "Lancarkan AetherisMarkets Trader",
   // market sessions clock
   "sessions.title": "Sesi pasaran",
   "sessions.openLeft": "Dibuka · baki {h}j {m}m",

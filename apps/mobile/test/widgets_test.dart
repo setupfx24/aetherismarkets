@@ -1,10 +1,10 @@
 // The shell and sign-in, end to end on the sample-data API: structure, navigation, the sign-in + code flow, and
 // golden images in light, dark and Arabic (right to left).
-import 'package:ezymex/app.dart';
-import 'package:ezymex/core/auth/auth_controller.dart';
-import 'package:ezymex/features/dashboard/dashboard_screen.dart';
-import 'package:ezymex/shell/more_screen.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/app.dart';
+import 'package:aetherismarkets/core/auth/auth_controller.dart';
+import 'package:aetherismarkets/features/dashboard/dashboard_screen.dart';
+import 'package:aetherismarkets/shell/more_screen.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -58,7 +58,7 @@ void main() {
         if (locale == 'ar') {
           expect(Directionality.of(tester.element(find.byKey(const ValueKey('welcome-title')))), TextDirection.rtl);
         }
-        if (locale != 'ar' || hasArabicFont) await expectLater(find.byType(EzymexApp), matchesGoldenFile('goldens/login_$name.png'));
+        if (locale != 'ar' || hasArabicFont) await expectLater(find.byType(AetherisMarketsApp), matchesGoldenFile('goldens/login_$name.png'));
         await unmount(tester);
       });
     }
@@ -131,7 +131,7 @@ void main() {
     for (final (name, theme, locale) in [('light', 'light', 'en'), ('dark', 'dark', 'en'), ('arabic', 'light', 'ar')]) {
       testWidgets('golden: shell $name', (tester) async {
         await pumpApp(tester, signedIn: true, theme: theme, locale: locale);
-        if (locale != 'ar' || hasArabicFont) await expectLater(find.byType(EzymexApp), matchesGoldenFile('goldens/shell_$name.png'));
+        if (locale != 'ar' || hasArabicFont) await expectLater(find.byType(AetherisMarketsApp), matchesGoldenFile('goldens/shell_$name.png'));
         await unmount(tester);
       });
     }

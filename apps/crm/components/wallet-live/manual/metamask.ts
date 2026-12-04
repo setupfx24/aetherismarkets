@@ -7,7 +7,7 @@
 // Amounts go from the decimal string to integer units with BigInt (pay.ts toUnits), never through floats. The tx hash
 // becomes the request's reference; the broker still approves the request.
 
-import { tr } from "@ezymex/i18n/react";
+import { tr } from "@aetherismarkets/i18n/react";
 import { PayError, erc20TransferData, toUnits } from "../pay";
 
 /** Chains MetaMask may not know, with a public RPC and explorer for wallet_addEthereumChain (Ethereum is built in). */

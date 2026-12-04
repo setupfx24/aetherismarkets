@@ -1,7 +1,7 @@
 // Chart time (docs/TERMINAL-DESIGN.md §2.5, Part 7): every chart, ours and TradingView's, is drawn in broker server time
 // like MT5: GMT+3 while US daylight saving is active, GMT+2 otherwise, so the day starts at New York close. Bars and
 // ticks arrive in UTC and are converted here, never with a fixed offset.
-import { candles, priceFeed, serverOffset, type Candle } from "@ezymex/mock";
+import { candles, priceFeed, serverOffset, type Candle } from "@aetherismarkets/mock";
 import { TF_SECONDS, TIMEFRAMES, type Timeframe } from "@/lib/trading";
 
 /** UTC unix seconds → chart time (server time, New York close). */

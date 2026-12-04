@@ -4,7 +4,7 @@
  * The gateway RBAC (services/gateway/src/rbac.rs) defines staking.read / write / approve / export and returns them in
  * the staff session (`rbac: true`); that list always wins, custom roles included. This map is the fallback for
  * sessions without RBAC and mirrors the service's own role fallback (services/staking/src/api/mod.rs). The BFF
- * forwards the resolved permissions to the staking service in `X-Ezymex-Staff-Perms`, which checks them again.
+ * forwards the resolved permissions to the staking service in `X-AetherisMarkets-Staff-Perms`, which checks them again.
  *
  * | permission       | what it allows                                                              | roles                                        |
  * |------------------|-----------------------------------------------------------------------------|----------------------------------------------|

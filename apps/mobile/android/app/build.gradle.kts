@@ -14,7 +14,7 @@ val keyProps = Properties().apply {
 }
 
 android {
-    namespace = "com.ezymex.app"
+    namespace = "com.aetherismarkets.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -24,8 +24,8 @@ android {
     }
 
     defaultConfig {
-        // One app, "SwissCresta" (Client Area + SwissCresta Trader). Android 7.0+ (API 24).
-        applicationId = "com.ezymex.app"
+        // One app, "AetherisMarkets" (Client Area + AetherisMarkets Trader). Android 7.0+ (API 24).
+        applicationId = "com.aetherismarkets.app"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION

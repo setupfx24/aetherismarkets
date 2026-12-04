@@ -492,7 +492,7 @@ pub async fn me(State(st): State<AppState>, ctx: Ctx) -> ApiResult<Json<Value>> 
 /// own record: the Client Area and the app show "Your referral link activates after your first deposit" while it is
 /// `no_deposit`.
 pub(crate) async fn referral_fields<U: referral::Upstream>(st: &AppState, up: &U, user: &mut Value, user_id: i64) -> ApiResult<()> {
-    let tenant = user["tenant"]["slug"].as_str().unwrap_or("ezymex").to_string();
+    let tenant = user["tenant"]["slug"].as_str().unwrap_or("aetherismarkets").to_string();
     let l = referral::link(st, up, &tenant, user_id).await?;
     user["referral_active"] = json!(l == referral::Link::Active);
     user["referral_inactive_reason"] = json!(l.reason());
@@ -567,12 +567,12 @@ mod tests {
     use crate::testdb::TestDb;
 
     fn ctx() -> Ctx {
-        Ctx { ip: "203.0.113.7".into(), user_agent: "test".into(), device: Some("device-register-aaaa".into()), tenant_slug: "ezymex".into(), bearer: None }
+        Ctx { ip: "203.0.113.7".into(), user_agent: "test".into(), device: Some("device-register-aaaa".into()), tenant_slug: "aetherismarkets".into(), bearer: None }
     }
 
     /// A registrant: password set, email never verified.
     async fn unverified(db: &TestDb, email: &str) -> i64 {
-        let hash = crypto::hash_password("SwissCresta@2026").unwrap();
+        let hash = crypto::hash_password("AetherisMarkets@2026").unwrap();
         sqlx::query_scalar(
             "INSERT INTO users (tenant_id, email, password_hash, first_name, last_name, phone_dial, phone, country, date_of_birth,
                                 referral_code, terms_accepted_at)

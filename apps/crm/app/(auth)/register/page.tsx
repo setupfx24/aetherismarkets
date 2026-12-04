@@ -7,8 +7,8 @@ import { ArrowRight, CalendarDays, Gift, Lock, Mail, UserRound, Eye, EyeOff } fr
 import { AnimatePresence, motion } from "motion/react";
 import { toast } from "sonner";
 import { Button, Field, Input, Stepper, Flag, Icon3D, Illustration } from "@/components/kit";
-import { IS_DEMO } from "@ezymex/mock/mode";
-import { useT, Trans } from "@ezymex/i18n/react";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import { useT, Trans } from "@aetherismarkets/i18n/react";
 import { DemoEntry, DevCodeHint, FormError, GoogleButton, useGoogleError, useGoogleLogin, OrDivider, OtpInput, PasswordStrength, ResendLink } from "@/components/auth";
 import { authPost, type ApiError, type OtpChallenge } from "@/lib/auth-client";
 import { COUNTRIES, maxDob } from "@/lib/countries";
@@ -39,7 +39,7 @@ export default function RegisterPage() {
   React.useEffect(() => {
     setDobMax(maxDob());
     // partner link: ?ref= on the page, else the referral cookie set when the visitor arrived (IB programme)
-    const cookieRef = document.cookie.split("; ").find((c) => c.startsWith("ezymex_ref="))?.slice(10);
+    const cookieRef = document.cookie.split("; ").find((c) => c.startsWith("aetherismarkets_ref="))?.slice(10);
     const ref = new URLSearchParams(window.location.search).get("ref") ?? (cookieRef ? decodeURIComponent(cookieRef).split(":")[0] : null);
     if (ref) setForm((f) => ({ ...f, referral_code: ref.slice(0, 24) }));
   }, []);

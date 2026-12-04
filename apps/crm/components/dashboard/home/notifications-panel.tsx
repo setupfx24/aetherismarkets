@@ -7,11 +7,11 @@
 import * as React from "react";
 import Link from "next/link";
 import { Button, IconTile, type TileTone } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 
 export type Prompt = { id: string; title: string; text: string; icon: React.ReactNode; tone: TileTone; action: { label: string; href: string }; time?: string };
 
-const LATER_KEY = "ezymex.crm.prompts.later";
+const LATER_KEY = "aetherismarkets.crm.prompts.later";
 
 function useLater() {
   const [later, setLater] = React.useState<string[]>([]);

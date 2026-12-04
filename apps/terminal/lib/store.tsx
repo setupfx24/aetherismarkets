@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import { toast } from "@/lib/notify";
-import { tr } from "@ezymex/i18n/react";
-import { ACCOUNTS, HISTORY, INSTRUMENTS, INSTRUMENT_MAP, IS_LIVE, POSITIONS, getInstrument, isMarketOpen, liveTradable, priceFeed, rebaseTrades, type Quote, type TradingAccount } from "@ezymex/mock";
-import { useQuotes } from "@ezymex/ui";
+import { tr } from "@aetherismarkets/i18n/react";
+import { ACCOUNTS, HISTORY, INSTRUMENTS, INSTRUMENT_MAP, IS_LIVE, POSITIONS, getInstrument, isMarketOpen, liveTradable, priceFeed, rebaseTrades, type Quote, type TradingAccount } from "@aetherismarkets/mock";
+import { useQuotes } from "@aetherismarkets/ui";
 import { startLiveFlags, syncRestricted, useMarketScope, visibleSymbol } from "@/lib/scope";
 import {
   DEFAULT_SYMBOLS,
@@ -68,7 +68,7 @@ export interface Session {
 }
 
 /** The trading account the terminal last showed (live builds, several logins on one browser). */
-export const ACTIVE_KEY = "ezymex.terminal.active";
+export const ACTIVE_KEY = "aetherismarkets.terminal.active";
 export function readActive(): string | null {
   try {
     return localStorage.getItem(ACTIVE_KEY);
@@ -135,7 +135,7 @@ export type MwTab = "symbols" | "details" | "favourites";
 export type SideTab = "order" | "instruments" | "book" | "ticks" | "navigator";
 /** Instrument list filter: an asset class, everything, or favourites (Market Watch, symbol search). */
 export type Segment = "all" | "forex" | "metals" | "indices" | "energies" | "crypto" | "stocks" | "favourites";
-/** Which chart engine renders chart tiles. "ezymex" = the original lightweight-charts engine. */
+/** Which chart engine renders chart tiles. "aetherismarkets" = the original lightweight-charts engine. */
 
 export interface Workspace {
   layout: Layout;
@@ -238,9 +238,9 @@ interface Core {
 /* Defaults & persistence                                              */
 /* ------------------------------------------------------------------ */
 
-export const WS_KEY = "ezymex.terminal.workspace";
-export const SESSION_KEY = "ezymex.terminal.session";
-export const SAVED_KEY = "ezymex.terminal.saved";
+export const WS_KEY = "aetherismarkets.terminal.workspace";
+export const SESSION_KEY = "aetherismarkets.terminal.session";
+export const SAVED_KEY = "aetherismarkets.terminal.saved";
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 
@@ -341,7 +341,7 @@ function readWorkspace(): Workspace {
     }
     if ((w.uiVersion ?? 1) < 5) {
       // TradingView charts (Part 7): a tab keeps its symbol and timeframe here; its indicators, drawings and chart type
-      // live in the library's own layout (lib/tv/storage.ts, ezymex.terminal.tv.<tab id>), which starts clean. The
+      // live in the library's own layout (lib/tv/storage.ts, aetherismarkets.terminal.tv.<tab id>), which starts clean. The
       // tab's `indicators` / `drawings` stay for our own chart, used when the library isn't installed.
       w.uiVersion = 5;
     }
@@ -674,7 +674,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
   );
 
   const accountTypeRef = React.useRef<string>("demo");
-  const account: TradingAccount = engine ? (engAccounts[session.login] ?? { ...GUEST_ACCOUNT, login: session.login, server: session.server, type: session.server === "SwissCresta-Demo" ? "demo" : "live" }) : accountOf(session.login);
+  const account: TradingAccount = engine ? (engAccounts[session.login] ?? { ...GUEST_ACCOUNT, login: session.login, server: session.server, type: session.server === "AetherisMarkets-Demo" ? "demo" : "live" }) : accountOf(session.login);
   accountTypeRef.current = account.type;
   // live accounts and guests only see markets that trade live (lib/scope.ts); demo accounts see everything
   syncRestricted(guest || account.type === "live");
@@ -715,7 +715,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       const feed = priceFeed();
       let last = feed.mode;
       const report = () => {
-        if (feed.mode === "live") log("Network", "market data: connected to the SwissCresta market-data stream");
+        if (feed.mode === "live") log("Network", "market data: connected to the AetherisMarkets market-data stream");
         else if (feed.mode === "sim") log("Network", "market data: service unreachable, showing reference prices until it reconnects", "warn");
       };
       const off = feed.onMode(() => {
@@ -724,22 +724,22 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       });
       if (guestBooted.current) return () => void off();
       guestBooted.current = true;
-      log("Terminal", `SwissCresta Trader started · ${navigator.platform || "Web"}, ${INSTRUMENTS.length - feed.unavailable.size} symbols`);
+      log("Terminal", `AetherisMarkets Trader started · ${navigator.platform || "Web"}, ${INSTRUMENTS.length - feed.unavailable.size} symbols`);
       log("Terminal", "guest mode: charts and quotes only, no trading account connected");
       report();
       return () => void off();
     }
     if (engine) {
-      log("Terminal", `SwissCresta Trader started · ${navigator.platform || "Web"}, ${INSTRUMENTS.length - priceFeed().unavailable.size} symbols, ${serverZone()} server time`);
+      log("Terminal", `AetherisMarkets Trader started · ${navigator.platform || "Web"}, ${INSTRUMENTS.length - priceFeed().unavailable.size} symbols, ${serverZone()} server time`);
       return;
     }
     const a = accountOf(initialSession.login);
     const n = coreRef.current.positions.filter((p) => p.login === a.login).length;
     const o = coreRef.current.pendings.filter((p) => p.login === a.login).length;
-    log("Terminal", "SwissCresta Trader x64 build 5120 started for SwissCresta Global Markets Ltd");
+    log("Terminal", "AetherisMarkets Trader x64 build 5120 started for AetherisMarkets Global Markets Ltd");
     log("Terminal", `${navigator.platform || "Web"}, ${navigator.hardwareConcurrency ?? 8} cores, ${INSTRUMENTS.length} symbols, ${serverZone()} server time`);
     log("Network", `'${a.login}': authorized on ${a.server} through Access Point EU Frankfurt (ping 38.2 ms)${initialSession.investor ? ", investor mode (read-only)" : ""}`);
-    log("Network", `'${a.login}': terminal synchronized with SwissCresta Global: ${n} positions, ${o} orders, ${INSTRUMENTS.length} symbols, 0 spreads`);
+    log("Network", `'${a.login}': terminal synchronized with AetherisMarkets Global: ${n} positions, ${o} orders, ${INSTRUMENTS.length} symbols, 0 spreads`);
     log("Trade", `'${a.login}': ${a.mode} account, leverage 1:${a.leverage}, ${accCcy(a)}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -1262,7 +1262,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       const a = mapAccount(st.account);
       priceFeed().setGroup(a.engine.spreadGroup);
       log("Network", `'${login}': authorized on ${a.server}${st.readOnly ? ", investor mode (read-only)" : ""}`);
-      log("Network", `'${login}': terminal synchronized with SwissCresta: ${st.positions.length} positions, ${st.orders.length} orders, ${st.history.deals.length} recent deals`);
+      log("Network", `'${login}': terminal synchronized with AetherisMarkets: ${st.positions.length} positions, ${st.orders.length} orders, ${st.history.deals.length} recent deals`);
       log("Trade", `'${login}': ${a.mode} account, ${a.group}, leverage 1:${a.leverage}, ${a.currency}`);
     });
     const stream = new AccountStream(login, {
@@ -1283,8 +1283,8 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       onUnauthorized: () => expiredRef.current(login),
     });
     streamRef.current = stream;
-    // dev-only handle for the E2E reconnect test (window.__ezymexStream.kill())
-    if (process.env.NODE_ENV !== "production") (window as unknown as { __ezymexStream?: AccountStream }).__ezymexStream = stream;
+    // dev-only handle for the E2E reconnect test (window.__aetherismarketsStream.kill())
+    if (process.env.NODE_ENV !== "production") (window as unknown as { __aetherismarketsStream?: AccountStream }).__aetherismarketsStream = stream;
     return () => {
       stream.stop();
       if (streamRef.current === stream) streamRef.current = null;
@@ -1651,7 +1651,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
     setWsState(() => defaultWorkspace());
     forgetAllTvState();
     try {
-      for (const k of Object.keys(localStorage)) if (k.startsWith("react-resizable-panels:ezymex")) localStorage.removeItem(k);
+      for (const k of Object.keys(localStorage)) if (k.startsWith("react-resizable-panels:aetherismarkets")) localStorage.removeItem(k);
     } catch {
       /* ignore */
     }
@@ -1703,7 +1703,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       setSession(s);
       writeSession(s);
       log("Network", `'${login}': authorized on ${a.server} through Access Point EU Frankfurt (ping ${(30 + Math.random() * 14).toFixed(1)} ms)`);
-      log("Network", `'${login}': terminal synchronized with SwissCresta Global`);
+      log("Network", `'${login}': terminal synchronized with AetherisMarkets Global`);
       toast.success(tr(a.type === "demo" ? "order.toast.switchedDemo" : "order.toast.switchedLive", { login }), { description: `${a.group} · ${tr.dyn(`order.mode.${a.mode}`, a.mode)} · ${a.server}` });
     },
     [log],

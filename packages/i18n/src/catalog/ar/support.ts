@@ -4,7 +4,7 @@ import type { NsMessages } from "../../core";
 const support: NsMessages<"support"> = {
   // Support page
   "page.title": "الدعم",
-  "page.subtitle": "تحدّث مع SwissCresta AI للحصول على إجابات فورية. يمكنك طلب التحدث إلى موظف في أي وقت وسيتولى فريقنا المحادثة كاملةً.",
+  "page.subtitle": "تحدّث مع AetherisMarkets AI للحصول على إجابات فورية. يمكنك طلب التحدث إلى موظف في أي وقت وسيتولى فريقنا المحادثة كاملةً.",
   "email.prefer": "تفضّل البريد الإلكتروني؟",
   // <email> and <id> wrap the client's email address and client ID
   "email.writeFrom": "راسلنا من <email>{email}</email> وأرفق رقم العميل الخاص بك <id>{id}</id>.",
@@ -46,7 +46,7 @@ const support: NsMessages<"support"> = {
   "quick.withdrawal": "متى سيصل السحب الخاص بي؟",
   "quick.stopOut": "ما هو الإيقاف الإجباري؟",
   "header.supportTeam": "فريق الدعم",
-  "header.agentSub": "دعم العملاء · SwissCresta",
+  "header.agentSub": "دعم العملاء · AetherisMarkets",
   "header.connecting": "جارٍ توصيلك بموظف الدعم…",
   "header.replySoon": "سيرد فريقنا هنا قريبًا",
   "header.helpCentre": "إجابات مركز المساعدة · يمكن لموظف الانضمام في أي وقت",

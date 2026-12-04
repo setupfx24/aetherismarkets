@@ -3,13 +3,13 @@
 // enrol, a bonus claim and a promo code.
 import 'dart:async';
 
-import 'package:ezymex/features/rewards/cashback_screen.dart';
-import 'package:ezymex/features/rewards/contest_detail_screen.dart';
-import 'package:ezymex/features/rewards/contests_screen.dart';
-import 'package:ezymex/features/rewards/loyalty_screen.dart';
-import 'package:ezymex/features/rewards/promotions_screen.dart';
-import 'package:ezymex/preview/c2/rewards.dart';
-import 'package:ezymex/router/router.dart';
+import 'package:aetherismarkets/features/rewards/cashback_screen.dart';
+import 'package:aetherismarkets/features/rewards/contest_detail_screen.dart';
+import 'package:aetherismarkets/features/rewards/contests_screen.dart';
+import 'package:aetherismarkets/features/rewards/loyalty_screen.dart';
+import 'package:aetherismarkets/features/rewards/promotions_screen.dart';
+import 'package:aetherismarkets/preview/c2/rewards.dart';
+import 'package:aetherismarkets/router/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -89,7 +89,7 @@ void main() {
     expect(find.text('Your contest account'), findsOneWidget);
     expect(find.text('20031188'), findsOneWidget);
     expect(find.text('Kx7!pR2m'), findsOneWidget);
-    expect(find.text('Open in SwissCresta Trader'), findsOneWidget);
+    expect(find.text('Open in AetherisMarkets Trader'), findsOneWidget);
     await tester.tap(find.text('Done'));
     await settle(tester);
     expect(find.text('Your contest account'), findsNothing);

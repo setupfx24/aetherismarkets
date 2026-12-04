@@ -1,5 +1,5 @@
-import { INSTRUMENTS, getInstrument, instrumentSpec, priceFeed, serverOffset, type Instrument, type Position, type TradingAccount } from "@ezymex/mock";
-import type { T as Translate } from "@ezymex/i18n";
+import { INSTRUMENTS, getInstrument, instrumentSpec, priceFeed, serverOffset, type Instrument, type Position, type TradingAccount } from "@aetherismarkets/mock";
+import type { T as Translate } from "@aetherismarkets/i18n";
 
 /* ------------------------------------------------------------------ */
 /* Timeframes                                                          */
@@ -228,7 +228,7 @@ export const SEED_POSITIONS_EXTRA: TPosition[] = [
 
 export const SOURCE_LABEL: Record<TradeSource, string> = { manual: "Manual", copy: "Copy", api: "API", strategy: "Strategy", ai: "AI", pamm: "PAMM", mam: "MAM" };
 
-export const SERVERS = ["SwissCresta-Live01", "SwissCresta-Live02", "SwissCresta-Demo", "SwissCresta-Prop01"] as const;
+export const SERVERS = ["AetherisMarkets-Live01", "AetherisMarkets-Live02", "AetherisMarkets-Demo", "AetherisMarkets-Prop01"] as const;
 
 export const DEFAULT_SYMBOLS = ["XAUUSD", "EURUSD", "NAS100", "BTCUSD"];
 export const ALL_SYMBOLS = INSTRUMENTS.map((i) => i.symbol);
@@ -288,7 +288,7 @@ export function swapSummary(t: Translate, symbol: string): string {
 }
 
 /** Broker server time (MT5 style, the day starts at New York close): UTC+3 while US daylight saving is on, UTC+2
- *  otherwise (serverOffset in @ezymex/mock, the same offset the charts' time axis uses). */
+ *  otherwise (serverOffset in @aetherismarkets/mock, the same offset the charts' time axis uses). */
 export function serverTime(d = new Date()) {
   const t = new Date(d.getTime() + serverOffset(Math.floor(d.getTime() / 1000)) * 1000);
   const p = (n: number, l = 2) => String(n).padStart(l, "0");

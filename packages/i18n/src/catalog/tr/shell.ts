@@ -21,7 +21,7 @@ const shell: NsMessages<"shell"> = {
   security: "Güvenlik",
   verification: "Doğrulama",
   preferences: "Tercihler",
-  ezymexTrader: "SwissCresta Trader",
+  aetherismarketsTrader: "AetherisMarkets Trader",
   deposit: "Para yatır",
   // Client Area navigation
   "nav.dashboard": "Gösterge paneli",
@@ -92,7 +92,7 @@ const shell: NsMessages<"shell"> = {
   "gate.title": "Hesabınız için henüz etkin değil",
   "gate.text": "Bu bölüm hesabınız için henüz etkinleştirilmedi. Erişime ihtiyacınız varsa {email} adresiyle iletişime geçin.",
   "gate.backToDashboard": "Gösterge paneline dön",
-  "gate.launchTrader": "SwissCresta Trader'ı başlat",
+  "gate.launchTrader": "AetherisMarkets Trader'ı başlat",
   // market sessions clock
   "sessions.title": "Piyasa seansları",
   "sessions.openLeft": "Açık · {h} sa {m} dk kaldı",

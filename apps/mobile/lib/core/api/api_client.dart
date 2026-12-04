@@ -1,7 +1,7 @@
 // The one HTTP client of the app (docs/MOBILE-API.md). Every call goes to <base>/api/mobile/... with:
 //   Authorization: Bearer <gateway session>   (signed-in calls; never with cookies — Dio keeps no cookie jar)
-//   X-Ezymex-Device, X-Ezymex-Platform: android, X-Ezymex-App-Version, X-Ezymex-Locale, User-Agent
-//   X-Ezymex-Trade (SwissCresta Trader account calls), X-Ezymex-Stepup (step-up protected writes, or `stepup_token` in the body)
+//   X-AetherisMarkets-Device, X-AetherisMarkets-Platform: android, X-AetherisMarkets-App-Version, X-AetherisMarkets-Locale, User-Agent
+//   X-AetherisMarkets-Trade (AetherisMarkets Trader account calls), X-AetherisMarkets-Stepup (step-up protected writes, or `stepup_token` in the body)
 // Errors become ApiException (api_error.dart). A dead session (401 unauthorized) and maintenance (503) are reported
 // to the app once, so it can show sign-in or the maintenance screen; a switched-off module (403 module_disabled) too,
 // so it can read the config again and hide that module.
@@ -68,10 +68,10 @@ class ApiClient {
     final token = auth ? context.token() : null;
     o.headers.remove('cookie');
     if (token != null) o.headers['Authorization'] = 'Bearer $token';
-    o.headers['X-Ezymex-Device'] = await context.deviceId();
-    o.headers['X-Ezymex-Platform'] = Env.platform;
-    o.headers['X-Ezymex-App-Version'] = context.appVersion;
-    o.headers['X-Ezymex-Locale'] = context.locale();
+    o.headers['X-AetherisMarkets-Device'] = await context.deviceId();
+    o.headers['X-AetherisMarkets-Platform'] = Env.platform;
+    o.headers['X-AetherisMarkets-App-Version'] = context.appVersion;
+    o.headers['X-AetherisMarkets-Locale'] = context.locale();
     // browsers refuse to let scripts set the User-Agent (web preview only)
     if (!kIsWeb) o.headers['User-Agent'] = context.userAgent;
     o.extra['bearer'] = token != null;
@@ -189,7 +189,7 @@ class ApiClient {
           method: method,
           responseType: responseType,
           contentType: body == null ? null : (contentType ?? Headers.jsonContentType),
-          headers: {'X-Ezymex-Trade': ?tradeToken, 'X-Ezymex-Stepup': ?stepupToken, ...?extraHeaders},
+          headers: {'X-AetherisMarkets-Trade': ?tradeToken, 'X-AetherisMarkets-Stepup': ?stepupToken, ...?extraHeaders},
           extra: {'auth': auth},
         ),
       );

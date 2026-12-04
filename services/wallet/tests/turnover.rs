@@ -49,7 +49,7 @@ impl T {
         }
         let mut b = [0u8; 5];
         getrandom::fill(&mut b).unwrap();
-        let name = format!("ezymex_wallet_test_{}", b.iter().map(|x| format!("{x:02x}")).collect::<String>());
+        let name = format!("aetherismarkets_wallet_test_{}", b.iter().map(|x| format!("{x:02x}")).collect::<String>());
         let url = admin.clone().database(&name).to_url_lossy().to_string();
         let pool = db::connect(&url).await.expect("create + migrate test db");
         let cfg = Config::for_tests(&url);
@@ -76,9 +76,9 @@ impl T {
             "PUT" => self.http.put(format!("{}{path}", self.base)),
             _ => self.http.post(format!("{}{path}", self.base)),
         };
-        rb = rb.header("x-ezymex-internal", "test-internal-token").header("x-forwarded-for", "203.0.113.7");
+        rb = rb.header("x-aetherismarkets-internal", "test-internal-token").header("x-forwarded-for", "203.0.113.7");
         if let Some(role) = staff {
-            rb = rb.header("x-ezymex-staff-id", "5").header("x-ezymex-staff-name", "Finance%20Desk").header("x-ezymex-staff-role", role);
+            rb = rb.header("x-aetherismarkets-staff-id", "5").header("x-aetherismarkets-staff-name", "Finance%20Desk").header("x-aetherismarkets-staff-role", role);
         }
         if let Some(b) = body {
             rb = rb.json(&b);

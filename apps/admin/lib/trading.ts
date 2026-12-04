@@ -18,14 +18,14 @@ export async function engine<T = unknown>(
   path: string,
   init: { method?: Method; body?: unknown; staff?: GatewayStaff; userId?: string | number; ip?: string | null; userAgent?: string | null; timeoutMs?: number } = {},
 ): Promise<{ status: number; data: T }> {
-  const headers: Record<string, string> = { "x-ezymex-internal": INTERNAL_TOKEN, "x-ezymex-tenant": init.staff?.tenant.slug || "ezymex" };
+  const headers: Record<string, string> = { "x-aetherismarkets-internal": INTERNAL_TOKEN, "x-aetherismarkets-tenant": init.staff?.tenant.slug || "aetherismarkets" };
   if (init.body !== undefined) headers["content-type"] = "application/json";
   if (init.staff) {
-    headers["x-ezymex-staff-id"] = String(init.staff.id);
-    headers["x-ezymex-staff-name"] = encodeURIComponent(init.staff.name || init.staff.email);
-    headers["x-ezymex-staff-role"] = init.staff.role;
+    headers["x-aetherismarkets-staff-id"] = String(init.staff.id);
+    headers["x-aetherismarkets-staff-name"] = encodeURIComponent(init.staff.name || init.staff.email);
+    headers["x-aetherismarkets-staff-role"] = init.staff.role;
   }
-  if (init.userId !== undefined) headers["x-ezymex-user-id"] = String(init.userId);
+  if (init.userId !== undefined) headers["x-aetherismarkets-user-id"] = String(init.userId);
   if (init.ip) headers["x-forwarded-for"] = init.ip;
   if (init.userAgent) headers["user-agent"] = init.userAgent;
   try {

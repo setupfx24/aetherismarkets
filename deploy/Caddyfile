@@ -1,6 +1,6 @@
-# Ezymex production edge (Caddy). HTTPS certificates are issued and renewed automatically.
+# Aetheris Markets production edge (Caddy). HTTPS certificates are issued and renewed automatically.
 {
-	email admin@ezymex.com
+	email admin@aetherismarkets.com
 }
 
 (common) {
@@ -14,7 +14,7 @@
 }
 
 # Client Area (CRM). /support/stream = support chat + notifications stream (one-time ticket from the CRM BFF).
-app.ezymex.com {
+app.aetherismarkets.com {
 	import common
 	handle /support/stream {
 		rewrite * /v1/stream?{query}
@@ -38,9 +38,9 @@ app.ezymex.com {
 	reverse_proxy 127.0.0.1:3000
 }
 
-# Ezymex Trader. /engine/stream = trading-engine account stream (one-time ticket from the terminal BFF);
+# Aetheris Markets Trader. /engine/stream = trading-engine account stream (one-time ticket from the terminal BFF);
 # /options/stream = options chain stream (one-time ticket from the terminal BFF, or the guest public chain).
-trade.ezymex.com {
+trade.aetherismarkets.com {
 	import common
 	handle /engine/stream {
 		rewrite * /v1/terminal/stream?{query}
@@ -57,7 +57,7 @@ trade.ezymex.com {
 
 # Back Office. /engine/stream = trading-engine dealing stream (one-time ticket from the admin BFF);
 # /support/stream = support inbox + staff notifications stream (one-time ticket from the admin BFF).
-admin.ezymex.com {
+admin.aetherismarkets.com {
 	import common
 	handle /support/stream {
 		rewrite * /v1/stream?{query}
@@ -83,7 +83,7 @@ admin.ezymex.com {
 }
 
 # Public market data (quotes, candles, WebSocket stream). Admin endpoints are never exposed.
-api.ezymex.com {
+api.aetherismarkets.com {
 	import common
 	# ALGO public surface only: webhook alerts and the API-key REST API (everything else needs the internal token)
 	handle_path /algo/* {
@@ -96,7 +96,7 @@ api.ezymex.com {
 		}
 		respond 404
 	}
-	# Ezymex FX Options public chain (read-only; the service answers 404 until the public chain is switched on)
+	# Aetheris Markets FX Options public chain (read-only; the service answers 404 until the public chain is switched on)
 	handle /v1/public/options/* {
 		reverse_proxy 127.0.0.1:8104
 	}
@@ -107,11 +107,11 @@ api.ezymex.com {
 }
 
 # Website (deployed separately from the website repo on :3010)
-ezymex.com {
+aetherismarkets.com {
 	import common
 	# The Android app (APK) and other downloads: static files uploaded to the server, outside git
 	handle_path /download/* {
-		root * /srv/ezymex/downloads
+		root * /srv/aetherismarkets/downloads
 		header Content-Type application/vnd.android.package-archive
 		header Content-Disposition "attachment"
 		file_server
@@ -119,8 +119,8 @@ ezymex.com {
 	reverse_proxy 127.0.0.1:3010
 }
 
-www.ezymex.com {
-	redir https://ezymex.com{uri} permanent
+www.aetherismarkets.com {
+	redir https://aetherismarkets.com{uri} permanent
 }
 
 # ---- Demo showcase (mock data, no sign-in). Not indexed by search engines. ----
@@ -129,17 +129,17 @@ www.ezymex.com {
 	header X-Robots-Tag "noindex, nofollow"
 }
 
-demo.ezymex.com {
+demo.aetherismarkets.com {
 	import demo
 	reverse_proxy 127.0.0.1:4000
 }
 
-demo-admin.ezymex.com {
+demo-admin.aetherismarkets.com {
 	import demo
 	reverse_proxy 127.0.0.1:4001
 }
 
-demo-trade.ezymex.com {
+demo-trade.aetherismarkets.com {
 	import demo
 	reverse_proxy 127.0.0.1:4002
 }
@@ -148,12 +148,12 @@ demo-trade.ezymex.com {
 # Brokers' own hosts (tenant_domains, managed in Owner → Brokers → Domains) get certificates on their first
 # visit. Caddy asks the gateway before issuing: /v1/public/domain-check answers 200 only for an active domain
 # of an active broker, and only to loopback callers, so random hostnames pointed at the server get nothing.
-# The explicit ezymex.com blocks above keep precedence (Caddy prefers the most specific host match).
+# The explicit aetherismarkets.com blocks above keep precedence (Caddy prefers the most specific host match).
 # To enable: move the `on_demand_tls` option into the global block at the top, uncomment the site block,
 # `caddy validate`, reload. Routing is by the first label (the Owner panel suggests the same kinds):
 # app./my./client./portal. → Client Area, trade./trader./webtrader. → Trader, admin./backoffice./bo. → Back
 # Office; anything else (the broker's apex / www) redirects to its Client Area. The gateway maps each host to
-# its broker (X-Ezymex-Host from the app BFFs), so one app process serves every broker.
+# its broker (X-Aetheris Markets-Host from the app BFFs), so one app process serves every broker.
 #
 # {
 # 	on_demand_tls {

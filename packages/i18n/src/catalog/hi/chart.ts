@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
+// AetherisMarkets Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
 const chart: NsMessages<"chart"> = {
   // Chart tabs
   "tab.visibleInGrid": "ग्रिड में दिखाई दे रहा है",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "ड्रॉइंग लॉक हैं",
   "tool.lockedText": "उन्हें खिसकाने या हटाने के लिए बाएँ टूलबार में अनलॉक करें।",
   "tool.coming": "{tool} जल्द आ रहा है",
-  "tool.comingText": "SwissCresta Trader के अगले बिल्ड में उपलब्ध।",
+  "tool.comingText": "AetherisMarkets Trader के अगले बिल्ड में उपलब्ध।",
   "tool.deleteAll": "सभी ऑब्जेक्ट हटाएँ",
   "tool.noObjects": "इस चार्ट पर कोई ऑब्जेक्ट नहीं",
   "tool.deleted": { one: "{count} ऑब्जेक्ट हटाया गया", other: "{count} ऑब्जेक्ट हटाए गए" },

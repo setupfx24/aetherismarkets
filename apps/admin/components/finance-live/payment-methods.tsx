@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Bitcoin, Eye, EyeOff, ImageUp, Inbox, Landmark, ListChecks, Loader2, Plus, RefreshCw, Save, ShieldAlert, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Card, Chip, DataTable, Dialog, EmptyState, Field, Input, KpiCard, PageHeader, Segmented, Toggle, cn, type Column } from "@ezymex/ui";
+import { Button, Card, Chip, DataTable, Dialog, EmptyState, Field, Input, KpiCard, PageHeader, Segmented, Toggle, cn, type Column } from "@aetherismarkets/ui";
 import { ErrorState, TableSkeleton, ago, useNow, when } from "@/components/live/kit";
 import { useCan } from "@/components/staff-session";
 import {

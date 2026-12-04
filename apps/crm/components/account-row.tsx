@@ -4,15 +4,15 @@ import Link from "next/link";
 import { ArrowDownToLine, ArrowUpFromLine, CandlestickChart, KeyRound, MoreHorizontal, Pencil, RefreshCcw, Archive, Gauge as GaugeIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Chip, CopyButton, IconButton, Menu, Money, cn } from "@/components/kit";
-import { freeMargin, marginLevel, type TradingAccount } from "@ezymex/mock";
-import { useT } from "@ezymex/i18n/react";
-import type { T } from "@ezymex/i18n";
+import { freeMargin, marginLevel, type TradingAccount } from "@aetherismarkets/mock";
+import { useT } from "@aetherismarkets/i18n/react";
+import type { T } from "@aetherismarkets/i18n";
 import { TERMINAL_URL } from "@/lib/live";
-import { intlTag } from "@ezymex/i18n/locales";
+import { intlTag } from "@aetherismarkets/i18n/locales";
 import { productOf } from "@/components/trading/api";
 import { ProductBadge } from "@/components/trading/ui";
 
-/** SwissCresta Trader on a (mock) account; an Options account opens in options mode. */
+/** AetherisMarkets Trader on a (mock) account; an Options account opens in options mode. */
 export const traderHref = (a: Pick<TradingAccount, "login" | "product">) => `${TERMINAL_URL}/?account=${a.login}${productOf(a) === "options" ? "&mode=options" : ""}`;
 
 export function AccountBadge({ a }: { a: TradingAccount }) {

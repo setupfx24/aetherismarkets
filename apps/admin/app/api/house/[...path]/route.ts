@@ -25,11 +25,11 @@ const ROUTES: { method: Method; re: RegExp; perm: SocialPerm; target: (m: RegExp
 
 async function forward(path: string, method: Method, body: unknown, staff: GatewayStaff, req: NextRequest) {
   const headers: Record<string, string> = {
-    "x-ezymex-internal": ALGO_TOKEN,
-    "x-ezymex-tenant": staff.tenant?.slug || "ezymex",
-    "x-ezymex-staff-id": String(staff.id),
-    "x-ezymex-staff-name": encodeURIComponent(staff.name || staff.email),
-    "x-ezymex-staff-role": staff.role,
+    "x-aetherismarkets-internal": ALGO_TOKEN,
+    "x-aetherismarkets-tenant": staff.tenant?.slug || "aetherismarkets",
+    "x-aetherismarkets-staff-id": String(staff.id),
+    "x-aetherismarkets-staff-name": encodeURIComponent(staff.name || staff.email),
+    "x-aetherismarkets-staff-role": staff.role,
     "x-forwarded-for": clientIp(req.headers),
   };
   if (body !== undefined) headers["content-type"] = "application/json";

@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowUpRight, CalendarClock, CheckCircle2, Coins, Cpu, Landmark, Percent, RefreshCw, Users } from "lucide-react";
-import { Button, Card, CardHeader, Chip, DataTable, KpiCard, ListRow, PageHeader, Progress, Reveal, Skeleton, Stepper, cn, type Column } from "@ezymex/ui";
+import { Button, Card, CardHeader, Chip, DataTable, KpiCard, ListRow, PageHeader, Progress, Reveal, Skeleton, Stepper, cn, type Column } from "@aetherismarkets/ui";
 import { ColumnChart, MiniStat } from "@/components/config/kit";
 import { ago, useApi, useNow, when } from "@/components/live/kit";
 import { S, type Overview, type Plan } from "./api";

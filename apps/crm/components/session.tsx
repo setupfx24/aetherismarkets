@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { IS_DEMO, ME } from "@ezymex/mock";
+import { IS_DEMO, ME } from "@aetherismarkets/mock";
 import type { GatewayUser } from "@/lib/gateway";
-import { setReadCacheOwner } from "@ezymex/ui/swr-cache";
+import { setReadCacheOwner } from "@aetherismarkets/ui/swr-cache";
 
 export type SessionUser = GatewayUser;
 
@@ -22,7 +22,7 @@ export const DEMO_USER: SessionUser = {
   email_verified: true,
   referral_code: ME.referralCode,
   created_at: `${ME.memberSince}T09:00:00Z`,
-  tenant: { slug: "ezymex", name: "SwissCresta" },
+  tenant: { slug: "aetherismarkets", name: "AetherisMarkets" },
 };
 
 const SessionContext = React.createContext<SessionUser | null>(null);

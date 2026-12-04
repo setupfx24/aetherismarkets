@@ -13,9 +13,9 @@ pub fn send(st: &AppState, tenant: &str, user_id: i64, kind: &str, title: String
         let r = st
             .http
             .post(format!("{}/v1/notify", st.cfg.notify_url))
-            .header("x-ezymex-internal", &st.cfg.notify_token)
-            .header("x-ezymex-tenant", tenant)
-            .header("x-ezymex-service", "staking")
+            .header("x-aetherismarkets-internal", &st.cfg.notify_token)
+            .header("x-aetherismarkets-tenant", tenant)
+            .header("x-aetherismarkets-service", "staking")
             .timeout(std::time::Duration::from_secs(5))
             .json(&payload)
             .send()

@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
+// AetherisMarkets Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
 const chart: NsMessages<"chart"> = {
   // Vichupo vya chati
   "tab.visibleInGrid": "Inaonekana kwenye gridi",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "Michoro imefungwa",
   "tool.lockedText": "Ifungue kwenye upau wa zana wa kushoto ili kuihamisha au kuifuta.",
   "tool.coming": "{tool} inakuja",
-  "tool.comingText": "Itapatikana katika toleo lijalo la SwissCresta Trader.",
+  "tool.comingText": "Itapatikana katika toleo lijalo la AetherisMarkets Trader.",
   "tool.deleteAll": "Futa vitu vyote",
   "tool.noObjects": "Hakuna vitu kwenye chati hii",
   "tool.deleted": { one: "Kitu {count} kimefutwa", other: "Vitu {count} vimefutwa" },

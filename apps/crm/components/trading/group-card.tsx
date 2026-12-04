@@ -2,8 +2,8 @@
 
 import { Check } from "lucide-react";
 import { Chip, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
-import type { T } from "@ezymex/i18n";
+import { useT } from "@aetherismarkets/i18n/react";
+import type { T } from "@aetherismarkets/i18n";
 import { modeLabel, productOf, type EngineGroup } from "./api";
 
 const PHOTO: Record<string, string> = {

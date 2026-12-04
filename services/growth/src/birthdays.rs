@@ -15,7 +15,7 @@ use sqlx::Row;
 use crate::state::AppState;
 
 pub const KIND: &str = "birthday.wish";
-pub const COMPANY: &str = "SwissCresta";
+pub const COMPANY: &str = "AetherisMarkets";
 const MAX_ATTEMPTS: i32 = 6;
 
 /// The greeting's subject, title and body, from the client's first name (their preferred name in the profile).
@@ -119,9 +119,9 @@ async fn send(st: &AppState, tenant: &str, user_id: i64, first_name: &str, year:
     let r = st
         .http
         .post(format!("{}/v1/notify", st.cfg.notify_url))
-        .header("x-ezymex-internal", &st.cfg.notify_token)
-        .header("x-ezymex-tenant", tenant)
-        .header("x-ezymex-service", "growth")
+        .header("x-aetherismarkets-internal", &st.cfg.notify_token)
+        .header("x-aetherismarkets-tenant", tenant)
+        .header("x-aetherismarkets-service", "growth")
         .timeout(std::time::Duration::from_secs(8))
         .json(&payload)
         .send()
@@ -155,7 +155,7 @@ mod tests {
         assert_eq!(subject, "Happy Birthday, Jugnu! \u{1F389}");
         assert_eq!(title, "Happy Birthday, Jugnu!");
         assert!(body.starts_with("Dear Jugnu,"));
-        assert!(body.contains("Team SwissCresta"));
+        assert!(body.contains("Team AetherisMarkets"));
         assert!(!body.contains("1990"));
         let (_, _, anon) = greeting("  ");
         assert!(anon.starts_with("Dear there,"));

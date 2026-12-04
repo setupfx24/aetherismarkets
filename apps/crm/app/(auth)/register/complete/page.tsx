@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, CalendarDays, Gift, UserRound } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Button, Field, Flag, Illustration, Input, Stepper } from "@/components/kit";
-import { useT, Trans } from "@ezymex/i18n/react";
+import { useT, Trans } from "@aetherismarkets/i18n/react";
 import { FormError, GoogleButton, GoogleMark } from "@/components/auth";
 import { authGet, authPost, nextPath, type ApiError } from "@/lib/auth-client";
 import { COUNTRIES, maxDob } from "@/lib/countries";

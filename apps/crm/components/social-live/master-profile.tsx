@@ -27,9 +27,9 @@ import {
   type Column,
   type SeriesPoint,
 } from "@/components/kit";
-// engine symbols include SwissCresta FX Options series codes, which @ezymex/ui SymbolAvatar / SymbolCell (static list) throw on
+// engine symbols include AetherisMarkets FX Options series codes, which @aetherismarkets/ui SymbolAvatar / SymbolCell (static list) throw on
 import { TradeSymbolAvatar as SymbolAvatar, TradeSymbolCell as SymbolCell, symbolLabel } from "@/components/trading/instrument";
-import { useFormat, useT } from "@ezymex/i18n/react";
+import { useFormat, useT } from "@aetherismarkets/i18n/react";
 import { fmtDate, fmtPrice, serverTime } from "@/components/trading/api";
 import { INVITE_RE, PERIOD_LABEL, compactUsd, formatAge, nav4, pct, riskLabel, usd, useSocial, type MasterProfile } from "./api";
 import { HouseBadge, InfoBox, ProgramTags, RiskBadge, SocialError } from "./bits";

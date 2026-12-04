@@ -1,15 +1,15 @@
 // Brand promotions (lib/features/updates): the model and its images, event times, and on the sample API the
 // dashboard's hero carousel, Events & updates, the updates list and an event's page; all gone when the broker
 // switches brand promotions off.
-import 'package:ezymex/core/config/app_config.dart';
-import 'package:ezymex/features/common/system_screens.dart';
-import 'package:ezymex/features/dashboard/dashboard_screen.dart';
-import 'package:ezymex/features/updates/update_detail_screen.dart';
-import 'package:ezymex/features/updates/updates_api.dart';
-import 'package:ezymex/features/updates/updates_screen.dart';
-import 'package:ezymex/features/updates/widgets/hero_carousel.dart';
-import 'package:ezymex/preview/preview_data.dart';
-import 'package:ezymex/router/router.dart';
+import 'package:aetherismarkets/core/config/app_config.dart';
+import 'package:aetherismarkets/features/common/system_screens.dart';
+import 'package:aetherismarkets/features/dashboard/dashboard_screen.dart';
+import 'package:aetherismarkets/features/updates/update_detail_screen.dart';
+import 'package:aetherismarkets/features/updates/updates_api.dart';
+import 'package:aetherismarkets/features/updates/updates_screen.dart';
+import 'package:aetherismarkets/features/updates/widgets/hero_carousel.dart';
+import 'package:aetherismarkets/preview/preview_data.dart';
+import 'package:aetherismarkets/router/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -82,7 +82,7 @@ void main() {
       await tester.scrollUntilVisible(find.byKey(const ValueKey('updates-section')), 300, scrollable: page);
       await settle(tester, frames: 4);
       expect(find.text('Events & updates'), findsOneWidget);
-      expect(find.text('SwissCresta Traders Summit · Dubai'), findsWidgets);
+      expect(find.text('AetherisMarkets Traders Summit · Dubai'), findsWidgets);
       await unmount(tester);
     });
 
@@ -105,7 +105,7 @@ void main() {
       await tester.tap(find.text('Announcements'));
       await settle(tester, frames: 6);
       expect(find.text('Webinar: Trading the NFP release'), findsNothing);
-      expect(find.text('New: SwissCresta Trader for Android'), findsOneWidget);
+      expect(find.text('New: AetherisMarkets Trader for Android'), findsOneWidget);
       c.read(routerProvider).go('/updates/9102');
       await settle(tester, frames: 6);
       expect(find.byType(UpdateDetailScreen), findsOneWidget);

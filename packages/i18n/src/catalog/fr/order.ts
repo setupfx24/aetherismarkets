@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
+// AetherisMarkets Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
 const order: NsMessages<"order"> = {
   // Order types (ticket type switcher)
   "type.market": "Marché",
@@ -269,9 +269,9 @@ const order: NsMessages<"order"> = {
 
   // Specification / About dialogs
   "spec.title": "Spécification · {symbol}",
-  "about.title": "À propos de SwissCresta Trader",
+  "about.title": "À propos de AetherisMarkets Trader",
   "about.version": "Version {version} · build {build} · Web x64",
-  "about.text": "Salle de trading multi-actifs de SwissCresta Global Markets. Les cotations proviennent de la passerelle de prix SwissCresta ; l'heure du serveur est GMT+3.",
+  "about.text": "Salle de trading multi-actifs de AetherisMarkets Global Markets. Les cotations proviennent de la passerelle de prix AetherisMarkets ; l'heure du serveur est GMT+3.",
 
   // Rejection reasons (MT5 journal wording)
   "reject.market_closed": "Marché fermé",

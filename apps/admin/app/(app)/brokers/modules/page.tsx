@@ -1,6 +1,6 @@
 "use client";
 
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveModules } from "@/components/owner/platform";
 
 import * as React from "react";
@@ -23,9 +23,9 @@ import {
   Tooltip,
   cn,
   formatNumber,
-} from "@ezymex/ui";
-import { BRK_MODULES, BRK_OVERRIDES, BRK_PLANS, BRK_TENANTS, brkTenant, type BrkModuleKey, type BrkOverride } from "@ezymex/mock/admin-platform-brokers";
-import { PEOPLE } from "@ezymex/mock/people";
+} from "@aetherismarkets/ui";
+import { BRK_MODULES, BRK_OVERRIDES, BRK_PLANS, BRK_TENANTS, brkTenant, type BrkModuleKey, type BrkOverride } from "@aetherismarkets/mock/admin-platform-brokers";
+import { PEOPLE } from "@aetherismarkets/mock/people";
 import { PlanChip, TenantLogo, timeAgo } from "@/components/brokers/kit";
 import { MODULE_ICON } from "@/components/brokers/module-icons";
 

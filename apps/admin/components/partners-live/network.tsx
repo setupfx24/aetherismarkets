@@ -18,7 +18,7 @@
 
 import * as React from "react";
 import { ChevronDown, Search, Users } from "lucide-react";
-import { Avatar, Card, Chip, Flag, PageHeader, Reveal, Skeleton, cn } from "@ezymex/ui";
+import { Avatar, Card, Chip, Flag, PageHeader, Reveal, Skeleton, cn } from "@aetherismarkets/ui";
 import { EmptyNote, LevelChip, PartnersError, int, lots as fmtLots, reasonLabel, usd, useLevels, usePerms, useReasonAction } from "./kit";
 import { useApi, useDebounced } from "@/components/live/kit";
 import { P, ibSend, type Level, type Paged, type PartnerDetail, type PartnerRow, type TreeNode } from "./api";

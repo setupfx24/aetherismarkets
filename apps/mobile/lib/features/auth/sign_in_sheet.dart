@@ -245,12 +245,12 @@ class _SignInFormState extends ConsumerState<SignInForm> {
               loading: _loading,
               onPressed: _signIn,
             ),
-            // "New to SwissCresta? Create an account" only while the broker takes sign-ups (flag client_registration)
+            // "New to AetherisMarkets? Create an account" only while the broker takes sign-ups (flag client_registration)
             if (ref.watch(configProvider.select((c) => c.flag('client_registration', fallback: true)))) ...[
               const SizedBox(height: 18),
               Center(
                 child: KRichText(
-                  t('auth.login.newToEzymex'),
+                  t('auth.login.newToAetherisMarkets'),
                   textAlign: TextAlign.center,
                   style: context.text.callout.copyWith(color: k.fg3),
                   tags: {

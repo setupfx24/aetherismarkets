@@ -1,6 +1,6 @@
 "use client";
 
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { DemoRisk, LiveRisk } from "@/components/broker-analytics/risk";
 
 /** Analytics → Broker risk. Live builds: the reports service (/api/reports/risk, scenarios, settings/capital), which

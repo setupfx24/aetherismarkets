@@ -13,7 +13,7 @@
 import * as React from "react";
 import { BadgeCheck, Target } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Card, CardHeader, Chip, Dialog, Field, Skeleton, cn } from "@ezymex/ui";
+import { Button, Card, CardHeader, Chip, Dialog, Field, Skeleton, cn } from "@aetherismarkets/ui";
 import { TextArea } from "@/components/config/kit";
 import { useCan } from "@/components/staff-session";
 import { ErrorState, sendJson, useApi, when } from "@/components/live/kit";

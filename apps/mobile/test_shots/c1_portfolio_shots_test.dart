@@ -5,10 +5,10 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:ezymex/app.dart';
-import 'package:ezymex/core/api/api_providers.dart';
-import 'package:ezymex/preview/c1/preview_portfolio.dart';
-import 'package:ezymex/router/router.dart';
+import 'package:aetherismarkets/app.dart';
+import 'package:aetherismarkets/core/api/api_providers.dart';
+import 'package:aetherismarkets/preview/c1/preview_portfolio.dart';
+import 'package:aetherismarkets/router/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -70,7 +70,7 @@ Future<void> _shot(
       if ((pos.pixels - scroll.clamp(0, pos.maxScrollExtent)).abs() < 1) break;
     }
   }
-  await expectLater(find.byType(EzymexApp), matchesGoldenFile(Uri.file('$shotsDir/$name.png')));
+  await expectLater(find.byType(AetherisMarketsApp), matchesGoldenFile(Uri.file('$shotsDir/$name.png')));
   await unmount(tester);
 }
 

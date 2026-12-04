@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
+// AetherisMarkets Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
 const chart: NsMessages<"chart"> = {
   // Onglets de graphiques
   "tab.visibleInGrid": "Visible dans la grille",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "Les dessins sont verrouillés",
   "tool.lockedText": "Déverrouillez-les dans la barre d'outils de gauche pour les déplacer ou les supprimer.",
   "tool.coming": "{tool} arrive bientôt",
-  "tool.comingText": "Disponible dans la prochaine version de SwissCresta Trader.",
+  "tool.comingText": "Disponible dans la prochaine version de AetherisMarkets Trader.",
   "tool.deleteAll": "Supprimer tous les objets",
   "tool.noObjects": "Aucun objet sur ce graphique",
   "tool.deleted": { one: "{count} objet supprimé", other: "{count} objets supprimés" },

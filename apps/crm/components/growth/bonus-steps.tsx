@@ -16,8 +16,8 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, BadgePercent, Check } from "lucide-react";
-import { IS_DEMO } from "@ezymex/mock/mode";
-import { useT } from "@ezymex/i18n/react";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import { useT } from "@aetherismarkets/i18n/react";
 import { Button, Card, cn } from "@/components/kit";
 import { useGrowth, type CampaignPublic, type Grant, type Promotions } from "./api";
 

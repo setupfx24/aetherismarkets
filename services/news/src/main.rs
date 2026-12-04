@@ -1,4 +1,4 @@
-//! SwissCresta news + economic calendar service (:8103). See src/api.rs for the API contract.
+//! AetherisMarkets news + economic calendar service (:8103). See src/api.rs for the API contract.
 
 use news::config::Config;
 use news::{AppState, api, store, workers};

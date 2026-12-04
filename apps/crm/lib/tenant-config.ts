@@ -4,7 +4,7 @@
 // proxy can check it on every request; the Platform Owner's switches take effect within that window.
 // Which pages and BFF paths each module covers: lib/modules.ts.
 
-import type { TenantBrand } from "@ezymex/ui";
+import type { TenantBrand } from "@aetherismarkets/ui";
 import { gateway } from "@/lib/gateway";
 import { requestHost } from "@/lib/tenant-host";
 
@@ -42,7 +42,7 @@ export async function tenantConfig(host?: string): Promise<TenantConfig | null> 
   return load;
 }
 
-/** The broker brand of the current request (null: gateway unreachable → the stock SwissCresta look). */
+/** The broker brand of the current request (null: gateway unreachable → the stock AetherisMarkets look). */
 export async function tenantBrand(host?: string): Promise<TenantBrand | null> {
   return (await tenantConfig(host))?.branding ?? null;
 }

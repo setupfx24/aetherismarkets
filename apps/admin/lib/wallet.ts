@@ -17,15 +17,15 @@ type Identity = { staff: GatewayStaff; ip?: string | null; userAgent?: string | 
 /** The service token and the staff identity headers of a call (JSON or raw). */
 function identity(init: Identity): Record<string, string> {
   const headers: Record<string, string> = {
-    "x-ezymex-internal": INTERNAL_TOKEN,
-    "x-ezymex-tenant": init.staff.tenant.slug || "ezymex",
-    "x-ezymex-service": "admin",
-    "x-ezymex-staff-id": String(init.staff.id),
-    "x-ezymex-staff-name": encodeURIComponent(init.staff.name || init.staff.email),
-    "x-ezymex-staff-role": init.staff.role,
+    "x-aetherismarkets-internal": INTERNAL_TOKEN,
+    "x-aetherismarkets-tenant": init.staff.tenant.slug || "aetherismarkets",
+    "x-aetherismarkets-service": "admin",
+    "x-aetherismarkets-staff-id": String(init.staff.id),
+    "x-aetherismarkets-staff-name": encodeURIComponent(init.staff.name || init.staff.email),
+    "x-aetherismarkets-staff-role": init.staff.role,
     // exact finance.* keys: the wallet enforces finance.adjust / credit / adjust_approve / adjust_force itself
     // ("-" when none: an empty header would fall back to the role check)
-    "x-ezymex-staff-perms": financePerms(init.staff).join(",") || "-",
+    "x-aetherismarkets-staff-perms": financePerms(init.staff).join(",") || "-",
   };
   if (init.ip) headers["x-forwarded-for"] = init.ip;
   if (init.userAgent) headers["user-agent"] = init.userAgent;

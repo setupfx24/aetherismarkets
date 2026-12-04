@@ -10,7 +10,7 @@
 
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
-import { Button, cn } from "@ezymex/ui";
+import { Button, cn } from "@aetherismarkets/ui";
 
 export function OverviewLayout({
   header,
@@ -26,7 +26,7 @@ export function OverviewLayout({
   notifications,
 }: {
   header: React.ReactNode;
-  /** Ask SwissCresta AI: a card under the title (a compact pill on phones). */
+  /** Ask AetherisMarkets AI: a card under the title (a compact pill on phones). */
   ai?: React.ReactNode;
   kpis?: React.ReactNode;
   /** The "Read more" control, where the KPI row used to sit. */

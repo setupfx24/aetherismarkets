@@ -4,16 +4,16 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:ezymex/app.dart';
-import 'package:ezymex/core/api/api_providers.dart';
-import 'package:ezymex/core/app_info.dart';
-import 'package:ezymex/core/auth/biometrics.dart';
-import 'package:ezymex/core/auth/secure_store.dart';
-import 'package:ezymex/core/config/app_config.dart';
-import 'package:ezymex/core/prefs.dart';
-import 'package:ezymex/i18n/i18n.dart';
-import 'package:ezymex/preview/preview_adapter.dart';
-import 'package:ezymex/preview/preview_data.dart';
+import 'package:aetherismarkets/app.dart';
+import 'package:aetherismarkets/core/api/api_providers.dart';
+import 'package:aetherismarkets/core/app_info.dart';
+import 'package:aetherismarkets/core/auth/biometrics.dart';
+import 'package:aetherismarkets/core/auth/secure_store.dart';
+import 'package:aetherismarkets/core/config/app_config.dart';
+import 'package:aetherismarkets/core/prefs.dart';
+import 'package:aetherismarkets/i18n/i18n.dart';
+import 'package:aetherismarkets/preview/preview_adapter.dart';
+import 'package:aetherismarkets/preview/preview_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,7 +58,7 @@ Future<void> loadFonts() async {
 Messages _catalog(String code) => (jsonDecode(File('assets/i18n/$code.json').readAsStringSync()) as Map).cast<String, Object?>();
 
 /// Pumps the app. `signedIn`: a stored session of the sample client; `demo`: the same inside the in-app demo (the
-/// `ezymex.demo` flag set, as after a restart in it); `theme`: light | dark; `locale`: any of the 22.
+/// `aetherismarkets.demo` flag set, as after a restart in it); `theme`: light | dark; `locale`: any of the 22.
 /// `sampleTransport`: every call answered by the sample-data adapter (the default); false leaves the app its own
 /// choice (the live transport, pointed at a closed local port, or the sample adapter once the demo is on).
 /// `config`: a fixed app config instead of the sample API's (a white-label broker, …); `overrides`: more providers
@@ -81,14 +81,14 @@ Future<ProviderContainer> pumpApp(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 
-  SharedPreferences.setMockInitialValues({'ezymex.theme': theme, 'ezymex.locale': locale, 'ezymex.biometric.asked': true, if (demo) 'ezymex.demo': true});
+  SharedPreferences.setMockInitialValues({'aetherismarkets.theme': theme, 'aetherismarkets.locale': locale, 'aetherismarkets.biometric.asked': true, if (demo) 'aetherismarkets.demo': true});
   final prefs = await Prefs.open();
   final en = _catalog('en');
   final bundle = I18nBundle(locale: locale, english: en, messages: locale == 'en' ? en : _catalog(locale));
   final secrets = MemorySecureStore({
-    if (signedIn || demo) 'ezymex.session': jsonEncode(previewSession().toJson()),
-    if (signedIn || demo) 'ezymex.user': jsonEncode(previewMe),
-    'ezymex.device': 'test-device-0000000000',
+    if (signedIn || demo) 'aetherismarkets.session': jsonEncode(previewSession().toJson()),
+    if (signedIn || demo) 'aetherismarkets.user': jsonEncode(previewMe),
+    'aetherismarkets.device': 'test-device-0000000000',
   });
 
   final container = ProviderContainer(
@@ -109,7 +109,7 @@ Future<ProviderContainer> pumpApp(
     ],
   );
   _current = container;
-  await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const EzymexApp()));
+  await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const AetherisMarketsApp()));
   await settle(tester);
   return container;
 }

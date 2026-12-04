@@ -1,5 +1,5 @@
 {
-  "name": "@ezymex/crm",
+  "name": "@aetherismarkets/crm",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,9 +11,9 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.128.0",
-    "@ezymex/i18n": "workspace:*",
-    "@ezymex/mock": "workspace:*",
-    "@ezymex/ui": "workspace:*",
+    "@aetherismarkets/i18n": "workspace:*",
+    "@aetherismarkets/mock": "workspace:*",
+    "@aetherismarkets/ui": "workspace:*",
     "@paper-design/shaders-react": "^0.0.81",
     "geist": "1.7.2",
     "jose": "6.2.12",

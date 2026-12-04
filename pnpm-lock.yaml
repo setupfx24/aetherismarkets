@@ -178,13 +178,13 @@ importers:
 
   apps/admin:
     dependencies:
-      '@ezymex/i18n':
+      '@aetherismarkets/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
-      '@ezymex/mock':
+      '@aetherismarkets/mock':
         specifier: workspace:*
         version: link:../../packages/mock
-      '@ezymex/ui':
+      '@aetherismarkets/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       geist:
@@ -236,13 +236,13 @@ importers:
       '@anthropic-ai/sdk':
         specifier: 0.128.0
         version: 0.128.0
-      '@ezymex/i18n':
+      '@aetherismarkets/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
-      '@ezymex/mock':
+      '@aetherismarkets/mock':
         specifier: workspace:*
         version: link:../../packages/mock
-      '@ezymex/ui':
+      '@aetherismarkets/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@paper-design/shaders-react':
@@ -346,13 +346,13 @@ importers:
       '@anthropic-ai/sdk':
         specifier: 0.128.0
         version: 0.128.0
-      '@ezymex/i18n':
+      '@aetherismarkets/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
-      '@ezymex/mock':
+      '@aetherismarkets/mock':
         specifier: workspace:*
         version: link:../../packages/mock
-      '@ezymex/ui':
+      '@aetherismarkets/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       geist:
@@ -426,10 +426,10 @@ importers:
 
   packages/ui:
     dependencies:
-      '@ezymex/i18n':
+      '@aetherismarkets/i18n':
         specifier: workspace:*
         version: link:../i18n
-      '@ezymex/mock':
+      '@aetherismarkets/mock':
         specifier: workspace:*
         version: link:../mock
       '@radix-ui/react-dialog':

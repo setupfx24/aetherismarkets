@@ -13,7 +13,7 @@
  *
  * What-if scenarios (POST scenarios) also accept the dealing desk's `dealing.read` (lib/trading-perms.ts).
  * The BFF (app/api/reports) checks the permission, then forwards the caller's `reports.*` permissions to the
- * reports service in `X-Ezymex-Staff-Perms`; the service checks them again.
+ * reports service in `X-AetherisMarkets-Staff-Perms`; the service checks them again.
  */
 
 export const REPORTS_PERMS = ["reports.read", "reports.export"] as const;

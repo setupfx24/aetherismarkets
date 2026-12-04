@@ -1,8 +1,8 @@
 # reports
 
-The SwissCresta statements, analytics and reports service: branded PDF account statements with CSV / Excel exports (D48, D50), client analytics (D91), broker reports (D120), cohorts, LTV, funnel and scheduled reports (D145), and broker analytics: profitable vs losing traders, live broker risk and exposure, capital strength and what-if price scenarios. It is a Rust service (axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8102`.
+The Aetheris Markets statements, analytics and reports service: branded PDF account statements with CSV / Excel exports (D48, D50), client analytics (D91), broker reports (D120), cohorts, LTV, funnel and scheduled reports (D145), and broker analytics: profitable vs losing traders, live broker risk and exposure, capital strength and what-if price scenarios. It is a Rust service (axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8102`.
 
-It never writes to another service. It mirrors what it needs into its own database `ezymex_reports` through the documented APIs of the trading engine, wallet, gateway and IB service, and computes everything from that mirror. Broker risk and scenarios read the engine's open positions and account metrics live on every request.
+It never writes to another service. It mirrors what it needs into its own database `aetherismarkets_reports` through the documented APIs of the trading engine, wallet, gateway and IB service, and computes everything from that mirror. Broker risk and scenarios read the engine's open positions and account metrics live on every request.
 
 - [Run locally](#run-locally)
 - [How it works](#how-it-works)
@@ -20,12 +20,12 @@ You need PostgreSQL on `127.0.0.1:5433`, the gateway (`:8080`) and the trading e
 
 ```bash
 cargo build -p reports
-(cd services/reports && REPORTS_LOG_FORMAT=pretty nohup ../../target/debug/reports > ~/.ezymex-local/reports.log 2>&1 &)
+(cd services/reports && REPORTS_LOG_FORMAT=pretty nohup ../../target/debug/reports > ~/.aetherismarkets-local/reports.log 2>&1 &)
 curl -s localhost:8102/health
 cargo test -p reports
 ```
 
-It creates and migrates `ezymex_reports` on first start and reads `REPORTS_*` plus the other services' tokens from the repo-root `.env.local`.
+It creates and migrates `aetherismarkets_reports` on first start and reads `REPORTS_*` plus the other services' tokens from the repo-root `.env.local`.
 
 ## How it works
 
@@ -41,7 +41,7 @@ It creates and migrates `ezymex_reports` on first start and reads `REPORTS_*` pl
  IB       /v1/ib/admin/commissions ─────┘ partner cost lines
                          │ every REPORTS_SYNC_SECS (30 s); wallet / IB every 5th pass
                          ▼
- ezymex_reports: clients, accounts, deals, ledger, snapshots, wallet_*, ib_commissions, schedules, settings, audit_log
+ aetherismarkets_reports: clients, accounts, deals, ledger, snapshots, wallet_*, ib_commissions, schedules, settings, audit_log
 
  live, per request (Broker risk, scenarios, traders' floating P&L):
  engine   /v1/admin/accounts?type=live ── balance, credit, bonus, equity, margin, margin level, margin call / stop-out levels
@@ -105,9 +105,9 @@ Server time is GMT+3 during US DST and GMT+2 otherwise (MT5 convention). Periods
 
 ## API
 
-Every route except `GET /health` needs `X-Ezymex-Internal: $REPORTS_INTERNAL_TOKEN`. Tenant: `X-Ezymex-Tenant` (default `ezymex`, must be listed in `REPORTS_TENANTS`). JSON camelCase; money as JSON numbers. Errors: `{"error": {"code", "message", "field"?}}`. Query `from` / `to` accept `YYYY-MM-DD` (server day start) or RFC 3339; `to` is exclusive.
+Every route except `GET /health` needs `X-Aetheris Markets-Internal: $REPORTS_INTERNAL_TOKEN`. Tenant: `X-Aetheris Markets-Tenant` (default `aetherismarkets`, must be listed in `REPORTS_TENANTS`). JSON camelCase; money as JSON numbers. Errors: `{"error": {"code", "message", "field"?}}`. Query `from` / `to` accept `YYYY-MM-DD` (server day start) or RFC 3339; `to` is exclusive.
 
-**Client routes** (`X-Ezymex-User-Id` = signed-in gateway user; other users' accounts return 404)
+**Client routes** (`X-Aetheris Markets-User-Id` = signed-in gateway user; other users' accounts return 404)
 
 | Method & path | Query | Response |
 |---|---|---|
@@ -115,7 +115,7 @@ Every route except `GET /health` needs `X-Ezymex-Internal: $REPORTS_INTERNAL_TOK
 | `GET /v1/me/accounts/{login}/months` | – | `{login, currency, months:[{month, from, to, net, deposits, withdrawals, trades}]}` newest first |
 | `GET /v1/me/accounts/{login}/statement` | `from`, `to` (default 30 days), `format=pdf\|csv\|xlsx\|json`, `open=0`, `charges=0`, `deals=0` to leave sections out | the file (`Content-Disposition: attachment`) or the statement JSON |
 
-**Staff routes** (`X-Ezymex-Staff-Id`, `X-Ezymex-Staff-Name` percent-encoded, `X-Ezymex-Staff-Role`, `X-Ezymex-Staff-Perms` = the caller's gateway permissions; only `reports.*` entries are read)
+**Staff routes** (`X-Aetheris Markets-Staff-Id`, `X-Aetheris Markets-Staff-Name` percent-encoded, `X-Aetheris Markets-Staff-Role`, `X-Aetheris Markets-Staff-Perms` = the caller's gateway permissions; only `reports.*` entries are read)
 
 | Method & path | Permission | |
 |---|---|---|
@@ -124,7 +124,7 @@ Every route except `GET /health` needs `X-Ezymex-Internal: $REPORTS_INTERNAL_TOK
 | `GET /v1/admin/deposits?from&to` | reports.read | `{totals, daily[], byCountry[], byIb[], byCampaign[], topDepositors[], ftdList[]}` |
 | `GET /v1/admin/funnel?from&to` | reports.read | `{stages[], medianDaysToFtd, byCampaign[], byCountry[], daily[]}` |
 | `GET /v1/admin/campaigns?from&to` | reports.read or marketing.read | UTM attribution of clients who signed up in the period: `{totals, items: {source, medium, campaign, signups, emailVerified, kycVerified, ftds, ftdAmount, deposits, withdrawals, net, conversion}[], bySource[]}`; no UTM = `(direct)` or `(IB link)` |
-| `GET /v1/internal/client-facts` (X-Ezymex-Tenant) | internal token | `{items: {userId, firstDepositAt, firstLiveAccountAt, firstTradeAt}[]}` for growth journey triggers |
+| `GET /v1/internal/client-facts` (X-Aetheris Markets-Tenant) | internal token | `{items: {userId, firstDepositAt, firstLiveAccountAt, firstTradeAt}[]}` for growth journey triggers |
 | `GET /v1/admin/cohorts?months=12` | reports.read | `{cohorts:[{cohort, clients, funded, retention[], ltv[]}], totals}` |
 | `GET /v1/admin/activity?from&to` | reports.read | `{totals, daily[], byGroup[], topAccounts[]}` |
 | `GET /v1/admin/partners?from&to` | reports.read | IB lines by kind, top IBs, IB / social / prop overviews |
@@ -144,7 +144,7 @@ Every route except `GET /health` needs `X-Ezymex-Internal: $REPORTS_INTERNAL_TOK
 
 ## Permissions
 
-The gateway RBAC already defines `reports.read` ("View reports") and `reports.export` ("Export reports"). Presets: platform owner / super admin / admin (all), finance (read + export), risk manager, compliance, sales, partner manager, marketing (read). The Back Office BFF (`apps/admin/app/api/reports`) checks the permission from the verified staff session and forwards the `reports.*` list in `X-Ezymex-Staff-Perms`; the service checks it again. Downloads, schedule changes and the broker capital setting need `reports.export`. What-if scenarios also accept the dealing desk's `dealing.read` ("View positions, orders, routing"), which the BFF forwards for that route only.
+The gateway RBAC already defines `reports.read` ("View reports") and `reports.export` ("Export reports"). Presets: platform owner / super admin / admin (all), finance (read + export), risk manager, compliance, sales, partner manager, marketing (read). The Back Office BFF (`apps/admin/app/api/reports`) checks the permission from the verified staff session and forwards the `reports.*` list in `X-Aetheris Markets-Staff-Perms`; the service checks it again. Downloads, schedule changes and the broker capital setting need `reports.export`. What-if scenarios also accept the dealing desk's `dealing.read` ("View positions, orders, routing"), which the BFF forwards for that route only.
 
 ## How the apps integrate
 
@@ -158,21 +158,21 @@ The gateway RBAC already defines `reports.read` ("View reports") and `reports.ex
 | Variable | Default | |
 |---|---|---|
 | `REPORTS_BIND` | `127.0.0.1:8102` | |
-| `REPORTS_DATABASE_URL` | `postgres://postgres@127.0.0.1:5433/ezymex_reports` | created and migrated on first start |
+| `REPORTS_DATABASE_URL` | `postgres://postgres@127.0.0.1:5433/aetherismarkets_reports` | created and migrated on first start |
 | `REPORTS_INTERNAL_TOKEN` | – | required when `REPORTS_ENV=production`; also in the CRM and admin env |
 | `REPORTS_ENV` | `development` | |
-| `REPORTS_TENANTS` | `ezymex` | tenants mirrored |
+| `REPORTS_TENANTS` | `aetherismarkets` | tenants mirrored |
 | `REPORTS_WORKERS` | `true` | mirror + scheduler (exactly one instance) |
 | `REPORTS_SYNC_SECS` | `30` | |
 | `REPORTS_LOG_FORMAT` | `json` | `json` or `pretty` |
-| `REPORTS_COMPANY_NAME` / `_SITE` / `_SUPPORT_EMAIL` | `SwissCresta` / `ezymex.com` / `support@ezymex.com` | statement footer |
+| `REPORTS_COMPANY_NAME` / `_SITE` / `_SUPPORT_EMAIL` | `Aetheris Markets` / `aetherismarkets.com` / `support@aetherismarkets.com` | statement footer |
 | `TRADING_URL` / `TRADING_INTERNAL_TOKEN`, `WALLET_*`, `GATEWAY_*`, `IB_*`, `PROP_*` | local defaults | sources |
 | `MARKET_DATA_URL` / `MARKET_DATA_ADMIN_TOKEN` | `http://127.0.0.1:8081` | spread markups |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `REPORTS_SMTP_FROM` | – / 587 / – / – / `SwissCresta Reports <no-reply@ezymex.com>` | scheduled report emails (same relay as the gateway) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `REPORTS_SMTP_FROM` | – / 587 / – / – / `Aetheris Markets Reports <no-reply@aetherismarkets.com>` | scheduled report emails (same relay as the gateway) |
 | `SUPPORT_URL` / `SUPPORT_INTERNAL_TOKEN` | `http://127.0.0.1:8100` / – | client report emails through the support hub; `off` = none |
 | `CLIENT_REPORTS` / `CLIENT_REPORTS_HOUR` | `true` / `8` | weekly summary and monthly statement emails, and the server-time hour they go |
 
-Production runs `deploy/systemd/ezymex-reports.service`; `deploy/deploy.sh` builds it, generates `REPORTS_INTERNAL_TOKEN` once, derives `REPORTS_DATABASE_URL` (database `ezymex_reports`) from `GATEWAY_DATABASE_URL`, and writes `REPORTS_URL` / `REPORTS_INTERNAL_TOKEN` into the CRM and admin env.
+Production runs `deploy/systemd/aetherismarkets-reports.service`; `deploy/deploy.sh` builds it, generates `REPORTS_INTERNAL_TOKEN` once, derives `REPORTS_DATABASE_URL` (database `aetherismarkets_reports`) from `GATEWAY_DATABASE_URL`, and writes `REPORTS_URL` / `REPORTS_INTERNAL_TOKEN` into the CRM and admin env.
 
 ## Tests
 
@@ -180,7 +180,7 @@ Production runs `deploy/systemd/ezymex-reports.service`; `deploy/deploy.sh` buil
 
 - **Metrics**: win rate, gross profit / loss, profit factor (and infinite PF), expectancy, reward:risk, average holding time (all / winners / losers), best / worst, streaks; drawdown and return with deposits and withdrawals removed; Sharpe, Sortino and volatility against a hand computation; carry-forward of missing days; revenge trades, risk per trade, overtrading; sessions; the P&L calendar's server days.
 - **Statements**: summary totals and running balance reconcile with the ledger (deposits, trade results, commission, performance fees, bonus), charges, deal ↔ ledger checks, a missing trade result is detected, cent → USD conversion; options: own summary lines, the options section (premiums, settlements with the fixing, commission, realised P&L, counts), CFD-only closed trades, the option cash reconciliation (a missing settlement is detected), option trades in the statistics but never in lots, reason and ledger labels.
-- **Options in files and the mirror**: the CSV / XLSX "Options summary" and "Options" tables and the PDF Options section (content streams decompressed and checked); `option_premium` / `option_settlement` are not money flows; broker revenue books option commission on every trade with no lots. `tests/options.rs` (throw-away `ezymex_reports_test_<pid>` database, skipped without PostgreSQL): the deal mirror keeps the `option` object, the statement, the monthly result (realised) and the P&L / activity reports end to end.
+- **Options in files and the mirror**: the CSV / XLSX "Options summary" and "Options" tables and the PDF Options section (content streams decompressed and checked); `option_premium` / `option_settlement` are not money flows; broker revenue books option commission on every trade with no lots. `tests/options.rs` (throw-away `aetherismarkets_reports_test_<pid>` database, skipped without PostgreSQL): the deal mirror keeps the `option` object, the statement, the monthly result (realised) and the P&L / activity reports end to end.
 - **Files**: CSV quoting and formula-injection guard, XLSX container, PDF structure (every xref offset points at its object), Helvetica metrics and truncation, the logo paths.
 - **Time and schedules**: DST offsets and server-day starts, next run times and report periods, recipient validation.
 - **Traders** (`traders.rs`): day / week / month buckets in server time and default ranges, break-even band and distribution bounds, flags (consistency window, scalping median, high win rate with profit factor, large size vs equity) and routing hints, segments / series / top lists / per-account rows of a hand-built period, filter validation.

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Mail, Lock, KeyRound } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Field, Input } from "@/components/kit";
-import { useT, Trans } from "@ezymex/i18n/react";
+import { useT, Trans } from "@aetherismarkets/i18n/react";
 import { DevCodeHint, FormError, OtpInput, PasswordStrength, ResendLink } from "@/components/auth";
 import { authPost, type ApiError, type OtpChallenge } from "@/lib/auth-client";
 

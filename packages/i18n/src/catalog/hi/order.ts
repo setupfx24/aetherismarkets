@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
+// AetherisMarkets Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
 const order: NsMessages<"order"> = {
   // Order types (ticket type switcher). "Stop-Lmt" = stop-limit, shortened to fit a small button.
   "type.market": "मार्केट",
@@ -269,9 +269,9 @@ const order: NsMessages<"order"> = {
 
   // Specification / About dialogs
   "spec.title": "स्पेसिफ़िकेशन · {symbol}",
-  "about.title": "SwissCresta Trader के बारे में",
+  "about.title": "AetherisMarkets Trader के बारे में",
   "about.version": "वर्ज़न {version} · बिल्ड {build} · Web x64",
-  "about.text": "SwissCresta Global Markets का मल्टी-एसेट ट्रेडिंग रूम। कोट्स SwissCresta प्राइस गेटवे से आते हैं; सर्वर समय GMT+3 है।",
+  "about.text": "AetherisMarkets Global Markets का मल्टी-एसेट ट्रेडिंग रूम। कोट्स AetherisMarkets प्राइस गेटवे से आते हैं; सर्वर समय GMT+3 है।",
 
   // Rejection reasons (MT5 journal wording; engine codes mapped on the client)
   "reject.market_closed": "मार्केट बंद है",

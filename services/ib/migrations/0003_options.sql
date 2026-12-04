@@ -1,4 +1,4 @@
--- Ezymex FX Options (founder decision O34): IBs earn per CONTRACT on option deals, from a separate rate per
+-- Aetheris Markets FX Options (founder decision O34): IBs earn per CONTRACT on option deals, from a separate rate per
 -- level (USD per contract, round turn, paid on the closing deal). The rate stays 0 until the broker sets it in
 -- the Back Office, so options earn nothing by default. CFD per-lot rates are never applied to option deals and
 -- option contracts never count as lots (level upgrades, lot statistics): `lots` stays 0 on option rows and the

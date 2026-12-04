@@ -2,13 +2,13 @@
 
 /**
  * Data layer of the manual payments pages: live builds read and write the wallet service through the admin BFF
- * (/api/wallet/manual/*); demo builds (NEXT_PUBLIC_EZYMEX_MODE=demo) run the same pages on an in-memory store seeded
- * from @ezymex/mock/admin-manual-payments, with the service's rules for the actions (no network). The pages only
+ * (/api/wallet/manual/*); demo builds (NEXT_PUBLIC_AETHERIS_MODE=demo) run the same pages on an in-memory store seeded
+ * from @aetherismarkets/mock/admin-manual-payments, with the service's rules for the actions (no network). The pages only
  * talk to the hooks and actions below, so the UI is the same in both builds.
  */
 import * as React from "react";
-import { IS_DEMO } from "@ezymex/mock/mode";
-import { MANUAL_NETWORKS, manualDemoSeed, manualExpectedCredit, manualSum } from "@ezymex/mock/admin-manual-payments";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import { MANUAL_NETWORKS, manualDemoSeed, manualExpectedCredit, manualSum } from "@aetherismarkets/mock/admin-manual-payments";
 import { downloadCsv, downloadPdf, qs, sendJson, useApi, type ApiErr } from "@/components/live/kit";
 import type { AuditItem } from "./kit";
 import { networkPreset, type DepositsResp, type ManualCounts, type ManualDeposit, type ManualDepositDetail, type MethodInput, type MethodsResp, type PaymentMethod } from "./manual-kit";
@@ -17,7 +17,7 @@ export type Result<T> = { ok: true; data: T } | { ok: false; error: ApiErr };
 type Loaded<T> = { data: T | null; error: ApiErr | null; loading: boolean; reload: () => void };
 
 /** Fired after a decision or a method change, so the nav badge and other lists refresh at once. */
-export const MANUAL_CHANGED = "ezymex:manual-payments-changed";
+export const MANUAL_CHANGED = "aetherismarkets:manual-payments-changed";
 export function announceManualChange() {
   window.dispatchEvent(new Event(MANUAL_CHANGED));
 }

@@ -3,11 +3,11 @@
 import * as React from "react";
 import { AlertTriangle, Check, Minus, Search, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
-import { Avatar, Button, Dialog, DialogClose, SymbolAvatar, Tooltip, cn, formatMoney, formatNumber } from "@ezymex/ui";
-import { INSTRUMENTS, getInstrument } from "@ezymex/mock";
-import { ADMIN_ACCOUNTS } from "@ezymex/mock/admin-trading";
-import { getClient } from "@ezymex/mock/admin-clients";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { Avatar, Button, Dialog, DialogClose, SymbolAvatar, Tooltip, cn, formatMoney, formatNumber } from "@aetherismarkets/ui";
+import { INSTRUMENTS, getInstrument } from "@aetherismarkets/mock";
+import { ADMIN_ACCOUNTS } from "@aetherismarkets/mock/admin-trading";
+import { getClient } from "@aetherismarkets/mock/admin-clients";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { DESK_REASONS, liveClientEmail, liveClientName, noteRequired, toUsdOf, useLiveDirectory, type Book, type DeskResult, type Product, type Reason } from "@/lib/trading-desk";
 
 /* ------------------------------------------------------------------ */

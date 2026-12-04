@@ -244,7 +244,7 @@ class _PartnerClientsScreenState extends ConsumerState<PartnerClientsScreen> {
                       onPressed: () => exportCsv(
                         context,
                         ref,
-                        name: 'ezymex-referred-clients',
+                        name: 'aetherismarkets-referred-clients',
                         headers: [
                           t('partner.client'),
                           t('partner.tier'),

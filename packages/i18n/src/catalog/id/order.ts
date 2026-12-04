@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
+// AetherisMarkets Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
 // Trading terms follow the common Indonesian MT5 usage (Stop Loss, Take Profit, Buy Limit, lot, pip, swap kept).
 const order: NsMessages<"order"> = {
   // Order types (ticket type switcher)
@@ -270,9 +270,9 @@ const order: NsMessages<"order"> = {
 
   // Specification / About dialogs
   "spec.title": "Spesifikasi · {symbol}",
-  "about.title": "Tentang SwissCresta Trader",
+  "about.title": "Tentang AetherisMarkets Trader",
   "about.version": "Versi {version} · build {build} · Web x64",
-  "about.text": "Ruang trading multi-aset untuk SwissCresta Global Markets. Kuotasi dialirkan dari gateway harga SwissCresta; waktu server adalah GMT+3.",
+  "about.text": "Ruang trading multi-aset untuk AetherisMarkets Global Markets. Kuotasi dialirkan dari gateway harga AetherisMarkets; waktu server adalah GMT+3.",
 
   // Rejection reasons
   "reject.market_closed": "Pasar tutup",

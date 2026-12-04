@@ -5,9 +5,9 @@
 // Buy is the chart's blue (--t-buy), Sell red. It subscribes to the quote itself: a tick re-renders only the box.
 import * as React from "react";
 import { ChevronUp, Zap } from "lucide-react";
-import { getInstrument } from "@ezymex/mock";
-import { PriceText, cn, useQuote } from "@ezymex/ui";
-import { useT } from "@ezymex/i18n/react";
+import { getInstrument } from "@aetherismarkets/mock";
+import { PriceText, cn, useQuote } from "@aetherismarkets/ui";
+import { useT } from "@aetherismarkets/i18n/react";
 import { lotOf, useTerminal, withLot } from "@/lib/store";
 import { useMarketOpen } from "@/lib/market-hours";
 

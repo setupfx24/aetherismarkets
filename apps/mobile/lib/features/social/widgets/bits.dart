@@ -931,7 +931,7 @@ class TextArea extends StatelessWidget {
   }
 }
 
-/// Opens SwissCresta Trader on a login (web TradeButton).
+/// Opens AetherisMarkets Trader on a login (web TradeButton).
 class TraderButton extends StatelessWidget {
   const TraderButton({
     super.key,

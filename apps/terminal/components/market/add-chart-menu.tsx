@@ -9,8 +9,8 @@
 // here and there - and prices are deliberately absent: this is a list to choose a chart from, not one to trade from.
 import * as React from "react";
 import { Plus, Search, Star, X } from "lucide-react";
-import { SymbolAvatar, cn } from "@ezymex/ui";
-import { useT } from "@ezymex/i18n/react";
+import { SymbolAvatar, cn } from "@aetherismarkets/ui";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useTerminal } from "@/lib/store";
 import { DropMenu } from "@/components/ui/menu";
 import { EmptyState, IconButton } from "@/components/ui/kit";

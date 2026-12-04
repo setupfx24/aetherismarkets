@@ -11,7 +11,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, MapPin, Pause, Play, Video, X } from "lucide-react";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { buttonVariants, cn } from "@/components/kit";
 import type { BannerView } from "./api";
 import { hrefOf, isExternal, isOnlineLink, trackPromo, useEventTime } from "./promo";

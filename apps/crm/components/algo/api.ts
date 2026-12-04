@@ -4,8 +4,8 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { tr } from "@ezymex/i18n/react";
-import { readCached, writeCached } from "@ezymex/ui/swr-cache";
+import { tr } from "@aetherismarkets/i18n/react";
+import { readCached, writeCached } from "@aetherismarkets/ui/swr-cache";
 import { productOf, usePoll, type AccountProduct, type EngineAccount } from "@/components/trading/api";
 
 /* ------------------------------------------------------------------ */
@@ -403,7 +403,7 @@ export function algoError(title: string, e: unknown) {
 }
 
 /** Polls `path` every `ms` (0 = once) while the tab is visible.
- *  Opened again, a page starts from this tab's last answer while it refetches (@ezymex/ui/swr-cache). */
+ *  Opened again, a page starts from this tab's last answer while it refetches (@aetherismarkets/ui/swr-cache). */
 export function useAlgo<T>(path: string | null, ms = 0) {
   const [data, setData] = React.useState<T | null>(() => (path ? (readCached<T>(`algo:${path}`) ?? null) : null));
   const [error, setError] = React.useState<AlgoError | null>(null);

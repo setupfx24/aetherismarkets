@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Logo } from "@ezymex/ui/logo";
-import { getT } from "@ezymex/i18n/server";
+import { Logo } from "@aetherismarkets/ui/logo";
+import { getT } from "@aetherismarkets/i18n/server";
 
 export const metadata: Metadata = { title: "Staff session" };
 

@@ -3,11 +3,11 @@
 import * as React from "react";
 import { toast } from "@/lib/notify";
 import { Copy, ExternalLink, Link2, Loader2, Share2, Trash2, X } from "lucide-react";
-import { getInstrument } from "@ezymex/mock";
-import { SymbolAvatar, cn } from "@ezymex/ui";
+import { getInstrument } from "@aetherismarkets/mock";
+import { SymbolAvatar, cn } from "@aetherismarkets/ui";
 import { useTerminal } from "@/lib/store";
 import { useFlag } from "@/lib/features";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { PENDING_LABEL, fmtServer, fmtVol } from "@/lib/trading";
 import { buildSnapshot, shareApi, shareLinks, shareUi, shareUrl, snapshotSig, useShareLinks, useShareSync, useShareUi, type ShareLink, type ShareTrade } from "@/lib/share";
 import { Badge, Empty, MiniSwitch, TButton, TDialog, TInput } from "@/components/ui/primitives";

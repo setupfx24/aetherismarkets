@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../preview/preview_data.dart';
 import 'prefs.dart';
 
-/// The Client Area theme and SwissCresta Trader's (both dark by default, like the web).
+/// The Client Area theme and AetherisMarkets Trader's (both dark by default, like the web).
 class ThemeController extends Notifier<ThemeMode> {
   @override
   ThemeMode build() {

@@ -5,8 +5,8 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { ACCOUNTS } from "@ezymex/mock";
-import { useT } from "@ezymex/i18n/react";
+import { ACCOUNTS } from "@aetherismarkets/mock";
+import { useT } from "@aetherismarkets/i18n/react";
 import { TERMINAL_URL } from "@/lib/live";
 import { productOf } from "@/components/trading/api";
 import type { Suitability } from "./api";

@@ -1,0 +1,23 @@
+[Unit]
+Description=Aetheris Markets FX Options: reference data, listings, fixings, chain (:8104)
+After=network-online.target postgresql.service aetherismarkets-market-data.service
+Wants=network-online.target
+
+[Service]
+User=aetherismarkets
+WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/options
+EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+Environment=RUST_LOG=info
+Environment=OPTIONS_ENV=production
+Environment=OPTIONS_BIND=127.0.0.1:8104
+Environment=OPTIONS_HOLIDAYS_DIR=/home/aetherismarkets/aetherismarkets/config/holidays
+ExecStart=/home/aetherismarkets/aetherismarkets/target/release/options
+Restart=always
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=10
+NoNewPrivileges=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

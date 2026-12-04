@@ -12,11 +12,11 @@
 import * as React from "react";
 import { toast } from "@/lib/notify";
 import { AreaChart, BarChart3, Bell, Brush, Camera, CandlestickChart, ChevronDown, CirclePlus, Crosshair, Expand, Eye, EyeOff, FileStack, LayoutPanelLeft, LineChart, Lock, LockOpen, Magnet, Maximize2, Minimize2, Minus, MousePointer2, Plus, Redo2, Ruler, Save, Scan, ShoppingCart, Shrink, Spline, Square, Trash2, TrendingUp, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
-import { SymbolAvatar, cn } from "@ezymex/ui";
-import { getInstrument } from "@ezymex/mock";
+import { SymbolAvatar, cn } from "@aetherismarkets/ui";
+import { getInstrument } from "@aetherismarkets/mock";
 import { useTerminal, type ChartTab, type DrawTool } from "@/lib/store";
-import { useT } from "@ezymex/i18n/react";
-import type { MessageKey } from "@ezymex/i18n";
+import { useT } from "@aetherismarkets/i18n/react";
+import type { MessageKey } from "@aetherismarkets/i18n";
 import { CHART_TYPES, TIMEFRAMES, serverTime, serverZone, type ChartType, type Timeframe } from "@/lib/trading";
 import { DropMenu } from "@/components/ui/menu";
 import { CountBadge, IconButton, Tip } from "@/components/ui/kit";

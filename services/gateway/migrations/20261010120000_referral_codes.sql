@@ -26,7 +26,7 @@ CREATE INDEX IF NOT EXISTS users_referral_held_for_idx ON users (referral_held_f
 
 -- A fresh code for one broker: EZ + 6 of 23456789ABCDEFGHJKMNPQRSTUVWXYZ, unused as a current, old or purged code.
 -- (Not a secret: random() is enough. The gateway generates sign-up codes the same way, referral.rs.)
-CREATE OR REPLACE FUNCTION ezymex_new_referral_code(t BIGINT) RETURNS TEXT LANGUAGE plpgsql VOLATILE AS $$
+CREATE OR REPLACE FUNCTION aetherismarkets_new_referral_code(t BIGINT) RETURNS TEXT LANGUAGE plpgsql VOLATILE AS $$
 DECLARE
     alphabet CONSTANT TEXT := '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
     code TEXT;
@@ -44,7 +44,7 @@ END $$;
 -- clients). Safe to run again: a client that already has an old code on file or a code in the new format is left
 -- alone, so no EZ… link ever changes. (An old code that happens to look new, e.g. first name "Ezab" + 2345, stays.)
 -- Returns the number of clients re-coded.
-CREATE OR REPLACE FUNCTION ezymex_recode_referrals() RETURNS INT LANGUAGE plpgsql VOLATILE AS $$
+CREATE OR REPLACE FUNCTION aetherismarkets_recode_referrals() RETURNS INT LANGUAGE plpgsql VOLATILE AS $$
 DECLARE
     u RECORD;
     n INT := 0;
@@ -55,7 +55,7 @@ BEGIN
     LOOP
         UPDATE users
            SET referral_code_legacy = CASE WHEN u.deleted_at IS NULL THEN u.referral_code END,
-               referral_code = ezymex_new_referral_code(u.tenant_id),
+               referral_code = aetherismarkets_new_referral_code(u.tenant_id),
                updated_at = now()
          WHERE id = u.id;
         n := n + 1;
@@ -63,4 +63,4 @@ BEGIN
     RETURN n;
 END $$;
 
-SELECT ezymex_recode_referrals();
+SELECT aetherismarkets_recode_referrals();

@@ -19,7 +19,7 @@ import { ArrowDownToLine, ArrowUpRight, ChevronDown, Eye, EyeOff, Gift, Plus, Us
 import { MASK, setBalancesHidden, useBalancesHidden } from "./hide-balances";
 import { Ribbon } from "./accounts-panel";
 import { Button, Card, Chip, Menu, Skeleton, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 
 /** How often the Portfolio panel's data is refetched; also the figure its sub-line quotes. */
 export const PORTFOLIO_REFRESH_SECONDS = 60;

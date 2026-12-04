@@ -3,7 +3,7 @@
 import * as React from "react";
 import { toast } from "sonner";
 import { Loader2, Megaphone, SendHorizontal, Users } from "lucide-react";
-import { Button, Card, CardHeader, Chip, EmptyState, Field, Input, PageHeader, Segmented, Toggle } from "@ezymex/ui";
+import { Button, Card, CardHeader, Chip, EmptyState, Field, Input, PageHeader, Segmented, Toggle } from "@aetherismarkets/ui";
 import { errMsg, sapi, usePerms } from "./common";
 import { useConfirm } from "@/components/confirm";
 

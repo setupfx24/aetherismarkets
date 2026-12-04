@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { RefreshCw } from "lucide-react";
-import { Button, Card, Chip, DataTable, Dialog, PageHeader, Reveal, Segmented, type ChipTone, type Column } from "@ezymex/ui";
+import { Button, Card, Chip, DataTable, Dialog, PageHeader, Reveal, Segmented, type ChipTone, type Column } from "@aetherismarkets/ui";
 import { MiniStat } from "@/components/config/kit";
 import { Pager, TableSkeleton, ago, qs, useApi, useNow, when } from "@/components/live/kit";
 import { S, type AuditDoc, type AuditEntry } from "./api";

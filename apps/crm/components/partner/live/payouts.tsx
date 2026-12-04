@@ -37,7 +37,7 @@ import {
   type Payout,
   type PayoutsResp,
 } from "./api";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { usePageOn } from "@/components/tenant-config";
 import { CardEmpty, PageFallback, PayoutStatusChip, SkeletonGrid } from "./ui";
 
@@ -469,7 +469,7 @@ export function LivePartnerPayouts() {
               rows={data.items}
               rowKey={(p) => String(p.id)}
               pageSize={10}
-              exportName={data.items.length ? "ezymex-ib-payouts" : undefined}
+              exportName={data.items.length ? "aetherismarkets-ib-payouts" : undefined}
               empty={
                 <div className="py-6">
                   <CardEmpty

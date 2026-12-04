@@ -162,7 +162,7 @@ class _PartnerPayoutsScreenState extends ConsumerState<PartnerPayoutsScreen> {
                           onPressed: () => exportCsv(
                             context,
                             ref,
-                            name: 'ezymex-ib-payouts',
+                            name: 'aetherismarkets-ib-payouts',
                             headers: [
                               t('partner.pay.batch'),
                               t('partner.pay.lines'),

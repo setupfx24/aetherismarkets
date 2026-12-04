@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Grafici di SwissCresta Trader: barra strumenti, strumenti di disegno, legenda, linee di trading, menu contestuale, pannello con un clic.
+// Grafici di AetherisMarkets Trader: barra strumenti, strumenti di disegno, legenda, linee di trading, menu contestuale, pannello con un clic.
 const chart: NsMessages<"chart"> = {
   // Schede dei grafici
   "tab.visibleInGrid": "Visibile nella griglia",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "I disegni sono bloccati",
   "tool.lockedText": "Sbloccali nella barra strumenti a sinistra per spostarli o eliminarli.",
   "tool.coming": "{tool} in arrivo",
-  "tool.comingText": "Disponibile nella prossima build di SwissCresta Trader.",
+  "tool.comingText": "Disponibile nella prossima build di AetherisMarkets Trader.",
   "tool.deleteAll": "Elimina tutti gli oggetti",
   "tool.noObjects": "Nessun oggetto su questo grafico",
   "tool.deleted": { one: "{count} oggetto eliminato", other: "{count} oggetti eliminati" },

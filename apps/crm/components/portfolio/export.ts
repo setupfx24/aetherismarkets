@@ -1,7 +1,7 @@
 import { toast } from "sonner";
-import { tr } from "@ezymex/i18n/react";
-import { intlTag } from "@ezymex/i18n/locales";
-import { downloadTablePdf } from "@ezymex/ui/table-pdf";
+import { tr } from "@aetherismarkets/i18n/react";
+import { intlTag } from "@aetherismarkets/i18n/locales";
+import { downloadTablePdf } from "@aetherismarkets/ui/table-pdf";
 
 /** Builds a CSV from plain rows and triggers a browser download. */
 export function downloadCsv(name: string, rows: Record<string, string | number>[]) {
@@ -45,7 +45,7 @@ export function downloadPdf(name: string, title: string, rows: Record<string, st
     name,
     head,
     rows.map((r) => head.map((h) => r[h] ?? "")),
-    { title, subtitle, footer: "SwissCresta" },
+    { title, subtitle, footer: "AetherisMarkets" },
   );
   toast.success(tr("portfolio.export.done", { file: `${name}.pdf` }), {
     description: dropped > 0 ? tr("portfolio.export.pdfDropped") : tr("portfolio.export.doneDesc", { count: rows.length }),

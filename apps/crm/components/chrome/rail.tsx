@@ -13,11 +13,11 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { LogoMark, NavBadge, Tooltip, cn, useBrand, type NavModule, type SubNavItem } from "@/components/kit";
-import { useLocale, useT } from "@ezymex/i18n/react";
+import { useLocale, useT } from "@aetherismarkets/i18n/react";
 import { useTerminalPicker } from "@/components/trading/terminal-picker";
 import { activeSub, isActive } from "./nav-utils";
 
-const KEY = "ezymex.crm.rail";
+const KEY = "aetherismarkets.crm.rail";
 
 /** Expanded (labelled) or slim rail, remembered per browser. */
 export function useRailExpanded(): [boolean, (v: boolean) => void] {
@@ -40,7 +40,7 @@ export function useRailExpanded(): [boolean, (v: boolean) => void] {
   return [open, set];
 }
 
-/** The broker's mark on a brand-coloured disc (SwissCresta: the K glyph; a broker: its logo on white, or its initial). */
+/** The broker's mark on a brand-coloured disc (AetherisMarkets: the K glyph; a broker: its logo on white, or its initial). */
 export function BrandAvatar({ size = 46 }: { size?: number }) {
   const brand = useBrand();
   if (brand?.logo_url)

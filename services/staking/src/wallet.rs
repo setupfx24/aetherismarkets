@@ -1,5 +1,5 @@
 //! Wallet service client (services/wallet): `POST /v1/wallets/transfers` with
-//! `{idempotency_key, user_id, currency, amount, direction, kind, ref, note}` and `X-Ezymex-Internal:
+//! `{idempotency_key, user_id, currency, amount, direction, kind, ref, note}` and `X-AetherisMarkets-Internal:
 //! $WALLET_INTERNAL_TOKEN`. Every call is recorded in `wallet_ops` first and retried with the same key when the
 //! outcome is unknown, so nothing is charged or paid twice (the pattern of services/prop).
 //!
@@ -81,9 +81,9 @@ impl Wallet {
         let res = self
             .http
             .post(format!("{}/v1/wallets/transfers", self.base))
-            .header("x-ezymex-internal", &self.token)
-            .header("x-ezymex-tenant", t.tenant)
-            .header("x-ezymex-service", "staking")
+            .header("x-aetherismarkets-internal", &self.token)
+            .header("x-aetherismarkets-tenant", t.tenant)
+            .header("x-aetherismarkets-service", "staking")
             .json(&body)
             .send()
             .await;

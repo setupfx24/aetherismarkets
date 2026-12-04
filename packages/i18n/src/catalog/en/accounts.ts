@@ -1,6 +1,6 @@
 // Keys for this namespace. English is the source; translations live in ../<lang>/accounts.ts.
 // Account type names (Standard, Pro, ECN, Cent, ...) are product names and are not translated.
-// SwissCresta, SwissCresta Trader, SwissCresta-Live, SwissCresta-Demo, MT5, MetaTrader 5, USDT, USD, USC stay in English.
+// AetherisMarkets, AetherisMarkets Trader, AetherisMarkets-Live, AetherisMarkets-Demo, MT5, MetaTrader 5, USDT, USD, USC stay in English.
 const accounts = {
   // Badges on account rows (uppercase chips)
   "badge.live": "REAL",
@@ -90,7 +90,7 @@ const accounts = {
   "empty.openFirst": "Open your first account to start trading.",
   "empty.noLive": "No live accounts yet",
   "empty.noDemo": "No demo accounts yet",
-  "empty.liveText": "Open a live account now and get your login and passwords instantly. Fund it from your SwissCresta wallet.",
+  "empty.liveText": "Open a live account now and get your login and passwords instantly. Fund it from your AetherisMarkets wallet.",
   "empty.demoText": "A demo account comes with virtual funds on real-time prices, so you can practise without risk.",
   "error.unavailableTitle": "Trading accounts are unavailable",
   "error.unavailableText": "We couldn't reach the trading service. Your accounts and balances are safe; please try again in a moment.",
@@ -112,13 +112,13 @@ const accounts = {
   // Platforms card (demo build). WebTerminal is a product name.
   "platform.mt5Compatible": "MT5 compatible",
   "platform.title": "Trade anywhere",
-  "platform.text": "SwissCresta WebTerminal, MetaTrader 5 desktop and mobile — one login, same credentials.",
+  "platform.text": "AetherisMarkets WebTerminal, MetaTrader 5 desktop and mobile — one login, same credentials.",
   "platform.downloading": "Downloading MetaTrader 5",
   "platform.mt5Desktop": "MT5 desktop",
 
   // Account types section on the accounts list
   "types.title": "Account types",
-  "types.subtitle": "Same instruments and SwissCresta Trader on every type. Pick the pricing and position mode that suit you.",
+  "types.subtitle": "Same instruments and AetherisMarkets Trader on every type. Pick the pricing and position mode that suit you.",
   "types.footer": "Negative balance protection on every account · Leverage can be changed only with no open positions · Demo balances can be refilled a few times per day.",
   "compare.title": "Compare account types",
   "compare.subtitle": "Same instruments, platforms and protection — pick the pricing that fits your style.",
@@ -163,7 +163,7 @@ const accounts = {
   // Account row and its actions menu
   "row.trade": "Trade",
   "row.refill": "Refill",
-  "row.cantOpenTrader": "This account can't be opened in SwissCresta Trader",
+  "row.cantOpenTrader": "This account can't be opened in AetherisMarkets Trader",
   "row.openPositions": { one: "{count} open position", other: "{count} open positions" },
   "row.pendingOrders": { one: "{count} pending order", other: "{count} pending orders" },
   // Followed by the floating profit/loss amount
@@ -198,7 +198,7 @@ const accounts = {
   "fund.centAccount": "cent account (USC)",
   "fund.depositUsdt": "Deposit USDT",
   "fund.transferFromWallet": "Transfer from wallet",
-  "fund.fromWallet": "Funded from your SwissCresta wallet",
+  "fund.fromWallet": "Funded from your AetherisMarkets wallet",
   "fund.text": "Deposit USDT on BNB Chain or TRON to your wallet, then transfer it to this account instantly. USDT is credited 1:1 in USD.",
   "fund.textCent": "Deposit USDT on BNB Chain or TRON to your wallet, then transfer it to this account instantly. USDT is credited 1:1 in USD, shown ×100 in USC on a cent account.",
 
@@ -254,7 +254,7 @@ const accounts = {
   "wizard.swapFreeTitle": "Swap-free (Islamic) account",
   "wizard.swapFreeText": "No overnight swaps. A fixed admin fee may apply after 5 nights on some instruments.",
   "wizard.setPasswordTitle": "Set a trading password",
-  "wizard.setPasswordSubtitle": "Your master password for MT5 and the SwissCresta terminal. An investor (read-only) password is generated for you.",
+  "wizard.setPasswordSubtitle": "Your master password for MT5 and the AetherisMarkets terminal. An investor (read-only) password is generated for you.",
   // <client> and <risk> wrap links; keep the tags
   "wizard.agreeMock": "I agree to the <client>Client Agreement</client> and <risk>Risk Disclosure</risk>, and understand that CFDs carry a high risk of losing money.",
   "wizard.clientAgreementOpened": "Client agreement opened",
@@ -288,10 +288,10 @@ const accounts = {
   "kind.demoText": "Practise risk-free on real-time prices.",
   "kind.liveTextMock": "Trade real markets with real money. Fund instantly from your USDT wallet.",
   "kind.demoTextMock": "Practise risk-free with virtual funds on real-time prices.",
-  "kind.live.point1": "Real execution on SwissCresta-Live",
+  "kind.live.point1": "Real execution on AetherisMarkets-Live",
   "kind.live.point2": "Starts at a zero balance; funded from your wallet",
   "kind.live.point3": "Login and passwords issued instantly",
-  "kind.live.mock1": "Real execution on SwissCresta-Live servers",
+  "kind.live.mock1": "Real execution on AetherisMarkets-Live servers",
   "kind.live.mock2": "Instant USDT funding, 1:1 to USD",
   "kind.live.mock3": "Withdraw profits anytime (after KYC)",
   "kind.demo.virtualFunds": "Virtual funds (default {amount})",
@@ -307,12 +307,12 @@ const accounts = {
 
   // Open account wizard: account created
   "created.title": "Your account is ready",
-  "created.liveText": "It starts at a zero balance. Fund it from your SwissCresta wallet, then log in to SwissCresta Trader with these credentials.",
+  "created.liveText": "It starts at a zero balance. Fund it from your AetherisMarkets wallet, then log in to AetherisMarkets Trader with these credentials.",
   "created.demoText": "Loaded with {amount} in virtual funds.",
   "created.demoExpires": "Expires after {days} days without a terminal login.",
   "created.liveTextMock": "Fund it from your USDT wallet and start trading in seconds.",
   "created.demoTextMock": "Loaded with {amount} in virtual funds. Expires in {days} days.",
-  "created.openInTrader": "Open in SwissCresta Trader",
+  "created.openInTrader": "Open in AetherisMarkets Trader",
   "created.openTerminal": "Open terminal",
   "created.viewAccount": "View account",
   "created.credentials": "Login credentials",
@@ -334,7 +334,7 @@ const accounts = {
   "error.account_limit": "You have reached the maximum number of accounts of this type.",
   "error.invalid_leverage": "This leverage isn't available for the account's group.",
   "error.unavailable": "Trading service is unavailable. Please try again shortly.",
-  "toast.openTraderFailed": "Couldn't open SwissCresta Trader",
+  "toast.openTraderFailed": "Couldn't open AetherisMarkets Trader",
   "toast.exportStarted": "Statement export started",
   // {kind} is "trades" or "ledger" (export.trades / export.ledger)
   "toast.exportDesc": "#{login} · {kind} · CSV, times in UTC",
@@ -416,7 +416,7 @@ const accounts = {
   "close.subtitle": "A closed account can't be restored by you. If you may need it again, delete (archive) it instead.",
   "close.blocked": "This account can't be closed right now",
   "close.finalTitle": "Closing is final",
-  "close.final1": "Trading, transfers and SwissCresta Trader sign-in stop for good, and the login number is never reused.",
+  "close.final1": "Trading, transfers and AetherisMarkets Trader sign-in stop for good, and the login number is never reused.",
   "close.final2": "Statements and history stay available under Accounts › Archived.",
   "close.final3": "Our compliance team reviews the request and lets you know by email and in your notifications.",
   "close.whyTitle": "Why are you closing this account?",
@@ -541,7 +541,7 @@ const accounts = {
   "dormant.chip": "Inactive",
   "history.zip": "Download full history (ZIP)",
 
-  // SwissCresta FX Options in trade history, positions, orders and exports. A series code such as EURUSD-20261002-1.1000-C
+  // AetherisMarkets FX Options in trade history, positions, orders and exports. A series code such as EURUSD-20261002-1.1000-C
   // reads as "EURUSD 1.1000 Call · 2 Oct" ({date} is the expiry). Option prices are premiums in USD per contract.
   "opt.tag": "Option",
   "opt.call": "Call",
@@ -558,7 +558,7 @@ const accounts = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "Options",
   "opt.emptyOptions": "No option trades in this period",
-  "opt.emptyOptionsText": "Options you buy or sell in SwissCresta Trader appear here, with how each one ended: closed, expired or knocked out.",
+  "opt.emptyOptionsText": "Options you buy or sell in AetherisMarkets Trader appear here, with how each one ended: closed, expired or knocked out.",
   "opt.emptyCfd": "No CFD trades in this period",
   "opt.truncated": "Showing the newest {count} matching deals. Choose a shorter period to see older ones.",
 
@@ -582,7 +582,7 @@ const accounts = {
   "ledgerKind.option_settlement": "Option settlement",
   "ledgerKind.option_rebate": "Maker rebate",
 
-  // Products: an account trades CFDs or SwissCresta FX Options, never both (its account type decides). Badges, the
+  // Products: an account trades CFDs or AetherisMarkets FX Options, never both (its account type decides). Badges, the
   // open-account wizard's first step and the messages when a link or button asks for the other product.
   "label.product": "Product",
   "product.cfd": "CFD",
@@ -596,7 +596,7 @@ const accounts = {
   "product.cfdPoint3": "Charts, one-click trading and copy trading",
   "product.optionsPoint1": "Calls, puts, spreads and barrier options",
   "product.optionsPoint2": "Daily, weekly and monthly expiries",
-  "product.optionsPoint3": "Opens SwissCresta Trader straight in options mode",
+  "product.optionsPoint3": "Opens AetherisMarkets Trader straight in options mode",
   "product.cfdOnly": "This is a CFD account: options trade on an Options account.",
   "product.optionsOnly": "This is an Options account: CFD trading isn't available on it.",
   "product.noOptionsAccount": "You don't have an Options account yet. Open one in the Client Area.",

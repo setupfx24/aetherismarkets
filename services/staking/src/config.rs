@@ -6,7 +6,7 @@ use std::fmt;
 pub struct Config {
     pub bind: String,
     pub database_url: String,
-    /// Shared secret callers send in `X-Ezymex-Internal`. Empty = check disabled (development only).
+    /// Shared secret callers send in `X-AetherisMarkets-Internal`. Empty = check disabled (development only).
     pub internal_token: String,
     pub production: bool,
     /// Gateway: the client's KYC status and restrictions (`GET /v1/internal/users/{id}`).
@@ -76,7 +76,7 @@ impl Config {
         let currencies = var("STAKING_CURRENCIES", "USDT").split(',').map(|c| c.trim().to_uppercase()).filter(|c| !c.is_empty()).collect();
         Ok(Self {
             bind: var("STAKING_BIND", "127.0.0.1:8105"),
-            database_url: var("STAKING_DATABASE_URL", "postgres://postgres@127.0.0.1:5433/ezymex_staking"),
+            database_url: var("STAKING_DATABASE_URL", "postgres://postgres@127.0.0.1:5433/aetherismarkets_staking"),
             internal_token,
             production,
             gateway_url: var("GATEWAY_URL", "http://127.0.0.1:8080").trim_end_matches('/').to_string(),

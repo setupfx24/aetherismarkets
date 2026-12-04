@@ -9,7 +9,7 @@ import * as React from "react";
 import { CircleCheck, ImagePlus, Loader2, Send, Smartphone, Wallet, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Card, CardHeader, Field, Input, cn, shortHash } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { WalletError, fmt, requestId } from "../api";
 import { PayError, hasMetaMask, isMobile } from "../pay";
 import { InlineError, cleanAmount } from "../ui";

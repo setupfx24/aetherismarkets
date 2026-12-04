@@ -4,9 +4,9 @@ import * as React from "react";
 import { toast } from "sonner";
 import { BadgeCheck, Check, Info, Star, Users, Wallet } from "lucide-react";
 import { Avatar, Button, Chip, Dialog, Flag, Money, Segmented, Sparkline, SpotlightCard, SymbolAvatar, cn, formatNumber } from "@/components/kit";
-import { ACCOUNTS, WALLET } from "@ezymex/mock";
+import { ACCOUNTS, WALLET } from "@aetherismarkets/mock";
 import { productOf } from "@/components/trading/api";
-import { MARKETPLACE_TERMS, type MarketStrategy } from "@ezymex/mock/developer";
+import { MARKETPLACE_TERMS, type MarketStrategy } from "@aetherismarkets/mock/developer";
 
 export function PriceTag({ price, size = "md" }: { price: number; size?: "sm" | "md" }) {
   return price === 0 ? (

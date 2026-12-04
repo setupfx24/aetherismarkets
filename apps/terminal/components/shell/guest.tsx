@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { ArrowUpRight, ChevronDown, Keyboard, Lock, LogIn, UserPlus, UserRound } from "lucide-react";
-import { cn } from "@ezymex/ui";
-import { useT } from "@ezymex/i18n/react";
+import { cn } from "@aetherismarkets/ui";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useTerminal } from "@/lib/store";
 import { CLIENT_AREA, LOGIN_URL, REGISTER_URL } from "@/lib/guest";
 import { DropMenu } from "@/components/ui/menu";

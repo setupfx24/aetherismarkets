@@ -4,10 +4,10 @@ import * as React from "react";
 import Link from "next/link";
 import { Bot, Code2, Copy as CopyIcon, Download, Hand, Search, Workflow, X } from "lucide-react";
 import { Button, Card, Chip, DataTable, Menu, Money, PageHeader, Reveal, Segmented, SymbolCell, cn, formatMoney, formatNumber, type Column } from "@/components/kit";
-import { HISTORY, getInstrument, type ClosedTrade } from "@ezymex/mock";
-import { LIVE_ACCOUNTS, PORTFOLIO_NOW } from "@ezymex/mock/portfolio-extra";
+import { HISTORY, getInstrument, type ClosedTrade } from "@aetherismarkets/mock";
+import { LIVE_ACCOUNTS, PORTFOLIO_NOW } from "@aetherismarkets/mock/portfolio-extra";
 import { downloadCsv, downloadPdf, serverTime } from "@/components/portfolio/export";
-import { IS_DEMO as DEMO_BUILD } from "@ezymex/mock/mode";
+import { IS_DEMO as DEMO_BUILD } from "@aetherismarkets/mock/mode";
 import { LiveHistoryPage } from "@/components/trading/portfolio";
 
 const PRESETS = ["Today", "7D", "30D", "90D", "All"] as const;
@@ -128,7 +128,7 @@ function DemoTradeHistoryPage() {
       profit: t.profit,
       source: t.source,
     }));
-  const exportName = `ezymex-trades-${preset.toLowerCase()}`;
+  const exportName = `aetherismarkets-trades-${preset.toLowerCase()}`;
   const exportSub = `${accountLabel} · ${preset} · times in GMT+3`;
   const exportCsv = () => downloadCsv(exportName, exportRows());
   const exportPdf = () => downloadPdf(exportName, "Trade history", exportRows(), exportSub);

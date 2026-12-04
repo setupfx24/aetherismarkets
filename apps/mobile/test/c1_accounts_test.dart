@@ -5,17 +5,17 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:ezymex/core/config/app_config.dart';
-import 'package:ezymex/core/models/account.dart';
-import 'package:ezymex/core/models/trading.dart';
-import 'package:ezymex/features/accounts/account_actions.dart';
-import 'package:ezymex/features/accounts/account_detail_screen.dart';
-import 'package:ezymex/features/accounts/accounts_data.dart';
-import 'package:ezymex/features/accounts/accounts_screen.dart';
-import 'package:ezymex/features/accounts/open_account_screen.dart';
-import 'package:ezymex/preview/c1/preview_accounts.dart';
-import 'package:ezymex/preview/preview_data.dart' as sample;
-import 'package:ezymex/router/router.dart';
+import 'package:aetherismarkets/core/config/app_config.dart';
+import 'package:aetherismarkets/core/models/account.dart';
+import 'package:aetherismarkets/core/models/trading.dart';
+import 'package:aetherismarkets/features/accounts/account_actions.dart';
+import 'package:aetherismarkets/features/accounts/account_detail_screen.dart';
+import 'package:aetherismarkets/features/accounts/accounts_data.dart';
+import 'package:aetherismarkets/features/accounts/accounts_screen.dart';
+import 'package:aetherismarkets/features/accounts/open_account_screen.dart';
+import 'package:aetherismarkets/preview/c1/preview_accounts.dart';
+import 'package:aetherismarkets/preview/preview_data.dart' as sample;
+import 'package:aetherismarkets/router/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';

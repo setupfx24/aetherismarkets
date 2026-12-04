@@ -2,8 +2,8 @@ import type { NextRequest } from "next/server";
 import { csrf, error, reply, soft } from "@/lib/engine/server";
 import { ownerOf, support } from "@/lib/support";
 
-// SwissCresta Trader notifications BFF (the title-bar bell). Browser -> /api/notifications[/read] -> services/support
-// /v1/notifications/me… as the owner of the acting trading account (x-ezymex-login; engine session cookie).
+// AetherisMarkets Trader notifications BFF (the title-bar bell). Browser -> /api/notifications[/read] -> services/support
+// /v1/notifications/me… as the owner of the acting trading account (x-aetherismarkets-login; engine session cookie).
 // The same inbox as the Client Area bell: wallet, prop, partner, KYC, trading and support notifications.
 //
 //   GET  (root)?before&limit&unread   {items, unread, next}

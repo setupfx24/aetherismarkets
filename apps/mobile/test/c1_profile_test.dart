@@ -18,20 +18,20 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:dio/dio.dart';
-import 'package:ezymex/core/api/api_providers.dart';
-import 'package:ezymex/core/theme_controller.dart';
-import 'package:ezymex/features/profile/kyc/kyc_checks.dart';
-import 'package:ezymex/features/profile/kyc/kyc_models.dart';
-import 'package:ezymex/features/profile/kyc/kyc_upload.dart';
-import 'package:ezymex/features/profile/notification_prefs_screen.dart';
-import 'package:ezymex/features/profile/security_data.dart';
-import 'package:ezymex/features/profile/viewers_screen.dart';
-import 'package:ezymex/features/profile/widgets/change_password_card.dart';
-import 'package:ezymex/i18n/i18n.dart';
-import 'package:ezymex/preview/c1/preview_profile.dart';
-import 'package:ezymex/preview/preview_adapter.dart';
-import 'package:ezymex/router/router.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/core/api/api_providers.dart';
+import 'package:aetherismarkets/core/theme_controller.dart';
+import 'package:aetherismarkets/features/profile/kyc/kyc_checks.dart';
+import 'package:aetherismarkets/features/profile/kyc/kyc_models.dart';
+import 'package:aetherismarkets/features/profile/kyc/kyc_upload.dart';
+import 'package:aetherismarkets/features/profile/notification_prefs_screen.dart';
+import 'package:aetherismarkets/features/profile/security_data.dart';
+import 'package:aetherismarkets/features/profile/viewers_screen.dart';
+import 'package:aetherismarkets/features/profile/widgets/change_password_card.dart';
+import 'package:aetherismarkets/i18n/i18n.dart';
+import 'package:aetherismarkets/preview/c1/preview_profile.dart';
+import 'package:aetherismarkets/preview/preview_adapter.dart';
+import 'package:aetherismarkets/router/router.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -649,7 +649,7 @@ void main() {
 
     test('sign-in results and request statuses have the web tones', () {
       expect(kLoginResultTone['failed'], isNotNull);
-      expect(loginResultLabel(t, 'unknown_thing', 'SwissCresta'), 'unknown_thing');
+      expect(loginResultLabel(t, 'unknown_thing', 'AetherisMarkets'), 'unknown_thing');
       expect(kRequestStatus.keys, ['open', 'in_progress', 'completed', 'rejected', 'cancelled']);
       expect(ClientRequest.fromJson({'id': 1, 'kind': 'closure', 'status': 'in_progress'}).pending, isTrue);
     });

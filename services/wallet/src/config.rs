@@ -9,7 +9,7 @@ use std::str::FromStr;
 pub struct Config {
     pub bind: String,
     pub database_url: String,
-    /// Shared secret the BFFs / internal services send in `X-Ezymex-Internal`. Empty = check disabled (dev only).
+    /// Shared secret the BFFs / internal services send in `X-AetherisMarkets-Internal`. Empty = check disabled (dev only).
     pub internal_token: String,
     pub dev_mode: bool,
     pub json_logs: bool,
@@ -159,7 +159,7 @@ impl Config {
         }
         Ok(Self {
             bind: var("WALLET_BIND", "127.0.0.1:8095"),
-            database_url: var("WALLET_DATABASE_URL", "postgres://postgres@127.0.0.1:5433/ezymex_wallet"),
+            database_url: var("WALLET_DATABASE_URL", "postgres://postgres@127.0.0.1:5433/aetherismarkets_wallet"),
             internal_token,
             dev_mode,
             json_logs: var("WALLET_LOG_FORMAT", "json") == "json",
@@ -179,7 +179,7 @@ impl Config {
             gateway_token: var("GATEWAY_INTERNAL_TOKEN", ""),
             support_url: var("SUPPORT_URL", "http://127.0.0.1:8100").trim_end_matches('/').to_string(),
             support_token: var("SUPPORT_INTERNAL_TOKEN", ""),
-            storage_dir: var("WALLET_STORAGE_DIR", &format!("{}/.ezymex-data/wallet", home())),
+            storage_dir: var("WALLET_STORAGE_DIR", &format!("{}/.aetherismarkets-data/wallet", home())),
             max_media_bytes: 5 * 1024 * 1024,
             oxapay_api_key: var("WALLET_OXAPAY_API_KEY", ""),
             oxapay_api_url: var("WALLET_OXAPAY_API_URL", "https://api.oxapay.com").trim_end_matches('/').to_string(),
@@ -222,7 +222,7 @@ impl Config {
             gateway_token: String::new(),
             support_url: String::new(),
             support_token: String::new(),
-            storage_dir: std::env::temp_dir().join(format!("ezymex-wallet-test-{}", std::process::id())).to_string_lossy().into_owned(),
+            storage_dir: std::env::temp_dir().join(format!("aetherismarkets-wallet-test-{}", std::process::id())).to_string_lossy().into_owned(),
             max_media_bytes: 5 * 1024 * 1024,
             oxapay_api_key: String::new(),
             oxapay_api_url: String::new(),
@@ -243,8 +243,8 @@ mod tests {
 
     #[test]
     fn masks_secrets() {
-        assert_eq!(redact_url("postgres://ezymex:s3cret@127.0.0.1:5432/ezymex_wallet"), "postgres://ezymex:***@127.0.0.1:5432/ezymex_wallet");
-        assert_eq!(redact_url("postgres://postgres@127.0.0.1:5433/ezymex_wallet"), "postgres://postgres@127.0.0.1:5433/ezymex_wallet");
+        assert_eq!(redact_url("postgres://aetherismarkets:s3cret@127.0.0.1:5432/aetherismarkets_wallet"), "postgres://aetherismarkets:***@127.0.0.1:5432/aetherismarkets_wallet");
+        assert_eq!(redact_url("postgres://postgres@127.0.0.1:5433/aetherismarkets_wallet"), "postgres://postgres@127.0.0.1:5433/aetherismarkets_wallet");
         assert_eq!(redact_rpc("https://bsc.example.com/v1/?apikey=abc"), "https://bsc.example.com/v1/?***");
         assert_eq!(redact_rpc("https://rpc.example.com/0123456789abcdef0123456789"), "https://rpc.example.com/***");
         assert_eq!(redact_rpc("https://bsc-dataseed.binance.org"), "https://bsc-dataseed.binance.org");

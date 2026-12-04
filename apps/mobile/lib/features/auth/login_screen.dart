@@ -17,7 +17,7 @@ import '../../ui/ui.dart';
 import '../common/pickers.dart';
 import 'sign_in_sheet.dart';
 
-/// The picture's own near-black (assets/photos/welcome.jpg: the SwissCresta coin on wet rock, lit red). It is the
+/// The picture's own near-black (assets/photos/welcome.jpg: the AetherisMarkets coin on wet rock, lit red). It is the
 /// page's colour behind the picture, which covers the whole screen - sampled from the picture's own edges, so
 /// nothing shows a seam where the two meet.
 const Color _ink = Color(0xFF0A0708);
@@ -73,17 +73,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final t = context.t;
     final k = context.k;
     final cfg = ref.watch(configProvider);
-    final ezymex = cfg.tenantDefault;
+    final aetherismarkets = cfg.tenantDefault;
     final mq = MediaQuery.of(context);
     final h = mq.size.height;
     // the broker's colour may be dark: then the texts and pills swap to white
-    final bg = ezymex ? _ink : k.ember;
-    // SwissCresta's own picture is dark, so its texts take the dark treatment too: white headline, white pills with
+    final bg = aetherismarkets ? _ink : k.ember;
+    // AetherisMarkets's own picture is dark, so its texts take the dark treatment too: white headline, white pills with
     // dark text. A broker's colour decides the same thing for itself.
-    final onDark = ezymex || ThemeData.estimateBrightnessForColor(bg) == Brightness.dark;
+    final onDark = aetherismarkets || ThemeData.estimateBrightnessForColor(bg) == Brightness.dark;
     final ink = onDark ? Colors.white : _inkOnPhoto;
     final inkFg = onDark ? _inkOnPhoto : Colors.white;
-    final demo = ezymex && t.has('auth.demo.tryCta');
+    final demo = aetherismarkets && t.has('auth.demo.tryCta');
     // sign-up switched off by the broker (flag client_registration): Log in only
     final registration = cfg.flag('client_registration', fallback: true);
 
@@ -96,7 +96,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            if (ezymex) ...[
+            if (aetherismarkets) ...[
               const ColoredBox(color: _ink),
               // The picture is one composition - the coin centred, rock above and below - so it fills the screen
               // rather than starting under the headline as the old one did. Centred, so a taller phone crops the
@@ -132,7 +132,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               right: 24,
               top: h * 0.26,
               child: Text(
-                ezymex ? t('app.welcome.title') : cfg.tenantName,
+                aetherismarkets ? t('app.welcome.title') : cfg.tenantName,
                 key: const ValueKey('welcome-title'),
                 textAlign: TextAlign.center,
                 style: context.text.largeTitle.copyWith(fontSize: 42, fontWeight: FontWeight.w800, height: 1.0, letterSpacing: -1, color: ink),

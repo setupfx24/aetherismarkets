@@ -1,8 +1,8 @@
 // The order sheet's rules before anything is sent (volume limits and step, a pending price, stops on the right side,
 // the comment, the account's restrictions, the market state), which prices a pending order's entry can take, the body
 // of `POST trade/orders`, SL / TP by pips or money (cent accounts type money in USC) and sizing by risk.
-import 'package:ezymex/features/terminal/core/order.dart';
-import 'package:ezymex/features/terminal/core/trade_math.dart';
+import 'package:aetherismarkets/features/terminal/core/order.dart';
+import 'package:aetherismarkets/features/terminal/core/trade_math.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fixtures.dart';

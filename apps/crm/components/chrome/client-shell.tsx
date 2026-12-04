@@ -13,8 +13,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
 import { Button, CommandPalette, LanguageMenu, MarketBoundary, ThemeToggle, TooltipProvider, cn, type NavModule } from "@/components/kit";
-import { IS_DEMO } from "@ezymex/mock";
-import { useT } from "@ezymex/i18n/react";
+import { IS_DEMO } from "@aetherismarkets/mock";
+import { useT } from "@aetherismarkets/i18n/react";
 import { CRM_COMMANDS, NAV, localizeCommands, localizeNav } from "@/lib/nav";
 import { navForFeatures, useFeatures, useModule, usePageOn } from "@/components/tenant-config";
 import { TERMINAL_URL } from "@/lib/live";
@@ -92,7 +92,7 @@ export function ClientShell({ children }: { children: React.ReactNode }) {
   ) : (
     <a href={TERMINAL_URL} target="_blank" rel="noopener" className="hidden md:block">
       <Button variant="ink">
-        {t("shell.ezymexTrader")} <ArrowUpRight className="rtl:-scale-x-100" />
+        {t("shell.aetherismarketsTrader")} <ArrowUpRight className="rtl:-scale-x-100" />
       </Button>
     </a>
   );

@@ -1,14 +1,14 @@
 "use client";
 
 // Brand promotions (services/growth banners of kind banner / event / post): the data hooks of the dashboard's hero
-// carousel and Events & updates (demo builds read @ezymex/mock/promotions), event dates in the reader's time zone, the
+// carousel and Events & updates (demo builds read @aetherismarkets/mock/promotions), event dates in the reader's time zone, the
 // date badge and the post body (the Academy's markdown subset as React elements, never HTML).
 
 import * as React from "react";
-import { IS_DEMO } from "@ezymex/mock/mode";
-import { PROMO_HERO, PROMO_UPDATES, promoById } from "@ezymex/mock/promotions";
-import { intlTag } from "@ezymex/i18n/locales";
-import { useFormat, useT } from "@ezymex/i18n/react";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import { PROMO_HERO, PROMO_UPDATES, promoById } from "@aetherismarkets/mock/promotions";
+import { intlTag } from "@aetherismarkets/i18n/locales";
+import { useFormat, useT } from "@aetherismarkets/i18n/react";
 import { cn } from "@/components/kit";
 import { Inline, parseBlocks } from "@/components/academy/live/markdown";
 import { GrowthApiError, growthApi, useGrowth, type BannerView, type OfferView, type PostView, type PostsPage } from "./api";

@@ -1,18 +1,18 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens SwissCresta Trader in options mode.
+// AetherisMarkets FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens AetherisMarkets Trader in options mode.
 const options: NsMessages<"options"> = {
   // Navigation entry
   "nav.title": "Opsi",
 
   // Page header
-  "page.title": "SwissCresta FX Options",
-  "page.subtitle": "Beli atau jual opsi forex, emas, perak, dan minyak langsung di SwissCresta Trader.",
+  "page.title": "AetherisMarkets FX Options",
+  "page.subtitle": "Beli atau jual opsi forex, emas, perak, dan minyak langsung di AetherisMarkets Trader.",
   "page.statusReady": "Siap trading",
   "page.learnCourse": "Kursus opsi",
 
   // Hero card
-  "hero.eyebrow": "Baru di SwissCresta Trader",
+  "hero.eyebrow": "Baru di AetherisMarkets Trader",
   "hero.title": "Opsi di 13 pasar, dibuat mudah",
   "hero.text": "Opsi gaya Eropa untuk pasangan mata uang forex mayor dan silang, emas, perak, dan minyak mentah. Pilih jatuh tempo harian, mingguan, atau bulanan. Setiap opsi diselesaikan secara tunai dalam dolar AS, sehingga Anda tidak pernah menerima penyerahan fisik apa pun.",
   "hero.feature.underlyings.title": "13 aset dasar",
@@ -56,16 +56,16 @@ const options: NsMessages<"options"> = {
   "terms.inShort": "Singkatnya",
   "terms.point.buy": "Membeli opsi: kerugian maksimal Anda sebesar yang Anda bayar.",
   "terms.point.sell": "Menjual opsi bisa rugi lebih besar daripada yang Anda terima, dan menggunakan margin.",
-  "terms.point.prices": "Harga ditentukan di order book SwissCresta dan oleh SwissCresta.",
+  "terms.point.prices": "Harga ditentukan di order book AetherisMarkets dan oleh AetherisMarkets.",
   "terms.point.settle": "Opsi diselesaikan secara tunai saat jatuh tempo.",
   "terms.englishNote": "Teks lengkap di bawah ini adalah versi yang mengikat, dalam bahasa Inggris.",
   "terms.acceptedOn": "Anda menyetujui versi {version} pada {date}.",
   "terms.close": "Tutup",
   "terms.unavailable": "Ketentuan opsi sedang tidak tersedia. Silakan coba lagi nanti.",
 
-  // SwissCresta Trader button
-  "trade.ready": "Semua sudah siap. Opsi dibuka di SwissCresta Trader, pada akun yang sama dengan CFD Anda.",
-  "trade.cta": "Trading opsi di SwissCresta Trader",
+  // AetherisMarkets Trader button
+  "trade.ready": "Semua sudah siap. Opsi dibuka di AetherisMarkets Trader, pada akun yang sama dengan CFD Anda.",
+  "trade.cta": "Trading opsi di AetherisMarkets Trader",
   "trade.chooseAccount": "Pilih akun",
   "trade.noAccount": "Anda memerlukan akun trading aktif untuk trading opsi.",
   "trade.openAccount": "Buka akun",
@@ -74,7 +74,7 @@ const options: NsMessages<"options"> = {
   "trade.demo": "Demo",
 
   // Key facts card
-  "facts.title": "Cara kerja SwissCresta FX Options",
+  "facts.title": "Cara kerja AetherisMarkets FX Options",
   "facts.style": "Gaya Eropa: dieksekusi otomatis saat jatuh tempo, tidak pernah sebelumnya.",
   "facts.premium": "Premi dalam USD per kontrak; pembeli membayarnya penuh saat membuka posisi.",
   "facts.contracts": "Satu kontrak: 10,000 unit mata uang, 1 ounce emas, 50 ounce perak, atau 10 barel minyak.",

@@ -18,13 +18,13 @@ export async function growth<T = unknown>(
   init: { method?: Method; body?: unknown; raw?: ArrayBuffer; binary?: boolean; staff: GatewayStaff; timeoutMs?: number },
 ): Promise<{ status: number; data: T; headers?: Headers; bytes?: ArrayBuffer }> {
   const headers: Record<string, string> = {
-    "x-ezymex-internal": GROWTH_TOKEN,
-    "x-ezymex-tenant": init.staff.tenant?.slug || "ezymex",
-    "x-ezymex-staff-id": String(init.staff.id),
-    "x-ezymex-staff-name": encodeURIComponent(init.staff.name || init.staff.email),
-    "x-ezymex-staff-role": init.staff.role,
+    "x-aetherismarkets-internal": GROWTH_TOKEN,
+    "x-aetherismarkets-tenant": init.staff.tenant?.slug || "aetherismarkets",
+    "x-aetherismarkets-staff-id": String(init.staff.id),
+    "x-aetherismarkets-staff-name": encodeURIComponent(init.staff.name || init.staff.email),
+    "x-aetherismarkets-staff-role": init.staff.role,
     // the marketing permissions the BFF resolved (gateway RBAC, custom roles included); the service honours them
-    "x-ezymex-staff-perms": MARKETING_PERMS.filter((p) => marketingAllow(init.staff, p)).join(",") || "none",
+    "x-aetherismarkets-staff-perms": MARKETING_PERMS.filter((p) => marketingAllow(init.staff, p)).join(",") || "none",
   };
   let body: BodyInit | undefined;
   if (init.raw !== undefined) {

@@ -1,4 +1,4 @@
-//! SwissCresta prop firm service (:8097). See services/prop/README.md.
+//! AetherisMarkets prop firm service (:8097). See services/prop/README.md.
 
 use std::sync::Arc;
 

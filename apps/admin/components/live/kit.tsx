@@ -7,10 +7,10 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Chip, EmptyState, IconButton, Skeleton, cn, formatDateTime, type ChipTone } from "@ezymex/ui";
-import { readCached, writeCached } from "@ezymex/ui/swr-cache";
-import { downloadTablePdf } from "@ezymex/ui/table-pdf";
-import { downloadTableXlsx } from "@ezymex/ui/table-xlsx";
+import { Button, Chip, EmptyState, IconButton, Skeleton, cn, formatDateTime, type ChipTone } from "@aetherismarkets/ui";
+import { readCached, writeCached } from "@aetherismarkets/ui/swr-cache";
+import { downloadTablePdf } from "@aetherismarkets/ui/table-pdf";
+import { downloadTableXlsx } from "@aetherismarkets/ui/table-xlsx";
 
 export type ApiErr = { code: string; message: string; field?: string };
 
@@ -42,7 +42,7 @@ const OFFLINE: ApiErr = { code: "offline", message: "You're offline. This refres
 
 /** GET a BFF endpoint. `url = null` skips the request. Re-fetches when `url` changes; `reload()` forces it.
  *  A page opened again starts from the last answer of this tab (dimmed as `loading`, like a poll) while it refetches
- *  (@ezymex/ui/swr-cache: per signed-in staff member, cleared by any write). */
+ *  (@aetherismarkets/ui/swr-cache: per signed-in staff member, cleared by any write). */
 export function useApi<T>(url: string | null, opts: { refreshMs?: number } = {}) {
   const [data, setData] = React.useState<T | null>(() => (url ? (readCached<T>(url) ?? null) : null));
   const [error, setError] = React.useState<ApiErr | null>(null);
@@ -328,7 +328,7 @@ export function downloadCsv(name: string, header: string[], rows: (string | numb
  * the CSV beside this button is the one to use when that matters.
  */
 export function downloadPdf(name: string, title: string, header: string[], rows: (string | number | null | undefined)[][], subtitle?: string) {
-  const { dropped } = downloadTablePdf(name, header, rows, { title, subtitle, footer: "SwissCresta Back Office" });
+  const { dropped } = downloadTablePdf(name, header, rows, { title, subtitle, footer: "AetherisMarkets Back Office" });
   toast.success(`${name}.pdf downloaded`, {
     description: dropped > 0 ? `${rows.length} rows · some characters are not in this format's font` : `${rows.length} rows`,
   });

@@ -1,5 +1,5 @@
-import 'package:ezymex/core/format/format.dart';
-import 'package:ezymex/ui/color_mix.dart';
+import 'package:aetherismarkets/core/format/format.dart';
+import 'package:aetherismarkets/ui/color_mix.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';

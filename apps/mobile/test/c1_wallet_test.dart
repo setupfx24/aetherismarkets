@@ -5,20 +5,20 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:ezymex/core/api/api_providers.dart';
-import 'package:ezymex/core/models/account.dart';
-import 'package:ezymex/core/models/user.dart';
-import 'package:ezymex/features/wallet/deposit_screen.dart';
-import 'package:ezymex/features/wallet/transfer_screen.dart';
-import 'package:ezymex/features/wallet/wallet_api.dart';
-import 'package:ezymex/features/wallet/wallet_history_screen.dart';
-import 'package:ezymex/features/wallet/wallet_screen.dart';
-import 'package:ezymex/features/wallet/withdraw_screen.dart';
-import 'package:ezymex/i18n/t.dart';
-import 'package:ezymex/preview/c1/preview_wallet.dart';
-import 'package:ezymex/preview/preview_data.dart';
-import 'package:ezymex/router/router.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/core/api/api_providers.dart';
+import 'package:aetherismarkets/core/models/account.dart';
+import 'package:aetherismarkets/core/models/user.dart';
+import 'package:aetherismarkets/features/wallet/deposit_screen.dart';
+import 'package:aetherismarkets/features/wallet/transfer_screen.dart';
+import 'package:aetherismarkets/features/wallet/wallet_api.dart';
+import 'package:aetherismarkets/features/wallet/wallet_history_screen.dart';
+import 'package:aetherismarkets/features/wallet/wallet_screen.dart';
+import 'package:aetherismarkets/features/wallet/withdraw_screen.dart';
+import 'package:aetherismarkets/i18n/t.dart';
+import 'package:aetherismarkets/preview/c1/preview_wallet.dart';
+import 'package:aetherismarkets/preview/preview_data.dart';
+import 'package:aetherismarkets/router/router.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -212,14 +212,14 @@ void main() {
     });
 
     test('MetaMask and TronLink deep links open this deposit in the wallet app', () {
-      expect(appHost('https://app.ezymex.com'), 'app.ezymex.com');
+      expect(appHost('https://app.aetherismarkets.com'), 'app.aetherismarkets.com');
       expect(appHost('http://127.0.0.1:3000'), '127.0.0.1:3000');
-      expect(metamaskDeepLink('app.ezymex.com', 'dep_abc'), 'https://metamask.app.link/dapp/app.ezymex.com/wallet/deposit?intent=dep_abc');
-      final tl = Uri.parse(tronlinkDeepLink('app.ezymex.com', 'dep_abc'));
+      expect(metamaskDeepLink('app.aetherismarkets.com', 'dep_abc'), 'https://metamask.app.link/dapp/app.aetherismarkets.com/wallet/deposit?intent=dep_abc');
+      final tl = Uri.parse(tronlinkDeepLink('app.aetherismarkets.com', 'dep_abc'));
       expect(tl.scheme, 'tronlinkoutside');
       expect(tl.host, 'pull.activity');
       final param = jsonDecode(tl.queryParameters['param']!) as Map;
-      expect(param, {'url': 'https://app.ezymex.com/wallet/deposit?intent=dep_abc', 'action': 'open', 'protocol': 'tronlink', 'version': '1.0'});
+      expect(param, {'url': 'https://app.aetherismarkets.com/wallet/deposit?intent=dep_abc', 'action': 'open', 'protocol': 'tronlink', 'version': '1.0'});
       expect(walletAppLink('bsc', 'h', 'dep_x'), startsWith('https://metamask.app.link/'));
       expect(walletAppLink('tron', 'h', 'dep_x'), startsWith('tronlinkoutside://'));
       expect(chainLabel('bsc'), (name: 'BNB Smart Chain', short: 'BEP20', wallet: 'MetaMask'));

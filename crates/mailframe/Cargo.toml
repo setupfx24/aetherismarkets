@@ -2,7 +2,7 @@
 name = "mailframe"
 version = "0.1.0"
 edition = "2024"
-description = "The one HTML frame every SwissCresta email is sent in"
+description = "The one HTML frame every AetherisMarkets email is sent in"
 
 [lib]
 path = "src/lib.rs"

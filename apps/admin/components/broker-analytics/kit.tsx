@@ -1,12 +1,12 @@
 "use client";
 
 // Shared pieces of Analytics → Traders and Broker risk: formatting, vertical count bars, flag / routing chips and
-// the client cell. Data shapes: @ezymex/mock/admin-broker-analytics (= the reports service responses).
+// the client cell. Data shapes: @aetherismarkets/mock/admin-broker-analytics (= the reports service responses).
 
 import * as React from "react";
 import { motion } from "motion/react";
-import { Chip, Flag, Tooltip, cn } from "@ezymex/ui";
-import type { BookMix, RouteHint, TraderPeriod, TraderRow } from "@ezymex/mock/admin-broker-analytics";
+import { Chip, Flag, Tooltip, cn } from "@aetherismarkets/ui";
+import type { BookMix, RouteHint, TraderPeriod, TraderRow } from "@aetherismarkets/mock/admin-broker-analytics";
 import { compactMoney } from "@/components/analytics/stacked-bars";
 
 export { compactMoney };

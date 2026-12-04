@@ -1,6 +1,6 @@
-// What the Client Area shows in live builds (NEXT_PUBLIC_EZYMEX_MODE unset or "live").
+// What the Client Area shows in live builds (NEXT_PUBLIC_AETHERIS_MODE unset or "live").
 // Only pages backed by real data are rendered; every other path shows a "Coming soon" state
-// (see components/live-gate.tsx). Demo builds (NEXT_PUBLIC_EZYMEX_MODE=demo) render everything.
+// (see components/live-gate.tsx). Demo builds (NEXT_PUBLIC_AETHERIS_MODE=demo) render everything.
 
 /** Path prefixes rendered in live builds ("/" matches only the dashboard itself). */
 export const LIVE_PAGES = ["/", "/markets", "/profile", "/support", "/accounts", "/overview", "/performance", "/history", "/ledger", "/statements", "/social", "/partner", "/academy", "/prop", "/wallet", "/developer", "/rewards", "/news", "/calendar", "/options", "/updates", "/staking", "/offers"] as const;
@@ -24,11 +24,11 @@ export function soonFor(pathname: string): SoonModule | undefined {
   return SOON_MODULES.find((m) => pathname === m.prefix || pathname.startsWith(m.prefix + "/"));
 }
 
-/** SwissCresta Trader (the trading terminal) — charts and prices there are live. Absolute (same default as
+/** AetherisMarkets Trader (the trading terminal) — charts and prices there are live. Absolute (same default as
  * next.config.ts), so <Link>s to it are never prefetched through the cross-origin /trade redirect. */
 export const TERMINAL_URL = (process.env.NEXT_PUBLIC_TERMINAL_URL ?? "http://localhost:3002").replace(/\/+$/, "");
 
-export const SUPPORT_EMAIL = "support@ezymex.com";
+export const SUPPORT_EMAIL = "support@aetherismarkets.com";
 
 /** The public website, where the legal documents live (Client Agreement, Risk Disclosure, Privacy Policy). */
-export const WEBSITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ezymex.com").replace(/\/+$/, "");
+export const WEBSITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://aetherismarkets.com").replace(/\/+$/, "");

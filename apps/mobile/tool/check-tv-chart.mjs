@@ -73,7 +73,7 @@ const ctx = {
   // the datafeed the page hands the library is kept, so the test can play the library's side of it
   TradingView: { widget: function (opts) { calls.push("widget()"); ctx.__datafeed = opts.datafeed; ctx.__opts = opts; return widget; } },
   document: { getElementById: () => el, querySelector: () => null, createElement: () => ({ style: {}, classList: { add() {}, remove() {} }, addEventListener() {}, remove() {} }) },
-  window: { EzymexChart: { postMessage: (s) => posted.push(JSON.parse(s)) } },
+  window: { AetherisMarketsChart: { postMessage: (s) => posted.push(JSON.parse(s)) } },
 };
 ctx.window.window = ctx.window;
 vm.createContext(ctx);

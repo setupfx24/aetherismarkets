@@ -8,10 +8,10 @@
 import * as React from "react";
 import { ListCollapse, X } from "lucide-react";
 import { toast } from "@/lib/notify";
-import { getInstrument, instrumentSpec, priceFeed } from "@ezymex/mock";
-import { cn, useQuote } from "@ezymex/ui";
-import { useT } from "@ezymex/i18n/react";
-import type { MessageKey } from "@ezymex/i18n";
+import { getInstrument, instrumentSpec, priceFeed } from "@aetherismarkets/mock";
+import { cn, useQuote } from "@aetherismarkets/ui";
+import { useT } from "@aetherismarkets/i18n/react";
+import type { MessageKey } from "@aetherismarkets/i18n";
 import { useGroupOpen, usePositionProfit, usePositionsProfit, useTerminal } from "@/lib/store";
 import { dragPendingDraft, pendingDraft, usePendingDraft } from "@/lib/pending-draft";
 import { askConfirm } from "@/components/dialogs/confirm";

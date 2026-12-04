@@ -1,0 +1,21 @@
+[Unit]
+Description=Aetheris Markets growth: rewards and marketing (:8101)
+After=network-online.target postgresql.service aetherismarkets-gateway.service aetherismarkets-trading.service aetherismarkets-wallet.service
+Wants=network-online.target
+
+[Service]
+User=aetherismarkets
+WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/growth
+EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+Environment=RUST_LOG=info
+Environment=GROWTH_ENV=production
+Environment=GROWTH_BIND=127.0.0.1:8101
+ExecStart=/home/aetherismarkets/aetherismarkets/target/release/growth
+Restart=always
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=20
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

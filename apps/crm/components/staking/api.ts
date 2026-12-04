@@ -1,14 +1,14 @@
 "use client";
 
 // Browser side of the staking BFF (app/api/staking/[[...path]]/route.ts). Demo builds answer from
-// @ezymex/mock/staking with the same shapes, so the pages are one set of components. Shapes:
+// @aetherismarkets/mock/staking with the same shapes, so the pages are one set of components. Shapes:
 // services/staking/README.md.
 
 import * as React from "react";
-import type { MessageKey } from "@ezymex/i18n";
-import { tr } from "@ezymex/i18n/react";
-import { IS_DEMO } from "@ezymex/mock/mode";
-import { readCached, writeCached } from "@ezymex/ui/swr-cache";
+import type { MessageKey } from "@aetherismarkets/i18n";
+import { tr } from "@aetherismarkets/i18n/react";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import { readCached, writeCached } from "@aetherismarkets/ui/swr-cache";
 
 /* ------------------------------------------------------------------ */
 /* Service shapes                                                      */
@@ -172,7 +172,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Demo builds: the mock data for a GET path. */
 async function demoGet(path: string): Promise<unknown> {
-  const m = await import("@ezymex/mock/staking");
+  const m = await import("@aetherismarkets/mock/staking");
   await sleep(150);
   const [route] = path.split("?");
   if (route === "plans") return m.STAKING_PLANS;
@@ -222,7 +222,7 @@ export async function stakingApi<T>(path: string, init?: { body?: unknown; signa
 }
 
 /** Polls `path` every `ms` while the tab is visible (0 = once). Opened again, a page starts from this tab's last
- *  answer while it refetches (@ezymex/ui/swr-cache). */
+ *  answer while it refetches (@aetherismarkets/ui/swr-cache). */
 export function useStaking<T>(path: string | null, ms = 0) {
   const [data, setData] = React.useState<T | null>(() => (path ? (readCached<T>(`staking:${path}`) ?? null) : null));
   const [error, setError] = React.useState<StakingError | null>(null);

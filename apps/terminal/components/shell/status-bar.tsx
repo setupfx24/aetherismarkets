@@ -8,9 +8,9 @@
 // clock are on its tooltip - the chart prints that clock two rows above, so the bar does not print it again.
 import * as React from "react";
 import { ArrowDown, ChevronDown, ChevronUp } from "lucide-react";
-import { priceFeed } from "@ezymex/mock";
-import { cn, useFeedMode } from "@ezymex/ui";
-import { useT } from "@ezymex/i18n/react";
+import { priceFeed } from "@aetherismarkets/mock";
+import { cn, useFeedMode } from "@aetherismarkets/ui";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useTerminal } from "@/lib/store";
 import { useQps } from "@/lib/market";
 import { serverTime, serverZone } from "@/lib/trading";

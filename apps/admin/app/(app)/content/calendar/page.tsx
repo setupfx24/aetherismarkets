@@ -1,7 +1,7 @@
 "use client";
 
-import { EmptyState } from "@ezymex/ui";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { EmptyState } from "@aetherismarkets/ui";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveCalendarAdmin } from "@/components/news-live/calendar";
 
 export default function CalendarAdminPage() {

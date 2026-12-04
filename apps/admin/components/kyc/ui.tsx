@@ -1,6 +1,6 @@
 "use client";
 
-import { Chip, cn, type ChipTone } from "@ezymex/ui";
+import { Chip, cn, type ChipTone } from "@aetherismarkets/ui";
 import type { CaseStatus, Sla } from "./types";
 
 export const STATUS: Record<CaseStatus, { tone: ChipTone; label: string }> = {

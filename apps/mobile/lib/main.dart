@@ -1,4 +1,4 @@
-// SwissCresta: the Client Area and SwissCresta Trader as one native app (Android first). See README.md.
+// AetherisMarkets: the Client Area and AetherisMarkets Trader as one native app (Android first). See README.md.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -31,7 +31,7 @@ Future<void> main() async {
         i18nBootProvider.overrideWithValue(results[0] as I18nBundle),
         appInfoProvider.overrideWithValue(results[1] as AppInfo),
       ],
-      child: const EzymexApp(),
+      child: const AetherisMarketsApp(),
     ),
   );
 }

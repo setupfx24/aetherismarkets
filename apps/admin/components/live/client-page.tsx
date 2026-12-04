@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, EyeOff, UserX } from "lucide-react";
-import { Card, EmptyState, PageHeader, Reveal, buttonVariants } from "@ezymex/ui";
+import { Card, EmptyState, PageHeader, Reveal, buttonVariants } from "@aetherismarkets/ui";
 import { ClientDetailView, ClientHeader } from "./client-detail";
 import { ClientControlsProvider, ClientControlsSection, ClientStaffActions } from "@/components/clients/client-controls";
 import { ClientManageMenu, type ManageResult } from "@/components/clients/manage";

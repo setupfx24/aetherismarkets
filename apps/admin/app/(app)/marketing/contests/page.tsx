@@ -21,11 +21,11 @@ import {
   Sparkline,
   StatusChip,
   cn,
-} from "@ezymex/ui";
-import { MKT_CONTESTS, MKT_LEADERBOARD, type MktContest } from "@ezymex/mock/admin-growth-marketing";
+} from "@aetherismarkets/ui";
+import { MKT_CONTESTS, MKT_LEADERBOARD, type MktContest } from "@aetherismarkets/mock/admin-growth-marketing";
 import { ContestWizard, rankIcon } from "@/components/marketing/contest-wizard";
 import { daysFromToday, fmtDate, fmtInt, fmtK } from "@/components/marketing/kit";
-import { IS_DEMO } from "@ezymex/mock/mode";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LiveContests } from "@/components/marketing/live/contests";
 
 type F = "all" | "running" | "scheduled" | "completed";

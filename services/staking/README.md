@@ -1,6 +1,6 @@
-# SwissCresta staking (Earn)
+# Aetheris Markets staking (Earn)
 
-Rust service on `127.0.0.1:8105`, database `ezymex_staking` (created and migrated on start). Clients lock wallet funds
+Rust service on `127.0.0.1:8105`, database `aetherismarkets_staking` (created and migrated on start). Clients lock wallet funds
 in a plan for its term; the admin sets each month's return per plan; a monthly settlement is created from those rates
 and approved by a second staff member; returns are credited to the wallets. The principal goes back to the wallet
 automatically at maturity. There is **no early withdrawal**, and rates are **never promised in advance**.
@@ -42,13 +42,13 @@ Module switch: `staking` in the gateway catalogue (off by default; the broker sw
 
 ## API
 
-Every route except `GET /health` needs `X-Ezymex-Internal: $STAKING_INTERNAL_TOKEN` and takes the tenant slug in
-`X-Ezymex-Tenant` (default `ezymex`). Errors: `{"error": {"code", "message", "field"?}}`; rule refusals are `422` with a
+Every route except `GET /health` needs `X-Aetheris Markets-Internal: $STAKING_INTERNAL_TOKEN` and takes the tenant slug in
+`X-Aetheris Markets-Tenant` (default `aetherismarkets`). Errors: `{"error": {"code", "message", "field"?}}`; rule refusals are `422` with a
 code (`below_minimum`, `above_maximum`, `user_limit`, `capacity_reached`, `kyc_required`, `wallet_restricted`,
 `terms_required`, `risk_ack_required`, `insufficient_funds`, `payment_failed`, `plan_unavailable`, …);
 `503 payment_pending` when the wallet hasn't confirmed yet (safe to retry with the same key).
 
-### Client (`X-Ezymex-User-Id`, optional `X-Ezymex-Name`)
+### Client (`X-Aetheris Markets-User-Id`, optional `X-Aetheris Markets-Name`)
 
 | Route | |
 |---|---|
@@ -58,7 +58,7 @@ code (`below_minimum`, `above_maximum`, `user_limit`, `capacity_reached`, `kyc_r
 | `GET /v1/staking/me/positions` · `/{id}` | positions; one position with its monthly returns and accepted terms |
 | `POST /v1/staking/me/positions` | `{planId, amount, idempotencyKey, acceptTerms, acceptRisk}` → `{position, terms, returns}` |
 
-### Back Office (`X-Ezymex-Staff-Id`, `-Name`, `-Role`, `-Perms`)
+### Back Office (`X-Aetheris Markets-Staff-Id`, `-Name`, `-Role`, `-Perms`)
 
 `staking.read` for reads; `staking.write` for plans, rates and creating a settlement; `staking.approve` for approve /
 reject / retry; `staking.export` for the full positions export. Writes take `reason`.
@@ -81,7 +81,7 @@ All paths are under `/v1/staking/admin/`.
 | Variable | Default |
 |---|---|
 | `STAKING_BIND` | `127.0.0.1:8105` |
-| `STAKING_DATABASE_URL` | `postgres://postgres@127.0.0.1:5433/ezymex_staking` |
+| `STAKING_DATABASE_URL` | `postgres://postgres@127.0.0.1:5433/aetherismarkets_staking` |
 | `STAKING_INTERNAL_TOKEN` | required when `STAKING_ENV=production` |
 | `STAKING_CURRENCIES` | `USDT` |
 | `STAKING_WORKERS` | `true` (reconciler, settlement transfers, maturities) |

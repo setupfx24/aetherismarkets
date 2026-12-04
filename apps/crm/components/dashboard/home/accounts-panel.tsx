@@ -9,7 +9,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Eye, EyeOff, Plus } from "lucide-react";
 import { setBalancesHidden, useBalancesHidden } from "./hide-balances";
 import { Button, CopyButton, LogoMark, Skeleton, cn, formatMoney } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 
 export type CardAccount = {
   login: string;

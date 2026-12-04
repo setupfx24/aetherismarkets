@@ -3,14 +3,14 @@
 // order request, RFQ ratios and the options stream frames.
 import 'dart:math' as math;
 
-import 'package:ezymex/features/terminal/core/models.dart' show LivePos;
-import 'package:ezymex/features/terminal/options/core/data.dart';
-import 'package:ezymex/features/terminal/options/core/math.dart';
-import 'package:ezymex/features/terminal/options/core/models.dart';
-import 'package:ezymex/features/terminal/options/core/pricer.dart';
-import 'package:ezymex/features/terminal/options/core/store.dart';
-import 'package:ezymex/features/terminal/options/ui/book_ticket.dart';
-import 'package:ezymex/features/terminal/options/ui/simple.dart';
+import 'package:aetherismarkets/features/terminal/core/models.dart' show LivePos;
+import 'package:aetherismarkets/features/terminal/options/core/data.dart';
+import 'package:aetherismarkets/features/terminal/options/core/math.dart';
+import 'package:aetherismarkets/features/terminal/options/core/models.dart';
+import 'package:aetherismarkets/features/terminal/options/core/pricer.dart';
+import 'package:aetherismarkets/features/terminal/options/core/store.dart';
+import 'package:aetherismarkets/features/terminal/options/ui/book_ticket.dart';
+import 'package:aetherismarkets/features/terminal/options/ui/simple.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, dynamic> quote(

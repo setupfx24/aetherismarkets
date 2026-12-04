@@ -1,22 +1,22 @@
 // Dashboard (agent C1): the web's rules for the statistics series, the getting-started steps, the market clock, the
 // movers, the calendar rows and the news map; and the page itself on the sample API, in the web's phone order.
-import 'package:ezymex/core/config/app_config.dart';
-import 'package:ezymex/core/format/format.dart';
-import 'package:ezymex/core/models/account.dart';
-import 'package:ezymex/core/models/user.dart';
-import 'package:ezymex/core/models/wallet.dart';
-import 'package:ezymex/data/client_data.dart';
-import 'package:ezymex/features/common/system_screens.dart';
-import 'package:ezymex/features/dashboard/dashboard_data.dart';
-import 'package:ezymex/features/dashboard/dashboard_screen.dart';
-import 'package:ezymex/features/dashboard/widgets/markets_cards.dart';
-import 'package:ezymex/features/dashboard/widgets/more_cards.dart';
-import 'package:ezymex/features/dashboard/widgets/statistic_card.dart';
-import 'package:ezymex/features/markets/instruments.dart';
-import 'package:ezymex/features/support/ask_ai.dart';
-import 'package:ezymex/i18n/i18n.dart';
-import 'package:ezymex/preview/preview_data.dart';
-import 'package:ezymex/router/router.dart';
+import 'package:aetherismarkets/core/config/app_config.dart';
+import 'package:aetherismarkets/core/format/format.dart';
+import 'package:aetherismarkets/core/models/account.dart';
+import 'package:aetherismarkets/core/models/user.dart';
+import 'package:aetherismarkets/core/models/wallet.dart';
+import 'package:aetherismarkets/data/client_data.dart';
+import 'package:aetherismarkets/features/common/system_screens.dart';
+import 'package:aetherismarkets/features/dashboard/dashboard_data.dart';
+import 'package:aetherismarkets/features/dashboard/dashboard_screen.dart';
+import 'package:aetherismarkets/features/dashboard/widgets/markets_cards.dart';
+import 'package:aetherismarkets/features/dashboard/widgets/more_cards.dart';
+import 'package:aetherismarkets/features/dashboard/widgets/statistic_card.dart';
+import 'package:aetherismarkets/features/markets/instruments.dart';
+import 'package:aetherismarkets/features/support/ask_ai.dart';
+import 'package:aetherismarkets/i18n/i18n.dart';
+import 'package:aetherismarkets/preview/preview_data.dart';
+import 'package:aetherismarkets/router/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -283,7 +283,7 @@ void main() {
       expect(find.byType(DashboardScreen), findsOneWidget);
       // the picture keeps its headline, without the way into FX Options
       expect(find.text('Start trading options'), findsNothing);
-      // Ask SwissCresta AI answers over the support chat; the floating chat goes with it
+      // Ask AetherisMarkets AI answers over the support chat; the floating chat goes with it
       expect(find.byType(AskAi), findsNothing);
       expect(find.byKey(const ValueKey('support-launcher')), findsNothing);
       final page = find.descendant(of: find.byType(DashboardScreen), matching: find.byType(Scrollable)).first;
@@ -316,7 +316,7 @@ void main() {
     });
   });
 
-  test('the support address falls back to SwissCresta\' own', () {
-    expect(supportEmailOf(AppConfig.fallback), 'support@ezymex.com');
+  test('the support address falls back to AetherisMarkets\' own', () {
+    expect(supportEmailOf(AppConfig.fallback), 'support@aetherismarkets.com');
   });
 }

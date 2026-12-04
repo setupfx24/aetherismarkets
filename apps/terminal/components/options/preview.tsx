@@ -6,9 +6,9 @@
 // whose engine doesn't take option orders yet.
 import * as React from "react";
 import { ChevronRight, Info } from "lucide-react";
-import { IS_LIVE } from "@ezymex/mock";
-import { cn } from "@ezymex/ui";
-import { useT } from "@ezymex/i18n/react";
+import { IS_LIVE } from "@aetherismarkets/mock";
+import { cn } from "@aetherismarkets/ui";
+import { useT } from "@aetherismarkets/i18n/react";
 import { useMetrics, useTerminal } from "@/lib/store";
 import { accMoney } from "@/lib/trading";
 import type { EngineErr } from "@/lib/engine/map";
@@ -21,7 +21,7 @@ import type { BarrierSpec, LegInput, OptionChain, OptionRight, Preview, Side } f
 import { AccountMoney } from "@/components/ui/balances";
 import { ErrorNote } from "./bits";
 import { greek, pips, px, usd, usdSigned } from "./format";
-import { isMarketOpen } from "@ezymex/mock";
+import { isMarketOpen } from "@aetherismarkets/mock";
 
 export interface PreviewLegSpec {
   series: string;

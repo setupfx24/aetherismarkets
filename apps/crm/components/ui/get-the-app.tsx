@@ -13,12 +13,12 @@
 
 import * as React from "react";
 import { ExternalLink, Smartphone, X } from "lucide-react";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { cn } from "@/components/kit";
 
 /** The app's Google Play listing (live since 4 November 2026). */
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ezymex.app";
-const DISMISSED = "ezymex:get-the-app:dismissed";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.aetherismarkets.app";
+const DISMISSED = "aetherismarkets:get-the-app:dismissed";
 
 /** Whether this browser can do anything with an Android package. */
 function canInstall(): boolean {

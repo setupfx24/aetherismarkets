@@ -6,7 +6,7 @@
 import * as React from "react";
 import { ArrowUp, Bot, Check, CircleHelp, Loader2, Sparkles, Undo2 } from "lucide-react";
 import { Button, Card, CardHeader, Chip, Segmented, cn } from "@/components/kit";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 import { SIGNAL_LABEL, algoApi, algoError, type Built, type StrategySpec } from "./api";
 
 interface AiReply {

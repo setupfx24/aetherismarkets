@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowUpRight, ImageOff } from "lucide-react";
-import { Logo } from "@ezymex/ui/logo";
+import { Logo } from "@aetherismarkets/ui/logo";
 import { optionStrikeLabel, publicShare, type PublicShare, type ShareOption } from "@/lib/growth";
-import type { T } from "@ezymex/i18n";
-import { intlTag } from "@ezymex/i18n/locales";
-import { getT } from "@ezymex/i18n/server";
+import type { T } from "@aetherismarkets/i18n";
+import { intlTag } from "@aetherismarkets/i18n/locales";
+import { getT } from "@aetherismarkets/i18n/server";
 import { tenantConfig } from "@/lib/tenant-config";
 
 // Public share card (D136): /s/<code>. No sign-in (proxy.ts lets /s/** through) and outside the (app) group, so
@@ -77,7 +77,7 @@ function summaryText(s: PublicShare, t: T) {
 }
 
 function summary(s: PublicShare, t: T) {
-  return `${summaryText(s, t)} ${t("rewards.public.tradeWithEzymex")}`;
+  return `${summaryText(s, t)} ${t("rewards.public.tradeWithAetherisMarkets")}`;
 }
 
 async function origin() {
@@ -92,7 +92,7 @@ async function origin() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
   const s = await publicShare(code);
-  if (!s || s === "unavailable") return { title: "SwissCresta", robots: { index: false } };
+  if (!s || s === "unavailable") return { title: "AetherisMarkets", robots: { index: false } };
   const t = await getT();
   const base = await origin();
   const image = `${base}/s/${s.code}/image`;

@@ -4,12 +4,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:ezymex/core/prefs.dart';
-import 'package:ezymex/features/terminal/cfd/chart_menu.dart';
-import 'package:ezymex/features/terminal/chart/indicators.dart';
-import 'package:ezymex/features/terminal/core/workspace.dart';
-import 'package:ezymex/i18n/i18n.dart';
-import 'package:ezymex/ui/ui.dart';
+import 'package:aetherismarkets/core/prefs.dart';
+import 'package:aetherismarkets/features/terminal/cfd/chart_menu.dart';
+import 'package:aetherismarkets/features/terminal/chart/indicators.dart';
+import 'package:aetherismarkets/features/terminal/core/workspace.dart';
+import 'package:aetherismarkets/i18n/i18n.dart';
+import 'package:aetherismarkets/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,7 +33,7 @@ void main() {
       expect(reg['macd']!.outputs.map((o) => o.kind), ['hist', 'line', 'line']);
       // the page bundle is generated from the same web code
       final bundle = File('assets/chart/indicators.bundle.js').readAsStringSync();
-      expect(bundle, contains('window.EzymexInd'));
+      expect(bundle, contains('window.AetherisMarketsInd'));
       expect(bundle, contains('createIndicatorLayer'));
     });
 

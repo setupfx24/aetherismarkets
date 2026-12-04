@@ -88,7 +88,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "Fungua akaunti yako ya kwanza ili uanze biashara.",
   "empty.noLive": "Bado hakuna akaunti halisi",
   "empty.noDemo": "Bado hakuna akaunti za demo",
-  "empty.liveText": "Fungua akaunti halisi sasa na upate login na manenosiri yako papo hapo. Iwekee pesa kutoka kwenye pochi yako ya SwissCresta.",
+  "empty.liveText": "Fungua akaunti halisi sasa na upate login na manenosiri yako papo hapo. Iwekee pesa kutoka kwenye pochi yako ya AetherisMarkets.",
   "empty.demoText": "Akaunti ya demo huja na fedha za mtandaoni kwa bei za wakati halisi, ili ujizoeze bila hatari.",
   "error.unavailableTitle": "Akaunti za biashara hazipatikani",
   "error.unavailableText": "Hatukuweza kufikia huduma ya biashara. Akaunti zako na salio lako viko salama; tafadhali jaribu tena baada ya muda mfupi.",
@@ -110,13 +110,13 @@ const accounts: NsMessages<"accounts"> = {
   // Platforms card (demo build)
   "platform.mt5Compatible": "Inaendana na MT5",
   "platform.title": "Fanya biashara popote",
-  "platform.text": "SwissCresta WebTerminal, MetaTrader 5 ya kompyuta na simu — login moja, vitambulisho vilevile.",
+  "platform.text": "AetherisMarkets WebTerminal, MetaTrader 5 ya kompyuta na simu — login moja, vitambulisho vilevile.",
   "platform.downloading": "Inapakua MetaTrader 5",
   "platform.mt5Desktop": "MT5 ya kompyuta",
 
   // Account types section on the accounts list
   "types.title": "Aina za akaunti",
-  "types.subtitle": "Vyombo vilevile na SwissCresta Trader kwenye kila aina. Chagua bei na hali ya nafasi inayokufaa.",
+  "types.subtitle": "Vyombo vilevile na AetherisMarkets Trader kwenye kila aina. Chagua bei na hali ya nafasi inayokufaa.",
   "types.footer": "Ulinzi dhidi ya salio hasi kwenye kila akaunti · Leverage inaweza kubadilishwa tu bila nafasi zilizo wazi · Salio la demo linaweza kujazwa upya mara chache kwa siku.",
   "compare.title": "Linganisha aina za akaunti",
   "compare.subtitle": "Vyombo, majukwaa na ulinzi vilevile — chagua bei inayolingana na mtindo wako.",
@@ -160,7 +160,7 @@ const accounts: NsMessages<"accounts"> = {
   // Account row and its actions menu
   "row.trade": "Fanya biashara",
   "row.refill": "Jaza upya",
-  "row.cantOpenTrader": "Akaunti hii haiwezi kufunguliwa kwenye SwissCresta Trader",
+  "row.cantOpenTrader": "Akaunti hii haiwezi kufunguliwa kwenye AetherisMarkets Trader",
   "row.openPositions": { one: "Nafasi {count} iliyo wazi", other: "Nafasi {count} zilizo wazi" },
   "row.pendingOrders": { one: "Oda {count} inayosubiri", other: "Oda {count} zinazosubiri" },
   "row.floating": "inayoelea",
@@ -194,7 +194,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "akaunti ya senti (USC)",
   "fund.depositUsdt": "Weka USDT",
   "fund.transferFromWallet": "Hamisha kutoka pochi",
-  "fund.fromWallet": "Inafadhiliwa kutoka pochi yako ya SwissCresta",
+  "fund.fromWallet": "Inafadhiliwa kutoka pochi yako ya AetherisMarkets",
   "fund.text": "Weka USDT kupitia BNB Chain au TRON kwenye pochi yako, kisha uzihamishe kwenye akaunti hii papo hapo. USDT huwekwa 1:1 kwa USD.",
   "fund.textCent": "Weka USDT kupitia BNB Chain au TRON kwenye pochi yako, kisha uzihamishe kwenye akaunti hii papo hapo. USDT huwekwa 1:1 kwa USD, na huonyeshwa ×100 kwa USC kwenye akaunti ya senti.",
 
@@ -250,7 +250,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "Akaunti bila swap (Kiislamu)",
   "wizard.swapFreeText": "Hakuna swap za usiku. Ada maalum ya usimamizi inaweza kutozwa baada ya usiku 5 kwa baadhi ya vyombo.",
   "wizard.setPasswordTitle": "Weka nenosiri la biashara",
-  "wizard.setPasswordSubtitle": "Nenosiri lako kuu la MT5 na terminal ya SwissCresta. Nenosiri la mwekezaji (kusoma tu) linaundwa kwa ajili yako.",
+  "wizard.setPasswordSubtitle": "Nenosiri lako kuu la MT5 na terminal ya AetherisMarkets. Nenosiri la mwekezaji (kusoma tu) linaundwa kwa ajili yako.",
   "wizard.agreeMock": "Ninakubali <client>Mkataba wa Mteja</client> na <risk>Taarifa ya Hatari</risk>, na ninaelewa kuwa CFD zina hatari kubwa ya kupoteza pesa.",
   "wizard.clientAgreementOpened": "Mkataba wa mteja umefunguliwa",
   "wizard.riskDisclosureOpened": "Taarifa ya hatari imefunguliwa",
@@ -283,10 +283,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "Jizoeze bila hatari kwa bei za wakati halisi.",
   "kind.liveTextMock": "Fanya biashara katika masoko halisi kwa pesa halisi. Fadhili papo hapo kutoka pochi yako ya USDT.",
   "kind.demoTextMock": "Jizoeze bila hatari kwa fedha za mtandaoni kwa bei za wakati halisi.",
-  "kind.live.point1": "Utekelezaji halisi kwenye SwissCresta-Live",
+  "kind.live.point1": "Utekelezaji halisi kwenye AetherisMarkets-Live",
   "kind.live.point2": "Inaanza na salio sifuri; inafadhiliwa kutoka pochi yako",
   "kind.live.point3": "Login na manenosiri hutolewa papo hapo",
-  "kind.live.mock1": "Utekelezaji halisi kwenye seva za SwissCresta-Live",
+  "kind.live.mock1": "Utekelezaji halisi kwenye seva za AetherisMarkets-Live",
   "kind.live.mock2": "Ufadhili wa USDT papo hapo, 1:1 kwa USD",
   "kind.live.mock3": "Toa faida wakati wowote (baada ya KYC)",
   "kind.demo.virtualFunds": "Fedha za mtandaoni (chaguo-msingi {amount})",
@@ -302,12 +302,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Open account wizard: account created
   "created.title": "Akaunti yako iko tayari",
-  "created.liveText": "Inaanza na salio sifuri. Iwekee pesa kutoka kwenye pochi yako ya SwissCresta, kisha uingie kwenye SwissCresta Trader kwa vitambulisho hivi.",
+  "created.liveText": "Inaanza na salio sifuri. Iwekee pesa kutoka kwenye pochi yako ya AetherisMarkets, kisha uingie kwenye AetherisMarkets Trader kwa vitambulisho hivi.",
   "created.demoText": "Imejazwa {amount} za fedha za mtandaoni.",
   "created.demoExpires": "Inaisha muda baada ya siku {days} bila kuingia kwenye terminal.",
   "created.liveTextMock": "Ifadhili kutoka pochi yako ya USDT na uanze biashara kwa sekunde chache.",
   "created.demoTextMock": "Imejazwa {amount} za fedha za mtandaoni. Inaisha muda baada ya siku {days}.",
-  "created.openInTrader": "Fungua kwenye SwissCresta Trader",
+  "created.openInTrader": "Fungua kwenye AetherisMarkets Trader",
   "created.openTerminal": "Fungua terminal",
   "created.viewAccount": "Tazama akaunti",
   "created.credentials": "Vitambulisho vya kuingia",
@@ -328,7 +328,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "Umefikia idadi ya juu ya akaunti za aina hii.",
   "error.invalid_leverage": "Leverage hii haipatikani kwa kundi la akaunti hii.",
   "error.unavailable": "Huduma ya biashara haipatikani. Tafadhali jaribu tena baada ya muda mfupi.",
-  "toast.openTraderFailed": "Imeshindwa kufungua SwissCresta Trader",
+  "toast.openTraderFailed": "Imeshindwa kufungua AetherisMarkets Trader",
   "toast.exportStarted": "Uhamishaji wa taarifa umeanza",
   "toast.exportDesc": "#{login} · {kind} · CSV, muda kwa UTC",
   "export.trades": "biashara",
@@ -404,7 +404,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "Akaunti iliyofungwa huwezi kuirejesha mwenyewe. Ikiwa unaweza kuihitaji tena, ifute (ihifadhi kwenye kumbukumbu) badala yake.",
   "close.blocked": "Akaunti hii haiwezi kufungwa sasa hivi",
   "close.finalTitle": "Kufunga ni uamuzi wa mwisho",
-  "close.final1": "Biashara, uhamisho na kuingia kwenye SwissCresta Trader vitasimama moja kwa moja, na namba ya akaunti haitatumika tena.",
+  "close.final1": "Biashara, uhamisho na kuingia kwenye AetherisMarkets Trader vitasimama moja kwa moja, na namba ya akaunti haitatumika tena.",
   "close.final2": "Taarifa na historia zitaendelea kupatikana chini ya Akaunti › Zilizohifadhiwa.",
   "close.final3": "Timu yetu ya utiifu itakagua ombi na kukujulisha kwa barua pepe na kwenye arifa zako.",
   "close.whyTitle": "Kwa nini unafunga akaunti hii?",
@@ -512,7 +512,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "Haitumiki",
   "history.zip": "Pakua historia kamili (ZIP)",
 
-  // SwissCresta FX Options in trade history, positions, orders and exports
+  // AetherisMarkets FX Options in trade history, positions, orders and exports
   "opt.tag": "Option",
   "opt.call": "Call",
   "opt.put": "Put",
@@ -528,7 +528,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "Options",
   "opt.emptyOptions": "Hakuna biashara za options katika kipindi hiki",
-  "opt.emptyOptionsText": "Options unazonunua au kuuza kwenye SwissCresta Trader huonekana hapa, pamoja na jinsi kila moja ilivyoisha: imefungwa, imeisha muda au imefanyiwa knock-out.",
+  "opt.emptyOptionsText": "Options unazonunua au kuuza kwenye AetherisMarkets Trader huonekana hapa, pamoja na jinsi kila moja ilivyoisha: imefungwa, imeisha muda au imefanyiwa knock-out.",
   "opt.emptyCfd": "Hakuna biashara za CFD katika kipindi hiki",
   "opt.truncated": "Inaonyesha miamala {count} ya hivi karibuni inayolingana. Chagua kipindi kifupi zaidi kuona ya zamani.",
   // How a deal was closed
@@ -550,7 +550,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "Malipo ya option",
   "ledgerKind.option_rebate": "Punguzo la maker",
 
-  // Products: an account trades CFDs or SwissCresta FX Options, never both
+  // Products: an account trades CFDs or AetherisMarkets FX Options, never both
   "label.product": "Bidhaa",
   "product.cfd": "CFD",
   "product.options": "Options",
@@ -563,7 +563,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "Chati, biashara kwa kubofya mara moja na copy trading",
   "product.optionsPoint1": "Call, put, spreads na options za barrier",
   "product.optionsPoint2": "Kuisha kwa kila siku, kila wiki na kila mwezi",
-  "product.optionsPoint3": "Hufungua SwissCresta Trader moja kwa moja katika hali ya options",
+  "product.optionsPoint3": "Hufungua AetherisMarkets Trader moja kwa moja katika hali ya options",
   "product.cfdOnly": "Hii ni akaunti ya CFD: options hufanyiwa biashara kwenye akaunti ya options.",
   "product.optionsOnly": "Hii ni akaunti ya options: biashara ya CFD haipatikani kwenye akaunti hii.",
   "product.noOptionsAccount": "Bado huna akaunti ya options. Fungua moja kwenye Eneo la Mteja.",

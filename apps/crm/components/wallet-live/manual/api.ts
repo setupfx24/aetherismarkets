@@ -2,14 +2,14 @@
 
 // Manual payments in the Client Area: the broker's bank / UPI accounts and crypto addresses, and the client's deposit
 // requests (services/wallet README "Manual payments"; BFF app/api/wallet/[...path]/route.ts, routes manual/*).
-// Live builds read the wallet BFF; demo builds (NEXT_PUBLIC_EZYMEX_MODE=demo) the mock in @ezymex/mock/manual-payments,
+// Live builds read the wallet BFF; demo builds (NEXT_PUBLIC_AETHERIS_MODE=demo) the mock in @aetherismarkets/mock/manual-payments,
 // kept in memory so requests can be sent and cancelled on the showcase.
 
 import * as React from "react";
-import { tr } from "@ezymex/i18n/react";
-import type { T } from "@ezymex/i18n";
-import { IS_DEMO } from "@ezymex/mock/mode";
-import { MANUAL_DEPOSITS, MANUAL_METHODS, creditOf, type ManualDepositMock, type ManualMethodMock } from "@ezymex/mock/manual-payments";
+import { tr } from "@aetherismarkets/i18n/react";
+import type { T } from "@aetherismarkets/i18n";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import { MANUAL_DEPOSITS, MANUAL_METHODS, creditOf, type ManualDepositMock, type ManualMethodMock } from "@aetherismarkets/mock/manual-payments";
 import { WalletError, fmt, useWallet, walletApi } from "../api";
 
 export type ManualKind = "bank" | "crypto";

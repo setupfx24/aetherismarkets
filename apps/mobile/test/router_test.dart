@@ -1,10 +1,10 @@
 // Where a location may go: sign-in state, biometric lock, maintenance, forced update, view-only logins, deep links.
-import 'package:ezymex/core/auth/auth_controller.dart';
-import 'package:ezymex/core/auth/secure_store.dart';
-import 'package:ezymex/core/config/app_config.dart';
-import 'package:ezymex/core/models/user.dart';
-import 'package:ezymex/router/router.dart';
-import 'package:ezymex/shell/nav.dart';
+import 'package:aetherismarkets/core/auth/auth_controller.dart';
+import 'package:aetherismarkets/core/auth/secure_store.dart';
+import 'package:aetherismarkets/core/config/app_config.dart';
+import 'package:aetherismarkets/core/models/user.dart';
+import 'package:aetherismarkets/router/router.dart';
+import 'package:aetherismarkets/shell/nav.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -46,8 +46,8 @@ void main() {
     expect(go(s, '/wallet', maintenance: true), '/maintenance');
     expect(go(s, '/maintenance'), '/');
     expect(go(s, '/', update: true), '/update');
-    expect(go(s, 'https://trade.ezymex.com/'), '/trader');
-    expect(go(const AuthSignedOut(), 'ezymex://app/wallet/deposit'), '/login?next=%2Fwallet%2Fdeposit');
+    expect(go(s, 'https://trade.aetherismarkets.com/'), '/trader');
+    expect(go(const AuthSignedOut(), 'aetherismarkets://app/wallet/deposit'), '/login?next=%2Fwallet%2Fdeposit');
   });
 
   test('view-only logins stay inside their sections', () {
@@ -119,7 +119,7 @@ void main() {
     String? at(String location) => go(s, location, config: cfg);
     expect(at('/social'), '/unavailable');
     expect(at('/social/copy?tab=active'), '/unavailable');
-    expect(at('ezymex://app/news'), '/unavailable');
+    expect(at('aetherismarkets://app/news'), '/unavailable');
     expect(at('/options'), '/unavailable');
     expect(at('/academy/coach'), '/unavailable');
     // still on: PAMM under /social, the academy itself, the calendar, pages of no module, the page itself

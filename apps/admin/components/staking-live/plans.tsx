@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Lock, Plus, RefreshCw } from "lucide-react";
-import { Button, Card, DataTable, Dialog, PageHeader, Progress, Reveal, cn, type Column } from "@ezymex/ui";
+import { Button, Card, DataTable, Dialog, PageHeader, Progress, Reveal, cn, type Column } from "@aetherismarkets/ui";
 import { MiniStat, Section } from "@/components/config/kit";
 import { TableSkeleton, ago, useApi, useNow, when } from "@/components/live/kit";
 import { S, stakingSend, type Plan, type PlanStatus, type PlansDoc } from "./api";

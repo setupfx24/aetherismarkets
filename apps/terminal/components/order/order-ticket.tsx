@@ -11,9 +11,9 @@
 import * as React from "react";
 import { Calculator, ChevronDown, Lock } from "lucide-react";
 import { toast } from "@/lib/notify";
-import { getInstrument, priceFeed, type Quote } from "@ezymex/mock";
+import { getInstrument, priceFeed, type Quote } from "@aetherismarkets/mock";
 import { visibleInstruments } from "@/lib/scope";
-import { PriceText, SymbolAvatar, cn, useQuote } from "@ezymex/ui";
+import { PriceText, SymbolAvatar, cn, useQuote } from "@aetherismarkets/ui";
 import { lotOf, useMetrics, useTerminal, withLot } from "@/lib/store";
 import { setPendingDraft, takeDraggedPrice, usePendingDraft } from "@/lib/pending-draft";
 import { useMarketOpen } from "@/lib/market-hours";
@@ -24,7 +24,7 @@ import { Button, FieldRow, HelpTip, InlineNumber, Segmented, SummaryRow, Switch,
 import { DropMenu } from "@/components/ui/menu";
 import { AccountMoney } from "@/components/ui/balances";
 import { GuestActions } from "@/components/shell/guest";
-import { useT } from "@ezymex/i18n/react";
+import { useT } from "@aetherismarkets/i18n/react";
 
 export interface TicketPrefill {
   side?: "buy" | "sell";
@@ -45,7 +45,7 @@ const PENDING_TYPES = ["limit", "stop", "stop-limit"] as const satisfies readonl
 type Intent = { symbol?: string; side?: "buy" | "sell"; pending?: boolean; price?: number };
 let intent: Intent | null = null;
 if (typeof window !== "undefined")
-  window.addEventListener("ezymex:ticket", (e) => {
+  window.addEventListener("aetherismarkets:ticket", (e) => {
     intent = (e as CustomEvent).detail ?? null;
   });
 
@@ -117,8 +117,8 @@ function Ticket({ symbol, onSymbol, prefill, variant, onDone }: { symbol: string
       apply(d);
       intent = null;
     };
-    window.addEventListener("ezymex:ticket", on);
-    return () => window.removeEventListener("ezymex:ticket", on);
+    window.addEventListener("aetherismarkets:ticket", on);
+    return () => window.removeEventListener("aetherismarkets:ticket", on);
   }, [symbol, apply]);
 
   const vol = Math.max(0.01, parseFloat(volume) || 0);

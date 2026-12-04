@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowUpRight, Check, FilePlus2, Lock, RefreshCw, RotateCw, ShieldAlert, Wallet, X } from "lucide-react";
-import { Button, Card, DataTable, Dialog, Money, PageHeader, Reveal, Segmented, Skeleton, Tooltip, type Column } from "@ezymex/ui";
+import { Button, Card, DataTable, Dialog, Money, PageHeader, Reveal, Segmented, Skeleton, Tooltip, type Column } from "@aetherismarkets/ui";
 import { MiniStat, Section } from "@/components/config/kit";
 import { Pager, TableSkeleton, ago, useApi, useNow, when } from "@/components/live/kit";
 import { S, stakingSend, type Overview, type PlanSum, type Preview, type PreviewLine, type Settlement, type SettlementDetail, type SettlementLine, type SettlementStatus, type SettlementsDoc } from "./api";

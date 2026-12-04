@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Coins, Lock, RefreshCw, Search, Users, Wallet } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Card, DataTable, Dialog, EmptyState, Field, Input, KpiCard, PageHeader, Segmented, Tabs, cn, type Column } from "@ezymex/ui";
+import { Button, Card, DataTable, Dialog, EmptyState, Field, Input, KpiCard, PageHeader, Segmented, Tabs, cn, type Column } from "@aetherismarkets/ui";
 import { ErrorState, Pager, TableSkeleton, ago, qs, useApi, useDebounced, useNow, when } from "@/components/live/kit";
 import { useCan } from "@/components/staff-session";
 import { AdjustDialog } from "@/components/clients/adjust-dialog";
