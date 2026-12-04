@@ -6,7 +6,7 @@ import type { PendingOrder, TClosed, TPosition, TradeSource } from "../trading";
 import { pointSize } from "../trading";
 import type { EngAccount, EngDeal, EngOrder, EngPosition } from "./types";
 
-export const serverName = (type: "live" | "demo") => (type === "demo" ? "SwissCresta-Demo" : "SwissCresta-Live");
+export const serverName = (type: "live" | "demo") => (type === "demo" ? "Aetheris-Demo" : "Aetheris-Live");
 
 const SOURCES: Record<string, TradeSource> = { manual: "manual", ai: "ai", api: "api", fix: "api", webhook: "api", strategy: "strategy", copy: "copy", pamm: "pamm", mam: "mam" };
 export const mapSource = (s: string): TradeSource => SOURCES[s] ?? "manual";

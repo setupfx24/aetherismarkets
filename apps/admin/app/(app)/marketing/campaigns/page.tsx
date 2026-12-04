@@ -30,16 +30,16 @@ import { IS_DEMO } from "@ezymex/mock/mode";
 import { LiveCampaigns } from "@/components/marketing/live/campaigns";
 
 const SRC_COLOR: Record<string, string> = {
-  google: "#ff5a1f",
-  meta: "#e9b949",
+  google: "var(--k-ember)",
+  meta: "var(--k-gold)",
   tiktok: "#f04438",
-  youtube: "#ff8a3d",
+  youtube: "var(--k-ember-2)",
   telegram: "#38bdf8",
   x: "#a1a1aa",
   affiliate: "#22c55e",
   newsletter: "#14b8a6",
   bing: "#f5d58a",
-  ib_network: "#c9971f",
+  ib_network: "var(--k-gold)",
 };
 const SRC_LABEL: Record<string, string> = { google: "Google", meta: "Meta", tiktok: "TikTok", youtube: "YouTube", telegram: "Telegram", x: "X", affiliate: "Affiliates", newsletter: "Newsletter", bing: "Bing", ib_network: "IB network" };
 

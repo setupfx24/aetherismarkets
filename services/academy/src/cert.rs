@@ -57,17 +57,17 @@ pub fn svg(v: &CertView) -> String {
         r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1131" width="1600" height="1131" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
   <rect width="1600" height="1131" fill="#0b0b0e"/>
   <rect x="36" y="36" width="1528" height="1059" rx="28" fill="#111115" stroke="#2a2a33" stroke-width="2"/>
-  <rect x="36" y="36" width="1528" height="10" rx="5" fill="#ff5a1f"/>
+  <rect x="36" y="36" width="1528" height="10" rx="5" fill="#14898b"/>
   <g fill="none" stroke="#1d1d24" stroke-width="1">
     <path d="M1180 1095 L1564 711"/><path d="M1260 1095 L1564 791"/><path d="M1340 1095 L1564 871"/><path d="M1420 1095 L1564 951"/>
   </g>
   <text x="120" y="170" font-size="30" font-weight="700" fill="#f4f4f6" letter-spacing="1">{brand}</text>
-  <text x="120" y="206" font-size="20" fill="#ff5a1f" letter-spacing="6">ACADEMY</text>
+  <text x="120" y="206" font-size="20" fill="#14898b" letter-spacing="6">ACADEMY</text>
   <text x="1480" y="170" text-anchor="end" font-size="18" fill="#8b8b96" letter-spacing="3">CERTIFICATE OF COMPLETION</text>
   <text x="1480" y="200" text-anchor="end" font-size="16" fill="#8b8b96">{level} level</text>
   <text x="120" y="360" font-size="22" fill="#8b8b96">This certifies that</text>
   <text x="120" y="450" font-size="72" font-weight="600" fill="#f4f4f6">{learner}</text>
-  <rect x="120" y="486" width="220" height="3" fill="#ff5a1f"/>
+  <rect x="120" y="486" width="220" height="3" fill="#14898b"/>
   <text x="120" y="560" font-size="22" fill="#8b8b96">has completed every chapter and passed the final exam of</text>
   <text x="120" y="630" font-size="44" font-weight="600" fill="#f4f4f6">Phase {phase_order} · {title}</text>
   <text x="120" y="680" font-size="22" fill="#c9c9d1">Fundamental and technical analysis tracks · final exam score {score}%</text>
@@ -77,7 +77,7 @@ pub fn svg(v: &CertView) -> String {
   <text x="520" y="900" font-size="16" fill="#8b8b96" letter-spacing="2">CERTIFICATE ID</text>
   <text x="520" y="935" font-size="24" fill="#f4f4f6" font-family="'JetBrains Mono', Menlo, monospace">{code}</text>
   <text x="1480" y="900" text-anchor="end" font-size="16" fill="#8b8b96" letter-spacing="2">VERIFY</text>
-  <text x="1480" y="935" text-anchor="end" font-size="20" fill="#ff5a1f">{verify}</text>
+  <text x="1480" y="935" text-anchor="end" font-size="20" fill="#14898b">{verify}</text>
   <text x="120" y="1030" font-size="15" fill="#6b6b76">Educational certificate. It is not a financial qualification or licence. Trading CFDs on margin carries a high risk of losing money.</text>
   {revoked}
 </svg>"##,
@@ -112,7 +112,7 @@ mod tests {
     fn svg_escapes_names() {
         let s = svg(&CertView {
             code: "KA-ABCDE-FGHJK",
-            tenant_name: "SwissCresta <Markets>",
+            tenant_name: "Aetheris Markets <Markets>",
             learner: "A \"B\" & <script>",
             phase_order: 1,
             phase_title: "Markets",

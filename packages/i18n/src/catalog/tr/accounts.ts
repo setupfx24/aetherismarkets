@@ -88,7 +88,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "İşleme başlamak için ilk hesabınızı açın.",
   "empty.noLive": "Henüz gerçek hesap yok",
   "empty.noDemo": "Henüz demo hesap yok",
-  "empty.liveText": "Şimdi gerçek hesap açın; giriş bilgileriniz ve şifreleriniz anında oluşturulsun. Hesabınıza SwissCresta cüzdanınızdan para yatırın.",
+  "empty.liveText": "Şimdi gerçek hesap açın; giriş bilgileriniz ve şifreleriniz anında oluşturulsun. Hesabınıza Aetheris Markets cüzdanınızdan para yatırın.",
   "empty.demoText": "Demo hesap, gerçek zamanlı fiyatlarla sanal fonlar sunar; böylece risksiz pratik yapabilirsiniz.",
   "error.unavailableTitle": "İşlem hesapları kullanılamıyor",
   "error.unavailableText": "İşlem hizmetine ulaşamadık. Hesaplarınız ve bakiyeleriniz güvende; lütfen biraz sonra tekrar deneyin.",
@@ -110,13 +110,13 @@ const accounts: NsMessages<"accounts"> = {
   // Platforms card (demo build)
   "platform.mt5Compatible": "MT5 uyumlu",
   "platform.title": "Her yerden işlem yapın",
-  "platform.text": "SwissCresta WebTerminal, MetaTrader 5 masaüstü ve mobil: tek giriş, aynı bilgiler.",
+  "platform.text": "Aetheris Markets WebTerminal, MetaTrader 5 masaüstü ve mobil: tek giriş, aynı bilgiler.",
   "platform.downloading": "MetaTrader 5 indiriliyor",
   "platform.mt5Desktop": "MT5 masaüstü",
 
   // Account types section
   "types.title": "Hesap türleri",
-  "types.subtitle": "Her türde aynı enstrümanlar ve SwissCresta Trader. Size uygun fiyatlandırmayı ve pozisyon modunu seçin.",
+  "types.subtitle": "Her türde aynı enstrümanlar ve Aetheris Trader. Size uygun fiyatlandırmayı ve pozisyon modunu seçin.",
   "types.footer": "Tüm hesaplarda negatif bakiye koruması · Kaldıraç yalnızca açık pozisyon yokken değiştirilebilir · Demo bakiyeler günde birkaç kez yenilenebilir.",
   "compare.title": "Hesap türlerini karşılaştırın",
   "compare.subtitle": "Aynı enstrümanlar, platformlar ve koruma; tarzınıza uygun fiyatlandırmayı seçin.",
@@ -153,7 +153,7 @@ const accounts: NsMessages<"accounts"> = {
   "mockFeature.ecn.0": "0.0 pip'ten başlayan ham spread",
   "mockFeature.ecn.1": "Piyasa gerçekleşmesi, derin likidite",
   // EA = Expert Advisor
-  "mockFeature.ecn.2": "EA'lar ve scalping için ideal",
+  "mockFeature.ecn.2": "EA'lar için ideal",
   "mockFeature.cent.0": "Bakiyeler USC cinsinden (×100)",
   "mockFeature.cent.1": "Mikro risk, gerçek gerçekleşmeler",
   "mockFeature.cent.2": "Yalnızca hedging",
@@ -161,7 +161,7 @@ const accounts: NsMessages<"accounts"> = {
   // Account row and its actions menu
   "row.trade": "İşlem yap",
   "row.refill": "Yenile",
-  "row.cantOpenTrader": "Bu hesap SwissCresta Trader'da açılamaz",
+  "row.cantOpenTrader": "Bu hesap Aetheris Trader'da açılamaz",
   "row.openPositions": { other: "{count} açık pozisyon" },
   "row.pendingOrders": { other: "{count} bekleyen emir" },
   // Followed by the floating profit/loss amount
@@ -196,7 +196,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "cent hesap (USC)",
   "fund.depositUsdt": "USDT yatır",
   "fund.transferFromWallet": "Cüzdandan transfer",
-  "fund.fromWallet": "SwissCresta cüzdanınızdan fonlanır",
+  "fund.fromWallet": "Aetheris Markets cüzdanınızdan fonlanır",
   "fund.text": "BNB Chain veya TRON üzerinden cüzdanınıza USDT yatırın, ardından anında bu hesaba transfer edin. USDT, USD olarak 1:1 yatırılır.",
   "fund.textCent": "BNB Chain veya TRON üzerinden cüzdanınıza USDT yatırın, ardından anında bu hesaba transfer edin. USDT, USD olarak 1:1 yatırılır; cent hesapta USC olarak ×100 gösterilir.",
 
@@ -252,7 +252,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "Swapsız (İslami) hesap",
   "wizard.swapFreeText": "Gecelik swap yok. Bazı enstrümanlarda 5 geceden sonra sabit bir yönetim ücreti uygulanabilir.",
   "wizard.setPasswordTitle": "İşlem şifresi belirleyin",
-  "wizard.setPasswordSubtitle": "MT5 ve SwissCresta terminali için ana şifreniz. Sizin için bir yatırımcı (salt okunur) şifresi oluşturulur.",
+  "wizard.setPasswordSubtitle": "MT5 ve Aetheris Markets terminali için ana şifreniz. Sizin için bir yatırımcı (salt okunur) şifresi oluşturulur.",
   "wizard.agreeMock": "<client>Müşteri Sözleşmesi</client> ve <risk>Risk Bildirimi</risk>'ni kabul ediyor, CFD'lerin yüksek para kaybı riski taşıdığını anlıyorum.",
   "wizard.clientAgreementOpened": "Müşteri sözleşmesi açıldı",
   "wizard.riskDisclosureOpened": "Risk bildirimi açıldı",
@@ -285,10 +285,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "Gerçek zamanlı fiyatlarla risksiz pratik yapın.",
   "kind.liveTextMock": "Gerçek parayla gerçek piyasalarda işlem yapın. USDT cüzdanınızdan anında fonlayın.",
   "kind.demoTextMock": "Gerçek zamanlı fiyatlarla sanal fonlarla risksiz pratik yapın.",
-  "kind.live.point1": "SwissCresta-Live üzerinde gerçek gerçekleşme",
+  "kind.live.point1": "Aetheris-Live üzerinde gerçek gerçekleşme",
   "kind.live.point2": "Sıfır bakiyeyle başlar; cüzdanınızdan fonlanır",
   "kind.live.point3": "Giriş bilgileri ve şifreler anında oluşturulur",
-  "kind.live.mock1": "SwissCresta-Live sunucularında gerçek gerçekleşme",
+  "kind.live.mock1": "Aetheris-Live sunucularında gerçek gerçekleşme",
   "kind.live.mock2": "Anında USDT fonlama, USD'ye 1:1",
   "kind.live.mock3": "Kârlarınızı istediğiniz zaman çekin (KYC sonrası)",
   "kind.demo.virtualFunds": "Sanal fon (varsayılan {amount})",
@@ -304,12 +304,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Open account wizard: account created
   "created.title": "Hesabınız hazır",
-  "created.liveText": "Sıfır bakiyeyle başlar. SwissCresta cüzdanınızdan para yatırın, ardından bu bilgilerle SwissCresta Trader'a giriş yapın.",
+  "created.liveText": "Sıfır bakiyeyle başlar. Aetheris Markets cüzdanınızdan para yatırın, ardından bu bilgilerle Aetheris Trader'a giriş yapın.",
   "created.demoText": "{amount} sanal fon yüklendi.",
   "created.demoExpires": "Terminale {days} gün giriş yapılmazsa süresi dolar.",
   "created.liveTextMock": "USDT cüzdanınızdan fonlayın ve saniyeler içinde işleme başlayın.",
   "created.demoTextMock": "{amount} sanal fon yüklendi. Süresi {days} gün içinde dolar.",
-  "created.openInTrader": "SwissCresta Trader'da aç",
+  "created.openInTrader": "Aetheris Trader'da aç",
   "created.openTerminal": "Terminali aç",
   "created.viewAccount": "Hesabı görüntüle",
   "created.credentials": "Giriş bilgileri",
@@ -330,7 +330,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "Bu türde maksimum hesap sayısına ulaştınız.",
   "error.invalid_leverage": "Bu kaldıraç, hesabın grubu için kullanılamıyor.",
   "error.unavailable": "İşlem hizmeti kullanılamıyor. Lütfen kısa süre sonra tekrar deneyin.",
-  "toast.openTraderFailed": "SwissCresta Trader açılamadı",
+  "toast.openTraderFailed": "Aetheris Trader açılamadı",
   "toast.exportStarted": "Hesap özeti dışa aktarımı başladı",
   // {kind} is export.trades / export.ledger
   "toast.exportDesc": "#{login} · {kind} · CSV, saatler UTC",
@@ -407,7 +407,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "Kapatılan hesabı kendiniz geri yükleyemezsiniz. Tekrar ihtiyacınız olabilirse bunun yerine silin (arşivleyin).",
   "close.blocked": "Bu hesap şu anda kapatılamıyor",
   "close.finalTitle": "Kapatma geri alınamaz",
-  "close.final1": "İşlem, transfer ve SwissCresta Trader girişi kalıcı olarak durur; hesap numarası bir daha kullanılmaz.",
+  "close.final1": "İşlem, transfer ve Aetheris Trader girişi kalıcı olarak durur; hesap numarası bir daha kullanılmaz.",
   "close.final2": "Ekstreler ve geçmiş Hesaplar › Arşivlenenler altında erişilebilir kalır.",
   "close.final3": "Uyum ekibimiz talebi inceler ve size e-posta ile bildirimlerinizde haber verir.",
   "close.whyTitle": "Bu hesabı neden kapatıyorsunuz?",
@@ -515,7 +515,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "Etkin değil",
   "history.zip": "Tüm geçmişi indir (ZIP)",
 
-  // SwissCresta FX Options in trade history, positions, orders and exports
+  // Aetheris Markets FX Options in trade history, positions, orders and exports
   "opt.tag": "Opsiyon",
   "opt.call": "Call",
   "opt.put": "Put",
@@ -531,7 +531,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "Opsiyonlar",
   "opt.emptyOptions": "Bu dönemde opsiyon işlemi yok",
-  "opt.emptyOptionsText": "SwissCresta Trader'da aldığınız veya sattığınız opsiyonlar, her birinin nasıl sona erdiğiyle birlikte burada görünür: kapatıldı, vadesi doldu veya knock-out oldu.",
+  "opt.emptyOptionsText": "Aetheris Trader'da aldığınız veya sattığınız opsiyonlar, her birinin nasıl sona erdiğiyle birlikte burada görünür: kapatıldı, vadesi doldu veya knock-out oldu.",
   "opt.emptyCfd": "Bu dönemde CFD işlemi yok",
   "opt.truncated": "Eşleşen en yeni {count} işlem gösteriliyor. Daha eskileri görmek için daha kısa bir dönem seçin.",
   // How a deal was closed
@@ -553,7 +553,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "Opsiyon uzlaşması",
   "ledgerKind.option_rebate": "Maker iadesi",
 
-  // Products: an account trades CFDs or SwissCresta FX Options, never both
+  // Products: an account trades CFDs or Aetheris Markets FX Options, never both
   "label.product": "Ürün",
   "product.cfd": "CFD",
   "product.options": "Opsiyonlar",
@@ -566,7 +566,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "Grafikler, tek tıkla işlem ve kopya işlem",
   "product.optionsPoint1": "Call, put, spread ve bariyerli opsiyonlar",
   "product.optionsPoint2": "Günlük, haftalık ve aylık vadeler",
-  "product.optionsPoint3": "SwissCresta Trader doğrudan opsiyon modunda açılır",
+  "product.optionsPoint3": "Aetheris Trader doğrudan opsiyon modunda açılır",
   "product.cfdOnly": "Bu bir CFD hesabı: opsiyonlar opsiyon hesabında işlem görür.",
   "product.optionsOnly": "Bu bir opsiyon hesabı: bu hesapta CFD işlemi yapılamaz.",
   "product.noOptionsAccount": "Henüz bir opsiyon hesabınız yok. Müşteri Alanı'ndan bir tane açın.",

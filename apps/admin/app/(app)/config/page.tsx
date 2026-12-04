@@ -14,12 +14,12 @@ import { ProductChip } from "@/components/trading-live/kit";
 
 const ROUTE_TONE: Record<AdminGroup["route"], ChipTone> = { A: "info", B: "neutral", auto: "ember" };
 const ACCENT: Record<AdminGroup["tone"], string> = {
-  ember: "from-[#ff7a2f] to-[#b8330f] text-white",
-  gold: "from-[#f3cf6b] to-[#9c6f14] text-[#1a1204]",
+  ember: "from-[var(--k-ember)] to-[var(--k-ember)] text-white",
+  gold: "from-[var(--k-gold)] to-[#9c6f14] text-white",
   info: "from-[#7dd3fc] to-[#0e7490] text-[#04131a]",
   up: "from-[#4ade80] to-[#15803d] text-[#04130a]",
   neutral: "from-[#3b3b44] to-[#17171c] text-fg",
-  warn: "from-[#fbbf24] to-[#b45309] text-[#1a1204]",
+  warn: "from-[#fbbf24] to-[#b45309] text-white",
 };
 
 function commissionText(g: AdminGroup) {

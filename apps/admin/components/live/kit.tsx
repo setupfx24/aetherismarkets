@@ -328,7 +328,7 @@ export function downloadCsv(name: string, header: string[], rows: (string | numb
  * the CSV beside this button is the one to use when that matters.
  */
 export function downloadPdf(name: string, title: string, header: string[], rows: (string | number | null | undefined)[][], subtitle?: string) {
-  const { dropped } = downloadTablePdf(name, header, rows, { title, subtitle, footer: "SwissCresta Back Office" });
+  const { dropped } = downloadTablePdf(name, header, rows, { title, subtitle, footer: "Aetheris Markets Back Office" });
   toast.success(`${name}.pdf downloaded`, {
     description: dropped > 0 ? `${rows.length} rows · some characters are not in this format's font` : `${rows.length} rows`,
   });

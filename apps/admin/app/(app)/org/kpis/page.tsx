@@ -150,7 +150,7 @@ export default function KpisPage() {
               <div className="flex items-center gap-4 p-5">
                 <div className="relative">
                   <Avatar src={a.person.photo} name={a.person.name} size={64} className={cn("rounded-full", i === 0 && "ring-2 ring-gold/70 ring-offset-2 ring-offset-transparent")} />
-                  <span className={cn("absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full text-[11px] font-bold ring-2 ring-surface", i === 0 ? "bg-gold text-[#1a1204]" : i === 1 ? "bg-fg-2 text-bg" : "bg-[#c47a3a] text-white")}>{i + 1}</span>
+                  <span className={cn("absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full text-[11px] font-bold ring-2 ring-surface", i === 0 ? "bg-gold text-white" : i === 1 ? "bg-fg-2 text-bg" : "bg-[#c47a3a] text-white")}>{i + 1}</span>
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
   const image = `${proto}://${host}/verify/${c.code}/image`;
   const title = `${c.traderName} · ${certHeadline(c.kind)}`;
-  const description = `${certBig(c)} · ${c.planName} · issued ${certDate(c.issuedAt)}. Verified by SwissCresta Prop.`;
+  const description = `${certBig(c)} · ${c.planName} · issued ${certDate(c.issuedAt)}. Verified by Aetheris Prop.`;
   return {
     title,
     description,

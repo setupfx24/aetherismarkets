@@ -225,8 +225,8 @@ export function OptionTicket({ onDone, onAddLeg, onOpenChain, className }: { onD
   const [busy, setBusy] = React.useState(false);
   const [lastErr, setLastErr] = React.useState<{ code: string; message: string } | null>(null);
   const bookLiveRaw = useBookLive();
-  // barrier options are SwissCresta-quoted, never on the order book: a strategy with a barrier leg (or one the engine
-  // refused as an RFQ with `ezymex_quoted`) is placed on the house ticket, one order at SwissCresta prices
+  // barrier options are Aetheris Markets-quoted, never on the order book: a strategy with a barrier leg (or one the engine
+  // refused as an RFQ with `ezymex_quoted`) is placed on the house ticket, one order at Aetheris Markets prices
   const [houseRoute, setHouseRoute] = React.useState(false);
   const legKey = legs.map((l) => `${l.series}:${l.side}:${l.contracts}`).join("|");
   React.useEffect(() => {

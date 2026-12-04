@@ -1056,7 +1056,7 @@ function seriesDepth(kind: Kind, code: string): Res {
       const orders = [];
       if (lv === 0 && mmQuotes && !mmOff) {
         const q = Math.max(1, Math.round(lim.baseSize * rnd.range(0.6, 1.2)));
-        orders.push({ id: oid++, login: MM_LOGIN[kind], userId: MM_USER_ID, name: "SwissCresta MM", qty: q, left: q, at: iso(now - rnd.int(200, 4800)), flags: ["post_only"], mm: true });
+        orders.push({ id: oid++, login: MM_LOGIN[kind], userId: MM_USER_ID, name: "Aetheris Markets MM", qty: q, left: q, at: iso(now - rnd.int(200, 4800)), flags: ["post_only"], mm: true });
       }
       const n = lv === 0 ? rnd.int(0, 2) : rnd.int(lv < 4 ? 1 : 0, 3);
       for (let i = 0; i < n; i++) {
@@ -1372,7 +1372,7 @@ export async function mockOptionsRequest(method: string, url: string, body?: unk
   if (path === "/api/owner/tenants")
     return ok({
       items: [
-        { id: 1, slug: "ezymex", name: "SwissCresta Markets", status: "active" },
+        { id: 1, slug: "ezymex", name: "Aetheris Markets", status: "active" },
         { id: 2, slug: "apex-fx", name: "Apex FX", status: "active" },
         { id: 3, slug: "northstar", name: "Northstar Capital", status: "active" },
         { id: 4, slug: "meridian", name: "Meridian Trade", status: "suspended" },

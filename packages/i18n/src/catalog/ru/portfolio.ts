@@ -86,7 +86,7 @@ const portfolio: NsMessages<"portfolio"> = {
   "kpi.demo": "Демо: {count}",
   "alloc.title": "Распределение средств",
   "alloc.subtitle": "Реальные счета, эквивалент в USD",
-  "alloc.noEquity": "На Ваших реальных счетах пока нет средств. Пополните их из Вашего кошелька SwissCresta.",
+  "alloc.noEquity": "На Ваших реальных счетах пока нет средств. Пополните их из Вашего кошелька Aetheris Markets.",
   "alloc.noLive": "Откройте реальный счёт, чтобы видеть здесь распределение средств.",
   "accounts.subtitle": "Средства и маржа по каждому счёту",
   "accounts.manage": "Управление",

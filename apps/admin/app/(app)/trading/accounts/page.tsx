@@ -132,7 +132,7 @@ function DemoAccountsPage() {
 
   return (
     <div className="pb-10">
-      <PageHeader title="Trading accounts" subtitle="Every live account across SwissCresta-Live01 and SwissCresta-Live02 — group, leverage, margin and routing." />
+      <PageHeader title="Trading accounts" subtitle="Every live account across Aetheris Markets-Live01 and Aetheris Markets-Live02 — group, leverage, margin and routing." />
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <KpiCard label="Live accounts" icon={<Wallet />} value={<span className="k-num">{rows.length}</span>} chip={`${accounts.length} total`} />
         <KpiCard label="Equity (filtered)" icon={<GaugeIcon />} value={<span className="k-num">{formatMoney(total, "USD", 0)}</span>} chip="USD equivalent" delay={0.04} />

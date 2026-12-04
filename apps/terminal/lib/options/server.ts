@@ -1,4 +1,4 @@
-// Server-only helpers for the SwissCresta FX Options service (services/options, 127.0.0.1:8104). The browser never sees
+// Server-only helpers for the Aetheris Markets FX Options service (services/options, 127.0.0.1:8104). The browser never sees
 // OPTIONS_INTERNAL_TOKEN: app/api/options/* calls the service with it, plus the broker (`X-Ezymex-Tenant`, from the
 // visitor's host like the brand) and the acting account's kind (`X-Ezymex-Account-Kind: live|demo`, from the
 // terminal's own engine session) so the service applies the right module switch and the account group's pricing.
@@ -14,7 +14,7 @@ const OPTIONS_TOKEN = process.env.OPTIONS_INTERNAL_TOKEN ?? "";
 
 export type OptResult<T = Record<string, unknown>> = { status: number; data: T };
 
-/** The broker of the visitor's host (gateway tenant_domains, as for the brand); SwissCresta when unknown. */
+/** The broker of the visitor's host (gateway tenant_domains, as for the brand); Aetheris Markets when unknown. */
 export async function tenantOf(req: NextRequest): Promise<string> {
   const b = await tenantBrand(hostOf(req.headers)).catch(() => null);
   const slug = b?.slug?.toLowerCase();

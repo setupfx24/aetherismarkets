@@ -1,19 +1,19 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens SwissCresta Trader in options mode.
-// SwissCresta, SwissCresta Trader and SwissCresta FX Options stay in English.
+// Aetheris Markets FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens Aetheris Trader in options mode.
+// Aetheris Markets, Aetheris Trader and Aetheris Markets FX Options stay in English.
 const options: NsMessages<"options"> = {
   // Navigation entry
   "nav.title": "آپشنز",
 
   // Page header
-  "page.title": "SwissCresta FX Options",
-  "page.subtitle": "فاریکس، گولڈ، سلور اور آئل پر آپشنز خریدیں یا فروخت کریں، براہِ راست SwissCresta Trader میں۔",
+  "page.title": "Aetheris Markets FX Options",
+  "page.subtitle": "فاریکس، گولڈ، سلور اور آئل پر آپشنز خریدیں یا فروخت کریں، براہِ راست Aetheris Trader میں۔",
   "page.statusReady": "ٹریڈ کے لیے تیار",
   "page.learnCourse": "آپشنز کورس",
 
   // Hero card
-  "hero.eyebrow": "SwissCresta Trader میں نیا",
+  "hero.eyebrow": "Aetheris Trader میں نیا",
   "hero.title": "13 مارکیٹس پر آپشنز، آسان انداز میں",
   "hero.text": "فاریکس میجرز اور کراسز، گولڈ، سلور اور خام تیل پر یورپی آپشنز۔ روزانہ، ہفتہ وار یا ماہانہ ایکسپائری منتخب کریں۔ ہر آپشن کا سیٹلمنٹ نقد، امریکی ڈالر میں ہوتا ہے، اس لیے آپ کو کبھی کسی چیز کی ڈیلیوری نہیں لینی پڑتی۔",
   "hero.feature.underlyings.title": "13 انڈرلائنگ اثاثے",
@@ -57,16 +57,16 @@ const options: NsMessages<"options"> = {
   "terms.inShort": "مختصراً",
   "terms.point.buy": "آپشن خریدنے پر: آپ کا زیادہ سے زیادہ نقصان وہی ہے جو آپ ادا کرتے ہیں۔",
   "terms.point.sell": "آپشن فروخت کرنے پر ملنے والی رقم سے زیادہ نقصان ہو سکتا ہے، اور اس میں مارجن استعمال ہوتا ہے۔",
-  "terms.point.prices": "قیمتیں SwissCresta آرڈر بک پر اور SwissCresta کی طرف سے طے ہوتی ہیں۔",
+  "terms.point.prices": "قیمتیں Aetheris Markets آرڈر بک پر اور Aetheris Markets کی طرف سے طے ہوتی ہیں۔",
   "terms.point.settle": "آپشنز کا سیٹلمنٹ ایکسپائری پر نقد میں ہوتا ہے۔",
   "terms.englishNote": "نیچے دیا گیا مکمل متن انگریزی میں ہے، اور یہی قانونی طور پر پابند ورژن ہے۔",
   "terms.acceptedOn": "آپ نے ورژن {version} {date} کو قبول کیا۔",
   "terms.close": "بند کریں",
   "terms.unavailable": "آپشنز کی شرائط اس وقت دستیاب نہیں ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",
 
-  // SwissCresta Trader button
-  "trade.ready": "آپ بالکل تیار ہیں۔ آپشنز SwissCresta Trader میں کھلتے ہیں، اسی اکاؤنٹ پر جس پر آپ کے CFDs ہیں۔",
-  "trade.cta": "SwissCresta Trader میں آپشنز ٹریڈ کریں",
+  // Aetheris Trader button
+  "trade.ready": "آپ بالکل تیار ہیں۔ آپشنز Aetheris Trader میں کھلتے ہیں، اسی اکاؤنٹ پر جس پر آپ کے CFDs ہیں۔",
+  "trade.cta": "Aetheris Trader میں آپشنز ٹریڈ کریں",
   "trade.chooseAccount": "اکاؤنٹ منتخب کریں",
   "trade.noAccount": "آپشنز ٹریڈ کرنے کے لیے آپ کے پاس ایک فعال ٹریڈنگ اکاؤنٹ ہونا ضروری ہے۔",
   "trade.openAccount": "اکاؤنٹ کھولیں",
@@ -75,7 +75,7 @@ const options: NsMessages<"options"> = {
   "trade.demo": "ڈیمو",
 
   // Key facts card
-  "facts.title": "SwissCresta FX Options کیسے کام کرتے ہیں",
+  "facts.title": "Aetheris Markets FX Options کیسے کام کرتے ہیں",
   "facts.style": "یورپی اسٹائل: ایکسپائری پر خودکار طور پر ایکسرسائز، اس سے پہلے کبھی نہیں۔",
   "facts.premium": "پریمیم USD میں، فی کنٹریکٹ؛ خریدار پوزیشن کھولتے وقت اسے پورا ادا کرتے ہیں۔",
   "facts.contracts": "ایک کنٹریکٹ: کسی کرنسی کے 10,000 یونٹس، 1 اونس گولڈ، 50 اونس سلور یا 10 بیرل تیل۔",

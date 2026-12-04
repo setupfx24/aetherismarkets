@@ -1,5 +1,5 @@
 //! Order book LOAD test (docs/OPTIONS-EXCHANGE.md §13) against the REAL local services (market-data :8081, options
-//! service :8104, PostgreSQL :5433; no mocked market data): the SwissCresta market maker quotes the FULL chain of every
+//! service :8104, PostgreSQL :5433; no mocked market data): the Aetheris Markets market maker quotes the FULL chain of every
 //! underlying at 4 Hz while 200 clients trade near the money — passive limits inside the MM's spread, marketable
 //! IOCs against its quotes, cancels and reduce-only closes — through `book::entry::submit` (the gates, reservations,
 //! actors, journal, outbox and shards of production; only the HTTP layer is skipped).

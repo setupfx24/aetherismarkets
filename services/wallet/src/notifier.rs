@@ -1,5 +1,5 @@
 //! Pushes wallet notifications to the support service (`POST $SUPPORT_URL/v1/notify`): the client's bell in
-//! the Client Area and SwissCresta Trader, the realtime stream and email per the client's `wallet` preference.
+//! the Client Area and Aetheris Trader, the realtime stream and email per the client's `wallet` preference.
 //!
 //! `ops::notify` writes the row inside the money transaction (the outbox); this worker delivers it after the
 //! commit, so a support outage never blocks or rolls back a deposit, withdrawal or transfer. Each row is

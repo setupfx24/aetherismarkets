@@ -50,7 +50,7 @@ import { IS_DEMO as DEMO_BUILD } from "@ezymex/mock/mode";
 import { LiveMasterProfilePage } from "@/components/social-live/master-profile";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const DONUT_COLORS = ["var(--k-ember)", "#e9b949", "#22c55e", "#38bdf8", "#a1a1aa"];
+const DONUT_COLORS = ["var(--k-ember)", "var(--k-gold)", "#22c55e", "#38bdf8", "#a1a1aa"];
 const RANGES = { "1M": 30, "3M": 90, "6M": 180, "1Y": 365, ALL: 99999 } as const;
 
 function fmtD(iso: string) {
@@ -389,7 +389,7 @@ function DemoMasterProfilePage() {
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px] text-fg-3">
                 <span>Trading since {since} · {formatAge(m.ageDays)}</span>
                 <span>
-                  Account <span className="font-mono text-fg-2">#{m.account}</span> · SwissCresta-Live01
+                  Account <span className="font-mono text-fg-2">#{m.account}</span> · Aetheris Markets-Live01
                 </span>
                 <span className="flex items-center gap-1">
                   <Users className="size-3.5" /> {m.followers.toLocaleString()} followers

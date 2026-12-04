@@ -1,6 +1,6 @@
-# SwissCresta: integrations checklist (founder guide)
+# Aetheris Markets: integrations checklist (founder guide)
 
-This is every external service SwissCresta connects to, what the Super Admin has to paste in, where to get it, and whether you need it on launch day.
+This is every external service Aetheris Markets connects to, what the Super Admin has to paste in, where to get it, and whether you need it on launch day.
 
 It mirrors **Back Office → Settings → Integrations** (`/settings/integrations`), where each item has a card with the same fields, a **Test connection** button and a docs link. The page data lives in `packages/mock/src/admin-platform-settings.ts` (`SET_INTEGRATIONS`), so keep both in sync.
 
@@ -37,7 +37,7 @@ It mirrors **Back Office → Settings → Integrations** (`/settings/integration
 
 **At launch: 9 of 13 configured, all 6 required integrations ready.**
 
-Charts: the Client Area, the Back Office and the options charts use SwissCresta' own in-house chart, fed by the SwissCresta market-data service (`services/market-data`). The SwissCresta Trader terminal draws its CFD charts (desktop and phone browser) with **TradingView Advanced Charts v31** when the library is installed, still fed by the same service (see below); without it, it keeps the in-house chart.
+Charts: the Client Area, the Back Office and the options charts use Aetheris Markets' own in-house chart, fed by the Aetheris Markets market-data service (`services/market-data`). The Aetheris Trader terminal draws its CFD charts (desktop and phone browser) with **TradingView Advanced Charts v31** when the library is installed, still fed by the same service (see below); without it, it keeps the in-house chart.
 
 ### TradingView Advanced Charts (licensed library)
 - **Licence:** the library is licensed to the owner and **must never be committed**: the GitHub repository is public. `.gitignore` excludes `/charting_library-master/` and `apps/terminal/public/charting_library/`. Before every commit that touches the chart, check `git status` shows neither.
@@ -57,7 +57,7 @@ Real-time quotes for all asset classes. The feed drives the pricing engine, the 
 | API key (secret) | `iw_live_…`. Needs a commercial redistribution licence. |
 | WebSocket URL | `wss://stream.infoways.io/v2/quotes` |
 | REST URL | `https://api.infoways.io/v2` |
-| Symbols mapping | Managed in **Brokers → Global symbols** (SwissCresta symbol ↔ feed symbol). |
+| Symbols mapping | Managed in **Brokers → Global symbols** (Aetheris Markets symbol ↔ feed symbol). |
 | Backup feed provider | None / Twelve Data / Polygon.io / Finnhub |
 | Backup feed API key (secret) | From the backup provider's dashboard |
 
@@ -74,7 +74,7 @@ Choose **SMTP** or **API** mode.
 | Username / password (secret) | SES SMTP credentials |
 | STARTTLS | On |
 | *or* API provider + API key (secret) | Amazon SES / SendGrid / Postmark |
-| From name / From email | `SwissCresta Markets` / `no-reply@ezymex.com` |
+| From name / From email | `Aetheris Markets` / `no-reply@ezymex.com` |
 
 **Where to get it:**
 1. In the AWS console, go to SES and verify the domain `ezymex.com`.
@@ -218,7 +218,7 @@ Sends sign-up, KYC and FTD conversions with UTM parameters. This feeds **Marketi
 | Conversions API token (secret) | Meta Events Manager |
 
 ## 13. Liquidity provider: FIX 4.4 · Post-launch (disabled)
-**SwissCresta runs 100% B-book at launch.** When an LP or prime-of-prime is onboarded:
+**Aetheris Markets runs 100% B-book at launch.** When an LP or prime-of-prime is onboarded:
 1. Enable the session on the card.
 2. Fill in the fields below.
 3. Set the A-book rules in **Trading → Book & routing**.

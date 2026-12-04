@@ -3,7 +3,7 @@
 // Strategy builder (drawer): templates filled around ATM for the selected expiry (long call / put, straddle, strangle,
 // bull call / bear put spread, iron condor, butterfly) or custom legs, the payoff at expiry and today, max profit /
 // loss, breakevens, probability of profit, Greeks and margin from the live preview, and one all-or-nothing order.
-// While the order book is live the strategy trades by request for quote (docs/OPTIONS-EXCHANGE.md §5): the SwissCresta
+// While the order book is live the strategy trades by request for quote (docs/OPTIONS-EXCHANGE.md §5): the Aetheris Markets
 // market maker quotes a net price for the whole strategy and every leg fills together on Accept (./rfq).
 import * as React from "react";
 import { createPortal } from "react-dom";
@@ -111,7 +111,7 @@ function BuilderBody() {
   const publicView = useOpt((s) => s.publicView);
   const tradingSoon = useOpt((s) => s.tradingSoon);
   const bookLiveRaw = useBookLive();
-  // a strategy the engine refuses as an RFQ with `ezymex_quoted` (a barrier leg) is placed at SwissCresta prices instead
+  // a strategy the engine refuses as an RFQ with `ezymex_quoted` (a barrier leg) is placed at Aetheris Markets prices instead
   const [houseRoute, setHouseRoute] = React.useState(false);
   const bookLive = bookLiveRaw && !houseRoute;
   const [tpl, setTpl] = React.useState<TemplateId | "custom">("straddle");
@@ -370,7 +370,7 @@ function BuilderBody() {
               <ArrowRightLeft className="size-3.5" /> {t("trader.opt.builder.toTicket")}
             </button>
             {!bookLive && (
-              <button onClick={() => void place()} disabled={!!blocked} className="flex h-8 items-center gap-1.5 rounded-[7px] bg-ember px-3.5 text-[12px] font-semibold text-white shadow-[0_6px_18px_-8px_rgba(255,90,31,0.8)] transition hover:brightness-110 disabled:bg-surface-3 disabled:text-fg-3 disabled:shadow-none">
+              <button onClick={() => void place()} disabled={!!blocked} className="flex h-8 items-center gap-1.5 rounded-[7px] bg-ember px-3.5 text-[12px] font-semibold text-white shadow-[0_6px_18px_-8px_rgba(var(--k-ember-rgb),0.8)] transition hover:brightness-110 disabled:bg-surface-3 disabled:text-fg-3 disabled:shadow-none">
                 <Send className="size-3.5" />
                 {busy ? t("trader.opt.ticket.sending") : tradingSoon && T.live ? t("trader.opt.ticket.soon") : t("trader.opt.builder.place")}
                 {preview.preview && <span className="k-num rounded-[4px] bg-black/15 px-1 font-mono text-[10.5px]">{usd(Math.abs(preview.preview.netPremium))}</span>}

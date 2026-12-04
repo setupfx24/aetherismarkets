@@ -1,4 +1,4 @@
-//! SwissCresta reports service (:8102). See services/reports/README.md.
+//! Aetheris Markets reports service (:8102). See services/reports/README.md.
 
 use std::sync::Arc;
 

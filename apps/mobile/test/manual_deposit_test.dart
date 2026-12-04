@@ -37,7 +37,7 @@ Map<String, dynamic> _bankJson({Map<String, dynamic> details = const {}, Object?
   'rate': '88',
   'min_amount': '500',
   'max_amount': max,
-  'details': {'account_name': 'SwissCresta Markets Pvt Ltd', 'account_number': '50200071234567', 'ifsc': 'HDFC0001234', 'upi_id': 'ezymex@hdfcbank', ...details},
+  'details': {'account_name': 'Aetheris Markets Pvt Ltd', 'account_number': '50200071234567', 'ifsc': 'HDFC0001234', 'upi_id': 'ezymex@hdfcbank', ...details},
   'evm': null,
   'qr_media_id': null,
   'qr_url': qrUrl,
@@ -332,7 +332,7 @@ void main() {
 
   group('QR codes and images', () {
     test('a UPI link for bank methods with a UPI ID, the address for crypto, nothing for a plain account', () {
-      expect(manualQrData(_bank()), 'upi://pay?pa=ezymex@hdfcbank&pn=SwissCresta%20Markets%20Pvt%20Ltd&cu=INR');
+      expect(manualQrData(_bank()), 'upi://pay?pa=ezymex@hdfcbank&pn=Aetheris Markets%20Markets%20Pvt%20Ltd&cu=INR');
       expect(upiLink('shop@okaxis'), 'upi://pay?pa=shop@okaxis&cu=INR');
       expect(upiLink('a b@x', name: 'R&D Ltd'), 'upi://pay?pa=a%20b@x&pn=R%26D%20Ltd&cu=INR');
       expect(manualQrData(_bank(details: {'upi_id': null})), isNull);
@@ -511,7 +511,7 @@ void main() {
       // …and an acceptable amount reveals them
       expect(find.text('Scan with any UPI app'), findsOneWidget);
       final qr = tester.widget<KQrCode>(find.byType(KQrCode));
-      expect(qr.data, 'upi://pay?pa=ezymex@hdfcbank&pn=SwissCresta%20Markets%20Pvt%20Ltd&cu=INR');
+      expect(qr.data, 'upi://pay?pa=ezymex@hdfcbank&pn=Aetheris Markets%20Markets%20Pvt%20Ltd&cu=INR');
       await _tap(tester, copy);
       expect(find.text('Copied to clipboard'), findsWidgets);
       expect(find.text('The final amount is confirmed by the broker.'), findsOneWidget);

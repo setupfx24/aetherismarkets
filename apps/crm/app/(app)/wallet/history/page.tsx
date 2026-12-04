@@ -45,7 +45,7 @@ function downloadPdf(rows: WalletTx[]) {
   const { dropped } = downloadTablePdf(exportName(), EXPORT_HEAD, exportRows(rows), {
     title: tr("wallet.history.title"),
     subtitle: tr("wallet.demo.transactionsCount", { count: rows.length }),
-    footer: "SwissCresta",
+    footer: "Aetheris Markets",
   });
   toast.success(tr("portfolio.export.done", { file: `${exportName()}.pdf` }), {
     description: dropped > 0 ? tr("portfolio.export.pdfDropped") : tr("wallet.demo.transactionsCount", { count: rows.length }),

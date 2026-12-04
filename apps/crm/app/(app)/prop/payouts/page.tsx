@@ -100,7 +100,7 @@ function SplitCard({ available, pending, onRequested }: { available: number; pen
             thickness={20}
             data={[
               { label: "You", value: FUNDED.splitPct, color: "var(--k-ember)" },
-              { label: "SwissCresta", value: 100 - FUNDED.splitPct, color: "var(--k-gold)" },
+              { label: "Aetheris Markets", value: 100 - FUNDED.splitPct, color: "var(--k-gold)" },
             ]}
             center={
               <div>
@@ -158,7 +158,7 @@ function SplitCard({ available, pending, onRequested }: { available: number; pen
                 </Button>
               }
             />
-            <span className="text-[12px] text-fg-3">Paid to your SwissCresta wallet · avg. 7.4h approval</span>
+            <span className="text-[12px] text-fg-3">Paid to your Aetheris Markets wallet · avg. 7.4h approval</span>
           </div>
         </div>
       </div>
@@ -190,7 +190,7 @@ function ScalingCard() {
           <div className="relative min-w-[520px] px-2">
             <div className="absolute left-6 right-6 top-[18px] h-1 rounded-full bg-surface-3" />
             <motion.div
-              className="absolute left-6 top-[18px] h-1 rounded-full bg-gradient-to-r from-[#f3cf6b] to-[var(--k-ember)]"
+              className="absolute left-6 top-[18px] h-1 rounded-full bg-gradient-to-r from-[var(--k-gold)] to-[var(--k-ember)]"
               initial={{ width: 0 }}
               animate={{ width: "calc((100% - 48px) * 0.21)" }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
@@ -201,7 +201,7 @@ function ScalingCard() {
                   <span
                     className={cn(
                       "grid size-9 place-items-center rounded-full border-2",
-                      m.done && "border-gold bg-gold text-[#1a1204]",
+                      m.done && "border-gold bg-gold text-white",
                       m.next && "border-ember bg-surface shadow-[0_0_24px_-2px_color-mix(in_oklab,var(--k-ember)_80%,transparent)]",
                       !m.done && !m.next && "border-line bg-surface-2",
                     )}
@@ -264,7 +264,7 @@ function History({ rows }: { rows: PropPayout[] }) {
   ];
   return (
     <Card>
-      <CardHeader title="Payout history" subtitle="All prop payouts credited to your SwissCresta wallet" icon={<Receipt />} />
+      <CardHeader title="Payout history" subtitle="All prop payouts credited to your Aetheris Markets wallet" icon={<Receipt />} />
       <div className="px-4 pb-6 pt-4 sm:px-6">
         <DataTable columns={cols} rows={rows} pageSize={8} search={(r) => `${r.id} ${r.account} ${r.status}`} exportName="prop-payouts" rowKey={(r) => r.id} />
         <div className="mt-3 flex items-start gap-2 text-[12px] text-fg-3">

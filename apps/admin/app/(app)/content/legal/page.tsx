@@ -322,7 +322,7 @@ export default function LegalDocumentsPage() {
               <div className="space-y-5">
                 {doc.history.map((h, i) => (
                   <motion.div key={h.version + i} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} className="relative flex gap-4">
-                    <span className={cn("relative z-10 mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border", i === 0 ? "border-ember/50 bg-ember-soft shadow-[0_0_16px_-2px_rgba(255,90,31,0.7)]" : "border-line bg-surface-2")}>
+                    <span className={cn("relative z-10 mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border", i === 0 ? "border-ember/50 bg-ember-soft shadow-[0_0_16px_-2px_rgba(var(--k-ember-rgb),0.7)]" : "border-line bg-surface-2")}>
                       <span className={cn("size-2 rounded-full", i === 0 ? "bg-ember" : "bg-fg-3")} />
                     </span>
                     <div className="min-w-0 flex-1">

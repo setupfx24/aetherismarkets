@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader bottom panel ("Araç Kutusu", MT5 style).
+// Aetheris Trader bottom panel ("Araç Kutusu", MT5 style).
 const toolbox: NsMessages<"toolbox"> = {
   // Panel header
   title: "Araç Kutusu",

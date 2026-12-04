@@ -364,7 +364,7 @@ export default function RoutingPage() {
                   height={10}
                   parts={[
                     { value: aPct, className: "bg-info" },
-                    { value: 100 - aPct, className: "bg-gradient-to-r from-ember to-[#ff8a3d]" },
+                    { value: 100 - aPct, className: "bg-gradient-to-r from-ember to-[var(--k-ember-2)]" },
                   ]}
                 />
                 <div className="k-num mt-2 flex justify-between font-mono text-[11.5px] text-fg-3">
@@ -568,7 +568,7 @@ function LiveBookSplit() {
             <div className="k-num text-[26px] font-semibold">{total ? (100 - aPct).toFixed(1) : "0.0"}%</div>
           </div>
         </div>
-        <ShareBar className="mt-3" height={10} parts={[{ value: aPct, className: "bg-info" }, { value: total ? 100 - aPct : 100, className: "bg-gradient-to-r from-ember to-[#ff8a3d]" }]} />
+        <ShareBar className="mt-3" height={10} parts={[{ value: aPct, className: "bg-info" }, { value: total ? 100 - aPct : 100, className: "bg-gradient-to-r from-ember to-[var(--k-ember-2)]" }]} />
         <div className="k-num mt-2 flex justify-between font-mono text-[11.5px] text-fg-3">
           <span>{by.A.n} pos · {formatNumber(by.A.lots, 2)} lots</span>
           <span>{by.B.n} pos · {formatNumber(by.B.lots, 2)} lots</span>

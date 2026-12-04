@@ -116,9 +116,9 @@ function IconRail({ modules, footer, side = "right" }: { modules: NavModule[]; f
   const fade = edges.top || edges.bottom ? `linear-gradient(to bottom, ${edges.top ? "transparent, #000 28px" : "#000"}, ${edges.bottom ? "#000 calc(100% - 28px), transparent" : "#000"})` : undefined;
   let lastSection: string | undefined;
   return (
-    <aside className="fixed inset-y-3 start-3 z-40 hidden w-[76px] flex-col items-center rounded-[24px] border border-line bg-surface/85 py-4 shadow-[inset_0_1px_0_var(--k-border-top)] backdrop-blur-xl lg:flex">
-      <Link href="/" className="grid size-11 place-items-center rounded-2xl border border-line bg-surface-3 shadow-[inset_0_1px_0_var(--k-border-top)]">
-        <LogoMark size={20} className="text-fg" />
+    <aside className="fixed inset-y-3 start-3 z-40 hidden w-[76px] flex-col items-center k-rail-black rounded-[22px] border py-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] lg:flex">
+      <Link href="/" className="grid size-11 place-items-center">
+        <LogoMark size={22} variant="glyph" className="text-white" />
       </Link>
       {/* navigation links prefetch their route in full (prefetch={true}): the Client Area and Back Office routes are
           dynamic (session cookie), which Next otherwise never prefetches, so every click waited a server round trip.
@@ -138,11 +138,11 @@ function IconRail({ modules, footer, side = "right" }: { modules: NavModule[]; f
                   prefetch={m.external ? false : true}
                   target={m.external ? "_blank" : undefined}
                   data-rail-active={active || undefined}
-                  className={cn("relative grid shrink-0 place-items-center rounded-full transition-colors", dense ? "size-10" : "size-11", active ? "text-ember" : "text-fg-3 hover:bg-surface-3 hover:text-fg")}
+                  className={cn("relative grid shrink-0 place-items-center rounded-[12px] transition-colors", dense ? "size-10" : "size-11", active ? "text-ember" : "text-fg-3 hover:bg-surface-3 hover:text-fg")}
                 >
                   {active && (
                     <>
-                      <motion.span layoutId="rail-active" className="absolute inset-0 rounded-full border border-ember/25 bg-ember-soft" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />
+                      <motion.span layoutId="rail-active" className="absolute inset-0 rounded-[12px] border border-[var(--k-glass-line)] bg-[rgba(237,242,244,0.1)]" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />
                       <motion.span layoutId="rail-bar" className="absolute -start-2 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-ember" />
                     </>
                   )}
@@ -352,7 +352,7 @@ export function AppShell({
   return (
     <TooltipProvider>
       <div className="relative min-h-dvh overflow-x-clip">
-        <div className="k-noise" />
+        <div className="k-canvas" aria-hidden />
         <IconRail
           modules={modules}
           side={railSide}
@@ -360,7 +360,7 @@ export function AppShell({
             <>
               {railFooter}
               <Tooltip content={t("shell.logOut")} side={railSide}>
-                <Link href="/login" className="grid size-10 place-items-center rounded-full text-fg-3 hover:bg-surface-3 hover:text-fg">
+                <Link href="/login" className="grid size-10 place-items-center rounded-[12px] text-fg-3 hover:bg-surface-3 hover:text-fg">
                   <LogOut className="size-[18px]" strokeWidth={1.7} />
                 </Link>
               </Tooltip>

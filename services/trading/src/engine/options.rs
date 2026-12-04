@@ -1,4 +1,4 @@
-//! SwissCresta FX Options in the engine core (pure: reads `Env`, emits events through `Tx`).
+//! Aetheris Markets FX Options in the engine core (pure: reads `Env`, emits events through `Tx`).
 //!
 //! **Money model.** European, cash-settled in USD, B-book (the house takes the other side).
 //! * Premium is paid in full in cash when a position opens: a buy debits the balance, a sell credits it
@@ -99,7 +99,7 @@ fn price_err(e: PriceError) -> Reject {
 }
 
 pub fn snapshot(env: &Env) -> Result<Arc<OptSnapshot>, Reject> {
-    env.options.snapshot().ok_or_else(|| rej("options_disabled", "SwissCresta FX Options are not available right now"))
+    env.options.snapshot().ok_or_else(|| rej("options_disabled", "Aetheris Markets FX Options are not available right now"))
 }
 
 /* ------------------------------------------------------------------ */
@@ -380,7 +380,7 @@ pub fn system_group(code: &str) -> bool {
 /// positions it opened before accounts traded one product.
 pub fn module_gate(env: &Env, st: &AccountState, snap: &OptSnapshot, underlying: &str, opening: bool) -> Result<(), Reject> {
     if system_group(&st.account.group) || system_group(&env.group.code) {
-        return Err(rej("options_disabled", "SwissCresta FX Options are not available on copy-trading, PAMM, MAM or prop accounts"));
+        return Err(rej("options_disabled", "Aetheris Markets FX Options are not available on copy-trading, PAMM, MAM or prop accounts"));
     }
     if opening {
         product_gate(env, Product::Options)?;
@@ -388,7 +388,7 @@ pub fn module_gate(env: &Env, st: &AccountState, snap: &OptSnapshot, underlying:
     let live = st.account.kind == AccountKind::Live;
     let tenant = env.tenant.slug.as_str();
     if !snap.enabled(tenant, live) {
-        return Err(rej("options_disabled", format!("SwissCresta FX Options are not enabled for {} accounts", if live { "live" } else { "demo" })));
+        return Err(rej("options_disabled", format!("Aetheris Markets FX Options are not enabled for {} accounts", if live { "live" } else { "demo" })));
     }
     if !snap.tenant_allows(tenant, underlying) || !snap.underlying(underlying).is_some_and(|u| u.enabled) {
         return Err(rej("options_disabled", format!("{underlying} options are not available")));
@@ -1088,6 +1088,9 @@ pub fn close(tx: &mut Tx, env: &Env, ticket: i64, c: OptClose) -> Result<(i64, D
         // another account holds the other side: only the order book can close it (a reduce-only order)
         return Err(rej("book_venue", format!("#{ticket} trades on the options order book: close it with an order")));
     }
+    if !c.system && c.dealer.is_none() && super::trade::min_hold_applies(c.reason, Source::Manual) {
+        super::trade::min_hold_gate(&p, env.now)?;
+    }
     let snap = snapshot(env)?;
     let force = c.dealer.as_ref().is_some_and(|d| d.force);
     if !c.system {
@@ -1657,7 +1660,7 @@ pub fn stop_out(tx: &mut Tx, env: &Env) {
             }
         }
         let Some((_, _, unit)) = best else { break };
-        // order-book positions close on the book (book first within a band, then the SwissCresta backstop): the
+        // order-book positions close on the book (book first within a band, then the Aetheris Markets backstop): the
         // liquidator does that once this transaction is committed (docs §8)
         if unit.tickets(&tx.st).iter().any(|t| tx.st.positions.get(t).is_some_and(|p| p.on_book())) {
             tx.liquidate = true;

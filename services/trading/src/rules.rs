@@ -45,7 +45,7 @@ pub struct Group {
     pub demo_refills_per_day: u32,
     pub demo_expiry_days: u32,
     pub enabled: bool,
-    /// What the group's accounts trade: CFDs or SwissCresta FX Options, never both. Absent (older rows, audit JSON) = CFD.
+    /// What the group's accounts trade: CFDs or Aetheris Markets FX Options, never both. Absent (older rows, audit JSON) = CFD.
     #[serde(default)]
     pub product: Product,
 }

@@ -1,6 +1,6 @@
 # support
 
-SwissCresta support and notifications service (Rust, axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8100`.
+Aetheris Markets support and notifications service (Rust, axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8100`.
 
 - **Live chat with an AI help bot (D95, D124).** Claude answers first from the knowledge base, streaming. It hands over to human agents on request, when unsure, on complaints, payment and withdrawal problems, security concerns and anything that needs an account action. Agents see the transcript and a user context panel.
 - **Notification centre (D37, D41).** Per-client and per-staff inboxes, read / unread, preferences (in-app / email per topic), realtime push, email through the SMTP relay, Back Office broadcasts to segments, and an ingestion endpoint other services call: `POST /v1/notify`.

@@ -631,7 +631,7 @@ class OrderStatusChip extends StatelessWidget {
   }
 }
 
-/// Barrier legs and house positions are priced by SwissCresta, not traded on the order book.
+/// Barrier legs and house positions are priced by Aetheris Markets, not traded on the order book.
 class EzymexQuotedTag extends StatelessWidget {
   const EzymexQuotedTag({super.key});
 
@@ -652,7 +652,7 @@ class EzymexQuotedTag extends StatelessWidget {
   }
 }
 
-/// The ticket's "SwissCresta-quoted" note while the book is on.
+/// The ticket's "Aetheris Markets-quoted" note while the book is on.
 class HouseRouteNote extends StatelessWidget {
   const HouseRouteNote({super.key});
 

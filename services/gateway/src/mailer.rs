@@ -7,7 +7,7 @@
 //! again (`Tries`), and a second relay takes over when `SMTP_FALLBACK_HOST` names one. Sign-in codes went
 //! missing on 11, 16 and 17 November 2026 because one broken TLS connection was the end of the matter.
 //!
-//! Every email has a plain-text and an HTML part. The SwissCresta logo is embedded inline (cid:), so it shows
+//! Every email has a plain-text and an HTML part. The Aetheris Markets logo is embedded inline (cid:), so it shows
 //! without remote images and without the web apps being publicly reachable.
 
 use lettre::message::{header::ContentType, Attachment, Mailbox, MultiPart, SinglePart};
@@ -28,8 +28,8 @@ const LINE: &str = "#26262e";
 const FG: &str = "#f5f5f7";
 const FG2: &str = "#c7c7cf";
 const FG3: &str = "#8e8e98";
-const EMBER: &str = "#ff5a1f";
-const GOLD: &str = "#e9b949";
+const EMBER: &str = "#14898b";
+const GOLD: &str = "#a65aa6";
 
 #[derive(Clone)]
 pub struct Mailer {
@@ -159,7 +159,7 @@ impl Mailer {
             Purpose::Confirm => {
                 let lead = if lang == "en" {
                     confirm_lead = format!(
-                        "You asked to {} in the SwissCresta Client Area. Enter this code to confirm it.",
+                        "You asked to {} in the Aetheris Client Area. Enter this code to confirm it.",
                         detail.unwrap_or("make a change to your account")
                     );
                     confirm_lead.as_str()
@@ -321,7 +321,7 @@ impl Mailer {
     async fn send_in(&self, lang: &str, to: &str, subject: &str, preheader: &str, text: &str, body_html: &str, tag: &str) -> anyhow::Result<()> {
         let html = self.layout(lang, preheader, body_html, tag);
         let logo = Attachment::new_inline(LOGO_CID.to_string()).body(LOGO_PNG.to_vec(), "image/png".parse()?);
-        let reply_to: Mailbox = format!("SwissCresta Support <{}>", self.links.support_email).parse()?;
+        let reply_to: Mailbox = format!("Aetheris Markets Support <{}>", self.links.support_email).parse()?;
         let msg = Message::builder()
             .from(self.from.clone())
             .reply_to(reply_to)
@@ -410,7 +410,7 @@ impl Mailer {
             button: None,
             footer_html: &footer,
             site_url: site,
-            brand: "SwissCresta",
+            brand: "Aetheris Markets",
             year: chrono::Utc::now().format("%Y").to_string().parse().unwrap_or(2026),
             bg_src: Some(&bg),
         })
@@ -421,19 +421,19 @@ impl Mailer {
     }
 
     fn text_footer_in(&self, lang: &str) -> String {
-        format!("SwissCresta · {} · {}\n{}", self.links.site, self.links.support_email, mail_i18n::texts(lang).risk_warning_text)
+        format!("Aetheris Markets · {} · {}\n{}", self.links.site, self.links.support_email, mail_i18n::texts(lang).risk_warning_text)
     }
 }
 
 // ---------- marketing emails (journeys, D144) ----------
 
-/// Tenant brand used by marketing emails. SwissCresta uses the inline logo; other tenants their https logo or name.
+/// Tenant brand used by marketing emails. Aetheris Markets uses the inline logo; other tenants their https logo or name.
 #[derive(Clone, Debug)]
 pub struct MailBrand {
     pub name: String,
     pub primary: String,
     pub accent: String,
-    /// https:// logo URL (other tenants); None = inline SwissCresta logo when `ezymex_logo`, else the name as text.
+    /// https:// logo URL (other tenants); None = inline Aetheris Markets logo when `ezymex_logo`, else the name as text.
     pub logo_url: Option<String>,
     pub ezymex_logo: bool,
     pub site_url: String,
@@ -520,7 +520,7 @@ You get this email because you allowed news and offers from {name}. <a href="{un
 }
 
 impl Mailer {
-    /// Sends a rendered marketing email (inline SwissCresta logo attached when the template uses it).
+    /// Sends a rendered marketing email (inline Aetheris Markets logo attached when the template uses it).
     pub async fn send_marketing(&self, to: &str, b: &MailBrand, m: &MarketingMail) -> anyhow::Result<()> {
         let (text, html) = render_marketing(b, m);
         let from = Mailbox::new(Some(b.name.clone()), self.from.email.clone());
@@ -630,7 +630,7 @@ pub fn kyc_content(mail: &KycMail, _first_name: &str, app: &str) -> KycContent {
         },
         KycMail::Approved { reference } => KycContent {
             subject: "Your identity is verified".into(),
-            preheader: "Withdrawals are now unlocked on your SwissCresta account.".into(),
+            preheader: "Withdrawals are now unlocked on your Aetheris Markets account.".into(),
             title: "You're verified".into(),
             paragraphs: vec![
                 "Good news: we've verified your identity. Withdrawals, partner payouts and higher limits are now unlocked on your account.".into(),

@@ -233,8 +233,8 @@ const developer: NsMessages<"developer"> = {
   "assetClass.crypto": "crypto",
   "assetClass.stocks": "azioni",
 
-  // Editor di codice (linguaggio di strategia SwissCresta)
-  "code.language": "Linguaggio di strategia SwissCresta",
+  // Editor di codice (linguaggio di strategia Aetheris Markets)
+  "code.language": "Linguaggio di strategia Aetheris Markets",
   "code.checking": "Verifica…",
   "code.errors": { one: "{count} errore", other: "{count} errori" },
   "code.compiles": "Compila",
@@ -281,7 +281,7 @@ const developer: NsMessages<"developer"> = {
   // Kill switch
   "kill.title": "Kill switch",
   "kill.subtitle": "Arresta ogni strategia, webhook e ordine API sui tuoi conti",
-  "kill.globalPaused": "Il trading automatico è sospeso su tutta la piattaforma dal risk management di SwissCresta.",
+  "kill.globalPaused": "Il trading automatico è sospeso su tutta la piattaforma dal risk management di Aetheris Markets.",
   "kill.onSince": "Attivo dal {at}",
   "kill.release": "Disattiva il kill switch",
   "kill.stopAll": "Arresta tutta l'automazione",
@@ -473,9 +473,9 @@ const developer: NsMessages<"developer"> = {
 
   // Marketplace delle strategie
   "market.title": "Marketplace delle strategie",
-  "market.subtitle": "Strategie con storico verificato da conti SwissCresta. Copiane una sul tuo conto oppure pubblica la tua e guadagna dagli abbonamenti.",
-  "market.houseChip": "Strategia house · Gestita da SwissCresta",
-  "market.houseNote": "Strategia house gestita da SwissCresta: un conto reale di proprietà del broker che esegue questa strategia. Lo storico comprende solo le sue operazioni reali dall'avvio; nulla è simulato o ricostruito a posteriori.",
+  "market.subtitle": "Strategie con storico verificato da conti Aetheris Markets. Copiane una sul tuo conto oppure pubblica la tua e guadagna dagli abbonamenti.",
+  "market.houseChip": "Strategia house · Gestita da Aetheris Markets",
+  "market.houseNote": "Strategia house gestita da Aetheris Markets: un conto reale di proprietà del broker che esegue questa strategia. Lo storico comprende solo le sue operazioni reali dall'avvio; nulla è simulato o ricostruito a posteriori.",
   // Intervallo di date, es. "2025-01-01 – 2025-12-31"
   "market.range": "{from} – {to}",
   "market.backtestSimulated": "Backtest · simulato",
@@ -502,7 +502,7 @@ const developer: NsMessages<"developer"> = {
   "market.subscriptionStatus": "Abbonamento {status}",
   "market.reviewSaved": "Recensione salvata",
   "market.reviewFailed": "Impossibile salvare la recensione",
-  "market.trackNote": "Storico del deployment dell'autore su SwissCresta dal {since}: {days} giorni, netto {net}. Calcolato dai deal chiusi sul motore di trading, non inserito dall'autore.",
+  "market.trackNote": "Storico del deployment dell'autore su Aetheris Markets dal {since}: {days} giorni, netto {net}. Calcolato dai deal chiusi sul motore di trading, non inserito dall'autore.",
   "market.riskSettings": "Impostazioni di rischio",
   "market.riskLine": "Volume {size} · stop {stop} · target {target}",
   "market.riskPct": "Rischio {pct}%",
@@ -520,7 +520,7 @@ const developer: NsMessages<"developer"> = {
   "market.cloneRules": "Clona le regole",
   "market.subscribePaid": "Abbonati · {price} USDT / mese",
   "market.subscribeFree": "Abbonati gratis",
-  "market.paidNote": "Pagato dal tuo wallet SwissCresta (USDT). Si rinnova ogni 30 giorni; puoi annullare in qualsiasi momento.",
+  "market.paidNote": "Pagato dal tuo wallet Aetheris Markets (USDT). Si rinnova ogni 30 giorni; puoi annullare in qualsiasi momento.",
   "market.reviews": "Recensioni ({n})",
   "market.stars": { one: "{count} stella", other: "{count} stelle" },
   "market.reviewPlaceholder": "Come ha operato per te?",
@@ -552,7 +552,7 @@ const developer: NsMessages<"developer"> = {
   "market.popular": "Popolari",
   "market.emptyTitle": "Ancora nessuna strategia pubblicata",
   "market.emptyText": "Sii il primo: avvia una strategia su un conto demo, poi pubblicala con il suo storico verificato.",
-  "market.disclaimer": "I rendimenti passati non garantiscono risultati futuri. Gli storici provengono da conti reali o demo su SwissCresta e sono etichettati di conseguenza. Commissione della piattaforma sugli abbonamenti a pagamento: {pct}%.",
+  "market.disclaimer": "I rendimenti passati non garantiscono risultati futuri. Gli storici provengono da conti reali o demo su Aetheris Markets e sono etichettati di conseguenza. Commissione della piattaforma sugli abbonamenti a pagamento: {pct}%.",
   "market.mode": "Modalità",
   "market.renews": "Rinnovo",
   "market.copyOn": "copia su #{login}",

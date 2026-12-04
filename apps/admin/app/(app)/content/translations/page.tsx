@@ -112,7 +112,7 @@ export default function TranslationsPage() {
                   key={l.code}
                   type="button"
                   onClick={() => toggleLang(l.code)}
-                  className={cn("k-row px-3 py-2.5 text-left transition-all", on ? "border-ember/40 bg-ember-soft/60 shadow-[0_0_20px_-10px_rgba(255,90,31,0.9)]" : "hover:bg-surface-3")}
+                  className={cn("k-row px-3 py-2.5 text-left transition-all", on ? "border-ember/40 bg-ember-soft/60 shadow-[0_0_20px_-10px_rgba(var(--k-ember-rgb),0.9)]" : "hover:bg-surface-3")}
                 >
                   <div className="flex items-center gap-2">
                     <Flag country={l.flag} className="size-4" />
@@ -244,7 +244,7 @@ export default function TranslationsPage() {
                                 title={ov ? `Override by ${ov.by}` : c.value ?? "Missing"}
                               />
                               {(c.mt || ov) && (
-                                <span className={cn("pointer-events-none absolute -top-1.5 rounded-full px-1.5 text-[9px] font-semibold", LANG[l]!.rtl ? "left-1.5" : "right-1.5", ov ? "bg-gold text-[#1a1204]" : "bg-info text-[#04121a]")}>{ov ? "OVERRIDE" : "MT"}</span>
+                                <span className={cn("pointer-events-none absolute -top-1.5 rounded-full px-1.5 text-[9px] font-semibold", LANG[l]!.rtl ? "left-1.5" : "right-1.5", ov ? "bg-gold text-white" : "bg-info text-[#04121a]")}>{ov ? "OVERRIDE" : "MT"}</span>
                               )}
                             </div>
                           </td>

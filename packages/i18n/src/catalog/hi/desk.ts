@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader desktop shell (see ../en/desk.ts).
+// Aetheris Trader desktop shell (see ../en/desk.ts).
 const desk: NsMessages<"desk"> = {
   // Top bar
   "top.search": "मार्केट और एक्शन खोजें",
@@ -58,7 +58,7 @@ const desk: NsMessages<"desk"> = {
   "help.tour": "टूर देखें",
   "help.topics": "हेल्प सेंटर",
   "help.support": "सहायता से संपर्क करें",
-  "help.about": "SwissCresta Trader के बारे में",
+  "help.about": "Aetheris Trader के बारे में",
   "help.glossary": "ट्रेडिंग शब्दों का मतलब",
   "help.whatIs": "{term} क्या है?",
   "help.explain": "समझाएँ",

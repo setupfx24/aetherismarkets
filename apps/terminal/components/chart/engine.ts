@@ -72,7 +72,7 @@ function loadHistory(symbol: string, tf: Timeframe): Promise<History> {
   return p;
 }
 
-/** Starts loading a chart's history before the chart mounts (SwissCresta Trader start-up: the saved layout's charts are
+/** Starts loading a chart's history before the chart mounts (Aetheris Trader start-up: the saved layout's charts are
  *  requested while the session check is still in flight); the chart then picks up the same request. */
 export function prefetchHistory(symbol: string, tf: Timeframe) {
   void loadHistory(symbol, tf);
@@ -142,8 +142,8 @@ export function readPalette(el: Element): Palette {
     up: readVar(el, "--k-up", "#22c55e"),
     down: readVar(el, "--k-down", "#f04438"),
     buy: readVar(el, "--t-buy", dark ? "#4a7bff" : "#1f5af0"),
-    gold: readVar(el, "--k-gold", "#e9b949"),
-    ember: readVar(el, "--k-ember", "#ff5a1f"),
+    gold: readVar(el, "--k-gold", "var(--k-gold)"),
+    ember: readVar(el, "--k-ember", "var(--k-ember)"),
     warn: readVar(el, "--k-warn", "#f59e0b"),
     fg: readVar(el, "--k-fg", "#f5f5f7"),
     fg2: readVar(el, "--k-fg-2", "#a1a1aa"),
@@ -230,7 +230,7 @@ export function useChartEngine(
     if (type === "candles") main = chart.addSeries(CandlestickSeries, { upColor: c.buy, downColor: c.down, borderVisible: false, wickUpColor: c.buy, wickDownColor: c.down, priceFormat: pf });
     else if (type === "bars") main = chart.addSeries(BarSeries, { upColor: c.buy, downColor: c.down, thinBars: false, priceFormat: pf });
     else if (type === "line") main = chart.addSeries(LineSeries, { color: c.gold, lineWidth: 2, priceFormat: pf });
-    else main = chart.addSeries(AreaSeries, { lineColor: c.gold, topColor: "rgba(233,185,73,0.28)", bottomColor: "rgba(233,185,73,0.0)", lineWidth: 2, priceFormat: pf });
+    else main = chart.addSeries(AreaSeries, { lineColor: c.gold, topColor: "rgba(156, 79, 156,0.28)", bottomColor: "rgba(156, 79, 156,0.0)", lineWidth: 2, priceFormat: pf });
     // candles are built from the raw last trade price (the market's price, same for every account); the axis
     // shows the account's executable Bid and Ask instead of the last close, exactly as in the market watch
     main.applyOptions({ priceLineVisible: false, lastValueVisible: false, title: "" });
@@ -238,7 +238,7 @@ export function useChartEngine(
     const vol = chart.addSeries(HistogramSeries, { priceScaleId: "vol", priceLineVisible: false, lastValueVisible: false, priceFormat: { type: "volume" } });
     chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.86, bottom: 0 } });
 
-    // SwissCresta mark + "SYMBOL, TF" + instrument name: one faint broker watermark, drawn on the canvas (in screenshots too)
+    // Aetheris Markets mark + "SYMBOL, TF" + instrument name: one faint broker watermark, drawn on the canvas (in screenshots too)
     const watermark = new BrandWatermark({ symbol, tf, name: inst.name, dark: c.dark, font: readVar(document.body, "--font-geist-sans", "system-ui").replace(/"/g, "'") + ", system-ui, sans-serif" });
     chart.panes()[0]!.attachPrimitive(watermark);
 

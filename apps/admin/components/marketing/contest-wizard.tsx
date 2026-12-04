@@ -106,7 +106,7 @@ export function ContestWizard({ open, onOpenChange }: { open: boolean; onOpenCha
                   { value: "options", label: "Options (contracts)" },
                 ]}
               />
-              {instrument === "options" && <div className="mt-1.5 text-[11.5px] text-fg-3">Only SwissCresta FX Options trades count, on realised P&L, volume in contracts. Clients need the options intro.</div>}
+              {instrument === "options" && <div className="mt-1.5 text-[11.5px] text-fg-3">Only Aetheris Markets FX Options trades count, on realised P&L, volume in contracts. Clients need the options intro.</div>}
             </div>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Starts (GMT+3)">

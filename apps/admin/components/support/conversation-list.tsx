@@ -100,7 +100,7 @@ export function ConversationList({
                   <ConvStatusChip status={c.status} />
                   {c.status !== "ai" && c.status !== "resolved" && c.slaSeconds !== 0 && <SlaCountdown seconds={c.slaSeconds} />}
                   <ChannelBadge channel={c.channel} className="ml-auto" />
-                  {c.unread > 0 && <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ember px-1 text-[10px] font-semibold text-white shadow-[0_0_10px_-2px_rgba(255,90,31,0.8)] k-num">{c.unread}</span>}
+                  {c.unread > 0 && <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ember px-1 text-[10px] font-semibold text-white shadow-[0_0_10px_-2px_rgba(var(--k-ember-rgb),0.8)] k-num">{c.unread}</span>}
                 </span>
               </span>
             </button>

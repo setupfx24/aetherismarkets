@@ -1,4 +1,4 @@
-//! Client reads (SwissCresta Trader / Client Area BFFs with the internal token) and the public chain.
+//! Client reads (Aetheris Trader / Client Area BFFs with the internal token) and the public chain.
 
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -180,7 +180,7 @@ pub fn split_barrier(code: &str) -> Option<(&str, &str, f64)> {
 /// `GET /v1/options/series/{code}?group=` -> `{series, expiry, venue, quote|null, error?}`. A vanilla series trades on
 /// the order book once it is live (`venue: "book"`, the quote carries the book), else at house prices. A barrier code
 /// (`…-C-UO1.1800`) answers its vanilla series with `venue: "rfq"`, `ezymexQuoted: true` and the label: barriers are
-/// RFQ only, quoted by SwissCresta (docs/OPTIONS-EXCHANGE.md §5), never on the book.
+/// RFQ only, quoted by Aetheris Markets (docs/OPTIONS-EXCHANGE.md §5), never on the book.
 pub async fn series(State(st): State<AppState>, h: HeaderMap, Path(code): Path<String>, Query(q): Query<GroupQ>) -> R {
     let rd = st.refdata().await;
     let t = enabled_tenant(&rd, &h)?;

@@ -195,8 +195,8 @@ pub async fn tenant_brand(st: &AppState, slug: &str) -> ApiResult<TenantBrand> {
         id: r.get("id"),
         brand: MailBrand {
             name: r.get("name"),
-            primary: brand["primary"].as_str().unwrap_or("#ff5a1f").to_string(),
-            accent: brand["accent"].as_str().unwrap_or("#e9b949").to_string(),
+            primary: brand["primary"].as_str().unwrap_or("#006466").to_string(),
+            accent: brand["accent"].as_str().unwrap_or("#4D194D").to_string(),
             logo_url: brand["logo_url"].as_str().filter(|u| u.starts_with("https://")).map(str::to_string),
             ezymex_logo: is_ezymex,
             site_url: site.trim_end_matches('/').to_string(),
@@ -403,7 +403,7 @@ mod tests {
         let m = MarketingMail { subject: "Hi".into(), preheader: String::new(), heading: "Welcome <b>".into(), body: "One\n\nTwo".into(), button: Some(("Deposit".into(), "https://app.b2.test/wallet".into())), unsubscribe_url: "https://app.b2.test/unsubscribe?u=1&s=x".into() };
         let (text, html) = render_marketing(&b, &m);
         assert!(text.contains("Unsubscribe: https://app.b2.test/unsubscribe?u=1&s=x"));
-        assert!(html.contains("Broker Two") && html.contains("#2255ff") && html.contains("#e9b949"));
+        assert!(html.contains("Broker Two") && html.contains("#2255ff") && html.contains("#a65aa6"));
         assert!(html.contains("Welcome &lt;b&gt;") && html.contains("unsubscribe?u=1&amp;s=x"));
         assert!(!html.contains("cid:"));
     }

@@ -121,7 +121,7 @@ function WalletNote() {
   const usdt = WALLET.assets[0]!;
   return (
     <Card className="flex h-full flex-col">
-      <CardHeader title="Where payouts go" subtitle="Straight to your SwissCresta wallet" icon={<Wallet />} />
+      <CardHeader title="Where payouts go" subtitle="Straight to your Aetheris Markets wallet" icon={<Wallet />} />
       <div className="flex flex-1 flex-col gap-4 px-4 pb-5 pt-4 sm:px-6">
         <div className="k-row flex items-center gap-3 px-4 py-3">
           <img src="/assets/coins/usdt.svg" alt="USDT" className="size-9 rounded-full" />

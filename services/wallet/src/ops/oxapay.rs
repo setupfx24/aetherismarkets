@@ -344,7 +344,7 @@ pub async fn create(st: &AppState, ctx: &Ctx, n: NewInvoice) -> ApiResult<Value>
         "callback_url": format!("{origin}/api/wallet/oxapay/callback"),
         "return_url": format!("{origin}/wallet/deposit?checkout={order_id}"),
         "order_id": order_id,
-        "description": format!("SwissCresta wallet deposit · {order_id}"),
+        "description": format!("Aetheris Markets wallet deposit · {order_id}"),
         "sandbox": cfg.oxapay_sandbox,
     });
     let res = http()?

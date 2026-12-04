@@ -152,11 +152,11 @@ mod tests {
 
     #[test]
     fn passwords() {
-        assert!(password("SwissCresta@2026").is_ok());
+        assert!(password("Aetheris Markets@2026").is_ok());
         assert_eq!(password("Ka@1"), Err("Use at least 8 characters."));
         assert_eq!(password("ezymex@2026"), Err("Add an uppercase letter."));
         assert_eq!(password("EZYMEX@2026"), Err("Add a lowercase letter."));
-        assert_eq!(password("SwissCresta@abcd"), Err("Add a number."));
+        assert_eq!(password("Aetheris Markets@abcd"), Err("Add a number."));
         assert_eq!(password("Ezymex2026x"), Err("Add a symbol such as ! # @ or %."));
         assert!(password(&format!("Aa1!{}", "x".repeat(130))).is_err());
     }

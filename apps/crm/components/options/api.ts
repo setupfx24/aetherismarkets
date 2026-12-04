@@ -1,7 +1,7 @@
 "use client";
 
 // Browser client for the suitability BFF (/api/suitability/*, see app/api/suitability/[...path]/route.ts) and the
-// shapes of gateway suitability.rs. Product: SwissCresta FX Options: accepting the options terms is the only step.
+// shapes of gateway suitability.rs. Product: Aetheris Markets FX Options: accepting the options terms is the only step.
 
 import * as React from "react";
 import { tr } from "@ezymex/i18n/react";

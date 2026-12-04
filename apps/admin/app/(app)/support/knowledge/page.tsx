@@ -331,7 +331,7 @@ function BotPlayground({ articles, onOpen }: { articles: SupArticle[]; onOpen: (
             e.preventDefault();
             ask(q);
           }}
-          className="flex items-center gap-2 rounded-[20px] border border-ember/30 bg-surface-2 p-1.5 pl-2 shadow-[0_0_0_4px_rgba(255,90,31,0.06),0_10px_30px_-12px_rgba(255,90,31,0.4)]"
+          className="flex items-center gap-2 rounded-[20px] border border-ember/30 bg-surface-2 p-1.5 pl-2 shadow-[0_0_0_4px_rgba(var(--k-ember-rgb),0.06),0_10px_30px_-12px_rgba(var(--k-ember-rgb),0.4)]"
         >
           <AiSpark size={30} />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask anything a client might ask…" className="min-w-0 flex-1 bg-transparent px-2 text-[14px] outline-none placeholder:text-fg-3" />
@@ -353,7 +353,7 @@ function BotPlayground({ articles, onOpen }: { articles: SupArticle[]; onOpen: (
                   <div className="mb-2 flex items-center gap-2 text-[12px] text-fg-3">
                     <UserRound className="size-3.5" /> “{asked.question}”
                   </div>
-                  <div className="rounded-[18px] rounded-tl-md border border-gold/25 bg-[linear-gradient(135deg,rgba(255,90,31,0.10),rgba(233,185,73,0.06))] px-4 py-3 text-[13.5px] leading-relaxed">
+                  <div className="rounded-[18px] rounded-tl-md border border-gold/25 bg-[linear-gradient(135deg,rgba(var(--k-ember-rgb),0.10),rgba(var(--k-gold-rgb),0.06))] px-4 py-3 text-[13.5px] leading-relaxed">
                     <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-gold">
                       <AiSpark size={14} /> Claude · AI
                     </div>

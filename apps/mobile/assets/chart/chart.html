@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  SwissCresta Trader chart page for the app's WebView (Android). The same engine as the web terminal: TradingView
+  Aetheris Trader chart page for the app's WebView (Android). The same engine as the web terminal: TradingView
   Lightweight Charts 5.2.1, bundled OFFLINE next to this file (lightweight-charts.standalone.production.js, Apache 2.0,
   LICENSE-lightweight-charts.txt), and the web terminal's own indicators (indicators.bundle.js, generated from
   apps/terminal by tool/build_chart_indicators.mjs: the same maths, overlays, sub-windows and levels as the web).
@@ -15,7 +15,7 @@
   engine.ts + chart-view.tsx): candles / bars / line / area (rising blue, falling red), the OHLC legend with one row per
   indicator (tap: show / hide, settings, remove), oscillators in their own sub-windows, the account's bid / ask lines,
   trade-line chips at the price scale (drag to move, × to close / remove, the P&L on them, TP / SL to set a stop), and
-  the small SwissCresta K in the plot's corner.
+  the small Aetheris Markets K in the plot's corner.
   Stops (MT5, TradingView): a position or order line does not move; `addSl` / `addTp` put the TP / SL handles on its chip.
   Dragged off the line, a handle draws a ghost stop line with its price and the money there; released, it posts
   stop {id, which: "sl" | "tp", price}. A line's `stops` {open, k, c, inv, order, gap} (chart_bridge.dart ChartStops)
@@ -213,12 +213,12 @@
           }
         };
 
-        // SwissCresta glyph (assets/chart/swisscresta-glyph.png, a copy of assets/brand/swisscresta-glyph.png kept
+        // Aetheris Markets glyph (assets/chart/aetheris-glyph.png, a copy of assets/brand/aetheris-glyph.png kept
         // beside this page because the chart server only serves assets/chart/). The artwork is raster, so it is
         // drawn with drawImage instead of the Path2D the old monochrome mark used; its shape lives in the alpha
         // channel, so a `source-in` composite still tints it, and the tinted result is cached per colour.
-        const MARK_W = 836,
-          MARK_H = 659;
+        const MARK_W = 800,
+          MARK_H = 680;
         let markImg = null,
           markReady = false;
         const markTints = new Map();
@@ -230,7 +230,7 @@
               onReady();
             };
             markImg.onerror = () => {};
-            markImg.src = "swisscresta-glyph.png";
+            markImg.src = "aetheris-glyph.png";
           }
           if (!markReady) return null;
           const key = color + "@" + w + "x" + h;

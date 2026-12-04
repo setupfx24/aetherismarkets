@@ -75,9 +75,9 @@ pub struct Underlying {
     pub mark_max_spread_mult: f64,
 }
 
-/// Barrier options are not listed on the order book: RFQ only, quoted by SwissCresta at the model price ± spread (§5).
+/// Barrier options are not listed on the order book: RFQ only, quoted by Aetheris Markets at the model price ± spread (§5).
 pub const BARRIER_VENUE: &str = "rfq";
-pub const BARRIER_LABEL: &str = "SwissCresta-quoted (RFQ only)";
+pub const BARRIER_LABEL: &str = "Aetheris Markets-quoted (RFQ only)";
 
 /// §2 default premium tick: FX pip / 10, XAU 0.01, other metals and oil 0.001 (same rule as the migration's
 /// `default_premium_tick`).
@@ -307,7 +307,7 @@ pub fn fee_rule_violation(rows: &[(String, f64, f64)]) -> Option<String> {
     ))
 }
 
-/// The SwissCresta market maker's quoting parameters for (tenant or `*`, account kind `live|demo|*`, underlying or `*`)
+/// The Aetheris Markets market maker's quoting parameters for (tenant or `*`, account kind `live|demo|*`, underlying or `*`)
 /// (docs/OPTIONS-EXCHANGE.md §4). Spreads are decimal vols each side of the smile vol per tenor bucket.
 #[derive(Clone, Debug, Serialize, FromRow, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -500,7 +500,7 @@ pub struct RefData {
     pub limits: Vec<ClientLimit>,
     pub expiries: Vec<Expiry>,
     pub series: Vec<Series>,
-    /// SwissCresta market maker quoting parameters (§4), every row.
+    /// Aetheris Markets market maker quoting parameters (§4), every row.
     pub mm: Vec<MmSettings>,
 }
 

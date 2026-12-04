@@ -325,7 +325,7 @@ export function AdjustDialog({
           <div className="k-row flex items-center justify-between gap-3 px-3.5 py-2.5">
             <div>
               <div className="text-[13px] font-medium">Notify the client</div>
-              <div className="text-[11.5px] text-fg-3">Bell in the Client Area and SwissCresta Trader, and email per their preference</div>
+              <div className="text-[11.5px] text-fg-3">Bell in the Client Area and Aetheris Trader, and email per their preference</div>
             </div>
             <Toggle checked={notify} onChange={setNotify} label="Notify the client" />
           </div>

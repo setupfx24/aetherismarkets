@@ -1,4 +1,4 @@
-//! SwissCresta Academy service (:8098). See src/api.rs for the API contract.
+//! Aetheris Academy service (:8098). See src/api.rs for the API contract.
 
 use std::path::Path;
 use std::sync::Arc;

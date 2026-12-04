@@ -205,7 +205,7 @@ export function ResendLink({ seconds, onResend }: { seconds: number; onResend: (
 }
 
 /** Demo builds only: skip sign-in and browse the Client Area as the sample client. */
-/** Public demo of the Client Area (sample data, no sign-up). SwissCresta' own showcase, so white-label brokers don't get it. */
+/** Public demo of the Client Area (sample data, no sign-up). Aetheris Markets' own showcase, so white-label brokers don't get it. */
 const DEMO_URL = process.env.NEXT_PUBLIC_DEMO_URL || "https://demo.ezymex.com";
 
 /** On the live sign-in and sign-up pages: try the full platform in the demo first, without an account. */

@@ -1,19 +1,19 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens SwissCresta Trader in options mode.
-// SwissCresta, SwissCresta Trader and SwissCresta FX Options stay in English; option terms (call, put, strike, premium, delta…) stay as traders use them.
+// Aetheris Markets FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens Aetheris Trader in options mode.
+// Aetheris Markets, Aetheris Trader and Aetheris Markets FX Options stay in English; option terms (call, put, strike, premium, delta…) stay as traders use them.
 const options: NsMessages<"options"> = {
   // Navigation entry
   "nav.title": "Options",
 
   // Page header
-  "page.title": "SwissCresta FX Options",
-  "page.subtitle": "Nunua au uza options za forex, dhahabu, fedha na mafuta, moja kwa moja ndani ya SwissCresta Trader.",
+  "page.title": "Aetheris Markets FX Options",
+  "page.subtitle": "Nunua au uza options za forex, dhahabu, fedha na mafuta, moja kwa moja ndani ya Aetheris Trader.",
   "page.statusReady": "Uko tayari kufanya biashara",
   "page.learnCourse": "Kozi ya options",
 
   // Hero card
-  "hero.eyebrow": "Mpya kwenye SwissCresta Trader",
+  "hero.eyebrow": "Mpya kwenye Aetheris Trader",
   "hero.title": "Options kwenye masoko 13, kwa urahisi",
   "hero.text": "Options za mtindo wa Ulaya kwenye jozi kuu na jozi mseto za forex, dhahabu, fedha na mafuta ghafi. Chagua tarehe za kuisha za kila siku, kila wiki au kila mwezi. Kila option hulipwa kwa pesa taslimu, kwa dola za Marekani, kwa hivyo kamwe hupokei bidhaa yoyote halisi.",
   "hero.feature.underlyings.title": "Mali 13 za msingi",
@@ -57,16 +57,16 @@ const options: NsMessages<"options"> = {
   "terms.inShort": "Kwa ufupi",
   "terms.point.buy": "Ukinunua option: kiwango cha juu unachoweza kupoteza ni kile unacholipa.",
   "terms.point.sell": "Kuuza option kunaweza kukupotezea zaidi ya unachopokea, na kunatumia margin.",
-  "terms.point.prices": "Bei hupangwa kwenye order book ya SwissCresta na pia hutolewa na SwissCresta.",
+  "terms.point.prices": "Bei hupangwa kwenye order book ya Aetheris Markets na pia hutolewa na Aetheris Markets.",
   "terms.point.settle": "Options hulipwa kwa pesa taslimu wakati wa kuisha.",
   "terms.englishNote": "Maandishi kamili hapa chini, kwa Kiingereza, ndiyo toleo linalofunga kisheria.",
   "terms.acceptedOn": "Ulikubali toleo {version} tarehe {date}.",
   "terms.close": "Funga",
   "terms.unavailable": "Masharti ya options hayapatikani kwa sasa. Tafadhali jaribu tena baadaye.",
 
-  // SwissCresta Trader button
-  "trade.ready": "Uko tayari. Options hufunguka kwenye SwissCresta Trader, kwenye akaunti ile ile ya CFD zako.",
-  "trade.cta": "Fanya biashara ya options kwenye SwissCresta Trader",
+  // Aetheris Trader button
+  "trade.ready": "Uko tayari. Options hufunguka kwenye Aetheris Trader, kwenye akaunti ile ile ya CFD zako.",
+  "trade.cta": "Fanya biashara ya options kwenye Aetheris Trader",
   "trade.chooseAccount": "Chagua akaunti",
   "trade.noAccount": "Unahitaji akaunti ya biashara inayotumika ili kufanya biashara ya options.",
   "trade.openAccount": "Fungua akaunti",
@@ -75,7 +75,7 @@ const options: NsMessages<"options"> = {
   "trade.demo": "Demo",
 
   // Key facts card
-  "facts.title": "Jinsi SwissCresta FX Options zinavyofanya kazi",
+  "facts.title": "Jinsi Aetheris Markets FX Options zinavyofanya kazi",
   "facts.style": "Mtindo wa Ulaya: hutekelezwa kiotomatiki wakati wa kuisha, kamwe si kabla.",
   "facts.premium": "Premium kwa USD kwa kila mkataba; wanunuzi huilipa yote wanapofungua.",
   "facts.contracts": "Mkataba mmoja: vitengo 10,000 vya sarafu, wakia 1 ya dhahabu, wakia 50 za fedha au mapipa 10 ya mafuta.",

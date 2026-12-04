@@ -1,6 +1,6 @@
 // Screenshots of the Support module in light, dark and Arabic: the Support page (top and scrolled), the live chat's
 // states (a new chat with the bot writing, the rating after the end, the queue for a person, the chat sheet of the
-// floating button), Ask SwissCresta AI on the Dashboard (pill, sheet, streaming, answered, the open request for a person:
+// floating button), Ask Aetheris Markets AI on the Dashboard (pill, sheet, streaming, answered, the open request for a person:
 // note, held question, sent to the team, closed and asked) and the floating launcher with its badge.
 // Run: flutter test test_shots/c1_support_shots_test.dart --update-goldens
 import 'dart:async';
@@ -198,7 +198,7 @@ void main() {
     });
   }
 
-  /* ---------------------------------------------------------------- Ask SwissCresta AI on the Dashboard */
+  /* ---------------------------------------------------------------- Ask Aetheris Markets AI on the Dashboard */
 
   for (final (name, theme, locale) in looks) {
     testWidgets('ai pill $name', (tester) async {
@@ -298,7 +298,7 @@ void main() {
           await _openAi(tester);
           await tester.tap(find.byKey(const ValueKey('ai-chip-deposit')));
           await settle(tester);
-          await tester.tap(find.text('Close it and ask SwissCresta AI'));
+          await tester.tap(find.text('Close it and ask Aetheris Markets AI'));
           await settle(tester);
           await _poll(tester);
         },

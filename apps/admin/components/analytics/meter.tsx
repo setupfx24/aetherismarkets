@@ -5,8 +5,8 @@ import { motion } from "motion/react";
 import { cn } from "@ezymex/ui";
 
 const GRAD: Record<string, string> = {
-  ember: "linear-gradient(90deg, rgba(255,90,31,.35), var(--k-ember))",
-  gold: "linear-gradient(90deg, rgba(233,185,73,.3), var(--k-gold))",
+  ember: "linear-gradient(90deg, rgba(var(--k-ember-rgb),.35), var(--k-ember))",
+  gold: "linear-gradient(90deg, rgba(var(--k-gold-rgb),.3), var(--k-gold))",
   up: "linear-gradient(90deg, rgba(34,197,94,.3), var(--k-up))",
   down: "linear-gradient(90deg, rgba(240,68,56,.3), var(--k-down))",
   info: "linear-gradient(90deg, rgba(56,189,248,.3), var(--k-info))",

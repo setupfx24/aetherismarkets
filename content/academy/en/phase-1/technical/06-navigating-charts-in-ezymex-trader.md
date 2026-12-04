@@ -1,11 +1,11 @@
 ---
 slug: "p1-t-navigating-charts-ezymex-trader"
-title: "Navigating charts in SwissCresta Trader"
-summary: "A practical tour of the SwissCresta Trader chart workspace: symbols, tabs, timeframes, chart types, tools, indicators, templates and on-chart trade lines."
+title: "Navigating charts in Aetheris Trader"
+summary: "A practical tour of the Aetheris Trader chart workspace: symbols, tabs, timeframes, chart types, tools, indicators, templates and on-chart trade lines."
 order: 6
 version: 1
 takeaways:
-  - "Each chart tab in SwissCresta Trader holds one symbol, one timeframe, one chart type and its own drawings and indicators."
+  - "Each chart tab in Aetheris Trader holds one symbol, one timeframe, one chart type and its own drawings and indicators."
   - "The toolbar and the right-click menu give you timeframes, chart types, zoom, crosshair, indicators and screenshots in one place."
   - "Drawing tools such as horizontal lines, trend lines, rectangles and Fibonacci retracements let you mark the structure you identified in earlier chapters."
   - "Templates save a chart setup so you can apply the same view to other symbols in one step."
@@ -45,14 +45,14 @@ quiz:
       - "As labelled lines on the chart of that symbol, as well as in the positions list"
       - "Only on the D1 timeframe"
     answer: 2
-    explanation: "SwissCresta Trader draws open positions, SL, TP, pending orders and alerts as lines on the chart, on any timeframe."
+    explanation: "Aetheris Trader draws open positions, SL, TP, pending orders and alerts as lines on the chart, on any timeframe."
 ---
 
-You now know what a chart shows, how candles are built, which timeframes exist and how to recognise trend and range. This chapter turns that knowledge into a working routine in **SwissCresta Trader**. It is best read with a free demo account open, trying each step as you go.
+You now know what a chart shows, how candles are built, which timeframes exist and how to recognise trend and range. This chapter turns that knowledge into a working routine in **Aetheris Trader**. It is best read with a free demo account open, trying each step as you go.
 
 ## The workspace at a glance
 
-The chart workspace in SwissCresta Trader has four main areas:
+The chart workspace in Aetheris Trader has four main areas:
 
 - **Market Watch** lists symbols with their live bid and ask. Selecting a symbol opens or updates a chart.
 - **Chart tabs** run along the top of the chart area. Each tab is one chart with its own symbol, timeframe, chart type, indicators and drawings.
@@ -103,7 +103,7 @@ A **template** saves a chart's setup, including chart type and indicators. Use *
 
 ## Trade lines on the chart
 
-The chart is also your trade monitor. SwissCresta Trader draws labelled lines for:
+The chart is also your trade monitor. Aetheris Trader draws labelled lines for:
 
 - **Open positions**, showing direction and volume at the entry price.
 - **SL and TP** levels attached to each position.
@@ -128,4 +128,4 @@ Right-clicking at a price offers pending orders at that level, a **New order** w
 - **One tab for everything.** Switching timeframes on a single tab makes it easy to lose context and marks.
 - **Trading from the chart before you understand order types.** Learn them on demo first in Phase 2.
 
-Set up your first workspace and template today on a free demo account in SwissCresta Trader.
+Set up your first workspace and template today on a free demo account in Aetheris Trader.

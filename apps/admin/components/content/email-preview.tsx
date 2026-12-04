@@ -13,12 +13,12 @@ function renderInline(text: string, samples: Record<string, string>, raw: boolea
     const known = key in samples;
     if (raw || !known)
       return (
-        <span key={i} className={cn("rounded px-1 font-mono text-[0.86em]", known ? "bg-[#ff5a1f]/15 text-[#ff8a3d]" : "bg-[#f04438]/20 text-[#f04438]")}>
+        <span key={i} className={cn("rounded px-1 font-mono text-[0.86em]", known ? "bg-[var(--k-ember)]/15 text-[var(--k-ember-2)]" : "bg-[#f04438]/20 text-[#f04438]")}>
           {`{{${key}}}`}
         </span>
       );
     return (
-      <span key={i} className="rounded-[3px] bg-[#e9b949]/10 text-[#f3d27a]">
+      <span key={i} className="rounded-[3px] bg-[var(--k-gold)]/10 text-[#f3d27a]">
         {samples[key]}
       </span>
     );
@@ -30,7 +30,7 @@ export function substitute(text: string, samples: Record<string, string>) {
 }
 
 /**
- * The email as the client receives it: dark SwissCresta shell, masked logo,
+ * The email as the client receives it: dark Aetheris Markets shell, masked logo,
  * ember CTA pill and a regulatory footer. `rtl` flips direction for Arabic/Urdu.
  */
 export function EmailPreview({
@@ -42,7 +42,7 @@ export function EmailPreview({
   rtl,
   raw,
   width = "desktop",
-  brand = "SwissCresta Markets",
+  brand = "Aetheris Markets",
 }: {
   subject: string;
   preheader: string;
@@ -62,7 +62,7 @@ export function EmailPreview({
         <div className="flex items-center gap-2.5">
           <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-[#111114] ring-1 ring-white/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/brand/swisscresta-mark-tile.png" alt="" aria-hidden className="block h-4 w-auto object-contain" />
+            <img src="/assets/brand/aetheris-mark-tile.png" alt="" aria-hidden className="block h-4 w-auto object-contain" />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2 text-[12px]">
@@ -83,12 +83,12 @@ export function EmailPreview({
         >
           {/* header band with ember glow */}
           <div className="relative overflow-hidden px-7 pb-6 pt-7">
-            <div className="pointer-events-none absolute inset-x-0 -top-24 h-48 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(255,92,31,0.55),rgba(196,52,20,0.18)_45%,transparent_75%)]" />
+            <div className="pointer-events-none absolute inset-x-0 -top-24 h-48 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(var(--k-ember-rgb),0.55),rgba(196,52,20,0.18)_45%,transparent_75%)]" />
             {/* The email shell is dark, so the wordmark is always the light-ink artwork — it never follows the admin's theme. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/assets/brand/swisscresta-logo-on-dark.png"
-              alt="SwissCresta"
+              src="/assets/brand/aetheris-logo-on-dark.png"
+              alt="Aetheris Markets"
               className={cn("relative block h-[22px] w-auto object-contain", rtl ? "object-right" : "object-left")}
             />
           </div>
@@ -112,7 +112,7 @@ export function EmailPreview({
 
           {cta && (
             <div className="px-7 pb-2 pt-4">
-              <span className="inline-flex h-11 items-center rounded-full bg-[linear-gradient(135deg,#ff7a2f,#e8431a)] px-6 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,90,31,0.7)]">{renderInline(cta, samples, !!raw)}</span>
+              <span className="inline-flex h-11 items-center rounded-full bg-[linear-gradient(135deg,var(--k-ember),var(--k-ember))] px-6 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(var(--k-ember-rgb),0.7)]">{renderInline(cta, samples, !!raw)}</span>
             </div>
           )}
 
@@ -130,7 +130,7 @@ export function EmailPreview({
                 ? "عقود الفروقات أدوات معقدة وتنطوي على مخاطر عالية لفقدان الأموال بسرعة بسبب الرافعة المالية. يجب أن تفكر فيما إذا كنت تستطيع تحمل مخاطر خسارة أموالك."
                 : "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. 74% of retail investor accounts lose money when trading CFDs. You should consider whether you can afford to take the high risk of losing your money."}
             </p>
-            <p className="mt-2">SwissCresta Markets Ltd · FSA Seychelles SD142 · CT House, Providence, Mahé, Seychelles</p>
+            <p className="mt-2">Aetheris Markets Ltd · FSA Seychelles SD142 · CT House, Providence, Mahé, Seychelles</p>
             <p className="mt-2 flex flex-wrap gap-x-3 text-[#8a8a94]">
               <span className="underline decoration-white/20">{rtl ? "إعدادات البريد" : "Email preferences"}</span>
               <span className="underline decoration-white/20">{rtl ? "سياسة الخصوصية" : "Privacy policy"}</span>

@@ -12,7 +12,7 @@ import { DepositAddressCard, KycBanner, LimitsCard, TxDetailDrawer, TxRow } from
 import { IS_DEMO } from "@ezymex/mock/mode";
 import { LiveWalletPage } from "@/components/wallet-live/wallet-page";
 
-const COIN_COLOR: Record<string, string> = { usdt: "#26a17b", trx: "#ff5a1f", btc: "#e9b949" };
+const COIN_COLOR: Record<string, string> = { usdt: "#26a17b", trx: "var(--k-ember)", btc: "var(--k-gold)" };
 const NAMES: Record<string, string> = { USDT: "Tether USD", TRX: "TRON", BTC: "Bitcoin" };
 
 function Hero() {

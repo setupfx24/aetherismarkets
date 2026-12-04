@@ -88,7 +88,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "Buka akaun pertama anda untuk mula berdagang.",
   "empty.noLive": "Belum ada akaun sebenar",
   "empty.noDemo": "Belum ada akaun demo",
-  "empty.liveText": "Buka akaun sebenar sekarang dan dapatkan log masuk serta kata laluan anda dengan segera. Danai akaun daripada dompet SwissCresta anda.",
+  "empty.liveText": "Buka akaun sebenar sekarang dan dapatkan log masuk serta kata laluan anda dengan segera. Danai akaun daripada dompet Aetheris Markets anda.",
   "empty.demoText": "Akaun demo disertakan dengan dana maya pada harga masa nyata, supaya anda boleh berlatih tanpa risiko.",
   "error.unavailableTitle": "Akaun dagangan tidak tersedia",
   "error.unavailableText": "Kami tidak dapat menghubungi perkhidmatan dagangan. Akaun dan baki anda selamat; sila cuba lagi sebentar nanti.",
@@ -110,13 +110,13 @@ const accounts: NsMessages<"accounts"> = {
   // Platforms card (demo build). WebTerminal is a product name.
   "platform.mt5Compatible": "Serasi MT5",
   "platform.title": "Berdagang di mana-mana",
-  "platform.text": "SwissCresta WebTerminal, MetaTrader 5 desktop dan mudah alih — satu log masuk, kelayakan yang sama.",
+  "platform.text": "Aetheris Markets WebTerminal, MetaTrader 5 desktop dan mudah alih — satu log masuk, kelayakan yang sama.",
   "platform.downloading": "Memuat turun MetaTrader 5",
   "platform.mt5Desktop": "MT5 desktop",
 
   // Account types section on the accounts list
   "types.title": "Jenis akaun",
-  "types.subtitle": "Instrumen yang sama dan SwissCresta Trader pada setiap jenis. Pilih harga dan mod posisi yang sesuai dengan anda.",
+  "types.subtitle": "Instrumen yang sama dan Aetheris Trader pada setiap jenis. Pilih harga dan mod posisi yang sesuai dengan anda.",
   "types.footer": "Perlindungan baki negatif pada setiap akaun · Leveraj hanya boleh ditukar tanpa posisi terbuka · Baki demo boleh diisi semula beberapa kali sehari.",
   "compare.title": "Bandingkan jenis akaun",
   "compare.subtitle": "Instrumen, platform dan perlindungan yang sama — pilih harga yang sesuai dengan gaya anda.",
@@ -152,7 +152,7 @@ const accounts: NsMessages<"accounts"> = {
   "mockFeature.pro.2": "Sokongan keutamaan",
   "mockFeature.ecn.0": "Spread mentah dari 0.0 pip",
   "mockFeature.ecn.1": "Pelaksanaan pasaran, kecairan mendalam",
-  "mockFeature.ecn.2": "Terbaik untuk EA & scalping",
+  "mockFeature.ecn.2": "Terbaik untuk EA",
   "mockFeature.cent.0": "Baki dalam USC (×100)",
   "mockFeature.cent.1": "Risiko mikro, pelaksanaan sebenar",
   "mockFeature.cent.2": "Hedging sahaja",
@@ -160,7 +160,7 @@ const accounts: NsMessages<"accounts"> = {
   // Account row and its actions menu
   "row.trade": "Dagang",
   "row.refill": "Isi semula",
-  "row.cantOpenTrader": "Akaun ini tidak boleh dibuka dalam SwissCresta Trader",
+  "row.cantOpenTrader": "Akaun ini tidak boleh dibuka dalam Aetheris Trader",
   "row.openPositions": { other: "{count} posisi terbuka" },
   "row.pendingOrders": { other: "{count} pesanan belum selesai" },
   // Followed by the floating profit/loss amount
@@ -195,7 +195,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "akaun sen (USC)",
   "fund.depositUsdt": "Deposit USDT",
   "fund.transferFromWallet": "Pindah dari dompet",
-  "fund.fromWallet": "Didanai dari dompet SwissCresta anda",
+  "fund.fromWallet": "Didanai dari dompet Aetheris Markets anda",
   "fund.text": "Deposit USDT melalui BNB Chain atau TRON ke dompet anda, kemudian pindahkannya ke akaun ini dengan segera. USDT dikreditkan 1:1 dalam USD.",
   "fund.textCent": "Deposit USDT melalui BNB Chain atau TRON ke dompet anda, kemudian pindahkannya ke akaun ini dengan segera. USDT dikreditkan 1:1 dalam USD, dipaparkan ×100 dalam USC pada akaun sen.",
 
@@ -251,7 +251,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "Akaun bebas swap (Islamik)",
   "wizard.swapFreeText": "Tiada swap semalaman. Yuran pentadbiran tetap mungkin dikenakan selepas 5 malam pada sesetengah instrumen.",
   "wizard.setPasswordTitle": "Tetapkan kata laluan dagangan",
-  "wizard.setPasswordSubtitle": "Kata laluan master anda untuk MT5 dan terminal SwissCresta. Kata laluan pelabur (baca sahaja) dijana untuk anda.",
+  "wizard.setPasswordSubtitle": "Kata laluan master anda untuk MT5 dan terminal Aetheris Markets. Kata laluan pelabur (baca sahaja) dijana untuk anda.",
   "wizard.agreeMock": "Saya bersetuju dengan <client>Perjanjian Pelanggan</client> dan <risk>Pendedahan Risiko</risk>, dan memahami bahawa CFD membawa risiko tinggi kehilangan wang.",
   "wizard.clientAgreementOpened": "Perjanjian pelanggan dibuka",
   "wizard.riskDisclosureOpened": "Pendedahan risiko dibuka",
@@ -284,10 +284,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "Berlatih tanpa risiko pada harga masa nyata.",
   "kind.liveTextMock": "Dagangkan pasaran sebenar dengan wang sebenar. Dana dengan segera dari dompet USDT anda.",
   "kind.demoTextMock": "Berlatih tanpa risiko dengan dana maya pada harga masa nyata.",
-  "kind.live.point1": "Pelaksanaan sebenar pada SwissCresta-Live",
+  "kind.live.point1": "Pelaksanaan sebenar pada Aetheris-Live",
   "kind.live.point2": "Bermula dengan baki sifar; didanai dari dompet anda",
   "kind.live.point3": "Log masuk dan kata laluan dikeluarkan dengan segera",
-  "kind.live.mock1": "Pelaksanaan sebenar pada pelayan SwissCresta-Live",
+  "kind.live.mock1": "Pelaksanaan sebenar pada pelayan Aetheris-Live",
   "kind.live.mock2": "Pendanaan USDT segera, 1:1 kepada USD",
   "kind.live.mock3": "Keluarkan keuntungan bila-bila masa (selepas KYC)",
   "kind.demo.virtualFunds": "Dana maya (lalai {amount})",
@@ -303,12 +303,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Open account wizard: account created
   "created.title": "Akaun anda sudah sedia",
-  "created.liveText": "Ia bermula dengan baki sifar. Danai akaun daripada dompet SwissCresta anda, kemudian log masuk ke SwissCresta Trader dengan kelayakan ini.",
+  "created.liveText": "Ia bermula dengan baki sifar. Danai akaun daripada dompet Aetheris Markets anda, kemudian log masuk ke Aetheris Trader dengan kelayakan ini.",
   "created.demoText": "Dimuatkan dengan {amount} dalam dana maya.",
   "created.demoExpires": "Tamat tempoh selepas {days} hari tanpa log masuk terminal.",
   "created.liveTextMock": "Dana dari dompet USDT anda dan mula berdagang dalam beberapa saat.",
   "created.demoTextMock": "Dimuatkan dengan {amount} dalam dana maya. Tamat tempoh dalam {days} hari.",
-  "created.openInTrader": "Buka dalam SwissCresta Trader",
+  "created.openInTrader": "Buka dalam Aetheris Trader",
   "created.openTerminal": "Buka terminal",
   "created.viewAccount": "Lihat akaun",
   "created.credentials": "Kelayakan log masuk",
@@ -329,7 +329,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "Anda telah mencapai bilangan maksimum akaun bagi jenis ini.",
   "error.invalid_leverage": "Leveraj ini tidak tersedia untuk kumpulan akaun ini.",
   "error.unavailable": "Perkhidmatan dagangan tidak tersedia. Sila cuba sebentar lagi.",
-  "toast.openTraderFailed": "Tidak dapat membuka SwissCresta Trader",
+  "toast.openTraderFailed": "Tidak dapat membuka Aetheris Trader",
   "toast.exportStarted": "Eksport penyata dimulakan",
   // {kind} is "dagangan" or "lejar" (export.trades / export.ledger)
   "toast.exportDesc": "#{login} · {kind} · CSV, masa dalam UTC",
@@ -406,7 +406,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "Akaun yang ditutup tidak boleh dipulihkan oleh anda. Jika anda mungkin memerlukannya semula, padam (arkib) sahaja.",
   "close.blocked": "Akaun ini tidak boleh ditutup sekarang",
   "close.finalTitle": "Penutupan adalah muktamad",
-  "close.final1": "Dagangan, pemindahan dan log masuk SwissCresta Trader dihentikan selama-lamanya, dan nombor log masuk tidak akan digunakan semula.",
+  "close.final1": "Dagangan, pemindahan dan log masuk Aetheris Trader dihentikan selama-lamanya, dan nombor log masuk tidak akan digunakan semula.",
   "close.final2": "Penyata dan sejarah kekal tersedia di Akaun › Diarkibkan.",
   "close.final3": "Pasukan pematuhan kami menyemak permohonan dan memaklumkan anda melalui e-mel dan pemberitahuan.",
   "close.whyTitle": "Mengapa anda menutup akaun ini?",
@@ -514,7 +514,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "Tidak aktif",
   "history.zip": "Muat turun sejarah penuh (ZIP)",
 
-  // SwissCresta FX Options in trade history, positions, orders and exports
+  // Aetheris Markets FX Options in trade history, positions, orders and exports
   "opt.tag": "Opsyen",
   "opt.call": "Call",
   "opt.put": "Put",
@@ -530,7 +530,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "Opsyen",
   "opt.emptyOptions": "Tiada dagangan opsyen dalam tempoh ini",
-  "opt.emptyOptionsText": "Opsyen yang anda beli atau jual dalam SwissCresta Trader dipaparkan di sini, bersama cara setiap satu berakhir: ditutup, tamat tempoh atau knock-out.",
+  "opt.emptyOptionsText": "Opsyen yang anda beli atau jual dalam Aetheris Trader dipaparkan di sini, bersama cara setiap satu berakhir: ditutup, tamat tempoh atau knock-out.",
   "opt.emptyCfd": "Tiada dagangan CFD dalam tempoh ini",
   "opt.truncated": "Memaparkan {count} urus niaga terkini yang sepadan. Pilih tempoh yang lebih pendek untuk melihat yang lebih lama.",
   // How a deal was closed
@@ -552,7 +552,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "Penyelesaian opsyen",
   "ledgerKind.option_rebate": "Rebat maker",
 
-  // Products: an account trades CFDs or SwissCresta FX Options, never both
+  // Products: an account trades CFDs or Aetheris Markets FX Options, never both
   "label.product": "Produk",
   "product.cfd": "CFD",
   "product.options": "Opsyen",
@@ -565,7 +565,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "Carta, dagangan satu klik dan dagangan salin",
   "product.optionsPoint1": "Call, put, spread dan opsyen barrier",
   "product.optionsPoint2": "Tarikh luput harian, mingguan dan bulanan",
-  "product.optionsPoint3": "Membuka SwissCresta Trader terus dalam mod opsyen",
+  "product.optionsPoint3": "Membuka Aetheris Trader terus dalam mod opsyen",
   "product.cfdOnly": "Ini akaun CFD: opsyen didagangkan dalam akaun opsyen.",
   "product.optionsOnly": "Ini akaun opsyen: dagangan CFD tidak tersedia padanya.",
   "product.noOptionsAccount": "Anda belum mempunyai akaun opsyen. Buka satu di Kawasan Pelanggan.",

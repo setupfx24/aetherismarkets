@@ -345,7 +345,7 @@ pub async fn deliver(st: &AppState, tenant: &str, n: NewNotification) -> anyhow:
                     body: &e_body,
                     facts: &facts,
                     note: note.as_deref(),
-                    button: url.as_deref().map(|u| ("Open SwissCresta", u)),
+                    button: url.as_deref().map(|u| ("Open Aetheris Markets", u)),
                     footer_note: &footer,
                     app_url: &st.cfg.app_url,
                 });

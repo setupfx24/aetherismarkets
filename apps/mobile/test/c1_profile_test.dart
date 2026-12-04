@@ -649,7 +649,7 @@ void main() {
 
     test('sign-in results and request statuses have the web tones', () {
       expect(kLoginResultTone['failed'], isNotNull);
-      expect(loginResultLabel(t, 'unknown_thing', 'SwissCresta'), 'unknown_thing');
+      expect(loginResultLabel(t, 'unknown_thing', 'Aetheris Markets'), 'unknown_thing');
       expect(kRequestStatus.keys, ['open', 'in_progress', 'completed', 'rejected', 'cancelled']);
       expect(ClientRequest.fromJson({'id': 1, 'kind': 'closure', 'status': 'in_progress'}).pending, isTrue);
     });

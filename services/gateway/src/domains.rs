@@ -1,7 +1,7 @@
 //! Tenant domains and host → tenant resolution (D1, D113).
 //!
 //! Each broker is served on its own hosts, one app per host kind: `website`, `app` (Client Area), `trade`
-//! (SwissCresta Trader) and `admin` (Back Office), stored in `tenant_domains` (`tenants.domains` is a mirror of the
+//! (Aetheris Trader) and `admin` (Back Office), stored in `tenant_domains` (`tenants.domains` is a mirror of the
 //! active rows for older readers).
 //!
 //! **Resolution precedence** (`Ctx`, see state.rs). The apps' BFFs call the gateway server-side and forward the
@@ -10,7 +10,7 @@
 //!    `X-Ezymex-Tenant`, so a broker's domain can never be steered to another tenant by a stale header.
 //! 2. otherwise an explicit `X-Ezymex-Tenant` slug (the BFF's configured tenant, `ezymex` by default);
 //! 3. otherwise the default tenant `ezymex`. Unknown hosts (localhost in development, the server IP) therefore
-//!    get SwissCresta; in production Caddy only routes configured or `domain-check`-approved hosts to the apps.
+//!    get Aetheris Markets; in production Caddy only routes configured or `domain-check`-approved hosts to the apps.
 //!
 //! Lookups are cached per process for `CACHE_TTL` (negative results too); owner changes clear the cache.
 

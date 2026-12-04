@@ -31,7 +31,7 @@ List<Map<String, dynamic>> _methods() => [
     'min_amount': '500',
     'max_amount': '200000',
     'details': {
-      'account_name': 'SwissCresta Markets Pvt Ltd',
+      'account_name': 'Aetheris Markets Pvt Ltd',
       'bank_name': 'HDFC Bank',
       'account_number': '50200071234567',
       'ifsc': 'HDFC0001234',
@@ -55,7 +55,7 @@ List<Map<String, dynamic>> _methods() => [
     'min_amount': '100',
     'max_amount': null,
     'details': {
-      'account_name': 'SwissCresta Markets FZE',
+      'account_name': 'Aetheris Markets FZE',
       'bank_name': 'Emirates NBD',
       'account_number': '1015 4987 6543 01',
       'iban': 'AE070260001015498765401',

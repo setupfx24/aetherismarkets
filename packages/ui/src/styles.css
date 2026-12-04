@@ -1,56 +1,103 @@
-/* SwissCresta design tokens — see .superdesign/design-system.md */
+/* Aetheris Markets design tokens — see .superdesign/design-system.md */
 @import "flag-icons/css/flag-icons.min.css" layer(base);
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant light (&:where(.light, .light *));
 
+/* ------------------------------------------------------------------------------------------------------------
+   Aetheris Markets palette
+   Dark  — vantablack canvas, teal → purple ramp: #006466 #065A60 #0B525B #144552 #1B3A4B #212F45 #272640 #312244
+           #3E1F47 #4D194D. Primary (ember) fills use the exact #006466; --k-ember itself is one readable step
+           lighter because it also colours text on black.
+   Light — #EDF2F4 canvas, #2B2D42 ink, #8D99AE slate, #EF233C / #D90429 red primary.
+   Token names are historic (ember = primary, gold = secondary accent); brokers still override them at runtime.
+   ------------------------------------------------------------------------------------------------------------ */
 :root,
 .dark {
-  --k-bg: #07070a;
-  --k-surface: #111114;
-  --k-surface-2: #17171c;
-  --k-surface-3: #1e1e24;
-  --k-border: rgba(255, 255, 255, 0.07);
-  --k-border-top: rgba(255, 255, 255, 0.14);
-  --k-fg: #f5f5f7;
-  --k-fg-2: #a1a1aa;
-  --k-fg-3: #63636e;
-  --k-ember: #ff5a1f;
-  --k-ember-2: #ff8a3d;
-  --k-ember-soft: rgba(255, 90, 31, 0.12);
-  --k-gold: #e9b949;
-  --k-gold-soft: rgba(233, 185, 73, 0.12);
+  --k-bg: #000000;
+  --k-surface: #07090c;
+  --k-surface-2: #0d1117;
+  --k-surface-3: #141a22;
+  --k-border: rgba(237, 242, 244, 0.08);
+  --k-border-top: rgba(237, 242, 244, 0.12);
+  --k-fg: #edf2f4;
+  --k-fg-2: #9aa6b8;
+  --k-fg-3: #6b7587;
+  --k-ember: #14898b;
+  --k-ember-2: #2e9c9e;
+  --k-ember-rgb: 20, 137, 139;
+  --k-ember-fill: #006466;
+  --k-ember-fill-2: #0b525b;
+  --k-ember-soft: rgba(20, 137, 139, 0.14);
+  --k-gold: #a65aa6;
+  --k-gold-rgb: 166, 90, 166;
+  --k-gold-deep: #4d194d;
+  --k-gold-soft: rgba(166, 90, 166, 0.14);
   --k-up: #22c55e;
   --k-up-soft: rgba(34, 197, 94, 0.12);
-  --k-down: #f04438;
-  --k-down-soft: rgba(240, 68, 56, 0.12);
+  --k-down: #ef233c;
+  --k-down-soft: rgba(239, 35, 60, 0.13);
   --k-warn: #f59e0b;
   --k-warn-soft: rgba(245, 158, 11, 0.12);
-  --k-info: #38bdf8;
-  --k-info-soft: rgba(56, 189, 248, 0.12);
-  --k-card-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008));
+  --k-info: #4fa3c7;
+  --k-info-soft: rgba(79, 163, 199, 0.13);
+  --k-card-grad: linear-gradient(180deg, rgba(237, 242, 244, 0.03), rgba(237, 242, 244, 0));
   --k-glow-strength: 1;
   --k-shadow-card: none;
+  /* page canvas: grid boxes + dot field */
+  --k-grid-line: rgba(237, 242, 244, 0.075);
+  --k-grid-line-minor: rgba(237, 242, 244, 0.03);
+  --k-dot: rgba(237, 242, 244, 0.22);
+  --k-canvas-glow: radial-gradient(70vw 60vh at 85% -10%, rgba(77, 25, 77, 0.45), transparent 70%),
+    radial-gradient(60vw 55vh at 0% 0%, rgba(0, 100, 102, 0.35), transparent 70%);
+  /* rail is vantablack in both themes */
+  --k-rail: #000000;
+  --k-rail-fg: #edf2f4;
+  --k-rail-fg-2: #8d99ae;
+  --k-glass: rgba(237, 242, 244, 0.07);
+  --k-glass-hover: rgba(237, 242, 244, 0.12);
+  --k-glass-line: rgba(237, 242, 244, 0.12);
   color-scheme: dark;
 }
 
 .light {
-  --k-bg: #f6f4f1;
+  --k-bg: #edf2f4;
   --k-surface: #ffffff;
-  --k-surface-2: #faf8f5;
-  --k-surface-3: #f1eee9;
-  --k-border: rgba(15, 15, 20, 0.08);
-  --k-border-top: rgba(15, 15, 20, 0.1);
-  --k-fg: #0e0e12;
-  --k-fg-2: #55555f;
-  --k-fg-3: #9a9aa3;
-  --k-gold: #c9971f;
-  --k-gold-soft: rgba(201, 151, 31, 0.12);
-  --k-up: #16a34a;
-  --k-down: #dc2626;
+  --k-surface-2: #f5f8f9;
+  --k-surface-3: #e3e9ec;
+  --k-border: rgba(43, 45, 66, 0.1);
+  --k-border-top: rgba(255, 255, 255, 0.9);
+  --k-fg: #2b2d42;
+  --k-fg-2: #4a5068;
+  --k-fg-3: #7d879b;
+  --k-ember: #d90429;
+  --k-ember-2: #ef233c;
+  --k-ember-rgb: 217, 4, 41;
+  --k-ember-fill: #d90429;
+  --k-ember-fill-2: #ef233c;
+  --k-ember-soft: rgba(217, 4, 41, 0.09);
+  --k-gold: #5f6b82;
+  --k-gold-rgb: 95, 107, 130;
+  --k-gold-deep: #2b2d42;
+  --k-gold-soft: rgba(141, 153, 174, 0.18);
+  --k-up: #0e9f6e;
+  --k-up-soft: rgba(14, 159, 110, 0.11);
+  --k-down: #d90429;
+  --k-down-soft: rgba(217, 4, 41, 0.09);
+  --k-warn: #b45309;
+  --k-warn-soft: rgba(180, 83, 9, 0.11);
+  --k-info: #3a6ea5;
+  --k-info-soft: rgba(58, 110, 165, 0.11);
   --k-card-grad: linear-gradient(180deg, #ffffff, #ffffff);
   --k-glow-strength: 0.28;
-  --k-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.08);
+  --k-shadow-card: 0 1px 2px rgba(43, 45, 66, 0.05), 0 10px 28px -16px rgba(43, 45, 66, 0.18);
+  --k-grid-line: rgba(43, 45, 66, 0.09);
+  --k-grid-line-minor: rgba(43, 45, 66, 0.035);
+  --k-dot: rgba(43, 45, 66, 0.26);
+  --k-canvas-glow: radial-gradient(60vw 50vh at 90% -10%, rgba(141, 153, 174, 0.35), transparent 70%);
+  --k-glass: rgba(255, 255, 255, 0.6);
+  --k-glass-hover: rgba(255, 255, 255, 0.85);
+  --k-glass-line: rgba(43, 45, 66, 0.12);
   color-scheme: light;
 }
 
@@ -79,8 +126,10 @@
   --color-info-soft: var(--k-info-soft);
   --font-sans: var(--font-geist-sans), Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --radius-card: 20px;
-  --radius-row: 14px;
+  --color-ember-fill: var(--k-ember-fill);
+  --color-rail: var(--k-rail);
+  --radius-card: 16px;
+  --radius-row: 12px;
   --animate-breathe: breathe 8s ease-in-out infinite;
   --animate-shimmer: shimmer 6s ease-in-out infinite;
   --animate-pulse-dot: pulse-dot 1.8s ease-out infinite;
@@ -171,17 +220,106 @@
 }
 
 @layer components {
-  /* Ambient ember glow painted behind every page */
+  /* Ambient glow painted behind every page: teal → purple on vantablack, slate haze in light */
   .k-glow {
     pointer-events: none;
     position: absolute;
     inset: 0 0 auto 0;
     height: 560px;
-    background:
-      radial-gradient(900px 380px at 50% -140px, rgba(255, 92, 31, 0.55), rgba(196, 52, 20, 0.22) 45%, transparent 72%),
-      radial-gradient(520px 260px at 88% -80px, rgba(233, 150, 60, 0.25), transparent 70%);
+    background: var(--k-canvas-glow);
     animation: var(--animate-breathe);
   }
+
+  /* ---- Aetheris canvas: grid boxes on top, a dot field below (see .superdesign/design-system.md) ---- */
+  /* Grid boxes: 96px major cells, 24px minor lines, one faint diagonal across the field. */
+  .k-grid-bg {
+    background-image:
+      linear-gradient(to right, var(--k-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--k-grid-line) 1px, transparent 1px),
+      linear-gradient(to right, var(--k-grid-line-minor) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--k-grid-line-minor) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+  .k-grid-diagonal {
+    background-image: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--k-grid-line) 50%, transparent calc(50% + 0.5px));
+  }
+  /* Dot field */
+  .k-dots {
+    background-image: radial-gradient(var(--k-dot) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+  /* The full page canvas: grid in the top band fading into dots below, over the theme glow. Fixed, behind content. */
+  .k-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--k-canvas-glow), var(--k-bg);
+  }
+  .k-canvas::before,
+  .k-canvas::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .k-canvas::before {
+    background-image:
+      linear-gradient(to right, var(--k-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--k-grid-line) 1px, transparent 1px),
+      linear-gradient(to right, var(--k-grid-line-minor) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--k-grid-line-minor) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 38vh, transparent 62vh);
+    mask-image: linear-gradient(to bottom, #000 0, #000 38vh, transparent 62vh);
+  }
+  .k-canvas::after {
+    background-image: radial-gradient(var(--k-dot) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 44vh, #000 70vh);
+    mask-image: linear-gradient(to bottom, transparent 44vh, #000 70vh);
+  }
+
+  /* Frosted glass tile (icon buttons, floating controls) */
+  .k-glass {
+    background: var(--k-glass);
+    border: 1px solid var(--k-glass-line);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+  .k-glass:hover { background: var(--k-glass-hover); }
+
+  /* Vantablack rail (both themes) with a notched, curved tab for the active item */
+  .k-rail-black {
+    background: var(--k-rail);
+    color: var(--k-rail-fg);
+    border-color: rgba(237, 242, 244, 0.06);
+    --k-fg: #edf2f4;
+    --k-fg-2: #8d99ae;
+    --k-fg-3: #6b7587;
+    --k-surface: #0d1117;
+    --k-surface-2: rgba(237, 242, 244, 0.06);
+    --k-surface-3: rgba(237, 242, 244, 0.1);
+    --k-border: rgba(237, 242, 244, 0.08);
+    --k-border-top: rgba(237, 242, 244, 0.1);
+  }
+  .k-notch {
+    position: relative;
+  }
+  .k-notch::before,
+  .k-notch::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: -1px;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    background: radial-gradient(circle at 0 0, transparent 13.5px, var(--k-rail) 14px);
+  }
+  .k-notch::before { top: -14px; transform: scaleY(-1); }
+  .k-notch::after { bottom: -14px; }
+  [dir="rtl"] .k-notch::before,
+  [dir="rtl"] .k-notch::after { background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--k-rail) 14px); }
   .k-noise {
     pointer-events: none;
     position: absolute;
@@ -210,21 +348,22 @@
     backdrop-filter: blur(16px);
   }
   .k-ember-btn {
-    background: linear-gradient(135deg, #ff7a2f, #e8431a);
+    background: linear-gradient(180deg, var(--k-ember-fill-2), var(--k-ember-fill));
     color: #fff;
-    box-shadow: 0 8px 24px -8px rgba(255, 90, 31, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 22px -10px rgba(var(--k-ember-rgb), 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
+  .dark .k-ember-btn { background: linear-gradient(180deg, #0b7476, var(--k-ember-fill)); }
   .k-hot-card {
     background:
-      radial-gradient(120% 90% at 100% 0%, rgba(255, 90, 31, 0.35), transparent 60%),
-      linear-gradient(160deg, #2a130b, #120b09 60%, var(--k-surface));
-    border: 1px solid rgba(255, 120, 60, 0.25);
-    box-shadow: inset 0 1px 0 rgba(255, 170, 120, 0.25);
+      radial-gradient(120% 90% at 100% 0%, rgba(var(--k-gold-rgb), 0.22), transparent 60%),
+      linear-gradient(160deg, #0b1d22, #07090c 60%, var(--k-surface));
+    border: 1px solid rgba(var(--k-ember-rgb), 0.28);
+    box-shadow: inset 0 1px 0 rgba(237, 242, 244, 0.08);
   }
   .light .k-hot-card {
     background:
-      radial-gradient(120% 90% at 100% 0%, rgba(255, 90, 31, 0.18), transparent 60%),
-      linear-gradient(160deg, #fff4ee, #ffffff);
+      radial-gradient(120% 90% at 100% 0%, rgba(var(--k-ember-rgb), 0.08), transparent 60%),
+      linear-gradient(160deg, #f5f8f9, #ffffff);
   }
   .k-dotgrid {
     background-image: radial-gradient(color-mix(in oklab, var(--k-fg) 14%, transparent) 1px, transparent 1px);
@@ -245,7 +384,7 @@
   .fi.fis { border-radius: 999px; }
 }
 
-/* ---------------- SwissCresta icon tiles (AnimIcon) — static, crisp, no blur or motion ---------------- */
+/* ---------------- Aetheris Markets icon tiles (AnimIcon) — static, crisp, no blur or motion ---------------- */
 @layer components {
   .anim-icon {
     display: inline-grid;

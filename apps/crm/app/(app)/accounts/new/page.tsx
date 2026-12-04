@@ -59,7 +59,7 @@ function KindCard({ kind, selected, onSelect }: { kind: Kind; selected: boolean;
       onClick={onSelect}
       className={cn(
         "group relative flex h-full flex-col overflow-hidden rounded-[20px] border p-6 text-start transition-all duration-300",
-        selected ? (live ? "k-hot-card border-ember/60 shadow-[0_0_0_4px_color-mix(in_oklab,var(--k-ember)_12%,transparent)]" : "border-gold/60 bg-surface shadow-[0_0_0_4px_rgba(233,185,73,0.12)]") : "k-card hover:-translate-y-0.5 hover:border-[var(--k-border-top)]",
+        selected ? (live ? "k-hot-card border-ember/60 shadow-[0_0_0_4px_color-mix(in_oklab,var(--k-ember)_12%,transparent)]" : "border-gold/60 bg-surface shadow-[0_0_0_4px_rgba(var(--k-gold-rgb),0.12)]") : "k-card hover:-translate-y-0.5 hover:border-[var(--k-border-top)]",
       )}
     >
       {selected && live && <Starfield density={36} />}
@@ -127,7 +127,7 @@ function Summary({ cfg, step, total, showProduct }: { cfg: Cfg; step: number; to
         <KeyValue
           rows={[
             ...(showProduct ? [[t("accounts.label.product"), options ? t("accounts.product.optionsTitle") : t("accounts.product.cfdTitle")] as [string, string]] : []),
-            [t("accounts.label.server"), <span key="s" className="font-mono">{cfg.kind === "live" ? (g.cent ? "SwissCresta-Live02" : "SwissCresta-Live01") : "SwissCresta-Demo"}</span>],
+            [t("accounts.label.server"), <span key="s" className="font-mono">{cfg.kind === "live" ? (g.cent ? "Aetheris Markets-Live02" : "Aetheris Markets-Live01") : "Aetheris-Demo"}</span>],
             [t("common.currency"), g.cent ? t("accounts.currency.uscCent") : "USD"],
             ...(options
               ? []
@@ -204,7 +204,7 @@ function Wizard() {
     }, 900);
   };
 
-  const server = cfg.kind === "live" ? (g.cent ? "SwissCresta-Live02" : "SwissCresta-Live01") : "SwissCresta-Demo";
+  const server = cfg.kind === "live" ? (g.cent ? "Aetheris Markets-Live02" : "Aetheris Markets-Live01") : "Aetheris-Demo";
   const done = key === "done";
   const types = ACCOUNT_GROUPS.filter((x) => productOf(x) === cfg.product);
 

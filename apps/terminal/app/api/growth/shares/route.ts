@@ -1,6 +1,6 @@
 /**
  * POST /api/growth/shares {dealId, showAmounts} — create a share P&L card for a closed trade of the acting account
- * (x-ezymex-login), through the growth service (services/growth, POST /v1/growth/me/shares). SwissCresta Trader uses it for
+ * (x-ezymex-login), through the growth service (services/growth, POST /v1/growth/me/shares). Aetheris Trader uses it for
  * closed option trades (O36 options share card: contract, side, entry → exit premium per contract, return on premium,
  * payoff sketch, referral link; never the balance). The card's public page and PNG live in the Client Area
  * (/s/<code>, /s/<code>/image).
@@ -23,7 +23,7 @@ const GROWTH_TOKEN = process.env.GROWTH_INTERNAL_TOKEN ?? "";
 // so this route doesn't pull client modules into the server bundle)
 const CLIENT_AREA = process.env.NEXT_PUBLIC_CLIENT_AREA_URL ?? "http://localhost:3000";
 
-/** The broker of the visitor's host (gateway tenant_domains, as for the brand); SwissCresta when unknown. */
+/** The broker of the visitor's host (gateway tenant_domains, as for the brand); Aetheris Markets when unknown. */
 async function tenantOf(req: NextRequest): Promise<string> {
   const b = await tenantBrand(hostOf(req.headers)).catch(() => null);
   const slug = b?.slug?.toLowerCase();

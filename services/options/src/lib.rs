@@ -1,4 +1,4 @@
-//! SwissCresta FX Options service (:8104): reference data and the market side of the options segment.
+//! Aetheris Markets FX Options service (:8104): reference data and the market side of the options segment.
 //!
 //! - Reference data: underlyings (contract, strikes, expiry cycles, cut, SPAN scan), per-currency holiday
 //!   calendars, rates, versioned vol surfaces, realized vol from market-data candles.
@@ -6,11 +6,11 @@
 //!   currencies + New York), strike ladders from the live mid with automatic extension.
 //! - Fixings: 1-second raw mids in the 30 minutes before each cut, TWAP at the cut with gap accounting and
 //!   an M1-candle fallback.
-//! - Chain REST + WebSocket for SwissCresta Trader and the public chain page.
-//! - Premium candles: an option series' model mid premium per underlying bar, for the SwissCresta Trader chart.
+//! - Chain REST + WebSocket for Aetheris Trader and the public chain page.
+//! - Premium candles: an option series' model mid premium per underlying bar, for the Aetheris Trader chart.
 //! - The versioned **snapshot** the trading engine prices with (`GET /v1/internal/options/snapshot`).
 //! - Back Office CRUD with audit: underlyings, rates, holidays, surfaces, tenant / group settings, dealer
-//!   controls, client limits, the SwissCresta market maker's quoting parameters.
+//!   controls, client limits, the Aetheris Markets market maker's quoting parameters.
 //! - Order book (docs/OPTIONS-EXCHANGE.md): per-underlying tick / bands / mark rules and group maker / taker fees in
 //!   the snapshot, the engine's book feed merged into chains (best bid / offer, sizes, last, OI, volume, the clamped
 //!   mark, theo and implied vols), depth / tape on the stream and public depth / trades / stats routes.

@@ -38,30 +38,30 @@ export function CertificateCard({ cert, name, className }: { cert: PropCertifica
   return (
     <div className={cn("group min-w-0", className)}>
       <div
-        className="relative aspect-[1.42] overflow-hidden rounded-[20px] border border-[#e9b949]/30 text-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(243,207,107,0.35)] transition-transform duration-500 group-hover:-translate-y-1"
+        className="relative aspect-[1.42] overflow-hidden rounded-[20px] border border-[var(--k-gold)]/30 text-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(243,207,107,0.35)] transition-transform duration-500 group-hover:-translate-y-1"
         style={{
           background:
             cert.kind === "funded"
-              ? "radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--k-ember) 45%, transparent), transparent 55%), radial-gradient(90% 70% at 0% 100%, rgba(233,185,73,0.18), transparent 60%), linear-gradient(160deg, #2a130b, #0d0a09 60%, #07070a)"
-              : "radial-gradient(110% 80% at 100% 0%, rgba(233,185,73,0.28), transparent 55%), radial-gradient(90% 70% at 0% 100%, color-mix(in oklab, var(--k-ember) 18%, transparent), transparent 60%), linear-gradient(160deg, #1a1508, #0c0b09 60%, #07070a)",
+              ? "radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--k-ember) 45%, transparent), transparent 55%), radial-gradient(90% 70% at 0% 100%, rgba(var(--k-gold-rgb),0.18), transparent 60%), linear-gradient(160deg, #2a130b, #0d0a09 60%, #07070a)"
+              : "radial-gradient(110% 80% at 100% 0%, rgba(var(--k-gold-rgb),0.28), transparent 55%), radial-gradient(90% 70% at 0% 100%, color-mix(in oklab, var(--k-ember) 18%, transparent), transparent 60%), linear-gradient(160deg, #1a1508, #0c0b09 60%, #07070a)",
         }}
       >
         <Starfield density={36} />
         {/* guilloche frame */}
-        <div className="pointer-events-none absolute inset-2.5 rounded-[14px] border border-[#e9b949]/25" />
-        <div className="pointer-events-none absolute inset-3.5 rounded-[11px] border border-dashed border-[#e9b949]/15" />
+        <div className="pointer-events-none absolute inset-2.5 rounded-[14px] border border-[var(--k-gold)]/25" />
+        <div className="pointer-events-none absolute inset-3.5 rounded-[11px] border border-dashed border-[var(--k-gold)]/15" />
         <div className="relative flex h-full flex-col p-5 sm:p-6">
           <div className="flex items-start justify-between">
             <div>
               <Logo height={16} tone="dark" />
               <div className="mt-1.5 font-mono text-[9px] tracking-wider text-white/40">{cert.id}</div>
             </div>
-            <div className="grid size-11 shrink-0 place-items-center rounded-full border border-[#e9b949]/40 bg-[radial-gradient(circle_at_35%_30%,#f3cf6b55,#c9971f22_60%,transparent)]">
-              <div className="grid size-8 place-items-center rounded-full border border-dashed border-[#e9b949]/50 text-[7px] font-bold uppercase tracking-widest text-[#e9b949]">KLKS</div>
+            <div className="grid size-11 shrink-0 place-items-center rounded-full border border-[var(--k-gold)]/40 bg-[radial-gradient(circle_at_35%_30%,#f3cf6b55,#c9971f22_60%,transparent)]">
+              <div className="grid size-8 place-items-center rounded-full border border-dashed border-[var(--k-gold)]/50 text-[7px] font-bold uppercase tracking-widest text-[var(--k-gold)]">KLKS</div>
             </div>
           </div>
           <div className="mt-auto">
-            <div className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#e9b949]">{HEAD[cert.kind]}</div>
+            <div className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[var(--k-gold)]">{HEAD[cert.kind]}</div>
             <div className="mt-1 text-[11px] text-white/55">Proudly presented to</div>
             <div className="mt-0.5 text-[19px] font-semibold tracking-tight sm:text-[21px]">{name}</div>
           </div>
@@ -70,7 +70,7 @@ export function CertificateCard({ cert, name, className }: { cert: PropCertifica
               <div className="text-[10px] uppercase tracking-wider text-white/45">{cert.kind === "payout" ? "Payout" : cert.kind === "funded" ? "Funded capital" : "Account size"}</div>
               <div
                 className="k-num bg-clip-text text-[26px] font-semibold leading-tight tracking-tight text-transparent sm:text-[28px]"
-                style={{ backgroundImage: "linear-gradient(180deg, #fbe7a8, #e9b949 55%, #c9971f)" }}
+                style={{ backgroundImage: "linear-gradient(180deg, #fbe7a8, var(--k-gold) 55%, var(--k-gold))" }}
               >
                 {amountText}
               </div>

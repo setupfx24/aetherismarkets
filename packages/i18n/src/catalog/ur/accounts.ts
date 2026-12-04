@@ -88,7 +88,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "ٹریڈنگ شروع کرنے کے لیے اپنا پہلا اکاؤنٹ کھولیں۔",
   "empty.noLive": "ابھی کوئی لائیو اکاؤنٹ نہیں",
   "empty.noDemo": "ابھی کوئی ڈیمو اکاؤنٹ نہیں",
-  "empty.liveText": "ابھی لائیو اکاؤنٹ کھولیں اور فوراً اپنا لاگ اِن اور پاس ورڈز حاصل کریں۔ اپنے SwissCresta والیٹ سے اسے فنڈ کریں۔",
+  "empty.liveText": "ابھی لائیو اکاؤنٹ کھولیں اور فوراً اپنا لاگ اِن اور پاس ورڈز حاصل کریں۔ اپنے Aetheris Markets والیٹ سے اسے فنڈ کریں۔",
   "empty.demoText": "ڈیمو اکاؤنٹ میں ریئل ٹائم قیمتوں پر ورچوئل فنڈز ملتے ہیں، تاکہ آپ بغیر کسی خطرے کے مشق کر سکیں۔",
   "error.unavailableTitle": "ٹریڈنگ اکاؤنٹس دستیاب نہیں ہیں",
   "error.unavailableText": "ہم ٹریڈنگ سروس تک نہیں پہنچ سکے۔ آپ کے اکاؤنٹس اور بیلنس محفوظ ہیں؛ براہ کرم کچھ دیر بعد دوبارہ کوشش کریں۔",
@@ -110,13 +110,13 @@ const accounts: NsMessages<"accounts"> = {
   // Platforms card (demo build)
   "platform.mt5Compatible": "MT5 کے ساتھ ہم آہنگ",
   "platform.title": "کہیں سے بھی ٹریڈ کریں",
-  "platform.text": "SwissCresta WebTerminal، MetaTrader 5 ڈیسک ٹاپ اور موبائل — ایک لاگ اِن، ایک جیسی اسناد۔",
+  "platform.text": "Aetheris Markets WebTerminal، MetaTrader 5 ڈیسک ٹاپ اور موبائل — ایک لاگ اِن، ایک جیسی اسناد۔",
   "platform.downloading": "MetaTrader 5 ڈاؤن لوڈ ہو رہا ہے",
   "platform.mt5Desktop": "MT5 ڈیسک ٹاپ",
 
   // Account types section
   "types.title": "اکاؤنٹ کی اقسام",
-  "types.subtitle": "ہر قسم میں وہی انسٹرومنٹس اور SwissCresta Trader۔ اپنے مطابق قیمتوں کا ماڈل اور پوزیشن موڈ منتخب کریں۔",
+  "types.subtitle": "ہر قسم میں وہی انسٹرومنٹس اور Aetheris Trader۔ اپنے مطابق قیمتوں کا ماڈل اور پوزیشن موڈ منتخب کریں۔",
   "types.footer": "ہر اکاؤنٹ پر منفی بیلنس سے تحفظ · لیوریج صرف کوئی پوزیشن کھلی نہ ہونے پر تبدیل ہو سکتا ہے · ڈیمو بیلنس دن میں چند بار دوبارہ بھرا جا سکتا ہے۔",
   "compare.title": "اکاؤنٹ کی اقسام کا موازنہ کریں",
   "compare.subtitle": "وہی انسٹرومنٹس، پلیٹ فارمز اور تحفظ — اپنے انداز کے مطابق قیمتوں کا ماڈل منتخب کریں۔",
@@ -152,7 +152,7 @@ const accounts: NsMessages<"accounts"> = {
   "mockFeature.pro.2": "ترجیحی سپورٹ",
   "mockFeature.ecn.0": "0.0 پِپس سے را اسپریڈز",
   "mockFeature.ecn.1": "مارکیٹ ایگزیکیوشن، گہری لیکویڈیٹی",
-  "mockFeature.ecn.2": "EAs اور اسکیلپنگ کے لیے بہترین",
+  "mockFeature.ecn.2": "EAs کے لیے بہترین",
   "mockFeature.cent.0": "بیلنس USC میں (×100)",
   "mockFeature.cent.1": "بہت کم رسک، حقیقی فِلز",
   "mockFeature.cent.2": "صرف ہیجنگ",
@@ -160,7 +160,7 @@ const accounts: NsMessages<"accounts"> = {
   // Account row and its actions menu
   "row.trade": "ٹریڈ",
   "row.refill": "ری فل",
-  "row.cantOpenTrader": "یہ اکاؤنٹ SwissCresta Trader میں نہیں کھولا جا سکتا",
+  "row.cantOpenTrader": "یہ اکاؤنٹ Aetheris Trader میں نہیں کھولا جا سکتا",
   "row.openPositions": { one: "{count} کھلی پوزیشن", other: "{count} کھلی پوزیشنز" },
   "row.pendingOrders": { one: "{count} پینڈنگ آرڈر", other: "{count} پینڈنگ آرڈرز" },
   "row.floating": "فلوٹنگ",
@@ -194,7 +194,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "سینٹ اکاؤنٹ (USC)",
   "fund.depositUsdt": "USDT ڈپازٹ کریں",
   "fund.transferFromWallet": "والیٹ سے ٹرانسفر کریں",
-  "fund.fromWallet": "آپ کے SwissCresta والیٹ سے فنڈ کیا گیا",
+  "fund.fromWallet": "آپ کے Aetheris Markets والیٹ سے فنڈ کیا گیا",
   "fund.text": "BNB Chain یا TRON پر اپنے والیٹ میں USDT ڈپازٹ کریں، پھر اسے فوراً اس اکاؤنٹ میں ٹرانسفر کریں۔ USDT کو USD میں 1:1 کریڈٹ کیا جاتا ہے۔",
   "fund.textCent": "BNB Chain یا TRON پر اپنے والیٹ میں USDT ڈپازٹ کریں، پھر اسے فوراً اس اکاؤنٹ میں ٹرانسفر کریں۔ USDT کو USD میں 1:1 کریڈٹ کیا جاتا ہے، اور سینٹ اکاؤنٹ پر USC میں ×100 دکھایا جاتا ہے۔",
 
@@ -250,7 +250,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "سواپ فری (اسلامی) اکاؤنٹ",
   "wizard.swapFreeText": "رات بھر کا کوئی سواپ نہیں۔ کچھ انسٹرومنٹس پر 5 راتوں کے بعد مقررہ ایڈمن فیس لاگو ہو سکتی ہے۔",
   "wizard.setPasswordTitle": "ٹریڈنگ پاس ورڈ سیٹ کریں",
-  "wizard.setPasswordSubtitle": "MT5 اور SwissCresta ٹرمینل کے لیے آپ کا ماسٹر پاس ورڈ۔ انویسٹر (صرف پڑھنے والا) پاس ورڈ آپ کے لیے خود بن جاتا ہے۔",
+  "wizard.setPasswordSubtitle": "MT5 اور Aetheris Markets ٹرمینل کے لیے آپ کا ماسٹر پاس ورڈ۔ انویسٹر (صرف پڑھنے والا) پاس ورڈ آپ کے لیے خود بن جاتا ہے۔",
   "wizard.agreeMock": "میں <client>کلائنٹ معاہدے</client> اور <risk>رسک ڈسکلوژر</risk> سے متفق ہوں، اور سمجھتا/سمجھتی ہوں کہ CFDs میں رقم کھونے کا زیادہ خطرہ ہوتا ہے۔",
   "wizard.clientAgreementOpened": "کلائنٹ معاہدہ کھل گیا",
   "wizard.riskDisclosureOpened": "رسک ڈسکلوژر کھل گیا",
@@ -283,10 +283,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "ریئل ٹائم قیمتوں پر بغیر خطرے کے مشق کریں۔",
   "kind.liveTextMock": "حقیقی رقم کے ساتھ حقیقی مارکیٹس میں ٹریڈ کریں۔ اپنے USDT والیٹ سے فوراً فنڈ کریں۔",
   "kind.demoTextMock": "ریئل ٹائم قیمتوں پر ورچوئل فنڈز کے ساتھ بغیر خطرے کے مشق کریں۔",
-  "kind.live.point1": "SwissCresta-Live پر حقیقی ایگزیکیوشن",
+  "kind.live.point1": "Aetheris-Live پر حقیقی ایگزیکیوشن",
   "kind.live.point2": "صفر بیلنس سے شروع؛ آپ کے والیٹ سے فنڈ ہوتا ہے",
   "kind.live.point3": "لاگ اِن اور پاس ورڈز فوراً جاری",
-  "kind.live.mock1": "SwissCresta-Live سرورز پر حقیقی ایگزیکیوشن",
+  "kind.live.mock1": "Aetheris-Live سرورز پر حقیقی ایگزیکیوشن",
   "kind.live.mock2": "فوری USDT فنڈنگ، USD کے ساتھ 1:1",
   "kind.live.mock3": "کسی بھی وقت منافع نکالیں (KYC کے بعد)",
   "kind.demo.virtualFunds": "ورچوئل فنڈز (ڈیفالٹ {amount})",
@@ -302,12 +302,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Open account wizard: account created
   "created.title": "آپ کا اکاؤنٹ تیار ہے",
-  "created.liveText": "یہ صفر بیلنس سے شروع ہوتا ہے۔ اپنے SwissCresta والیٹ سے اسے فنڈ کریں، پھر ان اسناد سے SwissCresta Trader میں لاگ اِن کریں۔",
+  "created.liveText": "یہ صفر بیلنس سے شروع ہوتا ہے۔ اپنے Aetheris Markets والیٹ سے اسے فنڈ کریں، پھر ان اسناد سے Aetheris Trader میں لاگ اِن کریں۔",
   "created.demoText": "{amount} ورچوئل فنڈز کے ساتھ لوڈ کیا گیا۔",
   "created.demoExpires": "ٹرمینل لاگ اِن کے بغیر {days} دن بعد میعاد ختم ہو جائے گی۔",
   "created.liveTextMock": "اپنے USDT والیٹ سے فنڈ کریں اور سیکنڈوں میں ٹریڈنگ شروع کریں۔",
   "created.demoTextMock": "{amount} ورچوئل فنڈز کے ساتھ لوڈ کیا گیا۔ {days} دن میں میعاد ختم ہو جائے گی۔",
-  "created.openInTrader": "SwissCresta Trader میں کھولیں",
+  "created.openInTrader": "Aetheris Trader میں کھولیں",
   "created.openTerminal": "ٹرمینل کھولیں",
   "created.viewAccount": "اکاؤنٹ دیکھیں",
   "created.credentials": "لاگ اِن اسناد",
@@ -328,7 +328,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "آپ اس قسم کے اکاؤنٹس کی زیادہ سے زیادہ تعداد تک پہنچ چکے ہیں۔",
   "error.invalid_leverage": "یہ لیوریج اس اکاؤنٹ کے گروپ کے لیے دستیاب نہیں ہے۔",
   "error.unavailable": "ٹریڈنگ سروس دستیاب نہیں ہے۔ براہ کرم تھوڑی دیر بعد دوبارہ کوشش کریں۔",
-  "toast.openTraderFailed": "SwissCresta Trader نہیں کھل سکا",
+  "toast.openTraderFailed": "Aetheris Trader نہیں کھل سکا",
   "toast.exportStarted": "اسٹیٹمنٹ ایکسپورٹ شروع ہو گیا",
   "toast.exportDesc": "#{login} · {kind} · CSV، اوقات UTC میں",
   "export.trades": "ٹریڈز",
@@ -404,7 +404,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "بند شدہ اکاؤنٹ آپ خود بحال نہیں کر سکتے۔ اگر دوبارہ ضرورت پڑ سکتی ہو تو اس کے بجائے اسے حذف (آرکائیو) کریں۔",
   "close.blocked": "یہ اکاؤنٹ ابھی بند نہیں کیا جا سکتا",
   "close.finalTitle": "بندش حتمی ہے",
-  "close.final1": "ٹریڈنگ، ٹرانسفر اور SwissCresta Trader میں سائن اِن ہمیشہ کے لیے بند ہو جائیں گے، اور لاگ اِن نمبر دوبارہ استعمال نہیں ہوگا۔",
+  "close.final1": "ٹریڈنگ، ٹرانسفر اور Aetheris Trader میں سائن اِن ہمیشہ کے لیے بند ہو جائیں گے، اور لاگ اِن نمبر دوبارہ استعمال نہیں ہوگا۔",
   "close.final2": "اسٹیٹمنٹس اور ہسٹری اکاؤنٹس › آرکائیو شدہ کے تحت دستیاب رہیں گی۔",
   "close.final3": "ہماری کمپلائنس ٹیم درخواست کا جائزہ لے گی اور آپ کو ای میل اور نوٹیفکیشنز میں مطلع کرے گی۔",
   "close.whyTitle": "آپ یہ اکاؤنٹ کیوں بند کر رہے ہیں؟",
@@ -512,7 +512,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "غیر فعال",
   "history.zip": "مکمل ہسٹری ڈاؤن لوڈ کریں (ZIP)",
 
-  // SwissCresta FX Options in trade history, positions, orders and exports
+  // Aetheris Markets FX Options in trade history, positions, orders and exports
   "opt.tag": "آپشن",
   "opt.call": "کال",
   "opt.put": "پٹ",
@@ -528,7 +528,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "آپشنز",
   "opt.emptyOptions": "اس مدت میں کوئی آپشن ٹریڈ نہیں",
-  "opt.emptyOptionsText": "SwissCresta Trader میں آپ جو آپشنز خریدتے یا بیچتے ہیں وہ یہاں نظر آتے ہیں، اس کے ساتھ کہ ہر ایک کیسے ختم ہوا: بند، ایکسپائر یا ناک آؤٹ۔",
+  "opt.emptyOptionsText": "Aetheris Trader میں آپ جو آپشنز خریدتے یا بیچتے ہیں وہ یہاں نظر آتے ہیں، اس کے ساتھ کہ ہر ایک کیسے ختم ہوا: بند، ایکسپائر یا ناک آؤٹ۔",
   "opt.emptyCfd": "اس مدت میں کوئی CFD ٹریڈ نہیں",
   "opt.truncated": "تازہ ترین {count} مماثل ڈیلز دکھائی جا رہی ہیں۔ پرانی دیکھنے کے لیے مختصر مدت منتخب کریں۔",
   // How a deal was closed
@@ -550,7 +550,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "آپشن سیٹلمنٹ",
   "ledgerKind.option_rebate": "میکر ریبیٹ",
 
-  // Products: an account trades CFDs or SwissCresta FX Options, never both
+  // Products: an account trades CFDs or Aetheris Markets FX Options, never both
   "label.product": "پروڈکٹ",
   "product.cfd": "CFD",
   "product.options": "آپشنز",
@@ -563,7 +563,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "چارٹس، ون کلک ٹریڈنگ اور کاپی ٹریڈنگ",
   "product.optionsPoint1": "کالز، پٹس، اسپریڈز اور بیریئر آپشنز",
   "product.optionsPoint2": "روزانہ، ہفتہ وار اور ماہانہ ایکسپائری",
-  "product.optionsPoint3": "SwissCresta Trader سیدھا آپشنز موڈ میں کھلتا ہے",
+  "product.optionsPoint3": "Aetheris Trader سیدھا آپشنز موڈ میں کھلتا ہے",
   "product.cfdOnly": "یہ CFD اکاؤنٹ ہے: آپشنز کی ٹریڈنگ آپشنز اکاؤنٹ پر ہوتی ہے۔",
   "product.optionsOnly": "یہ آپشنز اکاؤنٹ ہے: اس پر CFD ٹریڈنگ دستیاب نہیں۔",
   "product.noOptionsAccount": "آپ کے پاس ابھی کوئی آپشنز اکاؤنٹ نہیں ہے۔ کلائنٹ ایریا میں ایک کھولیں۔",

@@ -19,7 +19,7 @@ const shell = {
   security: "Security",
   verification: "Verification",
   preferences: "Preferences",
-  ezymexTrader: "SwissCresta Trader",
+  ezymexTrader: "Aetheris Trader",
   deposit: "Deposit",
   // Client Area navigation
   "nav.dashboard": "Dashboard",
@@ -60,7 +60,7 @@ const shell = {
   // groups the sidebar was regrouped into; without these they fall back to English in every locale
   "nav.trading": "Trading",
   "nav.performance": "Performance",
-  "nav.earn": "SwissCresta SIP",
+  "nav.earn": "Aetheris Markets SIP",
   "nav.help": "Education",
   "nav.offers": "Offers",
   "nav.contests": "Contests",
@@ -96,7 +96,7 @@ const shell = {
   "gate.title": "Not enabled for your account yet",
   "gate.text": "This section isn't enabled for your account yet. Contact {email} if you need access.",
   "gate.backToDashboard": "Back to dashboard",
-  "gate.launchTrader": "Launch SwissCresta Trader",
+  "gate.launchTrader": "Launch Aetheris Trader",
   // market sessions clock (server time GMT+3); {h} hours, {m} minutes
   "sessions.title": "Market sessions",
   "sessions.openLeft": "Open · {h}h {m}m left",
@@ -148,7 +148,7 @@ const shell = {
   "system.status.questions": "Questions? {email}",
   // "My Profile" drawer: only its own wording lives here — the rows reuse shell.verification, shell.preferences,
   // shell.nav.support and shell.logOut, and the verification pill reuses the shell.kyc.* labels above
-  "terminalPicker.title": "Open SwissCresta Trader",
+  "terminalPicker.title": "Open Aetheris Trader",
   "terminalPicker.subtitle": "Choose the account to trade. The terminal opens signed in to it.",
   "terminalPicker.none": "You have no trading account yet.",
   "terminalPicker.opening": "Opening the terminal…",

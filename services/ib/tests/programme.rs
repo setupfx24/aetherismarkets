@@ -100,7 +100,7 @@ fn deal(id: i64, user: i64, symbol: &str, lots: &str, secs: i64) -> DealInput {
     }
 }
 
-/// A SwissCresta FX Options closing deal: volume = contracts.
+/// A Aetheris Markets FX Options closing deal: volume = contracts.
 fn option_deal(id: i64, user: i64, contracts: &str, secs: i64) -> DealInput {
     DealInput { symbol: "EURUSD-20261009-1.1650-C".into(), option: true, ..deal(id, user, "EURUSD-20261009-1.1650-C", contracts, secs) }
 }

@@ -9,12 +9,12 @@ export async function VerifyShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-dvh bg-bg text-fg">
       <header className="border-b border-line">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" aria-label="SwissCresta" className="flex items-center gap-3">
+          <Link href="/" aria-label="Aetheris Markets" className="flex items-center gap-3">
             <Logo height={20} className="text-fg" />
             <span className="hidden text-[13px] text-fg-3 sm:inline">{t("prop.verify.shellTitle")}</span>
           </Link>
           <Link href="/prop" className="text-[13px] text-fg-2 hover:text-fg">
-            SwissCresta Prop
+            Aetheris Prop
           </Link>
         </div>
       </header>

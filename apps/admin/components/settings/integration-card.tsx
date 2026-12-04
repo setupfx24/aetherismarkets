@@ -66,7 +66,7 @@ export function IntegrationCard({ it, onStatus }: { it: SetIntegration; onStatus
 
   const test = () => {
     if (disabled) {
-      toast.info(`${it.name} is disabled`, { description: "SwissCresta runs B-book at launch. Enable the FIX session when an LP is onboarded." });
+      toast.info(`${it.name} is disabled`, { description: "Aetheris Markets runs B-book at launch. Enable the FIX session when an LP is onboarded." });
       return;
     }
     const missing = fields.filter((f) => f.required && f.type !== "readonly" && !vals[f.key]);

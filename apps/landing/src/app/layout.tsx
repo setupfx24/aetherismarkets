@@ -18,7 +18,7 @@ import { BRAND_NAME } from '@/lib/brand';
 export const metadata: Metadata = {
   title: BRAND_NAME,
   description:
-    'SwissCresta — a software development company building white-label trading platforms, back offices and risk engines for brokers and prop firms.',
+    'Aetheris Markets — a software development company building white-label trading platforms, back offices and risk engines for brokers and prop firms.',
 };
 
 export const viewport: Viewport = {

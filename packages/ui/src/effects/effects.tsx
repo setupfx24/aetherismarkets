@@ -10,7 +10,7 @@ import { cn } from "../lib/cn";
 export function SpotlightCard({
   className,
   children,
-  color = "rgba(255, 110, 50, 0.10)",
+  color = "rgba(var(--k-ember-rgb), 0.10)",
   hot,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & { color?: string; hot?: boolean }) {

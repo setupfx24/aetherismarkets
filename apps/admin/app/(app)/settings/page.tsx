@@ -8,10 +8,10 @@ import { SET_DOMAINS, SET_GENERAL, SET_LANGUAGES, SET_TIMEZONES, type SetDomain 
 import { BrandImg, SaveBar, SelectInput } from "@/components/settings/kit";
 
 const PALETTES = [
-  { name: "SwissCresta Ember", primary: "#FF5A1F", accent: "#E9B949" },
-  { name: "Aurum Gold", primary: "#E9B949", accent: "#FF8A3D" },
-  { name: "Dunes Green", primary: "#22C55E", accent: "#E9B949" },
-  { name: "Nova Sky", primary: "#38BDF8", accent: "#E9B949" },
+  { name: "Aetheris Markets Ember", primary: "#006466", accent: "#9C4F9C" },
+  { name: "Aurum Gold", primary: "#9C4F9C", accent: "#14898B" },
+  { name: "Dunes Green", primary: "#22C55E", accent: "#9C4F9C" },
+  { name: "Nova Sky", primary: "#38BDF8", accent: "#9C4F9C" },
 ];
 
 function hexOk(h: string) {
@@ -82,8 +82,8 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
 }
 
 function BrandPreview({ primary, accent, logo }: { primary: string; accent: string; logo: string }) {
-  const p = hexOk(primary) ? primary : "#FF5A1F";
-  const a = hexOk(accent) ? accent : "#E9B949";
+  const p = hexOk(primary) ? primary : "#006466";
+  const a = hexOk(accent) ? accent : "#9C4F9C";
   return (
     <div className="relative overflow-hidden rounded-[18px] border border-line bg-bg">
       <div className="pointer-events-none absolute inset-x-0 -top-24 h-56 opacity-70" style={{ background: `radial-gradient(420px 160px at 50% 0%, ${p}88, transparent 70%)` }} />
@@ -150,9 +150,9 @@ export default function GeneralSettingsPage() {
   const [saved, setSaved] = React.useState<Form>(SET_GENERAL);
   // Two inks, not one: the wordmark is full colour, so the light swatch needs its own artwork
   // rather than an inverted copy of the dark one.
-  const [logo, setLogo] = React.useState("/assets/brand/swisscresta-logo-on-dark.png");
-  const [logoLight, setLogoLight] = React.useState("/assets/brand/swisscresta-logo-on-light.png");
-  const [mark, setMark] = React.useState("/assets/brand/swisscresta-mark.png");
+  const [logo, setLogo] = React.useState("/assets/brand/aetheris-logo-on-dark.png");
+  const [logoLight, setLogoLight] = React.useState("/assets/brand/aetheris-logo-on-light.png");
+  const [mark, setMark] = React.useState("/assets/brand/aetheris-mark.png");
   const [domains, setDomains] = React.useState<SetDomain[]>(SET_DOMAINS);
   const [addOpen, setAddOpen] = React.useState(false);
   const [newHost, setNewHost] = React.useState("");
@@ -176,7 +176,7 @@ export default function GeneralSettingsPage() {
     <div className="pb-24">
       <PageHeader
         title="General & branding"
-        subtitle="Brand identity, domains and regional defaults for SwissCresta Markets. White-label tenants override these in Brokers."
+        subtitle="Brand identity, domains and regional defaults for Aetheris Markets. White-label tenants override these in Brokers."
         actions={
           <>
             <Button variant="surface" onClick={() => toast("Opening app.ezymex.com preview in a new tab")}>

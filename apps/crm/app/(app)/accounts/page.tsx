@@ -63,7 +63,7 @@ function ArchivedRow({ a }: { a: TradingAccount }) {
 
 function AllocationCard() {
   const t = useT();
-  const data = live.map((a, i) => ({ label: `#${a.login}`, value: accountUsd(a, "equity"), color: ["var(--k-ember)", "#e9b949", "#22c55e"][i] }));
+  const data = live.map((a, i) => ({ label: `#${a.login}`, value: accountUsd(a, "equity"), color: ["var(--k-ember)", "var(--k-gold)", "#22c55e"][i] }));
   const total = data.reduce((s, d) => s + d.value, 0);
   return (
     <Card className="h-full">

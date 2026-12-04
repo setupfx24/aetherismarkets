@@ -38,7 +38,7 @@ async function tenantConfig(host?: string): Promise<TenantConfig> {
   return load;
 }
 
-/** Null when the gateway is unreachable: the app then shows the stock SwissCresta look. */
+/** Null when the gateway is unreachable: the app then shows the stock Aetheris Markets look. */
 export async function tenantBrand(host?: string): Promise<TenantBrand | null> {
   return (await tenantConfig(host)).brand;
 }

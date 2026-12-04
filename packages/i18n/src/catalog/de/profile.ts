@@ -4,7 +4,7 @@ const profile: NsMessages<"profile"> = {
   // Profile page (shared)
   title: "Profil",
   subtitle: "Ihre persönlichen Daten und Kontoeinstellungen.",
-  liveSubtitle: "Ihre persönlichen Daten, wie bei SwissCresta registriert.",
+  liveSubtitle: "Ihre persönlichen Daten, wie bei Aetheris Markets registriert.",
   memberSince: "Mitglied seit {date}",
   notVerified: "Nicht verifiziert",
   "photo.upload": "Neues Foto hochladen",
@@ -59,7 +59,7 @@ const profile: NsMessages<"profile"> = {
   "data.exportRequested": "Datenexport angefordert",
   "data.exportRequestedHint": "Sie erhalten innerhalb von 72 Stunden einen Download-Link per E-Mail.",
   "data.export": "Meine Daten exportieren",
-  "closure.title": "SwissCresta-Konto schließen",
+  "closure.title": "Aetheris Markets-Konto schließen",
   "closure.description": "Alle Handelskonten müssen einen Kontostand von null und keine offenen Positionen haben.",
   "closure.request": "Kontoschließung beantragen",
   "closure.submitted": "Antrag auf Schließung eingereicht",

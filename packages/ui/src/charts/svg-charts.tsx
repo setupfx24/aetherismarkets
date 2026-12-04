@@ -78,8 +78,8 @@ export function Gauge({
       <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 rotate-[129.6deg]">
         <defs>
           <linearGradient id={`g${id}`} x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor="#ff8a3d" />
-            <stop offset="0.6" stopColor="#ff5a1f" />
+            <stop offset="0" stopColor="var(--k-ember-2)" />
+            <stop offset="0.6" stopColor="var(--k-ember)" />
             <stop offset="1" stopColor="#d9261c" />
           </linearGradient>
         </defs>
@@ -171,7 +171,7 @@ export function CapsuleBars({
             <motion.div
               className={cn(
                 "w-full max-w-14 rounded-full border",
-                on ? "border-ember/40 bg-gradient-to-b from-[#ff8a3d] to-[#b8330f] shadow-[0_0_40px_-6px_rgba(255,90,31,0.7)]" : "border-line bg-gradient-to-b from-surface-3 to-surface-2",
+                on ? "border-ember/40 bg-gradient-to-b from-[var(--k-ember-2)] to-[var(--k-ember)] shadow-[0_0_40px_-6px_rgba(var(--k-ember-rgb),0.7)]" : "border-line bg-gradient-to-b from-surface-3 to-surface-2",
               )}
               initial={{ height: 0 }}
               animate={{ height: `${(d.value / max) * 82}%` }}
@@ -189,7 +189,7 @@ export function CapsuleBars({
 /* Donut                                                               */
 /* ------------------------------------------------------------------ */
 
-export const CHART_COLORS = ["#ff5a1f", "#e9b949", "#22c55e", "#38bdf8", "#f04438", "#a1a1aa", "#14b8a6", "#ff8a3d"];
+export const CHART_COLORS = ["var(--k-ember)", "var(--k-gold)", "#22c55e", "#38bdf8", "#f04438", "#a1a1aa", "#14b8a6", "var(--k-ember-2)"];
 
 export function Donut({
   data,

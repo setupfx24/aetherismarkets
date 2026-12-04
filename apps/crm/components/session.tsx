@@ -22,7 +22,7 @@ export const DEMO_USER: SessionUser = {
   email_verified: true,
   referral_code: ME.referralCode,
   created_at: `${ME.memberSince}T09:00:00Z`,
-  tenant: { slug: "ezymex", name: "SwissCresta" },
+  tenant: { slug: "ezymex", name: "Aetheris Markets" },
 };
 
 const SessionContext = React.createContext<SessionUser | null>(null);
@@ -49,9 +49,18 @@ export function useSession(): SessionUser {
   return u;
 }
 
+const TERMINAL_ORIGIN = (process.env.NEXT_PUBLIC_TERMINAL_URL ?? "http://localhost:3002").replace(/\/+$/, "");
+
+/** Where the browser goes after the Client Area session ends: through Aetheris Trader's logout-all (its session
+ *  cookie is its own), so signing out here also signs out of the trading room. */
+export function afterLogoutUrl(): string {
+  if (IS_DEMO) return "/login";
+  return `${TERMINAL_ORIGIN}/api/engine/logout-all?next=${encodeURIComponent(`${window.location.origin}/login`)}`;
+}
+
 export async function logout() {
   if (!IS_DEMO) await fetch("/api/auth/logout", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" }).catch(() => {});
-  window.location.assign("/login");
+  window.location.assign(afterLogoutUrl());
 }
 
 export const KYC_CHIP: Record<SessionUser["kyc_status"], { tone: "warn" | "up" | "down"; label: string }> = {

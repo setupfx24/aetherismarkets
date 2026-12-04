@@ -89,7 +89,7 @@ type Preview = {
   location: string | null;
 };
 
-const CTA_TONE: Record<Tone, string> = { ember: "bg-ember text-white", gold: "bg-gold text-[#1a1204]", neutral: "bg-white text-black", up: "bg-up text-white" };
+const CTA_TONE: Record<Tone, string> = { ember: "bg-ember text-white", gold: "bg-gold text-white", neutral: "bg-white text-black", up: "bg-up text-white" };
 
 /** The dashboard hero as clients see it: the image across the page, the copy and the CTA on a dark gradient. */
 export function HeroPreview({ b, image, className }: { b: Preview; image: string | null; className?: string }) {

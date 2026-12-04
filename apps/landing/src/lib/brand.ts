@@ -1,11 +1,11 @@
 /** Dashboard / in-app product name. */
-export const BRAND_NAME = 'SwissCresta';
+export const BRAND_NAME = 'Aetheris Markets';
 
 /** Lowercase machine-safe slug (storage keys, ids). */
-export const BRAND_SLUG = 'swisscresta';
+export const BRAND_SLUG = 'aetherismarkets';
 
-/** Public web domain (no scheme), e.g. "swisscresta.com". */
-export const BRAND_DOMAIN = 'swisscresta.com';
+/** Public web domain (no scheme), e.g. "aetherismarkets.com". */
+export const BRAND_DOMAIN = 'aetherismarkets.com';
 
 /**
  * Logo image path used by the marketing Navbar. Empty string means
@@ -28,7 +28,7 @@ export const BRAND_SUPPORT_EMAIL = `support@${BRAND_DOMAIN}`;
 export const BRAND_COPYRIGHT = `${BRAND_NAME} © ${new Date().getFullYear()}. All rights reserved.`;
 
 /** Zustand persist key for UI preferences (theme, terminal layout). */
-export const STORAGE_KEY_UI = 'swisscresta-ui';
+export const STORAGE_KEY_UI = 'aetherismarkets-ui';
 
 /** Legacy localStorage keys from earlier brand iterations. The inline
  * migration shim in `app/layout.tsx` checks each in turn on first load
@@ -38,7 +38,7 @@ export const STORAGE_KEY_UI = 'swisscresta-ui';
  * Order: most recent → oldest. Safe to drop entries once every live
  * user has hit the app at least once on the new brand and had their
  * preferences migrated. */
-export const STORAGE_KEY_UI_LEGACY_KEYS = ['novafx-ui', 'fxartha-ui'] as const;
+export const STORAGE_KEY_UI_LEGACY_KEYS = ['swisscresta-ui', 'novafx-ui', 'fxartha-ui'] as const;
 
 /** @deprecated kept so existing imports compile; prefer
  *  STORAGE_KEY_UI_LEGACY_KEYS which surfaces the full chain. */

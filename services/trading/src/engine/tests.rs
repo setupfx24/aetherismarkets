@@ -1182,3 +1182,127 @@ mod props {
         }
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* Anti-scalping: 90 s minimum hold, every account type                */
+/* ------------------------------------------------------------------ */
+
+mod min_hold {
+    use super::*;
+    use crate::model::Mode;
+
+    fn on() {
+        trade::TEST_ENFORCE_MIN_HOLD.with(|c| c.set(true));
+    }
+    fn wait(kit: &mut Kit, secs: i64, sym: &str, bid: &str, ask: &str) {
+        kit.now += chrono::Duration::seconds(secs);
+        kit.quote(sym, bid, ask);
+    }
+    fn code<T: std::fmt::Debug>(r: Result<T, crate::engine::Reject>) -> &'static str {
+        r.expect_err("expected a rejection").code
+    }
+
+    #[test]
+    fn manual_partial_and_close_by_wait_90_seconds() {
+        on();
+        let mut kit = Kit::new();
+        kit.quote("EURUSD", "1.10000", "1.10010");
+        let mut h = Harness::live(&kit, "hedge", "100000");
+        let a = pos_ticket(&place(&mut h, &kit, buy("EURUSD", "1")));
+        let b = pos_ticket(&place(&mut h, &kit, sell("EURUSD", "0.5")));
+        assert_eq!(code(h.run(&kit, |tx, env| trade::close_position(tx, env, a, CloseReq::default()))), "min_hold");
+        assert_eq!(code(h.run(&kit, |tx, env| trade::close_position(tx, env, a, CloseReq { volume: Some(d("0.5")), ..Default::default() }))), "min_hold");
+        assert_eq!(code(h.run(&kit, |tx, env| trade::close_by(tx, env, a, b))), "min_hold");
+        wait(&mut kit, 89, "EURUSD", "1.10000", "1.10010");
+        assert_eq!(code(h.run(&kit, |tx, env| trade::close_position(tx, env, a, CloseReq::default()))), "min_hold");
+        wait(&mut kit, 1, "EURUSD", "1.10000", "1.10010");
+        h.run(&kit, |tx, env| trade::close_by(tx, env, a, b)).unwrap();
+        h.run(&kit, |tx, env| trade::close_position(tx, env, a, CloseReq::default())).unwrap();
+        assert!(h.st.positions.is_empty());
+        h.assert_ledger();
+    }
+
+    #[test]
+    fn applies_on_every_account_type() {
+        on();
+        for (group, kind) in [("hedge", AccountKind::Live), ("net", AccountKind::Live), ("ecn", AccountKind::Live), ("cent", AccountKind::Live), ("free", AccountKind::Live), ("hedge", AccountKind::Demo)] {
+            let kit = Kit::new();
+            kit.quote("EURUSD", "1.10000", "1.10010");
+            let mut h = if kind == AccountKind::Demo { Harness::demo(&kit, group) } else { Harness::live(&kit, group, "100000") };
+            let t = pos_ticket(&place(&mut h, &kit, buy("EURUSD", "1")));
+            assert_eq!(code(h.run(&kit, |tx, env| trade::close_position(tx, env, t, CloseReq::default()))), "min_hold", "{group} {kind:?}");
+        }
+    }
+
+    #[test]
+    fn netting_opposite_orders_cannot_reduce_early_but_market_and_pending_work_after() {
+        on();
+        let mut kit = Kit::new();
+        kit.quote("EURUSD", "1.10000", "1.10010");
+        let mut h = Harness::live(&kit, "net", "100000");
+        assert_eq!(h.st.account.mode, Mode::Netting);
+        let t = pos_ticket(&place(&mut h, &kit, buy("EURUSD", "1")));
+        assert_eq!(code(h.run(&kit, |tx, env| trade::place_order(tx, env, sell("EURUSD", "0.5")))), "min_hold");
+        assert_eq!(code(h.run(&kit, |tx, env| trade::place_order(tx, env, sell("EURUSD", "2")))), "min_hold"); // reversal
+        // a sell limit reached before the hold ends stays pending, then fills
+        let mut lim = OrderReq { kind: OrderType::Limit, price: Some(d("1.10100")), ..sell("EURUSD", "1") };
+        lim.expiry = Expiry::Gtc;
+        place(&mut h, &kit, lim);
+        wait(&mut kit, 30, "EURUSD", "1.10200", "1.10210");
+        h.tick(&kit, "EURUSD");
+        assert!(h.st.positions.contains_key(&t));
+        assert_eq!(h.st.orders.len(), 1);
+        wait(&mut kit, 60, "EURUSD", "1.10200", "1.10210");
+        h.tick(&kit, "EURUSD");
+        assert!(h.st.positions.is_empty() && h.st.orders.is_empty());
+        h.assert_ledger();
+    }
+
+    #[test]
+    fn take_profit_waits_stop_loss_and_stop_out_do_not() {
+        on();
+        let mut kit = Kit::new();
+        kit.quote("EURUSD", "1.10000", "1.10000");
+        let mut h = Harness::live(&kit, "hedge", "10000");
+        let mut req = buy("EURUSD", "1");
+        req.sl = Some(d("1.09500"));
+        req.tp = Some(d("1.10500"));
+        let t = pos_ticket(&place(&mut h, &kit, req.clone()));
+        wait(&mut kit, 10, "EURUSD", "1.10600", "1.10610");
+        h.tick(&kit, "EURUSD");
+        assert!(h.st.positions.contains_key(&t), "TP must not fire inside the hold");
+        wait(&mut kit, 80, "EURUSD", "1.10600", "1.10610");
+        h.tick(&kit, "EURUSD");
+        assert!(h.st.positions.is_empty());
+        assert_eq!(last_deal(&h).reason, DealReason::Tp);
+        // stop loss protects the client at once
+        let t = pos_ticket(&place(&mut h, &kit, OrderRequest::with(req, "1.10600")));
+        wait(&mut kit, 5, "EURUSD", "1.09400", "1.09410");
+        h.tick(&kit, "EURUSD");
+        assert!(!h.st.positions.contains_key(&t));
+        assert_eq!(last_deal(&h).reason, DealReason::Sl);
+        h.assert_ledger();
+    }
+
+    struct OrderRequest;
+    impl OrderRequest {
+        fn with(mut r: OrderReq, around: &str) -> OrderReq {
+            let p = d(around);
+            r.sl = Some(p - d("0.005"));
+            r.tp = Some(p + d("0.005"));
+            r
+        }
+    }
+
+    #[test]
+    fn dealers_can_still_close_at_once() {
+        on();
+        let kit = Kit::new();
+        kit.quote("EURUSD", "1.10000", "1.10010");
+        let mut h = Harness::live(&kit, "hedge", "100000");
+        let t = pos_ticket(&place(&mut h, &kit, buy("EURUSD", "1")));
+        let dealer = DealerCtx { staff: "risk".into(), reason_code: "RSK".into(), force: false };
+        h.run(&kit, |tx, env| trade::close_position(tx, env, t, CloseReq { dealer: Some(dealer), ..Default::default() })).unwrap();
+        assert!(h.st.positions.is_empty());
+    }
+}

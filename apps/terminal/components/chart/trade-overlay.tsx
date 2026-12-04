@@ -425,9 +425,9 @@ export function TradeChips({ symbol, lines, ys, top, bottom, right, tagLeft, dra
                 ? "bg-up text-white"
                 : l.side === "sell"
                 ? "bg-down text-white"
-                : "bg-[color-mix(in_oklab,var(--k-gold)_88%,black)] text-[#1a1204]"
+                : "bg-[color-mix(in_oklab,var(--k-gold)_88%,black)] text-white"
               : l.kind === "alert"
-              ? "bg-warn text-[#1a1204]"
+              ? "bg-warn text-white"
               : "bg-buy text-white";
             const handles = (["tp", "sl"] as const).filter((w) => l.stops?.[w]);
             return (

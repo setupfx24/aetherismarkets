@@ -88,7 +88,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "เปิดบัญชีแรกของคุณเพื่อเริ่มเทรด",
   "empty.noLive": "ยังไม่มีบัญชีจริง",
   "empty.noDemo": "ยังไม่มีบัญชีทดลอง",
-  "empty.liveText": "เปิดบัญชีจริงตอนนี้และรับล็อกอินและรหัสผ่านได้ทันที เติมเงินเข้าบัญชีได้จากวอลเล็ต SwissCresta ของคุณ",
+  "empty.liveText": "เปิดบัญชีจริงตอนนี้และรับล็อกอินและรหัสผ่านได้ทันที เติมเงินเข้าบัญชีได้จากวอลเล็ต Aetheris Markets ของคุณ",
   "empty.demoText": "บัญชีทดลองมาพร้อมเงินเสมือนบนราคาเรียลไทม์ คุณจึงฝึกเทรดได้โดยไม่มีความเสี่ยง",
   "error.unavailableTitle": "ไม่สามารถเข้าถึงบัญชีเทรดได้",
   "error.unavailableText": "เราไม่สามารถเชื่อมต่อบริการเทรดได้ บัญชีและยอดเงินของคุณยังปลอดภัย โปรดลองอีกครั้งในอีกสักครู่",
@@ -110,13 +110,13 @@ const accounts: NsMessages<"accounts"> = {
   // Platforms card (demo build)
   "platform.mt5Compatible": "รองรับ MT5",
   "platform.title": "เทรดได้ทุกที่",
-  "platform.text": "SwissCresta WebTerminal, MetaTrader 5 บนเดสก์ท็อปและมือถือ ล็อกอินเดียว ใช้ข้อมูลเดียวกัน",
+  "platform.text": "Aetheris Markets WebTerminal, MetaTrader 5 บนเดสก์ท็อปและมือถือ ล็อกอินเดียว ใช้ข้อมูลเดียวกัน",
   "platform.downloading": "กำลังดาวน์โหลด MetaTrader 5",
   "platform.mt5Desktop": "MT5 เดสก์ท็อป",
 
   // Account types section on the accounts list
   "types.title": "ประเภทบัญชี",
-  "types.subtitle": "ทุกประเภทมีตราสารและ SwissCresta Trader เหมือนกัน เลือกรูปแบบราคาและโหมดสถานะที่เหมาะกับคุณ",
+  "types.subtitle": "ทุกประเภทมีตราสารและ Aetheris Trader เหมือนกัน เลือกรูปแบบราคาและโหมดสถานะที่เหมาะกับคุณ",
   "types.footer": "ป้องกันยอดติดลบในทุกบัญชี · เปลี่ยนเลเวอเรจได้เฉพาะเมื่อไม่มีสถานะที่เปิดอยู่ · บัญชีทดลองเติมยอดได้หลายครั้งต่อวัน",
   "compare.title": "เปรียบเทียบประเภทบัญชี",
   "compare.subtitle": "ตราสาร แพลตฟอร์ม และการคุ้มครองเหมือนกัน เลือกรูปแบบราคาที่เหมาะกับสไตล์ของคุณ",
@@ -152,7 +152,7 @@ const accounts: NsMessages<"accounts"> = {
   "mockFeature.pro.2": "บริการสนับสนุนแบบพิเศษ",
   "mockFeature.ecn.0": "Raw สเปรดเริ่มต้น 0.0 pips",
   "mockFeature.ecn.1": "Market Execution สภาพคล่องสูง",
-  "mockFeature.ecn.2": "เหมาะสำหรับ EA และการเทรดสแกลป์",
+  "mockFeature.ecn.2": "เหมาะสำหรับ EA",
   "mockFeature.cent.0": "ยอดเงินเป็น USC (×100)",
   "mockFeature.cent.1": "ความเสี่ยงระดับไมโคร การจับคู่คำสั่งจริง",
   "mockFeature.cent.2": "เฮดจิ้งเท่านั้น",
@@ -160,7 +160,7 @@ const accounts: NsMessages<"accounts"> = {
   // Account row and its actions menu
   "row.trade": "เทรด",
   "row.refill": "เติมยอด",
-  "row.cantOpenTrader": "ไม่สามารถเปิดบัญชีนี้ใน SwissCresta Trader ได้",
+  "row.cantOpenTrader": "ไม่สามารถเปิดบัญชีนี้ใน Aetheris Trader ได้",
   "row.openPositions": { other: "สถานะที่เปิดอยู่ {count}" },
   "row.pendingOrders": { other: "คำสั่งรอดำเนินการ {count}" },
   "row.floating": "ลอยตัว",
@@ -194,7 +194,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "บัญชีเซนต์ (USC)",
   "fund.depositUsdt": "ฝาก USDT",
   "fund.transferFromWallet": "โอนจากวอลเล็ต",
-  "fund.fromWallet": "เติมเงินจากวอลเล็ต SwissCresta ของคุณ",
+  "fund.fromWallet": "เติมเงินจากวอลเล็ต Aetheris Markets ของคุณ",
   "fund.text": "ฝาก USDT ผ่าน BNB Chain หรือ TRON เข้าวอลเล็ตของคุณ แล้วโอนเข้าบัญชีนี้ได้ทันที USDT จะถูกเครดิต 1:1 เป็น USD",
   "fund.textCent": "ฝาก USDT ผ่าน BNB Chain หรือ TRON เข้าวอลเล็ตของคุณ แล้วโอนเข้าบัญชีนี้ได้ทันที USDT จะถูกเครดิต 1:1 เป็น USD และแสดงเป็น ×100 ใน USC สำหรับบัญชีเซนต์",
 
@@ -250,7 +250,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "บัญชีปลอดสวอป (อิสลามิก)",
   "wizard.swapFreeText": "ไม่มีสวอปข้ามคืน อาจมีค่าธรรมเนียมการจัดการคงที่หลังจาก 5 คืนสำหรับบางตราสาร",
   "wizard.setPasswordTitle": "ตั้งรหัสผ่านเทรด",
-  "wizard.setPasswordSubtitle": "รหัสผ่านหลักสำหรับ MT5 และเทอร์มินัล SwissCresta ระบบจะสร้างรหัสผ่านนักลงทุน (อ่านอย่างเดียว) ให้คุณ",
+  "wizard.setPasswordSubtitle": "รหัสผ่านหลักสำหรับ MT5 และเทอร์มินัล Aetheris Markets ระบบจะสร้างรหัสผ่านนักลงทุน (อ่านอย่างเดียว) ให้คุณ",
   "wizard.agreeMock": "ข้าพเจ้ายอมรับ <client>ข้อตกลงลูกค้า</client> และ <risk>การเปิดเผยความเสี่ยง</risk> และเข้าใจว่า CFD มีความเสี่ยงสูงที่จะสูญเสียเงิน",
   "wizard.clientAgreementOpened": "เปิดข้อตกลงลูกค้าแล้ว",
   "wizard.riskDisclosureOpened": "เปิดการเปิดเผยความเสี่ยงแล้ว",
@@ -283,10 +283,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "ฝึกเทรดโดยไม่มีความเสี่ยงบนราคาเรียลไทม์",
   "kind.liveTextMock": "เทรดในตลาดจริงด้วยเงินจริง เติมเงินได้ทันทีจากวอลเล็ต USDT ของคุณ",
   "kind.demoTextMock": "ฝึกเทรดโดยไม่มีความเสี่ยงด้วยเงินเสมือนบนราคาเรียลไทม์",
-  "kind.live.point1": "การจับคู่คำสั่งจริงบน SwissCresta-Live",
+  "kind.live.point1": "การจับคู่คำสั่งจริงบน Aetheris-Live",
   "kind.live.point2": "เริ่มต้นด้วยยอดเป็นศูนย์ เติมเงินจากวอลเล็ตของคุณ",
   "kind.live.point3": "รับล็อกอินและรหัสผ่านได้ทันที",
-  "kind.live.mock1": "การจับคู่คำสั่งจริงบนเซิร์ฟเวอร์ SwissCresta-Live",
+  "kind.live.mock1": "การจับคู่คำสั่งจริงบนเซิร์ฟเวอร์ Aetheris-Live",
   "kind.live.mock2": "เติมเงิน USDT ได้ทันที อัตรา 1:1 กับ USD",
   "kind.live.mock3": "ถอนกำไรได้ทุกเมื่อ (หลัง KYC)",
   "kind.demo.virtualFunds": "เงินเสมือน (ค่าเริ่มต้น {amount})",
@@ -302,12 +302,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Open account wizard: account created
   "created.title": "บัญชีของคุณพร้อมใช้งานแล้ว",
-  "created.liveText": "บัญชีเริ่มต้นด้วยยอดเป็นศูนย์ เติมเงินจากวอลเล็ต SwissCresta ของคุณ แล้วล็อกอิน SwissCresta Trader ด้วยข้อมูลนี้",
+  "created.liveText": "บัญชีเริ่มต้นด้วยยอดเป็นศูนย์ เติมเงินจากวอลเล็ต Aetheris Markets ของคุณ แล้วล็อกอิน Aetheris Trader ด้วยข้อมูลนี้",
   "created.demoText": "มีเงินเสมือน {amount}",
   "created.demoExpires": "หมดอายุหลังจากไม่ได้ล็อกอินเทอร์มินัล {days} วัน",
   "created.liveTextMock": "เติมเงินจากวอลเล็ต USDT ของคุณและเริ่มเทรดได้ในไม่กี่วินาที",
   "created.demoTextMock": "มีเงินเสมือน {amount} หมดอายุใน {days} วัน",
-  "created.openInTrader": "เปิดใน SwissCresta Trader",
+  "created.openInTrader": "เปิดใน Aetheris Trader",
   "created.openTerminal": "เปิดเทอร์มินัล",
   "created.viewAccount": "ดูบัญชี",
   "created.credentials": "ข้อมูลล็อกอิน",
@@ -328,7 +328,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "คุณมีบัญชีประเภทนี้ครบจำนวนสูงสุดแล้ว",
   "error.invalid_leverage": "เลเวอเรจนี้ไม่มีให้สำหรับกลุ่มของบัญชีนี้",
   "error.unavailable": "บริการเทรดไม่พร้อมใช้งาน โปรดลองอีกครั้งในอีกสักครู่",
-  "toast.openTraderFailed": "ไม่สามารถเปิด SwissCresta Trader ได้",
+  "toast.openTraderFailed": "ไม่สามารถเปิด Aetheris Trader ได้",
   "toast.exportStarted": "เริ่มส่งออกรายงานบัญชีแล้ว",
   "toast.exportDesc": "#{login} · {kind} · CSV เวลาเป็น UTC",
   "export.trades": "การเทรด",
@@ -404,7 +404,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "บัญชีที่ปิดแล้วคุณไม่สามารถกู้คืนเองได้ หากอาจต้องใช้อีก ให้ลบ (เก็บถาวร) แทน",
   "close.blocked": "ไม่สามารถปิดบัญชีนี้ได้ในขณะนี้",
   "close.finalTitle": "การปิดบัญชีเป็นการตัดสินใจขั้นสุดท้าย",
-  "close.final1": "การเทรด การโอนเงิน และการเข้าสู่ระบบ SwissCresta Trader จะหยุดถาวร และจะไม่นำหมายเลขล็อกอินกลับมาใช้อีก",
+  "close.final1": "การเทรด การโอนเงิน และการเข้าสู่ระบบ Aetheris Trader จะหยุดถาวร และจะไม่นำหมายเลขล็อกอินกลับมาใช้อีก",
   "close.final2": "รายการเดินบัญชีและประวัติยังดูได้ที่ บัญชี › เก็บถาวร",
   "close.final3": "ทีมกำกับดูแลของเราจะตรวจสอบคำขอและแจ้งให้คุณทราบทางอีเมลและในการแจ้งเตือน",
   "close.whyTitle": "ทำไมคุณจึงปิดบัญชีนี้",
@@ -512,7 +512,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "ไม่ได้ใช้งาน",
   "history.zip": "ดาวน์โหลดประวัติทั้งหมด (ZIP)",
 
-  // SwissCresta FX Options in trade history, positions, orders and exports
+  // Aetheris Markets FX Options in trade history, positions, orders and exports
   "opt.tag": "ออปชัน",
   "opt.call": "คอล",
   "opt.put": "พุท",
@@ -528,7 +528,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "ออปชัน",
   "opt.emptyOptions": "ไม่มีการเทรดออปชันในช่วงเวลานี้",
-  "opt.emptyOptionsText": "ออปชันที่คุณซื้อหรือขายใน SwissCresta Trader จะแสดงที่นี่ พร้อมผลลัพธ์ของแต่ละรายการ: ปิดแล้ว หมดอายุ หรือถูกน็อกเอาต์",
+  "opt.emptyOptionsText": "ออปชันที่คุณซื้อหรือขายใน Aetheris Trader จะแสดงที่นี่ พร้อมผลลัพธ์ของแต่ละรายการ: ปิดแล้ว หมดอายุ หรือถูกน็อกเอาต์",
   "opt.emptyCfd": "ไม่มีการเทรด CFD ในช่วงเวลานี้",
   "opt.truncated": "แสดงดีลที่ตรงเงื่อนไขล่าสุด {count} รายการ เลือกช่วงเวลาที่สั้นลงเพื่อดูรายการที่เก่ากว่า",
   // How a deal was closed
@@ -550,7 +550,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "การชำระราคาออปชัน",
   "ledgerKind.option_rebate": "เงินคืนเมกเกอร์",
 
-  // Products: an account trades CFDs or SwissCresta FX Options, never both
+  // Products: an account trades CFDs or Aetheris Markets FX Options, never both
   "label.product": "ผลิตภัณฑ์",
   "product.cfd": "CFD",
   "product.options": "ออปชัน",
@@ -563,7 +563,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "กราฟ เทรดคลิกเดียว และคัดลอกการเทรด",
   "product.optionsPoint1": "คอล พุท สเปรด และแบริเออร์ออปชัน",
   "product.optionsPoint2": "วันหมดอายุรายวัน รายสัปดาห์ และรายเดือน",
-  "product.optionsPoint3": "เปิด SwissCresta Trader ในโหมดออปชันทันที",
+  "product.optionsPoint3": "เปิด Aetheris Trader ในโหมดออปชันทันที",
   "product.cfdOnly": "นี่คือบัญชี CFD: ออปชันเทรดบนบัญชีออปชัน",
   "product.optionsOnly": "นี่คือบัญชีออปชัน: ไม่สามารถเทรด CFD บนบัญชีนี้ได้",
   "product.noOptionsAccount": "คุณยังไม่มีบัญชีออปชัน เปิดบัญชีได้ในพื้นที่ลูกค้า",

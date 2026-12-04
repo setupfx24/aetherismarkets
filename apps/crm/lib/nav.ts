@@ -74,7 +74,7 @@ export const CRM_NAV: NavModule[] = [
       { href: "/accounts", label: "My accounts", icon: Layers },
       { href: "/accounts/new", label: "Open account", icon: PlusCircle },
       // opens the account picker rather than a page: the terminal signs in to one account, so one has to be chosen
-      { href: "/terminal", label: "SwissCresta Terminal", icon: CandlestickChart, action: "terminal" },
+      { href: "/terminal", label: "Aetheris Markets Terminal", icon: CandlestickChart, action: "terminal" },
       { href: "/options", label: "Options", icon: ChartSpline },
       { href: "/overview", label: "Portfolio", icon: PieChart },
       { href: "/performance", label: "Performance", icon: BarChart3 },
@@ -156,7 +156,7 @@ export const CRM_NAV: NavModule[] = [
   },
   {
     key: "earn",
-    label: "SwissCresta SIP",
+    label: "Aetheris Markets SIP",
     icon: PiggyBank,
     href: "/staking",
     match: ["/staking"],

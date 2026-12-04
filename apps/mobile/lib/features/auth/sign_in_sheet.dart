@@ -245,7 +245,7 @@ class _SignInFormState extends ConsumerState<SignInForm> {
               loading: _loading,
               onPressed: _signIn,
             ),
-            // "New to SwissCresta? Create an account" only while the broker takes sign-ups (flag client_registration)
+            // "New to Aetheris Markets? Create an account" only while the broker takes sign-ups (flag client_registration)
             if (ref.watch(configProvider.select((c) => c.flag('client_registration', fallback: true)))) ...[
               const SizedBox(height: 18),
               Center(

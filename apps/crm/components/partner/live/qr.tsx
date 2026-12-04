@@ -15,11 +15,11 @@ export const QR_COLORS: Record<QrTheme, { fg: string; bg: string }> = {
 };
 
 /** Intrinsic size of the mark tile — the centre image keeps it, so the mark is never squashed into a square. */
-const MARK_W = 1048;
-const MARK_H = 940;
+const MARK_W = 1024;
+const MARK_H = 1024;
 
 /**
- * The SwissCresta mark as a data URL, so it survives SVG export and canvas rendering.
+ * The Aetheris Markets mark as a data URL, so it survives SVG export and canvas rendering.
  * The mark is full colour (a red tile carrying a white glyph), so — unlike the monochrome
  * mark it replaces — it is not tinted to the code's foreground: it reads on either QR theme.
  */
@@ -28,7 +28,7 @@ function useMark(enabled: boolean) {
   React.useEffect(() => {
     if (!enabled) return;
     let stop = false;
-    fetch("/assets/brand/swisscresta-mark-tile.png")
+    fetch("/assets/brand/aetheris-mark-tile.png")
       .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("mark"))))
       .then(
         (blob) =>

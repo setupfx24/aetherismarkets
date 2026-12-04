@@ -357,7 +357,7 @@ pub struct UserQ {
     user_id: Option<i64>,
 }
 
-/// A client's corporate actions (Client Area / SwissCresta Trader history): splits and dividends applied to the account.
+/// A client's corporate actions (Client Area / Aetheris Trader history): splits and dividends applied to the account.
 pub async fn account(State(st): State<AppState>, ctx: Ctx, headers: HeaderMap, Path(login): Path<i64>, Query(q): Query<UserQ>) -> ApiResult<Json<Value>> {
     let user = super::accounts::user_of(&headers, q.user_id)?;
     super::accounts::owned(&st, &ctx, login, user)?;

@@ -35,8 +35,8 @@ export function PermCheckbox({
         "relative inline-grid shrink-0 place-items-center rounded-[7px] border transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ember/50",
         on
           ? tone === "gold"
-            ? "border-gold/60 bg-gradient-to-br from-[#f3cf6b] to-[#c9971f] shadow-[0_4px_14px_-4px_rgba(233,185,73,0.6)]"
-            : "border-ember/70 bg-gradient-to-br from-[#ff7a2f] to-[#e8431a] shadow-[0_4px_14px_-4px_rgba(255,90,31,0.7)]"
+            ? "border-gold/60 bg-gradient-to-br from-[var(--k-gold)] to-[var(--k-gold)] shadow-[0_4px_14px_-4px_rgba(var(--k-gold-rgb),0.6)]"
+            : "border-ember/70 bg-gradient-to-br from-[var(--k-ember)] to-[var(--k-ember)] shadow-[0_4px_14px_-4px_rgba(var(--k-ember-rgb),0.7)]"
           : "border-line bg-surface-2 shadow-[inset_0_1px_0_var(--k-border-top)] hover:border-fg-3/60 hover:bg-surface-3",
         partial && !checked && "opacity-70",
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",

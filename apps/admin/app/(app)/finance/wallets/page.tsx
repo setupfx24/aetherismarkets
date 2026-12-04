@@ -117,7 +117,7 @@ function DemoWalletsPage() {
                   </Chip>
                 </div>
                 <p className="mt-1 max-w-xl text-[13px] text-fg-2">
-                  Each broker tenant has its own HD wallet and keys held in a dedicated HSM partition. SwissCresta never commingles client funds across tenants — every address, sweep and payout on this page belongs to <span className="font-mono text-fg">{FIN_HD.tenantId}</span> only.
+                  Each broker tenant has its own HD wallet and keys held in a dedicated HSM partition. Aetheris Markets never commingles client funds across tenants — every address, sweep and payout on this page belongs to <span className="font-mono text-fg">{FIN_HD.tenantId}</span> only.
                 </p>
               </div>
             </div>

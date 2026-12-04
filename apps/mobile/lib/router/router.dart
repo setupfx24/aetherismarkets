@@ -4,7 +4,7 @@
 //   /unlock                                       biometric unlock of a stored session
 //   / … (StatefulShellRoute)                      the Client Area: five tabs (Dashboard · Accounts · Wallet · Portfolio
 //                                                 · More), each with its own stack; module pages under More
-//   /trader?login=                                SwissCresta Trader, full screen above the shell (any Trade button)
+//   /trader?login=                                Aetheris Trader, full screen above the shell (any Trade button)
 //   /maintenance /update                          system states
 //   /unavailable                                  a page of a module the broker switched off (web /unavailable)
 // Sub-pages of a module are siblings that share one page, the module pager (a finger slides between them, the URL
@@ -163,7 +163,7 @@ String _loc(Uri uri) => '${uri.path.isEmpty ? '/' : uri.path}${uri.hasQuery ? '?
 /// Decides where a location may go, from the sign-in state, maintenance, the minimum app version and the broker's
 /// module switches and flags (`config`; none: everything on).
 String? redirectFor({required AuthState auth, required bool maintenance, required bool updateRequired, required Uri uri, AppConfig? config}) {
-  // https://trade.ezymex.com/… (SwissCresta Trader links) -> the terminal
+  // https://trade.ezymex.com/… (Aetheris Trader links) -> the terminal
   if (uri.host.startsWith('trade.')) return '/trader';
   final path = uri.path.isEmpty ? '/' : uri.path;
   if (updateRequired) return path == '/update' ? null : '/update';

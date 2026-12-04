@@ -1,7 +1,7 @@
-//! SwissCresta news + economic calendar service (:8103).
+//! Aetheris Markets news + economic calendar service (:8103).
 //!
 //! - News (D44): RSS / Atom aggregator over official and (licence permitting) commercial feeds plus the
-//!   optional Infoway news stream; every item is de-duplicated, tagged with countries, currencies and SwissCresta
+//!   optional Infoway news stream; every item is de-duplicated, tagged with countries, currencies and Aetheris Markets
 //!   instruments, scored for importance and given a headline tone. Staff pin / hide / retag per tenant.
 //! - World map (D45): per-country counts and tone ("sentiment heat") over the same feed.
 //! - Economic calendar (D102): the weekly Forex Factory export (ETag-polled), server-time (NY close)
@@ -9,7 +9,7 @@
 //!   minutes" reminders through the notifications service.
 //! - Daily AI market brief (D138): Claude summarises the day's headlines and calendar once per server day.
 //!
-//! Internal only: the Client Area, Back Office and SwissCresta Trader BFFs call it with `X-Ezymex-Internal`.
+//! Internal only: the Client Area, Back Office and Aetheris Trader BFFs call it with `X-Ezymex-Internal`.
 //! API contract in `api.rs`.
 
 pub mod api;

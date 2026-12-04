@@ -35,7 +35,7 @@ export function PlanCard({
       onKeyDown={(e) => e.key === "Enter" && onSelect()}
       className={cn(
         "k-card group relative flex h-full cursor-pointer flex-col p-5 text-left outline-none transition-all",
-        selected ? "border-ember/50 shadow-[0_0_0_1px_var(--k-ember),0_20px_50px_-24px_rgba(255,90,31,0.55)]" : "hover:border-[var(--k-border-top)]",
+        selected ? "border-ember/50 shadow-[0_0_0_1px_var(--k-ember),0_20px_50px_-24px_rgba(var(--k-ember-rgb),0.55)]" : "hover:border-[var(--k-border-top)]",
       )}
     >
       {selected && <span className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-ember to-transparent" />}

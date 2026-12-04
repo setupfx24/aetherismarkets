@@ -429,7 +429,7 @@ function BulkBlockDialog({ action, ids, onClose, onDone }: { action: "set" | "li
       onOpenChange={(o) => !o && onClose()}
       width={480}
       title={action === "set" ? `Block sign-in for ${n} client${n === 1 ? "" : "s"}` : `Unblock ${n} client${n === 1 ? "" : "s"}`}
-      description={action === "set" ? "Every session ends at once, including view-only logins and SwissCresta Trader. Sign-in shows “This account is suspended. Contact support.”" : "They can sign in again at once."}
+      description={action === "set" ? "Every session ends at once, including view-only logins and Aetheris Trader. Sign-in shows “This account is suspended. Contact support.”" : "They can sign in again at once."}
       footer={
         <>
           <Button size="sm" variant="ghost" onClick={onClose}>

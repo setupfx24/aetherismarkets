@@ -219,8 +219,8 @@ export function Slider({ value, onChange, min = 0, max = 100, step = 1, suffix =
     <div className={cn("w-full", className)}>
       <div className="relative h-6">
         <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-surface-3" />
-        <div className="absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#ff8a3d] to-ember" style={{ width: `${pct}%` }} />
-        <div className="pointer-events-none absolute top-1/2 size-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ember bg-white shadow-[0_0_16px_-2px_rgba(255,90,31,0.8)]" style={{ left: `${pct}%` }} />
+        <div className="absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[var(--k-ember-2)] to-ember" style={{ width: `${pct}%` }} />
+        <div className="pointer-events-none absolute top-1/2 size-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ember bg-white shadow-[0_0_16px_-2px_rgba(var(--k-ember-rgb),0.8)]" style={{ left: `${pct}%` }} />
         <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} className="absolute inset-0 w-full cursor-pointer opacity-0" aria-label="Slider" />
       </div>
       {marks && (
@@ -615,7 +615,7 @@ export function FunnelBars({ steps, className }: { steps: { label: string; value
             <div className="w-24 shrink-0 text-[12.5px] text-fg-2 sm:w-28">{s.label}</div>
             <div className="relative h-9 flex-1 overflow-hidden rounded-[10px] bg-surface-2">
               <motion.div
-                className="absolute inset-y-0 left-0 rounded-[10px] bg-gradient-to-r from-[#b8330f] via-ember to-[#ff8a3d]"
+                className="absolute inset-y-0 left-0 rounded-[10px] bg-gradient-to-r from-[var(--k-ember)] via-ember to-[var(--k-ember-2)]"
                 style={{ opacity: 1 - i * 0.16 }}
                 initial={{ width: 0 }}
                 animate={{ width: `${(s.value / max) * 100}%` }}

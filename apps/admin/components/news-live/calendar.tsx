@@ -112,7 +112,7 @@ export function LiveCalendarAdmin() {
     <div className="pb-16">
       <PageHeader
         title="Economic calendar"
-        subtitle={`Releases shown in the Client Area, SwissCresta Trader and the daily brief. Times in server time (GMT+${d?.serverOffset ?? 3}, New York close).`}
+        subtitle={`Releases shown in the Client Area, Aetheris Trader and the daily brief. Times in server time (GMT+${d?.serverOffset ?? 3}, New York close).`}
         actions={
           <>
             <Link href="/content/news">

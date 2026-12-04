@@ -6,12 +6,12 @@
 //! check, so a timed restriction ends on time even between reloads. The engine enforces:
 //! * `trading`: no client order, modification or close (dealers still can; SL / TP / stop-out still run);
 //! * `close_only`: closes and reductions only, no new exposure;
-//! * `login`: SwissCresta Trader sign-in and SSO are refused, every terminal session of the client ends and open
+//! * `login`: Aetheris Trader sign-in and SSO are refused, every terminal session of the client ends and open
 //!   streams close;
 //! * `social`: no new copy subscription, PAMM investment or fund, master application, MAM link or programme.
 //!   (`freeze` arrives expanded by the gateway.)
 //!
-//! **Presence.** Every SwissCresta Trader stream of a client's own session is registered in `Presence`; the engine
+//! **Presence.** Every Aetheris Trader stream of a client's own session is registered in `Presence`; the engine
 //! reports the live connections (and the ones that closed) to the gateway every 15 s and right after a change
 //! (`POST /v1/internal/presence/trader`), which is where the Back Office reads Online / Away / Offline. Staff
 //! sessions opened as the client are never reported.
@@ -115,7 +115,7 @@ pub const SUSPENDED_MESSAGE: &str = "This account is suspended. Contact support.
 
 // ---------- presence ----------
 
-/// One SwissCresta Trader stream of a client's own session.
+/// One Aetheris Trader stream of a client's own session.
 #[derive(Clone, Debug)]
 pub struct Conn {
     pub user_id: i64,
@@ -238,7 +238,7 @@ impl Gateway {
 
 // ---------- enforcement side effects ----------
 
-/// Ends every SwissCresta Trader session of a client (sign-in blocked). Streams close on their next heartbeat.
+/// Ends every Aetheris Trader session of a client (sign-in blocked). Streams close on their next heartbeat.
 pub async fn revoke_sessions(pool: &PgPool, hub: &Hub, user_id: i64) -> anyhow::Result<u64> {
     let logins: Vec<i64> = hub.shared.index.read().unwrap().accounts.iter().filter(|(_, m)| m.user_id == user_id).map(|(l, _)| *l).collect();
     if logins.is_empty() {
@@ -279,7 +279,7 @@ async fn reload(gw: &Gateway, pool: &PgPool, hub: &Hub) -> anyhow::Result<usize>
 /// connection opens or closes).
 pub fn spawn(hub: Hub, pool: PgPool, gw: Arc<Gateway>, presence: Arc<Presence>) {
     if !gw.configured() {
-        tracing::warn!("GATEWAY_URL not set: client restrictions and SwissCresta Trader presence are off");
+        tracing::warn!("GATEWAY_URL not set: client restrictions and Aetheris Trader presence are off");
         return;
     }
     {

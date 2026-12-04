@@ -50,7 +50,7 @@ export function ActivityChart({ data, height = 240 }: { data: ActivityPoint[]; h
                   transition={{ duration: 0.7, delay: i * 0.02, ease: [0.16, 1, 0.3, 1] }}
                   className={cn(
                     "relative w-full overflow-hidden rounded-t-[10px] rounded-b-md border",
-                    on ? "border-gold/60 bg-gradient-to-b from-gold/70 to-gold/20 shadow-[0_0_24px_-6px_var(--k-gold)]" : "border-line bg-[repeating-linear-gradient(135deg,rgba(233,185,73,0.22)_0_2px,transparent_2px_5px)]",
+                    on ? "border-gold/60 bg-gradient-to-b from-gold/70 to-gold/20 shadow-[0_0_24px_-6px_var(--k-gold)]" : "border-line bg-[repeating-linear-gradient(135deg,rgba(var(--k-gold-rgb),0.22)_0_2px,transparent_2px_5px)]",
                   )}
                 >
                   <span className="absolute inset-x-0 top-0 bg-down/80" style={{ height: `max(3px, ${(p.failed / p.logins) * 100}%)` }} />
@@ -60,7 +60,7 @@ export function ActivityChart({ data, height = 240 }: { data: ActivityPoint[]; h
           })}
         </div>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full overflow-visible">
-          <motion.path d={path} fill="none" stroke="var(--k-ember)" strokeWidth={1.6} vectorEffect="non-scaling-stroke" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.4 }} style={{ filter: "drop-shadow(0 0 4px rgba(255,90,31,.6))" }} />
+          <motion.path d={path} fill="none" stroke="var(--k-ember)" strokeWidth={1.6} vectorEffect="non-scaling-stroke" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.4 }} style={{ filter: "drop-shadow(0 0 4px rgba(var(--k-ember-rgb),.6))" }} />
         </svg>
         <span
           className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg bg-ember shadow-[0_0_10px_var(--k-ember)]"

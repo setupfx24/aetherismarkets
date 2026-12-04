@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 import { optionStrikeLabel, type PublicShare, type ShareOption } from "@/lib/growth";
 
-// Share P&L card PNG (1200 × 630, OpenGraph size) in the SwissCresta certificate style (lib/prop-cert-image.tsx):
-// dark page, card with an ember top bar and the SwissCresta wordmark. Money is drawn only when data.profit is set
+// Share P&L card PNG (1200 × 630, OpenGraph size) in the Aetheris Markets certificate style (lib/prop-cert-image.tsx):
+// dark page, card with an ember top bar and the Aetheris Markets wordmark. Money is drawn only when data.profit is set
 // (the client opted in to showing amounts). An option trade gets its own layout: the contract, side, entry → exit
 // premium per contract, the return on premium and a payoff sketch; never the account balance.
 
@@ -12,7 +12,7 @@ const LINE = "#2a2a30";
 const FG = "#f5f5f6";
 const FG2 = "#c4c4cc";
 const FG3 = "#9a9aa3";
-const EMBER = "#ff5a1f";
+const EMBER = "#006466";
 const UP = "#22c55e";
 const DOWN = "#f04438";
 
@@ -190,7 +190,7 @@ function optionImage(s: PublicShare, o: ShareOption, link: string): ImageRespons
           </div>
 
           <div style={{ display: "flex", marginTop: 18, borderTop: `1px solid ${LINE}`, paddingTop: 22, paddingBottom: 28, justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: 22, color: FG2 }}>{`Join me on SwissCresta · ${link}`}</span>
+            <span style={{ fontSize: 22, color: FG2 }}>{`Join me on Aetheris Markets · ${link}`}</span>
             <span style={{ fontSize: 14, color: FG3 }}>Options carry high risk · past performance is not indicative of future results</span>
           </div>
         </div>
@@ -270,7 +270,7 @@ export function shareImage(s: PublicShare, link: string): ImageResponse {
           </div>
 
           <div style={{ display: "flex", marginTop: "auto", borderTop: `1px solid ${LINE}`, paddingTop: 24, paddingBottom: 30, justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: 22, color: FG2 }}>{`Join me on SwissCresta · ${link}`}</span>
+            <span style={{ fontSize: 22, color: FG2 }}>{`Join me on Aetheris Markets · ${link}`}</span>
             <span style={{ fontSize: 15, color: FG3 }}>Past performance is not indicative of future results</span>
           </div>
         </div>

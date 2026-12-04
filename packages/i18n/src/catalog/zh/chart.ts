@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
+// Aetheris Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
 const chart: NsMessages<"chart"> = {
   // Chart tabs
   "tab.visibleInGrid": "在网格中显示",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "绘图已锁定",
   "tool.lockedText": "请先在左侧工具栏中解锁，才能移动或删除绘图。",
   "tool.coming": "{tool}即将推出",
-  "tool.comingText": "将在下一版 SwissCresta Trader 中提供。",
+  "tool.comingText": "将在下一版 Aetheris Trader 中提供。",
   "tool.deleteAll": "删除所有对象",
   "tool.noObjects": "此图表上没有对象",
   "tool.deleted": { other: "已删除 {count} 个对象" },

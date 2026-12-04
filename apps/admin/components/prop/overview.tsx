@@ -130,7 +130,7 @@ export function PlanMixCard() {
             <Link key={p.id} href="/prop/plans" className="k-row flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-surface-3/60">
               <span className="size-2.5 shrink-0 rounded-full" style={{ background: MIX_COLORS[i] }} />
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[13px] font-medium">{p.name.replace("SwissCresta ", "")}</div>
+                <div className="truncate text-[13px] font-medium">{p.name.replace("Aetheris Markets ", "")}</div>
                 <div className="k-num text-[11.5px] text-fg-3">
                   {p.sold30d} sold · 30d
                 </div>
@@ -150,7 +150,7 @@ export function PlanMixCard() {
 const EVENT_META: Record<PropEvent["kind"], { icon: React.ReactNode; tone: string; label: string }> = {
   passed: { icon: <BadgeCheck className="size-3" />, tone: "bg-up text-white", label: "Passed" },
   breached: { icon: <XCircle className="size-3" />, tone: "bg-down text-white", label: "Breached" },
-  funded: { icon: <Trophy className="size-3" />, tone: "bg-gold text-[#1a1204]", label: "Funded" },
+  funded: { icon: <Trophy className="size-3" />, tone: "bg-gold text-white", label: "Funded" },
   payout: { icon: <CircleDollarSign className="size-3" />, tone: "bg-ember text-white", label: "Payout" },
 };
 

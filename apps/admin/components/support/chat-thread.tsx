@@ -107,7 +107,7 @@ function MessageView({ m, conv }: { m: SupMessage; conv: SupConversation }) {
             <span>·</span>
             <span className="font-medium text-gold">Claude · AI</span>
           </div>
-          <div className="relative rounded-[18px] rounded-br-md border border-gold/25 bg-[linear-gradient(135deg,rgba(255,90,31,0.10),rgba(233,185,73,0.07))] px-4 py-2.5 text-[13.5px] leading-relaxed text-fg shadow-[inset_0_1px_0_rgba(233,185,73,0.18)]">
+          <div className="relative rounded-[18px] rounded-br-md border border-gold/25 bg-[linear-gradient(135deg,rgba(var(--k-ember-rgb),0.10),rgba(var(--k-gold-rgb),0.07))] px-4 py-2.5 text-[13.5px] leading-relaxed text-fg shadow-[inset_0_1px_0_rgba(var(--k-gold-rgb),0.18)]">
             {m.text}
             {m.cites && m.cites.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5 border-t border-gold/15 pt-2">
@@ -377,7 +377,7 @@ export function ChatThread({
 
       {/* AI suggestion */}
       {human && suggestion && (
-        <div className="mx-4 mb-2 flex items-start gap-3 rounded-[14px] border border-gold/20 bg-[linear-gradient(135deg,rgba(255,90,31,0.07),rgba(233,185,73,0.05))] px-3.5 py-2.5">
+        <div className="mx-4 mb-2 flex items-start gap-3 rounded-[14px] border border-gold/20 bg-[linear-gradient(135deg,rgba(var(--k-ember-rgb),0.07),rgba(var(--k-gold-rgb),0.05))] px-3.5 py-2.5">
           <AiSpark size={22} className="mt-0.5" />
           <div className="min-w-0 flex-1">
             <div className="text-[11px] font-medium text-gold">Claude suggests a reply · 88% match to policy</div>

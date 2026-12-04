@@ -1,6 +1,6 @@
 "use client";
 
-// "Ask SwissCresta AI" on the Overview: a card on tablets and desktops, a compact pill on phones that opens a bottom sheet
+// "Ask Aetheris Markets AI" on the Overview: a card on tablets and desktops, a compact pill on phones that opens a bottom sheet
 // (in the page flow, so it never covers the content or the bottom bar). Questions go to the real support bot in live
 // builds (components/ai/engine.ts) and to canned answers in demo builds; the floating support chat continues the
 // same conversation.
@@ -360,14 +360,14 @@ function View({ e, chips }: { e: AiEngine; chips: AiChip[] }) {
 
 function LiveAskAi({ chips }: { chips: AiChip[] }) {
   const t = useT();
-  const e = useLiveAi("SwissCresta AI", t("support.unavailable"));
+  const e = useLiveAi("Aetheris Markets AI", t("support.unavailable"));
   return <View e={e} chips={chips} />;
 }
 
 function DemoAskAi({ chips, answer }: { chips: AiChip[]; answer: (q: string, chip?: string) => string }) {
   const t = useT();
   const me = useSession();
-  const e = useDemoAi("SwissCresta AI", answer, { name: SUPPORT_AGENT.name, reply: (q) => `Hi ${me.first_name}, ${SUPPORT_AGENT.name.split(" ")[0]} here from Client Support. ${agentAnswer(q)}` }, t("dashboard.ai.connecting"));
+  const e = useDemoAi("Aetheris Markets AI", answer, { name: SUPPORT_AGENT.name, reply: (q) => `Hi ${me.first_name}, ${SUPPORT_AGENT.name.split(" ")[0]} here from Client Support. ${agentAnswer(q)}` }, t("dashboard.ai.connecting"));
   return <View e={e} chips={chips} />;
 }
 

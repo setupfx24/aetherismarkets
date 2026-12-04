@@ -2,7 +2,7 @@
 
 // The public option chain page (guests, search engines): the server-rendered chain, then live prices in the browser
 // through the options store (public stream, else polling). Read-only, with a sign-in CTA to trade the chain inside
-// SwissCresta Trader (/?mode=options&u=…).
+// Aetheris Trader (/?mode=options&u=…).
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Hourglass, LogIn, ShieldAlert, UserPlus } from "lucide-react";
@@ -58,7 +58,7 @@ export function PublicChainView({ u, name, initial, status, cta, underlyings }: 
     <div className="h-dvh overflow-y-auto bg-page text-fg">
       <header className="sticky top-0 z-20 border-b border-line bg-panel/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-3 px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="SwissCresta Trader">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="Aetheris Trader">
             <Logo height={18} />
             <span className="hidden border-s border-line ps-2.5 text-[12px] font-medium text-fg-3 sm:inline">{t("trader.opt.public.brand")}</span>
           </Link>
@@ -85,7 +85,7 @@ export function PublicChainView({ u, name, initial, status, cta, underlyings }: 
             </h1>
             <p className="mt-1.5 max-w-[640px] text-[13px] leading-relaxed text-fg-3">{t("trader.opt.public.subtitle")}</p>
           </div>
-          <a href={tradeHref} className="inline-flex h-10 items-center gap-2 rounded-[9px] bg-ember px-4 text-[13px] font-semibold text-white shadow-[0_10px_28px_-12px_rgba(255,90,31,0.9)] hover:brightness-110">
+          <a href={tradeHref} className="inline-flex h-10 items-center gap-2 rounded-[9px] bg-ember px-4 text-[13px] font-semibold text-white shadow-[0_10px_28px_-12px_rgba(var(--k-ember-rgb),0.9)] hover:brightness-110">
             {t("trader.opt.public.trade", { u })} <ArrowRight className="size-4" />
           </a>
         </section>

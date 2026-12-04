@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the whole SwissCresta stack locally (after a reboot or crash). Safe to re-run: anything already
+# Start the whole Aetheris Markets stack locally (after a reboot or crash). Safe to re-run: anything already
 # listening is left alone. Logs go to ~/.ezymex-local/<name>.log.
 #
 #   scripts/dev-services.sh            # Postgres + all services + the three apps
@@ -16,14 +16,16 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 up() { lsof -iTCP:"$1" -sTCP:LISTEN -n -P >/dev/null 2>&1; }
 
-# ---- Postgres (dedicated SwissCresta cluster on :5433) ----
+# ---- Postgres (dedicated Aetheris Markets cluster; port EZYMEX_PG_PORT, default 5433 — the *_DATABASE_URL
+#      settings in .env.local must use the same port) ----
 PG_BIN=${EZYMEX_PG_BIN:-$HOME/.swisscresta-local/postgres/bin}
 PG_DATA=${EZYMEX_PG_DATA:-$HOME/.ezymex-local/pgdata}
-if up 5433; then
-  echo "postgres   :5433 already up"
+PG_PORT=${EZYMEX_PG_PORT:-5433}
+if up "$PG_PORT"; then
+  echo "postgres   :$PG_PORT already up"
 else
-  "$PG_BIN/pg_ctl" -D "$PG_DATA" -o "-p 5433" -l "$LOGS/pg.log" start >/dev/null && echo "postgres   :5433 started"
-  for _ in $(seq 1 20); do up 5433 && break; sleep 1; done
+  "$PG_BIN/pg_ctl" -D "$PG_DATA" -o "-p $PG_PORT" -l "$LOGS/pg.log" start >/dev/null && echo "postgres   :$PG_PORT started"
+  for _ in $(seq 1 20); do up "$PG_PORT" && break; sleep 1; done
 fi
 
 # ---- Rust services (name:port) — market-data and gateway first, others depend on them ----
@@ -42,9 +44,11 @@ done
 [ "${1:-all}" = "services" ] && exit 0
 
 # ---- Next.js apps ----
-for entry in crm:3000 admin:3001 terminal:3002; do
+# ports: EZYMEX_CRM_PORT / EZYMEX_ADMIN_PORT / EZYMEX_TERMINAL_PORT (defaults 3000 / 3001 / 3002); the apps' .env.local
+# NEXT_PUBLIC_*_URL settings must match
+for entry in crm:${EZYMEX_CRM_PORT:-3000} admin:${EZYMEX_ADMIN_PORT:-3001} terminal:${EZYMEX_TERMINAL_PORT:-3002}; do
   app=${entry%%:*}; port=${entry##*:}
   if up "$port"; then echo "$(printf '%-10s' "$app") :$port already up"; continue; fi
-  (cd "$ROOT/apps/$app" && nohup pnpm dev >"$LOGS/$app-dev.log" 2>&1 &)
+  (cd "$ROOT/apps/$app" && nohup pnpm exec next dev --turbopack -p "$port" >"$LOGS/$app-dev.log" 2>&1 &)
   echo "$(printf '%-10s' "$app") :$port starting (first page compile takes a minute)"
 done

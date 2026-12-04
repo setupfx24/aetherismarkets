@@ -201,7 +201,7 @@ void main() {
     expect(await s.activate('20017734'), isTrue);
     expect(c.read(activeTradeSessionProvider)!.login, '20017734');
     expect(c.read(tradeSessionsProvider).sessions.keys, containsAll(['10042817', '20017734']));
-    final inv = await s.loginWithPassword(login: '10051123', password: 'investor-pass', server: 'SwissCresta-Live');
+    final inv = await s.loginWithPassword(login: '10051123', password: 'investor-pass', server: 'Aetheris-Live');
     expect(inv.readOnly, isTrue);
     expect(inv.own, isFalse);
     expect(c.read(activeTradeSessionProvider)!.login, '10051123');

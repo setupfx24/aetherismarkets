@@ -1,10 +1,10 @@
 import type { NsMessages } from "../../core";
 
-// Client Area support: live chat, launcher, support page. "SwissCresta" and "SwissCresta AI" stay as they are.
+// Client Area support: live chat, launcher, support page. "Aetheris Markets" and "Aetheris Markets AI" stay as they are.
 const support: NsMessages<"support"> = {
   // Support page
   "page.title": "ฝ่ายสนับสนุน",
-  "page.subtitle": "แชทกับ SwissCresta AI เพื่อรับคำตอบทันที ขอคุยกับเจ้าหน้าที่ได้ทุกเมื่อ แล้วทีมงานของเราจะรับช่วงต่อพร้อมประวัติการสนทนาทั้งหมด",
+  "page.subtitle": "แชทกับ Aetheris Markets AI เพื่อรับคำตอบทันที ขอคุยกับเจ้าหน้าที่ได้ทุกเมื่อ แล้วทีมงานของเราจะรับช่วงต่อพร้อมประวัติการสนทนาทั้งหมด",
   "email.prefer": "ต้องการใช้อีเมลใช่ไหม?",
   // <email> and <id> wrap the client's email address and client ID
   "email.writeFrom": "ส่งอีเมลจาก <email>{email}</email> และระบุรหัสลูกค้าของคุณ <id>{id}</id>",
@@ -46,7 +46,7 @@ const support: NsMessages<"support"> = {
   "quick.withdrawal": "เงินที่ถอนจะเข้าเมื่อไร?",
   "quick.stopOut": "Stop Out คืออะไร?",
   "header.supportTeam": "ทีมสนับสนุน",
-  "header.agentSub": "ฝ่ายบริการลูกค้า · SwissCresta",
+  "header.agentSub": "ฝ่ายบริการลูกค้า · Aetheris Markets",
   "header.connecting": "กำลังเชื่อมต่อคุณกับเจ้าหน้าที่…",
   "header.replySoon": "ทีมงานของเราจะตอบกลับที่นี่ในไม่ช้า",
   "header.helpCentre": "คำตอบจากศูนย์ช่วยเหลือ · เจ้าหน้าที่เข้าร่วมได้ทุกเมื่อ",

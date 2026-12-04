@@ -100,7 +100,7 @@ function DemoEntry() {
         <ShieldCheck className="size-3.5" /> DEMO
       </span>
       <h1 className="mt-5 text-[30px] font-medium tracking-[-0.02em]">Back Office demo</h1>
-      <p className="mt-2 text-[14.5px] text-fg-2">Explore the full SwissCresta Back Office on sample data: dealing, risk, compliance, finance, partners and more.</p>
+      <p className="mt-2 text-[14.5px] text-fg-2">Explore the full Aetheris Markets Back Office on sample data: dealing, risk, compliance, finance, partners and more.</p>
       <div className="mt-7 flex items-center gap-3 rounded-[14px] border border-line bg-surface-2 px-4 py-3 text-[13px] text-fg-2">
         <Lock className="size-4 shrink-0 text-fg-3" />
         No sign-in needed. Clients, balances and trades are sample data; changes you make stay in your browser.
@@ -180,7 +180,7 @@ function StaffLogin() {
             <ShieldCheck className="size-3.5" /> STAFF SIGN-IN
           </span>
           <h1 className="mt-5 text-[30px] font-medium tracking-[-0.02em]">Back Office</h1>
-          <p className="mt-2 text-[14.5px] text-fg-2">Sign in with your SwissCresta staff account.</p>
+          <p className="mt-2 text-[14.5px] text-fg-2">Sign in with your Aetheris Markets staff account.</p>
           <div className="mt-7">
             <AuditNotice />
           </div>

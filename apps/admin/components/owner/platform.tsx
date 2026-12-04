@@ -63,7 +63,7 @@ export function LiveModules() {
   const { data, error, reload } = useApi<FeatureCatalogue>("/api/owner/features");
   return (
     <div className="pb-10">
-      <PageHeader title="Modules per tenant" subtitle="Switch FX options, copy trading, PAMM, prop, IB, algo, API, news, the calendar, the AI assistant, support chat and more for each brokerage (D112). The Client Area, SwissCresta Trader and the mobile app follow within seconds." actions={<Button variant="surface" onClick={reload}><RefreshCw /> Refresh</Button>} />
+      <PageHeader title="Modules per tenant" subtitle="Switch FX options, copy trading, PAMM, prop, IB, algo, API, news, the calendar, the AI assistant, support chat and more for each brokerage (D112). The Client Area, Aetheris Trader and the mobile app follow within seconds." actions={<Button variant="surface" onClick={reload}><RefreshCw /> Refresh</Button>} />
       {error ? <ErrorState error={error} onRetry={reload} /> : !data ? <TableSkeleton rows={6} /> : (
         <Card>
           <CardHeader title="Modules" icon={<Layers />} />
@@ -182,7 +182,7 @@ export function LiveSystem() {
     <div className="pb-10">
       <PageHeader
         title="System status"
-        subtitle="Health of every SwissCresta service, probed from the Back Office server every 30 seconds"
+        subtitle="Health of every Aetheris Markets service, probed from the Back Office server every 30 seconds"
         actions={
           <>
             <Link href={(process.env.NEXT_PUBLIC_CRM_URL ?? "http://localhost:3000") + "/status"} target="_blank">

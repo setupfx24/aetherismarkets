@@ -87,7 +87,7 @@ const ctrOf = (b: { impressions: number; clicks: number }) => (b.impressions > 0
 
 const TONE_CLS: Record<Tone, { box: string; cta: string; accent: string }> = {
   ember: { box: "border-ember/30 bg-ember-soft", cta: "bg-ember text-white", accent: "bg-ember" },
-  gold: { box: "border-gold/30 bg-gold-soft", cta: "bg-gold text-[#1a1204]", accent: "bg-gold" },
+  gold: { box: "border-gold/30 bg-gold-soft", cta: "bg-gold text-white", accent: "bg-gold" },
   neutral: { box: "border-line bg-surface-2", cta: "bg-fg text-bg", accent: "bg-fg-3" },
   up: { box: "border-up/30 bg-up-soft", cta: "bg-up text-white", accent: "bg-up" },
 };

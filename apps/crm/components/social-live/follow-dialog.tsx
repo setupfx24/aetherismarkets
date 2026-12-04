@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Activity, AlertTriangle, ArrowLeft, ArrowRight, Check, Coins, Copy, Layers, Loader2, Pause, Percent, Scale, Search, ShieldCheck, Square, Target, UserX, Wallet, X as XIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Dialog, Field, Input, KeyValue, Stepper,  Toggle, cn } from "@/components/kit";
-// engine symbols include SwissCresta FX Options series codes, which @ezymex/ui SymbolAvatar / SymbolCell (static list) throw on
+// engine symbols include Aetheris Markets FX Options series codes, which @ezymex/ui SymbolAvatar / SymbolCell (static list) throw on
 import { TradeSymbolAvatar as SymbolAvatar } from "@/components/trading/instrument";
 import { Trans, useT } from "@ezymex/i18n/react";
 import { Checkbox, RadioCard, RangeSlider, ToggleChip } from "@/components/social/controls";

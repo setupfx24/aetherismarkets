@@ -1,6 +1,6 @@
 # algo
 
-The SwissCresta ALGO service: strategies (visual builder spec and a safe Python-like DSL), an AI assistant (natural language to strategy, D87), a server-side backtester (D80, D86), a 24/7 strategy runtime on demo and live accounts (D81), webhook signals with fan-out (D85), the public REST API with API keys (D77, D78), kill switches and source tags (D84), and the strategy marketplace (D83).
+The Aetheris Markets ALGO service: strategies (visual builder spec and a safe Python-like DSL), an AI assistant (natural language to strategy, D87), a server-side backtester (D80, D86), a 24/7 strategy runtime on demo and live accounts (D81), webhook signals with fan-out (D85), the public REST API with API keys (D77, D78), kill switches and source tags (D84), and the strategy marketplace (D83).
 
 It is a Rust service (axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8099`.
 
@@ -308,7 +308,7 @@ House accounts are platform-owned accounts that give copy trading and the market
 
 **The honesty rule.** Each house account is a real live trading account on the real engine running a real strategy through this runtime on live market data. Its leaderboard statistics, profile and marketplace track record are computed only from what it actually trades, from the moment it is provisioned. Nothing is backfilled: no trades, equity, followers, AUM or history are written by this feature. The backtest is stored and shown, but only ever labelled as a backtest.
 
-**Disclosure.** Clients see every house account labelled **"House strategy · Operated by SwissCresta"**: on the leaderboard, the master profile (with an explanation box), the copy dialog, their subscription cards and the marketplace listing card and detail. The engine exposes the flag as `house: true` on the master view and on the subscription's master; this service exposes it as `house: true` on listings.
+**Disclosure.** Clients see every house account labelled **"House strategy · Operated by Aetheris Markets"**: on the leaderboard, the master profile (with an explanation box), the copy dialog, their subscription cards and the marketplace listing card and detail. The engine exposes the flag as `house: true` on the master view and on the subscription's master; this service exposes it as `house: true` on listings.
 
 **What provisioning creates** (`src/house.rs`, one step at a time, resumable after a failure):
 
@@ -434,7 +434,7 @@ cargo test -p algo
 
 ## Known gaps
 
-- **Options.** Strategies, webhooks and the public order route trade CFDs only (`/v1/terminal/orders`); SwissCresta FX Options orders through the algo API (O35) are not built yet. A deployment books only the exits of CFD tickets it opened itself and ignores option deals (`option` / `instrument: "option"` / series symbol), so premiums and contracts never reach its P&L, daily-loss limit or track record.
+- **Options.** Strategies, webhooks and the public order route trade CFDs only (`/v1/terminal/orders`); Aetheris Markets FX Options orders through the algo API (O35) are not built yet. A deployment books only the exits of CFD tickets it opened itself and ignores option deals (`option` / `instrument: "option"` / series symbol), so premiums and contracts never reach its P&L, daily-loss limit or track record.
 
 - **Sandbox.** The DSL is an interpreted expression language. It is not WASM (D82 said "compiled to WASM"); the grammar, the limits and the deadline make it safe. User-defined functions, loops and state across bars are intentionally absent.
 - **Data.** Tick data is not available (D80 "tick-level later"). The intrabar model uses M1 bars where market-data has them (14 days locally by default) and bar OHLC elsewhere. Margin and stop-out are not modelled in backtests.

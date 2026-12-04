@@ -1,4 +1,4 @@
-//! SwissCresta support service (127.0.0.1:8100). See README.md.
+//! Aetheris Markets support service (127.0.0.1:8100). See README.md.
 
 use support::{api, config, db, kb, state::AppState, workers};
 

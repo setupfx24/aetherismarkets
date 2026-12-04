@@ -73,7 +73,7 @@ export function CsatTrend({ data, height = 280, className }: { data: Pt[]; heigh
         ))}
         <path d={`${path("csat")} L${x(data.length - 1)},${chartB} L${x(0)},${chartB} Z`} fill="url(#csat-fill)" />
         <motion.path d={path("ai")} fill="none" stroke="var(--k-ember)" strokeWidth={2} strokeDasharray="0" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: "easeOut" }} />
-        <motion.path d={path("csat")} fill="none" stroke="var(--k-gold)" strokeWidth={2.2} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 6px rgba(233,185,73,0.45))" }} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: "easeOut" }} />
+        <motion.path d={path("csat")} fill="none" stroke="var(--k-gold)" strokeWidth={2.2} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 6px rgba(var(--k-gold-rgb),0.45))" }} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: "easeOut" }} />
         {data.map((d, i) =>
           (i % (W < 600 ? 7 : 4) === 0 && data.length - 1 - i >= 3) || i === data.length - 1 ? (
             <text key={i} x={x(i)} y={H - 6} textAnchor="middle" fontSize="10" fill="var(--k-fg-3)" fontFamily="var(--font-geist-mono), monospace">

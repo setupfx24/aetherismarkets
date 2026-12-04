@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader left panels: Market Watch (quotes list), segment chips and Navigator.
+// Aetheris Trader left panels: Market Watch (quotes list), segment chips and Navigator.
 const market: NsMessages<"market"> = {
   // Market Watch header and tabs
   title: "मार्केट वॉच",
@@ -72,7 +72,7 @@ const market: NsMessages<"market"> = {
   "nav.guest": "गेस्ट",
   "nav.noAccount": "अभी कोई ट्रेडिंग अकाउंट नहीं",
   "nav.openAccount": "अकाउंट खोलें",
-  "nav.openAccountTitle": "अपना SwissCresta अकाउंट बनाएँ (क्लाइंट एरिया खुलेगा)",
+  "nav.openAccountTitle": "अपना Aetheris Markets अकाउंट बनाएँ (क्लाइंट एरिया खुलेगा)",
   "nav.signIn": "साइन इन",
   "nav.signInTitle": "क्लाइंट एरिया में साइन इन करें",
   "nav.accountType.live": "असली",

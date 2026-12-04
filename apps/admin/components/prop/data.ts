@@ -109,7 +109,7 @@ const sizesFor = (fees: number[], lev: number, disabled: number[] = []): PlanSiz
 export const PLANS: PropPlan[] = [
   {
     id: "classic-2",
-    name: "SwissCresta Classic 2-Step",
+    name: "Aetheris Classic 2-Step",
     type: "2-step",
     status: "active",
     version: 7,
@@ -147,7 +147,7 @@ export const PLANS: PropPlan[] = [
   },
   {
     id: "rapid-1",
-    name: "SwissCresta Rapid 1-Step",
+    name: "Aetheris Markets Rapid 1-Step",
     type: "1-step",
     status: "active",
     version: 4,
@@ -182,7 +182,7 @@ export const PLANS: PropPlan[] = [
   },
   {
     id: "instant",
-    name: "SwissCresta Instant Funding",
+    name: "Aetheris Markets Instant Funding",
     type: "instant",
     status: "active",
     version: 3,
@@ -217,7 +217,7 @@ export const PLANS: PropPlan[] = [
   },
   {
     id: "swing-2",
-    name: "SwissCresta Swing 2-Step",
+    name: "Aetheris Markets Swing 2-Step",
     type: "2-step",
     status: "draft",
     version: 1,
@@ -327,7 +327,7 @@ export function challengeRules(c: Challenge): RuleCheck[] {
   return out;
 }
 
-const SERVERS = ["SwissCresta-Prop01", "SwissCresta-Prop02", "SwissCresta-Prop01"];
+const SERVERS = ["Aetheris Markets-Prop01", "Aetheris Markets-Prop02", "Aetheris Markets-Prop01"];
 
 export const CHALLENGES: Challenge[] = (() => {
   const r = seeded(4411);
@@ -631,7 +631,7 @@ export const VIOLATIONS: Violation[] = (() => {
       trader,
       login: funded ? String(90500000 + r.int(10000, 99999)) : String(70412000 + r.int(1000, 98999)),
       accountKind: funded ? "Funded" : "Challenge",
-      planName: r.pick(["SwissCresta Classic 2-Step", "SwissCresta Rapid 1-Step", "SwissCresta Instant Funding"]),
+      planName: r.pick(["Aetheris Classic 2-Step", "Aetheris Markets Rapid 1-Step", "Aetheris Markets Instant Funding"]),
       size: r.pick([25000, 50000, 100000, 100000, 200000]),
       detected: TODAY - (i < 10 ? i * 2400 + r.int(300, 2000) : r.int(DAY / 2, 14 * DAY)),
       detail: t.detail,

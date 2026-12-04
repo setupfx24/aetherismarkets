@@ -6,21 +6,21 @@ import { shareTotals, signed, usd } from "@/lib/share-stats";
 import type { PublicShare } from "@/lib/share";
 
 export const runtime = "nodejs";
-export const alt = "Shared trades on SwissCresta Trader";
+export const alt = "Shared trades on Aetheris Trader";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// SwissCresta tokens (OG images can't read CSS variables)
-const C = { bg: "#07070a", surface: "#111114", surface2: "#17171c", line: "#26262d", fg: "#f5f5f7", fg2: "#a1a1aa", fg3: "#63636e", ember: "#ff5a1f", gold: "#e9b949", up: "#22c55e", down: "#f04438" };
+// Aetheris Markets tokens (OG images can't read CSS variables)
+const C = { bg: "#07070a", surface: "#111114", surface2: "#17171c", line: "#26262d", fg: "#f5f5f7", fg2: "#a1a1aa", fg3: "#63636e", ember: "#006466", gold: "#9C4F9C", up: "#22c55e", down: "#f04438" };
 
 /** Intrinsic size of the wordmark artwork — the OG card derives its width from it so the logo is never stretched. */
-const LOGO_W = 1947;
-const LOGO_H = 361;
+const LOGO_W = 1600;
+const LOGO_H = 223;
 
 // The card is always on the dark canvas (C.bg), so it always takes the light-ink wordmark.
 async function logo() {
   try {
-    const png = await readFile(path.join(process.cwd(), "public/assets/brand/swisscresta-logo-on-dark.png"));
+    const png = await readFile(path.join(process.cwd(), "public/assets/brand/aetheris-logo-on-dark.png"));
     return `data:image/png;base64,${png.toString("base64")}`;
   } catch {
     return null;
@@ -32,7 +32,7 @@ export default async function OgImage({ params }: { params: Promise<{ code: stri
   const [r, mark] = await Promise.all([fetchPublicShare(code), logo()]);
   const s = r.data as unknown as PublicShare | null;
 
-  const brand = mark ? <img src={mark} height={44} width={Math.round(44 * (LOGO_W / LOGO_H))} alt="" /> : <div style={{ fontSize: 40, fontWeight: 700 }}>SwissCresta</div>;
+  const brand = mark ? <img src={mark} height={44} width={Math.round(44 * (LOGO_W / LOGO_H))} alt="" /> : <div style={{ fontSize: 40, fontWeight: 700 }}>Aetheris Markets</div>;
 
   if (!s)
     return new ImageResponse(
@@ -40,7 +40,7 @@ export default async function OgImage({ params }: { params: Promise<{ code: stri
         <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: C.bg, color: C.fg, padding: 72 }}>
           {brand}
           <div style={{ fontSize: 56, fontWeight: 700 }}>This link is no longer available</div>
-          <div style={{ fontSize: 28, color: C.fg3 }}>SwissCresta Trader</div>
+          <div style={{ fontSize: 28, color: C.fg3 }}>Aetheris Trader</div>
         </div>
       ),
       size,

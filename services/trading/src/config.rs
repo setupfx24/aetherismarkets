@@ -30,10 +30,10 @@ pub struct Config {
     /// IB service (PAMM lots allocated to investors, D64).
     pub ib_url: String,
     pub ib_token: String,
-    /// Gateway (client restrictions, SwissCresta Trader presence; controls.rs).
+    /// Gateway (client restrictions, Aetheris Trader presence; controls.rs).
     pub gateway_url: String,
     pub gateway_token: String,
-    /// SwissCresta FX Options service (snapshot, fixings; src/options). Empty = options off in the engine.
+    /// Aetheris Markets FX Options service (snapshot, fixings; src/options). Empty = options off in the engine.
     pub options_url: String,
     pub options_token: String,
     /// House delta hedger (src/options/hedger.rs): on unless `OPTIONS_HEDGER=false`.
@@ -46,7 +46,7 @@ pub struct Config {
     pub options_hedge_capital: i64,
     /// Net delta (USD notional) the house carries per underlying before it hedges.
     pub options_hedge_limit_usd: i64,
-    /// The SwissCresta market-maker user (`OPTIONS_MM_USER_ID`): its accounts are options order book liquidity
+    /// The Aetheris Markets market-maker user (`OPTIONS_MM_USER_ID`): its accounts are options order book liquidity
     /// providers (mass quotes, no-open exemption until cut − 1 min). 0 = none (the `options-mm` group still is).
     pub options_mm_user: i64,
     /// House capital (USD) booked on a new market-maker account (`OPTIONS_MM_CAPITAL`; demo: its demo funding).

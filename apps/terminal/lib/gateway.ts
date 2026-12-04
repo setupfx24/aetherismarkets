@@ -1,4 +1,4 @@
-// Server-only helpers for the SwissCresta gateway (services/gateway). The browser never talks to the gateway:
+// Server-only helpers for the Aetheris Markets gateway (services/gateway). The browser never talks to the gateway:
 // route handlers under /api/shares and the public share page call it with the internal token.
 import { NextResponse, type NextRequest } from "next/server";
 import { requestHost } from "@/lib/tenant-host";

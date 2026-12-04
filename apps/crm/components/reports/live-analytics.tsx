@@ -9,7 +9,7 @@ import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, Clock3, Download
 import { Button, Card, CardHeader, Chip, Donut, EmptyState, KpiCard, Menu, Money, PageHeader, Reveal, Segmented, Skeleton, cn, formatMoney } from "@/components/kit";
 import { ColumnBars, DrawdownChart, MultiLineChart, PnlBars, PnlCalendar, Waterfall, fmtCalendarDay } from "@/components/portfolio/charts";
 import { tr, useT } from "@ezymex/i18n/react";
-// engine symbols include SwissCresta FX Options series codes, which the static instrument list (SymbolAvatar) doesn't know
+// engine symbols include Aetheris Markets FX Options series codes, which the static instrument list (SymbolAvatar) doesn't know
 import { TradeSymbolAvatar, symbolLabel } from "@/components/trading/instrument";
 
 /* ------------------------------------------------------------------ */
@@ -77,7 +77,7 @@ export type Analytics = {
     bonus: number;
     adjustments: number;
     earnings: number;
-    /** SwissCresta FX Options premiums paid / received and expiry settlements (their own buckets in the reports service). */
+    /** Aetheris Markets FX Options premiums paid / received and expiry settlements (their own buckets in the reports service). */
     optionPremiums?: number;
     optionSettlements?: number;
     equityNow: number;

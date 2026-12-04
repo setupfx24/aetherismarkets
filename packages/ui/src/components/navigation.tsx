@@ -80,7 +80,7 @@ export function Stepper({ steps, current, className }: { steps: string[]; curren
               className={cn(
                 "grid size-7 shrink-0 place-items-center rounded-full border text-xs font-semibold k-num transition-colors",
                 done && "border-up/40 bg-up-soft text-up",
-                on && "border-ember/50 bg-ember-soft text-ember shadow-[0_0_20px_-4px_rgba(255,90,31,0.6)]",
+                on && "border-ember/50 bg-ember-soft text-ember shadow-[0_0_20px_-4px_rgba(var(--k-ember-rgb),0.6)]",
                 !done && !on && "border-line text-fg-3",
               )}
             >

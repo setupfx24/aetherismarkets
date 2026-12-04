@@ -12,7 +12,7 @@ import { useLiveExposure, usageTone } from "@/components/command/overview";
 import { IS_DEMO } from "@ezymex/mock/mode";
 import { LiveExposurePage } from "@/components/trading-live/exposure";
 
-const CLS_COLORS = ["#e9b949", "#ff5a1f", "#22c55e", "#38bdf8", "#a1a1aa", "#ff8a3d"];
+const CLS_COLORS = ["var(--k-gold)", "var(--k-ember)", "#22c55e", "#38bdf8", "#a1a1aa", "var(--k-ember-2)"];
 
 function NumCell({ value, onChange, suffix, w = "w-24" }: { value: number; onChange: (v: number) => void; suffix?: string; w?: string }) {
   return (

@@ -147,7 +147,7 @@ function SourcesDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o
       description="Feeds ingested into the client news widget. Auto-publish skips the curation queue."
       footer={
         <>
-          <Button variant="surface" size="sm" onClick={() => toast.info("Add a source", { description: "RSS URL, REST API or SwissCresta Research author" })}><Plus /> Add source</Button>
+          <Button variant="surface" size="sm" onClick={() => toast.info("Add a source", { description: "RSS URL, REST API or Aetheris Research author" })}><Plus /> Add source</Button>
           <Button variant="ember" size="sm" onClick={() => { toast.success("Sources saved", { description: `${src.filter((s) => s.enabled).length} of ${src.length} enabled` }); onOpenChange(false); }}>Save</Button>
         </>
       }
@@ -210,7 +210,7 @@ export default function NewsCurationPage() {
             <Button variant="surface" onClick={() => setSources(true)}>
               <Rss /> Sources
             </Button>
-            <Button variant="ember" onClick={() => toast.success("Draft created in SwissCresta Research", { description: "Write, tag symbols and publish to all tenants" })}>
+            <Button variant="ember" onClick={() => toast.success("Draft created in Aetheris Research", { description: "Write, tag symbols and publish to all tenants" })}>
               <Plus /> Write article
             </Button>
           </>
@@ -261,7 +261,7 @@ export default function NewsCurationPage() {
                     <div className="relative shrink-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={n.image} alt="" className="h-36 w-full rounded-xl object-cover sm:h-[68px] sm:w-[100px]" />
-                      {n.pinned && <span className="absolute left-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-ember text-white shadow-[0_0_10px_rgba(255,90,31,0.7)]"><Pin className="size-3" /></span>}
+                      {n.pinned && <span className="absolute left-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-ember text-white shadow-[0_0_10px_rgba(var(--k-ember-rgb),0.7)]"><Pin className="size-3" /></span>}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] text-fg-3">

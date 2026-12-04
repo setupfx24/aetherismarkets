@@ -24,7 +24,7 @@
 //! phase is complete; passing it (>= the exam's pass mark) issues the phase certificate.
 //!
 //! Phases are independent: no phase is locked behind an earlier one. Core phases have a fundamental and a
-//! technical section; product phases (`elective: true` in the catalogue and admin tree, e.g. phase 9 "SwissCresta FX
+//! technical section; product phases (`elective: true` in the catalogue and admin tree, e.g. phase 9 "Aetheris Markets FX
 //! Options" with a single `options` section) can be studied, examined and certified at any time.
 //!
 //! Back Office (admin BFF checks `content.read` / `content.write` and adds `X-Ezymex-Staff`). Writes are
@@ -572,9 +572,9 @@ async fn exam_submit(State(st): State<AppState>, h: HeaderMap, Path(phase): Path
     let mut issued = false;
     if passed {
         let learner = header_text(&h, "x-ezymex-user-name", 80);
-        let learner = if learner.is_empty() { "SwissCresta learner".to_string() } else { learner };
+        let learner = if learner.is_empty() { "Aetheris Markets learner".to_string() } else { learner };
         let brand = header_text(&h, "x-ezymex-tenant-name", 60);
-        let brand = if brand.is_empty() { "SwissCresta".to_string() } else { brand };
+        let brand = if brand.is_empty() { "Aetheris Markets".to_string() } else { brand };
         for _ in 0..3 {
             let r = sqlx::query(
                 "INSERT INTO certificates (code, tenant, tenant_name, user_id, learner_name, phase, phase_order, phase_title, level, score_pct)

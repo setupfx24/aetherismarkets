@@ -1,4 +1,4 @@
-//! Suitability for complex products (O41). SwissCresta FX Options onboarding is light (founder decision 2026-10-02): a
+//! Suitability for complex products (O41). Aetheris Markets FX Options onboarding is light (founder decision 2026-10-02): a
 //! client is **eligible** for options, demo and live, once they have accepted the options disclosure, any published
 //! version (time, IP and user agent recorded). Verified identity and the knowledge quiz no longer affect eligibility:
 //! the responses still carry `kycVerified` / `quizPassed` for information, and the quiz stays available as an
@@ -71,7 +71,7 @@ pub struct Question {
     pub explanation: &'static str,
 }
 
-/// SwissCresta FX Options knowledge check (an optional self-test; it doesn't affect eligibility): calls and puts, premium,
+/// Aetheris Markets FX Options knowledge check (an optional self-test; it doesn't affect eligibility): calls and puts, premium,
 /// the buyer's and the seller's maximum loss, seller margin, breakeven, expiry and settlement, time decay, barriers
 /// and delta. Changing a question's meaning needs a new id (attempts are audited by id).
 pub const OPTIONS_QUIZ: &[Question] = &[
@@ -85,7 +85,7 @@ pub const OPTIONS_QUIZ: &[Question] = &[
             "The right to sell the underlying at the strike price",
         ],
         answer: 1,
-        explanation: "A call gives the buyer a right, not an obligation. SwissCresta FX Options are cash-settled: at expiry a call pays the amount by which the settlement price is above the strike, times the contract size. At or below the strike it expires worthless.",
+        explanation: "A call gives the buyer a right, not an obligation. Aetheris Markets FX Options are cash-settled: at expiry a call pays the amount by which the settlement price is above the strike, times the contract size. At or below the strike it expires worthless.",
     },
     Question {
         id: "put-payout",
@@ -144,7 +144,7 @@ pub const OPTIONS_QUIZ: &[Question] = &[
     },
     Question {
         id: "settlement",
-        text: "How are SwissCresta FX Options settled at expiry?",
+        text: "How are Aetheris Markets FX Options settled at expiry?",
         options: [
             "You receive the currency, metal or oil",
             "In cash, at the last traded price of the day",

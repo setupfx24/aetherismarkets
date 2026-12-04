@@ -61,7 +61,7 @@ export function BonusCampaignCard({ c, onEdit }: { c: MktBonusCampaign; onEdit: 
           <div>
             <div className="k-label text-fg-3">Offer</div>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="k-num bg-gradient-to-br from-[#ffb070] to-[#ff5a1f] bg-clip-text text-[38px] font-semibold leading-none tracking-tight text-transparent">
+              <span className="k-num bg-gradient-to-br from-[#ffb070] to-[var(--k-ember)] bg-clip-text text-[38px] font-semibold leading-none tracking-tight text-transparent">
                 {c.kind === "no-deposit" ? `$${c.fixed}` : `${c.pct}%`}
               </span>
               <span className="text-[12.5px] text-fg-2">{c.kind === "no-deposit" ? "free credit" : <>up to <span className="k-num text-fg">${fmtInt(c.max)}</span></>}</span>

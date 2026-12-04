@@ -23,7 +23,7 @@ use crate::state::App;
 use crate::time;
 use crate::upstream::{As, Target, dec, time as jtime};
 
-/// Ledger kinds that move money in or out of an account (not trading results or charges). SwissCresta FX Options
+/// Ledger kinds that move money in or out of an account (not trading results or charges). Aetheris Markets FX Options
 /// premiums (`option_premium`) and settlements (`option_settlement`) are trading flows, never deposits or
 /// withdrawals.
 pub const FLOW_KINDS: &[&str] = &["transfer_in", "transfer_out", "deposit", "withdrawal", "demo_initial", "demo_refill"];

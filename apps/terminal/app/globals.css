@@ -3,46 +3,45 @@
 @source "../../../packages/ui/src";
 
 /* ------------------------------------------------------------------ */
-/* SwissCresta Trader: trading-room tokens layered on the SwissCresta design system */
+/* Aetheris Trader: trading-room tokens layered on the Aetheris Markets design system */
 /* ------------------------------------------------------------------ */
 
 /* Design tokens: docs/TERMINAL-DESIGN.md §2.3. Text colours are tuned for WCAG AA (4.5:1) on the panels; brand
    colours (ember, replaceable per broker) are never hard-coded: stronger variants are mixed from the brand colour. */
 :root,
 .dark {
-  --t-page: #050507;
-  --t-panel: #0e0e12;
-  --t-panel-2: #15151a;
-  --t-grid: rgba(255, 255, 255, 0.065);
-  --t-chart-bg: #0a0a0d;
-  /* tertiary text: 5.8:1 on the panel (the SwissCresta default #63636e is 3.3:1) */
-  --k-fg-3: #8b8b96;
+  --t-page: #000000;
+  --t-panel: #07090c;
+  --t-panel-2: #0d1117;
+  --t-grid: rgba(237, 242, 244, 0.06);
+  --t-chart-bg: #030405;
+  /* tertiary text: 5.8:1 on the panel (the Aetheris Markets default #63636e is 3.3:1) */
+  --k-fg-3: #8590a3;
   /* the chart's buy colour (TradingView style: buy / rising candles blue, sell / falling red): position lines and
      chips, rising candles and volume, the chart's Buy prices. Not a brand colour, so tenants never replace it.
      Text at 4.9:1 on panel-2. P&L everywhere stays up / down (green / red). */
   --t-buy: #4a7bff;
   /* Buy / Sell button fills: white text at 5.0:1 / 4.8:1 */
   --t-buy-fill: #15803d;
-  --t-sell-fill: #dc2626;
+  --t-sell-fill: #d90429;
   /* filled primary buttons (white text) and accent-coloured text */
-  --t-accent-strong: color-mix(in oklab, var(--k-ember) 80%, black);
+  --t-accent-strong: var(--k-ember-fill);
   --t-accent-text: var(--k-ember);
   --t-shadow-pop: 0 18px 48px -12px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 .light {
-  --t-page: #e7e5e1;
+  --t-page: #e3e9ec;
   --t-panel: #ffffff;
-  --t-panel-2: #f5f3f0;
-  --t-grid: rgba(15, 15, 20, 0.08);
+  --t-panel-2: #f5f8f9;
+  --t-grid: rgba(43, 45, 66, 0.08);
   --t-chart-bg: #ffffff;
   --t-buy: #1f5af0;
-  --k-fg-3: #6b6b75;
+  --k-fg-3: #67718a;
   --k-up: #15803d;
   --k-warn: #b45309;
   --k-info: #0369a1;
-  --k-gold: #a16207;
   --t-accent-text: color-mix(in oklab, var(--k-ember) 78%, black);
-  --t-shadow-pop: 0 18px 48px -14px rgba(15, 15, 20, 0.22), 0 2px 6px rgba(15, 15, 20, 0.08);
+  --t-shadow-pop: 0 18px 48px -14px rgba(43, 45, 66, 0.22), 0 2px 6px rgba(43, 45, 66, 0.08);
 }
 
 /* laptop screens of 820 px or less in height: the order panel and others tighten up */
@@ -109,7 +108,7 @@ body { background: var(--t-page); }
   --t-glass-edge: rgba(255, 255, 255, 0.07);
   --t-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.7);
   --t-depth: 24%; /* order-book depth bar strength */
-  --t-backdrop: radial-gradient(1200px 520px at 12% -12%, rgba(255, 90, 31, 0.07), transparent 62%), radial-gradient(900px 600px at 100% 0%, rgba(120, 120, 160, 0.06), transparent 60%), linear-gradient(180deg, #0a0a0e 0%, #050507 60%);
+  --t-backdrop: radial-gradient(1200px 520px at 12% -12%, rgba(var(--k-ember-rgb), 0.07), transparent 62%), radial-gradient(900px 600px at 100% 0%, rgba(77, 25, 77, 0.22), transparent 60%), linear-gradient(to right, rgba(237, 242, 244, 0.035) 1px, transparent 1px) 0 0 / 96px 96px, linear-gradient(to bottom, rgba(237, 242, 244, 0.035) 1px, transparent 1px) 0 0 / 96px 96px, #000000;
 }
 .light {
   --t-glass: color-mix(in oklab, var(--t-panel) 86%, transparent);
@@ -117,7 +116,7 @@ body { background: var(--t-page); }
   --t-glass-edge: rgba(255, 255, 255, 0.7);
   --t-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 10px 28px -18px rgba(20, 20, 30, 0.25);
   --t-depth: 15%;
-  --t-backdrop: radial-gradient(1200px 520px at 12% -12%, rgba(255, 90, 31, 0.08), transparent 62%), radial-gradient(900px 600px at 100% 0%, rgba(90, 110, 160, 0.08), transparent 60%), linear-gradient(180deg, #ecebe7 0%, #e3e1dc 100%);
+  --t-backdrop: radial-gradient(1200px 520px at 12% -12%, rgba(var(--k-ember-rgb), 0.08), transparent 62%), radial-gradient(900px 600px at 100% 0%, rgba(141, 153, 174, 0.22), transparent 60%), linear-gradient(to right, rgba(43, 45, 66, 0.05) 1px, transparent 1px) 0 0 / 96px 96px, linear-gradient(to bottom, rgba(43, 45, 66, 0.05) 1px, transparent 1px) 0 0 / 96px 96px, #e3e9ec;
 }
 @layer components {
   /* the terminal's app background: a subtle gradient so the frosted cards read as a material */

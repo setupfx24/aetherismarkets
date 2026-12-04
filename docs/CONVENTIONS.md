@@ -1,10 +1,10 @@
-# SwissCresta Frontend Conventions
+# Aetheris Markets Frontend Conventions
 
-These rules apply to anyone, human or AI, working in the SwissCresta monorepo:
+These rules apply to anyone, human or AI, working in the Aetheris Markets monorepo:
 
 - `apps/crm`: Client Area, http://localhost:3000
 - `apps/admin`: Back Office, http://localhost:3001
-- `apps/terminal`: SwissCresta Trader trading terminal, http://localhost:3002
+- `apps/terminal`: Aetheris Trader trading terminal, http://localhost:3002
 - `services/market-data`: Rust market-data service (prices, candles, spreads), http://localhost:8081; see `services/market-data/README.md`
 
 The page and design rules below apply to the three Next.js apps.

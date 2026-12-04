@@ -1,4 +1,4 @@
-// SwissCresta Trader, full screen (its own route above the Client Area; back returns to it). The web's PHONE layout
+// Aetheris Trader, full screen (its own route above the Client Area; back returns to it). The web's PHONE layout
 // (apps/terminal/components/mobile/mobile-terminal.tsx) in the app's iOS look:
 //   header      back · one line: login, Live / Demo (Options, read-only), equity, floating P&L · bell
 //   CFD         Watchlist · Chart · Trade · History · Account (bottom bar; the chart opens first)
@@ -479,7 +479,7 @@ class _Gate extends ConsumerWidget {
         ),
       );
     }
-    // Opening the account: the web's Splash (brand mark, "SwissCresta Trader", the connecting line), with the real logo
+    // Opening the account: the web's Splash (brand mark, "Aetheris Trader", the connecting line), with the real logo
     final k = context.k;
     final cfg = ref.watch(configProvider);
     return Center(
@@ -506,7 +506,7 @@ class _Gate extends ConsumerWidget {
               CupertinoActivityIndicator(radius: 7, color: k.ember),
               const SizedBox(width: 8),
               Text(
-                t('trader.splash.connecting', {'server': s.busyLogin != null ? '#${s.busyLogin}' : 'SwissCresta'}),
+                t('trader.splash.connecting', {'server': s.busyLogin != null ? '#${s.busyLogin}' : 'Aetheris Markets'}),
                 style: context.text.footnote.copyWith(color: k.fg3, fontFamily: KFonts.mono),
               ),
             ],

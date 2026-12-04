@@ -45,12 +45,12 @@ export const cssColor = (c: string) => TOKEN_VAR[c] ?? c;
 
 function toHex(c: string): string {
   if (/^#[0-9a-f]{6}$/i.test(c)) return c;
-  if (typeof document === "undefined") return "#e9b949";
+  if (typeof document === "undefined") return "#9C4F9C";
   const v = TOKEN_VAR[c] ? getComputedStyle(document.documentElement).getPropertyValue(TOKEN_VAR[c]!.slice(4, -1)).trim() : c;
   if (/^#[0-9a-f]{6}$/i.test(v)) return v;
   if (/^#[0-9a-f]{3}$/i.test(v)) return `#${[...v.slice(1)].map((x) => x + x).join("")}`;
   const m = v.match(/rgba?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
-  return m ? `#${[m[1], m[2], m[3]].map((x) => Number(x).toString(16).padStart(2, "0")).join("")}` : "#e9b949";
+  return m ? `#${[m[1], m[2], m[3]].map((x) => Number(x).toString(16).padStart(2, "0")).join("")}` : "#9C4F9C";
 }
 
 const paneLabel = (t: Tr, d: IndicatorDef) => (d.pane === "overlay" ? t("chart.ind.overlay") : t("chart.ind.subWindow"));

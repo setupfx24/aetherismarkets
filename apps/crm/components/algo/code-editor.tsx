@@ -1,6 +1,6 @@
 "use client";
 
-// Code editor for the SwissCresta strategy language: a textarea over a highlighted layer, a gutter with the
+// Code editor for the Aetheris Markets strategy language: a textarea over a highlighted layer, a gutter with the
 // compiler's error markers, and the reference. Validation runs on the server (POST /api/algo/validate).
 
 import * as React from "react";

@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Eye, EyeOff, RotateCcw, Save } from "lucide-react";
 import { Button, CopyButton, Icon3D, CoinIcon, cn } from "@ezymex/ui";
 
-/** Native <select> styled like the SwissCresta `Input`. */
+/** Native <select> styled like the Aetheris Markets `Input`. */
 export function SelectInput({
   value,
   onChange,
@@ -173,7 +173,7 @@ export function ClientOnly({ children, fallback = null }: { children: React.Reac
 }
 
 /**
- * Brand asset renderer. The SwissCresta artwork is full colour, so it renders as a plain <img> — the old
+ * Brand asset renderer. The Aetheris Markets artwork is full colour, so it renders as a plain <img> — the old
  * currentColor mask would have flattened it to one solid block. A monochrome SVG (the shape of asset a tenant
  * may still upload) keeps the mask path so it can be tinted to the swatch it sits on.
  */

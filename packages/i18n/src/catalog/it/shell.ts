@@ -21,7 +21,7 @@ const shell: NsMessages<"shell"> = {
   security: "Sicurezza",
   verification: "Verifica",
   preferences: "Preferenze",
-  ezymexTrader: "SwissCresta Trader",
+  ezymexTrader: "Aetheris Trader",
   deposit: "Deposita",
   // Navigazione Area Clienti
   "nav.dashboard": "Dashboard",
@@ -92,7 +92,7 @@ const shell: NsMessages<"shell"> = {
   "gate.title": "Non ancora abilitato per il tuo account",
   "gate.text": "Questa sezione non è ancora abilitata per il tuo account. Scrivi a {email} se ti serve l'accesso.",
   "gate.backToDashboard": "Torna alla dashboard",
-  "gate.launchTrader": "Avvia SwissCresta Trader",
+  "gate.launchTrader": "Avvia Aetheris Trader",
   // market sessions clock
   "sessions.title": "Sessioni di mercato",
   "sessions.openLeft": "Aperta · mancano {h}h {m}m",

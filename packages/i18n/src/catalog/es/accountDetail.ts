@@ -59,7 +59,7 @@ const accountDetail: NsMessages<"accountDetail"> = {
   "overview.openPositions": "Posiciones abiertas",
   "overview.positionsSubtitle": "{open} abiertas · {pending} pendientes",
   "overview.allPositions": "Todas las posiciones",
-  "overview.noPositions": "No hay posiciones abiertas. Opere en SwissCresta Trader y aparecerán aquí.",
+  "overview.noPositions": "No hay posiciones abiertas. Opere en Aetheris Trader y aparecerán aquí.",
   "overview.recentDeals": "Transacciones recientes",
   "overview.dealsCount": {
     one: "{count} transacción en esta cuenta",
@@ -114,10 +114,10 @@ const accountDetail: NsMessages<"accountDetail"> = {
 
   // Pestaña Posiciones (real)
   "positions.emptyTitle": "No hay posiciones abiertas ni órdenes pendientes",
-  "positions.emptyText": "Opere en SwissCresta Trader; las posiciones abiertas y su P&L se muestran aquí y se actualizan cada pocos segundos.",
-  "positions.openTrader": "Abrir SwissCresta Trader",
+  "positions.emptyText": "Opere en Aetheris Trader; las posiciones abiertas y su P&L se muestran aquí y se actualizan cada pocos segundos.",
+  "positions.openTrader": "Abrir Aetheris Trader",
   // <pnl>…</pnl> envuelve el P&L flotante coloreado
-  "positions.subtitleTrader": "{count} abiertas · flotante <pnl>{amount}</pnl> · gestiónelas y ciérrelas en SwissCresta Trader",
+  "positions.subtitleTrader": "{count} abiertas · flotante <pnl>{amount}</pnl> · gestiónelas y ciérrelas en Aetheris Trader",
   "positions.manageInTrader": "Gestionar en Trader",
   "positions.none": "No hay posiciones abiertas.",
   "orders.title": "Órdenes pendientes",
@@ -166,7 +166,7 @@ const accountDetail: NsMessages<"accountDetail"> = {
   "history.subtitle": "Todas las transacciones de entrada y salida, en hora del servidor",
   "history.loadError": "No se pudo cargar el historial",
   "history.emptyTitle": "No hay transacciones en este periodo",
-  "history.emptyText": "Las operaciones que realice en SwissCresta Trader aparecen aquí con sus transacciones de entrada y salida.",
+  "history.emptyText": "Las operaciones que realice en Aetheris Trader aparecen aquí con sus transacciones de entrada y salida.",
   "history.closedSummary": "{count} operaciones cerradas · neto <net>{amount}</net>",
   "history.searchPlaceholder": "Símbolo o ticket",
 
@@ -284,9 +284,9 @@ const accountDetail: NsMessages<"accountDetail"> = {
 
   // Pestaña Credenciales
   "creds.title": "Credenciales de acceso",
-  "creds.subtitle": "Úselas para iniciar sesión en SwissCresta Trader.",
+  "creds.subtitle": "Úselas para iniciar sesión en Aetheris Trader.",
   "creds.mt5Title": "Credenciales MT5",
-  "creds.mt5Subtitle": "Úselas para conectarse al terminal de SwissCresta o a cualquier app de MetaTrader 5.",
+  "creds.mt5Subtitle": "Úselas para conectarse al terminal de Aetheris Markets o a cualquier app de MetaTrader 5.",
   "creds.fullAccess": "Acceso completo",
   "creds.master": "Maestra",
   "creds.readOnly": "Solo lectura",
@@ -295,13 +295,13 @@ const accountDetail: NsMessages<"accountDetail"> = {
   "creds.tradingDescDemo": "Acceso completo: abrir, modificar y cerrar operaciones. Último cambio el 12 feb 2026.",
   "creds.investorDesc": "Ver posiciones e historial sin poder operar.",
   "creds.investorDescDemo": "Acceso de solo lectura para mentores, auditores e inversores. No permite operar.",
-  "creds.securityNote": "Por su seguridad, SwissCresta nunca muestra ni envía por correo las contraseñas existentes. Si pierde una, establezca otra nueva aquí.",
-  "creds.securityNoteDemo": "Por su seguridad, SwissCresta nunca muestra ni envía por correo las contraseñas existentes. Para cambiar cualquiera de ellas se requiere un código de un solo uso enviado a su correo.",
+  "creds.securityNote": "Por su seguridad, Aetheris Markets nunca muestra ni envía por correo las contraseñas existentes. Si pierde una, establezca otra nueva aquí.",
+  "creds.securityNoteDemo": "Por su seguridad, Aetheris Markets nunca muestra ni envía por correo las contraseñas existentes. Para cambiar cualquiera de ellas se requiere un código de un solo uso enviado a su correo.",
   "investor.title": "Acceso de inversor",
   "investor.subtitle": "Permita que un mentor, auditor o inversor siga esta cuenta",
   "investor.step1": "Establezca una contraseña de inversor que no le importe compartir.",
   "investor.step2": "Comparta el login {login}, el servidor {server} y esa contraseña.",
-  "investor.step3": "Esa persona inicia sesión en SwissCresta Trader con ella y ve las posiciones y el historial en tiempo real, en modo de solo lectura.",
+  "investor.step3": "Esa persona inicia sesión en Aetheris Trader con ella y ve las posiciones y el historial en tiempo real, en modo de solo lectura.",
   "investor.step4": "Cambie la contraseña de inversor cuando quiera para revocar el acceso; su sesión finaliza de inmediato.",
   "investor.webTerminal": "Terminal web · sin descarga",
   "platforms.title": "Conecte una plataforma",
@@ -314,7 +314,7 @@ const accountDetail: NsMessages<"accountDetail"> = {
   "platforms.sendLink": "Enviar enlace",
   "platforms.storeLinksSent": "Enlaces a las tiendas enviados a su correo",
   // 2FA = autenticación en dos pasos
-  "platforms.twoFaHint": "Active 2FA en su perfil de SwissCresta para proteger los retiros y los cambios de credenciales.",
+  "platforms.twoFaHint": "Active 2FA en su perfil de Aetheris Markets para proteger los retiros y los cambios de credenciales.",
 
   // Diálogo de cambio de contraseña
   "pw.trading": "Contraseña de trading",
@@ -338,7 +338,7 @@ const accountDetail: NsMessages<"accountDetail"> = {
     other: "Se cerraron {count} sesiones abiertas",
   },
   "pw.confirmWithCode": "Confirme con el código que le enviamos por correo.",
-  "pw.descTrading": "Contraseña de acceso completo de #{login}. Se cerrarán las sesiones de SwissCresta Trader iniciadas con la contraseña anterior.",
+  "pw.descTrading": "Contraseña de acceso completo de #{login}. Se cerrarán las sesiones de Aetheris Trader iniciadas con la contraseña anterior.",
   "pw.descInvestor": "Contraseña de solo lectura de #{login}. Compártala para que alguien vea la cuenta sin operar. Se cerrarán las sesiones que usen la anterior.",
   "pw.descTradingDemo": "Contraseña maestra de #{login}. Se cerrarán las sesiones abiertas del terminal.",
   "pw.descInvestorDemo": "Acceso de solo lectura para #{login}: compártala con un mentor o inversor para que pueda ver, no operar.",
@@ -348,7 +348,7 @@ const accountDetail: NsMessages<"accountDetail"> = {
   "pw.sendingCode": "Enviando código…",
   "pw.updating": "Actualizando…",
   "pw.update": "Actualizar contraseña",
-  "pw.shownOnce": "Se muestra una sola vez. Cópiela ahora; SwissCresta nunca muestra ni envía por correo las contraseñas existentes.",
+  "pw.shownOnce": "Se muestra una sola vez. Cópiela ahora; Aetheris Markets nunca muestra ni envía por correo las contraseñas existentes.",
   "pw.new": "Nueva contraseña",
   "pw.confirmNew": "Confirmar nueva contraseña",
   "pw.mismatch": "Las contraseñas no coinciden",
@@ -368,9 +368,9 @@ const accountDetail: NsMessages<"accountDetail"> = {
   "leverage.changeError": "No se pudo cambiar el apalancamiento",
   "leverage.lockedTitle": "El apalancamiento está bloqueado mientras haya posiciones abiertas",
   "leverage.lockedTextTrader": {
-    one: "Cierre su {count} posición abierta en SwissCresta Trader para cambiar el apalancamiento. Así se evitan cambios bruscos de margen en operaciones en curso.",
-    many: "Cierre sus {count} posiciones abiertas en SwissCresta Trader para cambiar el apalancamiento. Así se evitan cambios bruscos de margen en operaciones en curso.",
-    other: "Cierre sus {count} posiciones abiertas en SwissCresta Trader para cambiar el apalancamiento. Así se evitan cambios bruscos de margen en operaciones en curso.",
+    one: "Cierre su {count} posición abierta en Aetheris Trader para cambiar el apalancamiento. Así se evitan cambios bruscos de margen en operaciones en curso.",
+    many: "Cierre sus {count} posiciones abiertas en Aetheris Trader para cambiar el apalancamiento. Así se evitan cambios bruscos de margen en operaciones en curso.",
+    other: "Cierre sus {count} posiciones abiertas en Aetheris Trader para cambiar el apalancamiento. Así se evitan cambios bruscos de margen en operaciones en curso.",
   },
   "leverage.lockedText": {
     one: "Cierre su {count} posición abierta para cambiar el apalancamiento. Así se evitan cambios bruscos de margen en operaciones en curso.",
@@ -391,7 +391,7 @@ const accountDetail: NsMessages<"accountDetail"> = {
   // <n>…</n> envuelve el número de recargas restantes
   "demoFunds.refillsLeft": "Quedan <n>{left}</n> de {total} recargas hoy",
   "demoFunds.full": "El saldo está en su importe inicial, así que no hay nada que recargar.",
-  "demoFunds.resetNote": "Las recargas se restablecen a las 00:00 hora del servidor. La cuenta caduca tras {days} días sin conectarse a SwissCresta Trader.",
+  "demoFunds.resetNote": "Las recargas se restablecen a las 00:00 hora del servidor. La cuenta caduca tras {days} días sin conectarse a Aetheris Trader.",
   "demoFunds.expiresIn": "Caduca en",
   "demoFunds.refilled": "Saldo demo recargado",
   "demoFunds.refilledDesc": "#{login} restablecida a {amount} · quedan {left} hoy",

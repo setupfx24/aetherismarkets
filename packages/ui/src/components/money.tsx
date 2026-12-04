@@ -7,7 +7,7 @@ import { splitNumber, formatPct } from "../lib/format";
 
 /**
  * Big number with dimmed decimals ($54,208.<dim>11</dim>) and an optional
- * count-up on first view — the signature SwissCresta number treatment.
+ * count-up on first view — the signature Aetheris Markets number treatment.
  */
 export function Money({
   value,

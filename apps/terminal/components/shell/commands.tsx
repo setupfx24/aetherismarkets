@@ -25,7 +25,6 @@ import {
   Languages,
   LayoutTemplate,
   LogIn,
-  LogOut,
   Moon,
   RefreshCw,
   Redo2,
@@ -215,7 +214,6 @@ export function useMainMenuItems(): MenuItem[] {
         // hint: LIVE / DEMO and what the account trades (an Options account opens the options workspace)
         ...T.accounts.map((a) => ({ label: `${a.login}${a.nickname ? ` · ${a.nickname}` : ""}`, hint: `${t.dyn(`trader.accountType.${a.type}`, a.type)} · ${productLabel(t, a)}`, checked: a.login === T.account.login, onSelect: () => a.login !== T.account.login && T.switchAccount(a.login) }) as MenuItem),
         "sep",
-        ...(T.engine ? [{ label: t("desk.acc.logInAnother"), icon: <LogIn />, onSelect: () => T.openLogin() } as MenuItem] : []),
         { label: t("desk.acc.openNew"), icon: <UserPlus />, onSelect: () => window.open(`${CLIENT_AREA}/accounts`, "_blank") },
         { label: t("desk.acc.manage"), icon: <ArrowUpRight />, onSelect: () => window.open(`${CLIENT_AREA}/accounts`, "_blank") },
       ];
@@ -377,13 +375,11 @@ export function useCommands(): Command[] {
     // "options" / "cfd" finds the account of that product
     for (const a of T.accounts)
       if (a.login !== T.account.login) add({ id: `acc-${a.login}`, group: "account", label: `${t("trader.account.switch")}: ${a.login} · ${productLabel(t, a)}`, keywords: `account switch ${a.type} ${productOf(a)} ${a.group} ${a.nickname ?? ""}`, run: () => T.switchAccount(a.login) });
-    if (T.engine) add({ id: "login-another", group: "account", label: t("desk.acc.logInAnother"), icon: <LogIn />, keywords: "log in login another account", run: () => T.openLogin() });
     add({ id: "open-acc", group: "account", label: t("desk.acc.openNew"), icon: <UserPlus />, keywords: "open new account register", run: () => window.open(`${CLIENT_AREA}/accounts`, "_blank") });
     if (T.account.type === "demo") add({ id: "refill", group: "account", label: t("trader.menu.refillDemo", { count: T.refillsLeft }), icon: <RefreshCw />, keywords: "refill top up demo balance reset", run: () => T.refillDemo() });
     else if (pageOn("/wallet")) add({ id: "deposit", group: "account", label: t("desk.top.deposit"), icon: <Wallet />, keywords: "deposit fund wallet money", run: () => window.open(`${CLIENT_AREA}/wallet`, "_blank") });
     add({ id: "client-area", group: "account", label: t("trader.dashboard"), icon: <ArrowUpRight />, keywords: "dashboard client area portal", run: () => window.open(CLIENT_AREA, "_blank") });
     add({ id: "profile", group: "account", label: t("trader.account.profileSecurity"), keywords: "profile security password", run: () => window.open(`${CLIENT_AREA}/profile`, "_blank") });
-    add({ id: "logout", group: "account", label: t("trader.menu.logOut"), icon: <LogOut />, keywords: "log out logout sign out exit", run: () => T.logout() });
   }
 
   // help

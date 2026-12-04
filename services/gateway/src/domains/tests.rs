@@ -27,7 +27,7 @@ fn hosts_and_kinds() {
     assert_eq!(infer_kind("broker.com"), "website");
     assert_eq!(infer_kind("www.broker.com"), "website");
     assert!(clean_kind("trade").is_ok() && clean_kind("api").is_err());
-    assert_eq!(explicit_slug(Some(" SwissCresta ")).as_deref(), Some("ezymex"));
+    assert_eq!(explicit_slug(Some(" Ezymex ")).as_deref(), Some("ezymex"));
     assert_eq!(explicit_slug(Some("x'; drop")), None);
 }
 

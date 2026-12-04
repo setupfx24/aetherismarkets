@@ -172,7 +172,7 @@ export function CodeEditor({
           </motion.span>
         </AnimatePresence>
         <span className="ml-auto hidden shrink-0 text-fg-3 sm:inline">
-          Ln {lines.length} · UTF-8 · SwissCresta DSL 2.4
+          Ln {lines.length} · UTF-8 · Aetheris Markets DSL 2.4
         </span>
       </div>
     </div>

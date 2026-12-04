@@ -149,7 +149,7 @@ export function RankBadge({ rank, size = 30 }: { rank: number | null; size?: num
         —
       </span>
     );
-  const medal = rank === 1 ? "border-gold/50 bg-gold-soft text-gold" : rank === 2 ? "border-white/25 bg-white/10 text-fg" : rank === 3 ? "border-[#d98b4a]/45 bg-[#d98b4a]/15 text-[#e8a06a]" : "border-line bg-surface-3 text-fg-2";
+  const medal = rank === 1 ? "border-gold/50 bg-gold-soft text-gold" : rank === 2 ? "border-white/25 bg-white/10 text-fg" : rank === 3 ? "border-[var(--k-ember)]/45 bg-[var(--k-ember)]/15 text-[#e8a06a]" : "border-line bg-surface-3 text-fg-2";
   return (
     <span className={cn("k-num grid shrink-0 place-items-center rounded-full border font-semibold", medal)} style={{ width: size, height: size, fontSize: Math.max(10, size * 0.4) }}>
       {rank}

@@ -395,7 +395,7 @@ class _LoginHistoryCardState extends ConsumerState<LoginHistoryCard> {
   Widget build(BuildContext context) {
     final t = context.t;
     final k = context.k;
-    final broker = ref.watch(meProvider)?.tenantName ?? 'SwissCresta';
+    final broker = ref.watch(meProvider)?.tenantName ?? 'Aetheris Markets';
     final async = ref.watch(securityLoginsProvider);
     final data = async.value;
     final pages = data == null ? 1 : (data.length / _pageSize).ceil().clamp(1, 1 << 20);

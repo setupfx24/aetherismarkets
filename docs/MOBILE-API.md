@@ -1,4 +1,4 @@
-# SwissCresta mobile app API (`/api/mobile/*`)
+# Aetheris Markets mobile app API (`/api/mobile/*`)
 
 The Flutter app (`apps/mobile`, Android first) talks to **one** server: the Client Area (`apps/crm`), at
 `https://app.ezymex.com` in production (or a broker's own `app.` domain). Every call goes to
@@ -24,7 +24,7 @@ Tests: `node --test apps/crm/tests` (`mobile.test.mjs`, `mobile-trade.test.mjs`)
   `register`, `verify-email`, `resend`, `forgot`, `reset`) mints one and returns it as `device`. Store it next to the
   session and keep it for the life of the install. The gateway trusts a device
   after its first email code, so a known device skips the new-device code at the next sign-in.
-- **Trade token.** SwissCresta Trader calls need a second token, `X-Ezymex-Trade`, for the trading account being used (see
+- **Trade token.** Aetheris Trader calls need a second token, `X-Ezymex-Trade`, for the trading account being used (see
   section 6). It is bound to the signed-in client and useless with anyone else's session.
 - **Policies are the web's.** Most paths are rewrites of the Client Area's cookie routes, so the same rules apply
   unchanged: view-only logins (D90), read-only staff sessions, module switches, maintenance mode, step-up codes and the
@@ -121,7 +121,7 @@ No session needed. Read it at start-up and refresh it on resume. It still answer
       "support": "wss://app.ezymex.com/support/stream"
     }
   },
-  "tenant": { "slug": "ezymex", "name": "SwissCresta", "default": true, "logoUrl": null, "primary": null, "accent": null, "supportEmail": null, "website": null },
+  "tenant": { "slug": "ezymex", "name": "Aetheris Markets", "default": true, "logoUrl": null, "primary": null, "accent": null, "supportEmail": null, "website": null },
   "modules": { "wallet": true, "prop": true, "ib": true, "academy": true, "copy_trading": true, "pamm": true, "algo": true, "api": true, "rewards": true, "options": true, "news": true, "calendar": true, "ai_assistant": true, "support": true },
   "flags": { "demo_accounts": true },
   "maintenance": { "active": false, "message": "", "until": null }
@@ -129,7 +129,7 @@ No session needed. Read it at start-up and refresh it on resume. It still answer
 ```
 
 - `tenant`: the broker's branding, from the same source as the web's `brandCss`. `default: true` means the stock
-  SwissCresta look. `primary` re-tints the ember accent and `accent` the gold. Both are `#rrggbb` or null.
+  Aetheris Markets look. `primary` re-tints the ember accent and `accent` the gold. Both are `#rrggbb` or null.
 - `modules`: a module set to `false` is hidden, and its API answers `403 module_disabled`. Missing means on. Which pages
   and paths each module covers: `apps/crm/lib/modules.ts` (the app's copy of the page part: `lib/shell/nav.dart`).
   `options` covers `trade/options/*`, `ai_assistant` covers `trade/ai-trader` and (with `options`) `trade/options/explain`,
@@ -138,9 +138,9 @@ No session needed. Read it at start-up and refresh it on resume. It still answer
 - `minAppVersion`: when set (env `MOBILE_MIN_APP_VERSION`), an older app must ask the user to update.
 - A white-label broker's `terminal` and `engine` / `options` streams use its own trade domain.
 
-## 6. SwissCresta Trader — `/api/mobile/trade/*` (native)
+## 6. Aetheris Trader — `/api/mobile/trade/*` (native)
 
-The same routes and validation as SwissCresta Trader's web BFF (`apps/terminal/app/api/engine/*`, `app/api/options/*`).
+The same routes and validation as Aetheris Trader's web BFF (`apps/terminal/app/api/engine/*`, `app/api/options/*`).
 
 ### Trade tokens
 
@@ -149,7 +149,7 @@ The same routes and validation as SwissCresta Trader's web BFF (`apps/terminal/a
    returns `{token, expiresAt, readOnly, login, account}`. `account` is the engine's account view, without dealer
    fields and with `spreadGroup` added.
 2. **Or log in MT5-style** (the Account tab's "add account login"):
-   `POST trade/login {login, password, server?}` with the bearer token. `server` is `SwissCresta-Live` or `SwissCresta-Demo`.
+   `POST trade/login {login, password, server?}` with the bearer token. `server` is `Aetheris-Live` or `Aetheris-Demo`.
    - A trading password gives full access, and an investor password gives read-only access (`readOnly: true`).
    - Any account works, as in MT5.
    - The answer has the same shape as `trade/sessions`.
@@ -242,7 +242,7 @@ header comment of its route file in `apps/crm/app/api/<family>/…/route.ts`.
 | `notifications` | the bell: inbox, `read`, `clear`, `prefs` |
 | `kyc` | status, `start`, `details`, `documents` (upload), `submit` |
 | `security` | sessions, sign-in history, view-only logins, closure / data-export requests |
-| `support` | chat (`me`, `messages`, `handover`, conversations, `read`, `typing`, rate / resolve), attachments, `stream-ticket`. **Ask SwissCresta AI** is the support assistant in this chat: post a message and the reply streams over the support stream. |
+| `support` | chat (`me`, `messages`, `handover`, conversations, `read`, `typing`, rate / resolve), attachments, `stream-ticket`. **Ask Aetheris Markets AI** is the support assistant in this chat: post a message and the reply streams over the support stream. |
 | `status` | public status page data |
 | `growth` | rewards, points, redeem, cashback, promotions, bonuses, promo codes, contests, banners (hero items included), Events & updates (`posts`, `posts/{id}`), share cards. Uploaded images: `GET <app>/api/growth/media/{id}` (public, no session, immutable) |
 | `partner` | IB dashboard, programme, campaigns, clients, network, commissions, payouts, settings |
@@ -251,7 +251,7 @@ header comment of its route file in `apps/crm/app/api/<family>/…/route.ts`.
 | `academy` | catalogue, chapters, quizzes, exams, certificates, glossary |
 | `reports` | analytics, monthly figures, statements (PDF / CSV / XLSX downloads) |
 | `algo` | strategies, backtests, deployments, marketplace, AI, API keys, webhooks, kill switch |
-| `suitability` | SwissCresta FX Options onboarding: disclosure, accept, quiz |
+| `suitability` | Aetheris Markets FX Options onboarding: disclosure, accept, quiz |
 | `staking` | Staking (Earn): plans, portfolio, history, positions, subscribe (module `staking`, off unless the broker switched it on) |
 
 **Uploads:**

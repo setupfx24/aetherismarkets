@@ -63,7 +63,7 @@ export function TradeMiniChart({ trade, height = 128 }: { trade: ShareTrade; hei
       const c = {
         up: css(el, "--k-up", "#22c55e"),
         down: css(el, "--k-down", "#f04438"),
-        gold: css(el, "--k-gold", "#e9b949"),
+        gold: css(el, "--k-gold", "var(--k-gold)"),
         fg: css(el, "--k-fg-2", "#a1a1aa"),
         fg3: css(el, "--k-fg-3", "#63636e"),
       };

@@ -309,7 +309,7 @@ export function RevenueCard() {
           height={10}
           parts={[
             { value: AB_SPLIT.a, className: "bg-info" },
-            { value: AB_SPLIT.b, className: "bg-gradient-to-r from-ember to-[#ff8a3d]" },
+            { value: AB_SPLIT.b, className: "bg-gradient-to-r from-ember to-[var(--k-ember-2)]" },
           ]}
         />
         <div className="k-num mt-2 flex justify-between font-mono text-[11.5px] text-fg-3">

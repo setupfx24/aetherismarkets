@@ -90,7 +90,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "Abra sua primeira conta para começar a negociar.",
   "empty.noLive": "Nenhuma conta real ainda",
   "empty.noDemo": "Nenhuma conta demo ainda",
-  "empty.liveText": "Abra uma conta real agora e receba seu login e senhas na hora. Deposite nela pela sua carteira SwissCresta.",
+  "empty.liveText": "Abra uma conta real agora e receba seu login e senhas na hora. Deposite nela pela sua carteira Aetheris Markets.",
   "empty.demoText": "Uma conta demo vem com fundos virtuais em preços em tempo real, para você praticar sem risco.",
   "error.unavailableTitle": "As contas de negociação estão indisponíveis",
   "error.unavailableText": "Não foi possível acessar o serviço de negociação. Suas contas e saldos estão seguros; tente novamente em instantes.",
@@ -112,13 +112,13 @@ const accounts: NsMessages<"accounts"> = {
   // Plataformas
   "platform.mt5Compatible": "Compatível com MT5",
   "platform.title": "Negocie de qualquer lugar",
-  "platform.text": "SwissCresta WebTerminal, MetaTrader 5 para desktop e celular — um login, as mesmas credenciais.",
+  "platform.text": "Aetheris Markets WebTerminal, MetaTrader 5 para desktop e celular — um login, as mesmas credenciais.",
   "platform.downloading": "Baixando o MetaTrader 5",
   "platform.mt5Desktop": "MT5 desktop",
 
   // Tipos de conta
   "types.title": "Tipos de conta",
-  "types.subtitle": "Os mesmos instrumentos e o SwissCresta Trader em todos os tipos. Escolha a precificação e o modo de posição ideais para você.",
+  "types.subtitle": "Os mesmos instrumentos e o Aetheris Trader em todos os tipos. Escolha a precificação e o modo de posição ideais para você.",
   "types.footer": "Proteção contra saldo negativo em todas as contas · A alavancagem só pode ser alterada sem posições abertas · Saldos demo podem ser recarregados algumas vezes por dia.",
   "compare.title": "Compare os tipos de conta",
   "compare.subtitle": "Os mesmos instrumentos, plataformas e proteção — escolha a precificação que combina com seu estilo.",
@@ -155,7 +155,7 @@ const accounts: NsMessages<"accounts"> = {
   "mockFeature.ecn.0": "Spreads brutos a partir de 0.0 pips",
   "mockFeature.ecn.1": "Execução a mercado, alta liquidez",
   // EAs = Expert Advisors
-  "mockFeature.ecn.2": "Ideal para EAs e scalping",
+  "mockFeature.ecn.2": "Ideal para EAs",
   "mockFeature.cent.0": "Saldos em USC (×100)",
   "mockFeature.cent.1": "Risco micro, execuções reais",
   "mockFeature.cent.2": "Somente hedging",
@@ -163,7 +163,7 @@ const accounts: NsMessages<"accounts"> = {
   // Linha da conta e menu de ações
   "row.trade": "Negociar",
   "row.refill": "Recarregar",
-  "row.cantOpenTrader": "Esta conta não pode ser aberta no SwissCresta Trader",
+  "row.cantOpenTrader": "Esta conta não pode ser aberta no Aetheris Trader",
   "row.openPositions": { one: "{count} posição aberta", other: "{count} posições abertas" },
   "row.pendingOrders": { one: "{count} ordem pendente", other: "{count} ordens pendentes" },
   // Seguido do valor de lucro/prejuízo flutuante
@@ -198,7 +198,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "conta cent (USC)",
   "fund.depositUsdt": "Depositar USDT",
   "fund.transferFromWallet": "Transferir da carteira",
-  "fund.fromWallet": "Depositado a partir da sua carteira SwissCresta",
+  "fund.fromWallet": "Depositado a partir da sua carteira Aetheris Markets",
   "fund.text": "Deposite USDT via BNB Chain ou TRON na sua carteira e depois transfira para esta conta na hora. O USDT é creditado 1:1 em USD.",
   "fund.textCent": "Deposite USDT via BNB Chain ou TRON na sua carteira e depois transfira para esta conta na hora. O USDT é creditado 1:1 em USD e exibido ×100 em USC em uma conta cent.",
 
@@ -254,7 +254,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "Conta sem swap (islâmica)",
   "wizard.swapFreeText": "Sem swaps overnight. Uma taxa administrativa fixa pode ser aplicada após 5 noites em alguns instrumentos.",
   "wizard.setPasswordTitle": "Defina uma senha de negociação",
-  "wizard.setPasswordSubtitle": "Sua senha master para o MT5 e o terminal SwissCresta. Uma senha de investidor (somente leitura) é gerada para você.",
+  "wizard.setPasswordSubtitle": "Sua senha master para o MT5 e o terminal Aetheris Markets. Uma senha de investidor (somente leitura) é gerada para você.",
   // <client> e <risk> envolvem links; manter as tags
   "wizard.agreeMock": "Concordo com o <client>Contrato do Cliente</client> e a <risk>Divulgação de Riscos</risk> e entendo que CFDs apresentam alto risco de perda de dinheiro.",
   "wizard.clientAgreementOpened": "Contrato do cliente aberto",
@@ -288,10 +288,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "Pratique sem risco com preços em tempo real.",
   "kind.liveTextMock": "Negocie nos mercados reais com dinheiro real. Deposite na hora a partir da sua carteira USDT.",
   "kind.demoTextMock": "Pratique sem risco com fundos virtuais em preços em tempo real.",
-  "kind.live.point1": "Execução real no SwissCresta-Live",
+  "kind.live.point1": "Execução real no Aetheris-Live",
   "kind.live.point2": "Começa com saldo zero; depósitos pela sua carteira",
   "kind.live.point3": "Login e senhas emitidos na hora",
-  "kind.live.mock1": "Execução real nos servidores SwissCresta-Live",
+  "kind.live.mock1": "Execução real nos servidores Aetheris-Live",
   "kind.live.mock2": "Depósito instantâneo em USDT, 1:1 com USD",
   "kind.live.mock3": "Saque seus lucros a qualquer momento (após o KYC)",
   "kind.demo.virtualFunds": "Fundos virtuais (padrão {amount})",
@@ -307,12 +307,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Conta criada
   "created.title": "Sua conta está pronta",
-  "created.liveText": "Ela começa com saldo zero. Deposite nela pela sua carteira SwissCresta e depois entre no SwissCresta Trader com estas credenciais.",
+  "created.liveText": "Ela começa com saldo zero. Deposite nela pela sua carteira Aetheris Markets e depois entre no Aetheris Trader com estas credenciais.",
   "created.demoText": "Carregada com {amount} em fundos virtuais.",
   "created.demoExpires": "Expira após {days} dias sem login no terminal.",
   "created.liveTextMock": "Deposite a partir da sua carteira USDT e comece a negociar em segundos.",
   "created.demoTextMock": "Carregada com {amount} em fundos virtuais. Expira em {days} dias.",
-  "created.openInTrader": "Abrir no SwissCresta Trader",
+  "created.openInTrader": "Abrir no Aetheris Trader",
   "created.openTerminal": "Abrir terminal",
   "created.viewAccount": "Ver conta",
   "created.credentials": "Credenciais de login",
@@ -334,7 +334,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "Você atingiu o número máximo de contas deste tipo.",
   "error.invalid_leverage": "Esta alavancagem não está disponível para o grupo da conta.",
   "error.unavailable": "O serviço de negociação está indisponível. Tente novamente em instantes.",
-  "toast.openTraderFailed": "Não foi possível abrir o SwissCresta Trader",
+  "toast.openTraderFailed": "Não foi possível abrir o Aetheris Trader",
   "toast.exportStarted": "Exportação do relatório iniciada",
   // {kind} é "negociações" ou "extrato" (export.trades / export.ledger)
   "toast.exportDesc": "#{login} · {kind} · CSV, horários em UTC",
@@ -411,7 +411,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "Uma conta encerrada não pode ser restaurada por você. Se talvez precise dela de novo, exclua (arquive) em vez de encerrar.",
   "close.blocked": "Esta conta não pode ser encerrada agora",
   "close.finalTitle": "O encerramento é definitivo",
-  "close.final1": "Negociação, transferências e login no SwissCresta Trader são interrompidos para sempre, e o número de login nunca é reutilizado.",
+  "close.final1": "Negociação, transferências e login no Aetheris Trader são interrompidos para sempre, e o número de login nunca é reutilizado.",
   "close.final2": "Extratos e histórico continuam disponíveis em Contas › Arquivadas.",
   "close.final3": "Nossa equipe de compliance analisa a solicitação e avisa você por e-mail e nas notificações.",
   "close.whyTitle": "Por que você está encerrando esta conta?",
@@ -519,7 +519,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "Inativa",
   "history.zip": "Baixar o histórico completo (ZIP)",
 
-  // SwissCresta FX Options in trade history, positions, orders and exports
+  // Aetheris Markets FX Options in trade history, positions, orders and exports
   "opt.tag": "Opção",
   "opt.call": "Call",
   "opt.put": "Put",
@@ -535,7 +535,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "Opções",
   "opt.emptyOptions": "Nenhuma operação com opções neste período",
-  "opt.emptyOptionsText": "As opções que você compra ou vende no SwissCresta Trader aparecem aqui, com o modo como cada uma terminou: fechada, expirada ou desativada (knock-out).",
+  "opt.emptyOptionsText": "As opções que você compra ou vende no Aetheris Trader aparecem aqui, com o modo como cada uma terminou: fechada, expirada ou desativada (knock-out).",
   "opt.emptyCfd": "Nenhuma operação com CFD neste período",
   "opt.truncated": "Mostrando as {count} operações correspondentes mais recentes. Escolha um período mais curto para ver as anteriores.",
   // How a deal was closed
@@ -557,7 +557,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "Liquidação de opção",
   "ledgerKind.option_rebate": "Rebate de maker",
 
-  // Products: an account trades CFDs or SwissCresta FX Options, never both
+  // Products: an account trades CFDs or Aetheris Markets FX Options, never both
   "label.product": "Produto",
   "product.cfd": "CFD",
   "product.options": "Opções",
@@ -570,7 +570,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "Gráficos, negociação com um clique e copy trading",
   "product.optionsPoint1": "Calls, puts, spreads e opções com barreira",
   "product.optionsPoint2": "Vencimentos diários, semanais e mensais",
-  "product.optionsPoint3": "Abre o SwissCresta Trader direto no modo opções",
+  "product.optionsPoint3": "Abre o Aetheris Trader direto no modo opções",
   "product.cfdOnly": "Esta é uma conta de CFD: opções são negociadas em uma conta de opções.",
   "product.optionsOnly": "Esta é uma conta de opções: a negociação de CFDs não está disponível nela.",
   "product.noOptionsAccount": "Você ainda não tem uma conta de opções. Abra uma na Área do Cliente.",

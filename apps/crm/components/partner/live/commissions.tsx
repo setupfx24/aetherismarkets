@@ -36,7 +36,7 @@ import {
   formatMoney,
   type Column,
 } from "@/components/kit";
-// engine symbols include SwissCresta FX Options series codes, which @ezymex/ui SymbolAvatar / SymbolCell (static list) throw on
+// engine symbols include Aetheris Markets FX Options series codes, which @ezymex/ui SymbolAvatar / SymbolCell (static list) throw on
 import { TradeSymbolAvatar as SymbolAvatar, symbolLabel } from "@/components/trading/instrument";
 import { Trans, tr, useT } from "@ezymex/i18n/react";
 import type { MessageKey } from "@ezymex/i18n";

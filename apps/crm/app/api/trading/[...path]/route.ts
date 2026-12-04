@@ -20,7 +20,7 @@ import { dealCommission, dealPremiumsUsd, isOptionTrade, matchesInstrument, opti
 //                                            group only while the broker's Options module is on
 //   GET  accounts/{login}                    {account, positions[], orders[]}
 //   GET  accounts/{login}/history?from&to&page&limit[&instrument=option|cfd]
-//                                            instrument: only SwissCresta FX Options deals (or only CFD deals); the BFF pages
+//                                            instrument: only Aetheris Markets FX Options deals (or only CFD deals); the BFF pages
 //                                            through the period itself so the paging and totals match the filter
 //   GET  accounts/{login}/ledger?from&to&page&limit
 //   GET  accounts/{login}/export?kind=history|ledger&from&to[&instrument=option|cfd]   CSV download (times in UTC)
@@ -526,7 +526,7 @@ async function exportCsv(req: NextRequest, user: GatewayUser, login: string) {
   let table: (string | number | null | undefined)[][];
   let textCols: ReadonlySet<number>;
   if (kind === "history") {
-    // SwissCresta FX Options deals: Volume = contracts, Price / Open price = premium per unit of the underlying (quote
+    // Aetheris Markets FX Options deals: Volume = contracts, Price / Open price = premium per unit of the underlying (quote
     // currency); the option columns give the terms and the premiums in USD per contract
     const usdFactor = rows.some((d) => isOptionTrade(d as unknown as DealRow)) ? await accountUsdFactor(req, user, login) : 1;
     head = ["Time (UTC)", "Deal", "Position", "Order", "Symbol", "Type", "Direction", "Volume", "Price", "Open price", "Open time (UTC)", "Commission", "Swap", "Profit", "Reason", "Comment", "Instrument", "Underlying", "Call/Put", "Strike", "Expiry", "Quote currency", "Premium per contract (USD)", "Open premium per contract (USD)"];
@@ -556,7 +556,7 @@ async function exportCsv(req: NextRequest, user: GatewayUser, login: string) {
     const { bytes } = buildTablePdf(head, table, {
       title: kind === "history" ? "Trade history" : "Ledger",
       subtitle: `Account ${login} · ${period} · times in UTC`,
-      footer: "SwissCresta",
+      footer: "Aetheris Markets",
     });
     return new NextResponse(bytes, {
       status: 200,

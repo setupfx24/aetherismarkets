@@ -314,8 +314,8 @@ function RevShareCalculator() {
             <Input value={pct} onChange={(e) => setPct(e.target.value)} trailing={<span className="text-[12px]">%</span>} inputClassName="k-num" />
           </Field>
         </div>
-        <div className="relative overflow-hidden rounded-[16px] border border-gold/25 bg-[radial-gradient(120%_120%_at_100%_0%,rgba(233,185,73,.16),transparent_60%)] p-5">
-          <div className="k-label">Rev-share payout to SwissCresta</div>
+        <div className="relative overflow-hidden rounded-[16px] border border-gold/25 bg-[radial-gradient(120%_120%_at_100%_0%,rgba(var(--k-gold-rgb),.16),transparent_60%)] p-5">
+          <div className="k-label">Rev-share payout to Aetheris Markets</div>
           <div className="mt-2 text-[32px] font-semibold leading-none tracking-tight text-gold">
             <Money value={payout} decimals={2} countUp={false} />
           </div>

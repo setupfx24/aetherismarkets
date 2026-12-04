@@ -119,7 +119,7 @@ function Evidence({ v }: { v: Violation }) {
         ["Rule", VIOLATION_LABEL[v.type]],
         ["Measured", v.metric],
         ["Threshold", v.type === "consistency" ? "40% of cycle profit" : v.type === "news" ? "No trades ±2 min of red-folder news" : v.type === "weekend" ? "Flat by Fri 23:55" : "No size escalation after losses"],
-        ["Engine", "SwissCresta Risk · rule v3.4"],
+        ["Engine", "Aetheris Markets Risk · rule v3.4"],
       ]}
     />
   );

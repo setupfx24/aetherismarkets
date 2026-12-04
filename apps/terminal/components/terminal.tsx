@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { ACCOUNTS, INSTRUMENT_MAP, priceFeed } from "@ezymex/mock";
 import { LogoMark } from "@ezymex/ui";
 import { tr, useT } from "@ezymex/i18n/react";
@@ -9,10 +9,9 @@ import { toast } from "@/lib/notify";
 import { TerminalProvider, engineSession, guestSession, readActive, readSession, savedCharts, useTerminal, writeActive, writeSession, type Session } from "@/lib/store";
 import { prefetchHistory } from "@/components/chart/engine";
 import { tvCharts } from "@/lib/tv/loader";
-import { CLIENT_AREA, GUEST_MODE } from "@/lib/guest";
+import { CLIENT_AREA, GUEST_MODE, launch, launchSucceeded } from "@/lib/guest";
 import { engineApi } from "@/lib/engine/client";
 import type { SessionInfo } from "@/lib/engine/types";
-import { LoginDialog } from "./dialogs/login-dialog";
 import { startMarket } from "@/lib/market";
 import { DesktopTerminal } from "./shell/desktop";
 import { useHotkeys } from "./shell/hotkeys";
@@ -41,7 +40,7 @@ function useIsMobile() {
 
 export function Splash({ text }: { text?: string }) {
   const t = useT();
-  const label = text ?? (GUEST_MODE ? t("trader.splash.connecting", { server: "SwissCresta" }) : t("trader.splash.connecting", { server: "SwissCresta-Live01" }));
+  const label = text ?? (GUEST_MODE ? t("trader.splash.connecting", { server: "Aetheris Markets" }) : t("trader.splash.connecting", { server: "Aetheris Markets-Live01" }));
   return (
     <div className="grid h-dvh place-items-center bg-page">
       <div className="flex flex-col items-center gap-3">
@@ -49,7 +48,7 @@ export function Splash({ text }: { text?: string }) {
           <LogoMark size={22} className="text-fg" />
         </span>
         <div className="text-[13px] font-semibold">
-          SwissCresta <span className="font-normal text-fg-2">Trader</span>
+          Aetheris Markets <span className="font-normal text-fg-2">Trader</span>
         </div>
         <div className="flex items-center gap-2 font-mono text-[11px] text-fg-3">
           <span className="size-1.5 rounded-full bg-ember" />
@@ -76,7 +75,8 @@ function followLink<A extends { login: string; type: string; product?: string | 
 /**
  * Live builds pick the session from the trading engine: `?sso=<token>` (Client Area Trade button) is
  * redeemed by the BFF first; then every login this browser holds (HttpOnly cookie) is listed and the
- * active one is `?account=`, else the last one shown, else the newest. No login → guest chart mode.
+ * active one is `?account=`, else the last one shown, else the newest. No login → back to the Client Area's
+ * launcher, which returns with a fresh SSO token (there is no terminal login); guest chart mode only if that fails.
  * A link for the other product (`want`) opens one of this browser's logins of that product instead, if any.
  */
 async function liveEntry(sp: URLSearchParams, want: TradeMode | null): Promise<{ session: Session; sessions: SessionInfo[]; note: LinkNote | null }> {
@@ -97,9 +97,12 @@ async function liveEntry(sp: URLSearchParams, want: TradeMode | null): Promise<{
   if (!list.ok) toast.error(tr("trader.toast.serverUnavailable"), { description: tr("trader.toast.serverUnavailableHint") });
   const chosen = sessions.find((x) => x.login === prefer) ?? sessions.find((x) => x.login === readActive()) ?? sessions[0];
   if (!chosen) {
-    if (prefer && !sso) window.location.replace(`/login?login=${encodeURIComponent(prefer)}`);
+    // no login form here: the Client Area's launcher signs the client straight back in (one-time SSO). The guard in
+    // launch() stops a loop when it can't (no account yet, signed out of the Client Area): then guest chart mode.
+    if (list.ok && launch({ login: prefer, symbol: sp.get("symbol"), side: sp.get("side"), mode: sp.get("mode"), u: sp.get("u") })) return new Promise<never>(() => {});
     return { session: guestSession(), sessions: [], note: null };
   }
+  launchSucceeded();
   const views = sessions.map((x) => ({ x, login: x.login, type: x.account?.type ?? "", product: x.account?.product }));
   const link = followLink(views, views.find((v) => v.x === chosen), want);
   const pick = link.pick?.x ?? chosen;
@@ -109,14 +112,13 @@ async function liveEntry(sp: URLSearchParams, want: TradeMode | null): Promise<{
 
 /**
  * Entry. Live builds: see liveEntry(). Demo builds: SSO via `?account=` (from the Client Area), else a
- * saved session, else /login.
+ * saved session, else the first sample account. There is no terminal login page.
  * `?symbol=` opens that symbol in the active chart; `?side=buy|sell` opens a prefilled order. The account's product
  * decides CFD or Options: `?mode=options|cfd` (and a CFD `?symbol=` on an Options account) moves to the client's
  * account of that product when there is one, never forces the mode (lib/options/mode.ts).
  */
 export function Terminal() {
   const sp = useSearchParams();
-  const router = useRouter();
   const [session, setSession] = React.useState<Session | null>(null);
   const [sessions, setSessions] = React.useState<SessionInfo[]>([]);
   const [note, setNote] = React.useState<LinkNote | null>(null);
@@ -157,7 +159,7 @@ export function Terminal() {
     } else if (acc) {
       const a = ACCOUNTS.find((x) => x.login === acc);
       if (!a) {
-        router.replace(`/login?error=unknown&login=${encodeURIComponent(acc)}`);
+        window.location.replace(CLIENT_AREA);
         return;
       }
       s = { login: a.login, investor: false, server: a.server, via: "sso", at: Date.now() };
@@ -165,8 +167,10 @@ export function Terminal() {
     } else {
       s = readSession();
       if (!s || !ACCOUNTS.some((x) => x.login === s!.login)) {
-        router.replace("/login");
-        return;
+        // no terminal login: open on the first sample account
+        const a = ACCOUNTS[0];
+        s = { login: a.login, investor: false, server: a.server, via: "sso", at: Date.now() };
+        writeSession(s);
       }
     }
     // a link for the other product: the client's sample account of that product
@@ -196,7 +200,7 @@ export function Terminal() {
 
   if (!session) return <Splash />;
   return (
-    <TerminalProvider initialSession={session} engineSessions={sessions} guestMode={intent.want} onLogout={(to) => (GUEST_MODE ? window.location.replace(to ?? "/login?logout=1") : router.replace("/login?logout=1"))}>
+    <TerminalProvider initialSession={session} engineSessions={sessions} guestMode={intent.want} onLogout={() => (GUEST_MODE ? launch({ login: session.login }) || window.location.replace(CLIENT_AREA) : window.location.replace(CLIENT_AREA))}>
       <Shell intent={intent} note={note} />
     </TerminalProvider>
   );
@@ -239,7 +243,6 @@ function Shell({ intent, note }: { intent: { symbol: string | null; side: string
       <IndicatorDialogs />
       <ShareLayer />
       <ConfirmLayer />
-      {T.live && <LoginDialog />}
     </>
   );
 }

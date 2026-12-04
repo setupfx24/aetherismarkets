@@ -86,7 +86,7 @@ export function sampleFor(e: ApiEndpoint, lang: SampleLang) {
     return [...head, `resp = client.${fn}("${path}")`, `print(resp.json())  # ${e.title.toLowerCase()}`].join("\n");
   }
   const fn = e.method === "DELETE" ? "del" : e.method.toLowerCase();
-  const head = [`import { SwissCresta } from "@ezymex/sdk";`, ``, `const ezymex = new SwissCresta({ key: "kk_live_EXAMPLE1", secret: process.env.EZYMEX_SECRET });`, ``];
+  const head = [`import { Aetheris Markets } from "@ezymex/sdk";`, ``, `const ezymex = new Aetheris Markets({ key: "kk_live_EXAMPLE1", secret: process.env.EZYMEX_SECRET });`, ``];
   if (body) {
     const kv = Object.entries(body).map(([k, v]) => `  ${k}: ${typeof v === "string" ? `"${v}"` : String(v)},`);
     return [...head, `const res = await ezymex.${fn}("${path}", {`, ...kv, `});`, `console.log(res.status, res.data);`].join("\n");

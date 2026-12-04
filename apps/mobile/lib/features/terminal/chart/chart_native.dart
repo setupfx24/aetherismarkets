@@ -2,7 +2,7 @@
 // preview (webview_flutter has no web implementation) and widget tests. Candles / bars / line / area + volume (rising
 // blue, falling red), the OHLC legend with a row per indicator (tap: the indicator menu; only moving averages are drawn
 // here), the bid / ask lines, trade lines with their chips at the price scale (tap, ×, vertical drag, the P&L on them,
-// the S / T handles that drag out a stop, checked against the price like the page), the SwissCresta K in the corner,
+// the S / T handles that drag out a stop, checked against the price like the page), the Aetheris Markets K in the corner,
 // horizontal pan, long press. The product chart on Android is the lightweight-charts page (chart_webview.dart).
 import 'dart:async';
 import 'dart:convert';

@@ -44,10 +44,10 @@ function Podium() {
     <div className="grid grid-cols-3 gap-3">
       {top.map((p, i) => (
         <div key={p.code} className={cn("k-row relative flex flex-col items-center overflow-hidden px-3 pb-4 pt-5 text-center", i === 0 && "border-gold/30")}>
-          {i === 0 && <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(233,185,73,0.22),transparent)]" />}
+          {i === 0 && <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(var(--k-gold-rgb),0.22),transparent)]" />}
           <div className="relative">
             <Avatar src={p.person.photo} name={p.person.name} size={i === 0 ? 56 : 48} />
-            <span className="k-num absolute -bottom-1 -right-1 grid size-5 place-items-center rounded-full text-[10px] font-bold text-[#1a1204] ring-2 ring-surface-2" style={{ background: MEDAL[i] }}>
+            <span className="k-num absolute -bottom-1 -right-1 grid size-5 place-items-center rounded-full text-[10px] font-bold text-white ring-2 ring-surface-2" style={{ background: MEDAL[i] }}>
               {i + 1}
             </span>
           </div>

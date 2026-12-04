@@ -245,7 +245,7 @@ export interface Contest {
   name: string;
   description: string;
   kind: "demo" | "live";
-  /** What is traded: CFDs (lots) or SwissCresta FX Options (contracts, O36). Older services omit it (= cfd). */
+  /** What is traded: CFDs (lots) or Aetheris Markets FX Options (contracts, O36). Older services omit it (= cfd). */
   instrument?: "cfd" | "options" | string;
   /** Options contests: minimum opening premium per trade (USD) for a trade to add volume and count; null = none. */
   minPremium?: number | null;
@@ -578,7 +578,7 @@ export function optionStrikeLabel(o: Pick<ShareOption, "series" | "strike">): st
   return String(+o.strike.toFixed(6));
 }
 
-/** A SwissCresta FX Options contest (O36): only option trades count, volume in contracts. */
+/** A Aetheris Markets FX Options contest (O36): only option trades count, volume in contracts. */
 export const isOptionsContest = (c: Pick<Contest, "instrument">) => c.instrument === "options";
 
 /** Groups that never trade options (copy-trading followers, PAMM, MAM, prop), same rule as the engine. */

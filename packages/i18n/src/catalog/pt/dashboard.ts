@@ -6,9 +6,9 @@ const dashboard: NsMessages<"dashboard"> = {
   "greeting.afternoon": "Boa tarde, {name}",
   "greeting.evening": "Boa noite, {name}",
   "greeting.welcome": "Bem-vindo, {name}",
-  "subtitle.live": "Bem-vindo à SwissCresta. Veja sua conta e os mercados de hoje.",
+  "subtitle.live": "Bem-vindo à Aetheris Markets. Veja sua conta e os mercados de hoje.",
   "subtitle.demo": "Veja o desempenho das suas contas hoje.",
-  launchTrader: "Abrir o SwissCresta Trader",
+  launchTrader: "Abrir o Aetheris Trader",
   openTerminal: "Abrir terminal de negociação",
 
   // Primeiros passos
@@ -63,7 +63,7 @@ const dashboard: NsMessages<"dashboard"> = {
   "account.memberSince": "Membro desde",
   "account.profile": "Perfil",
 
-  // Banner do SwissCresta Trader
+  // Banner do Aetheris Trader
   "trader.chip": "Preços em tempo real",
   "trader.text": "Cotações e gráficos em tempo real para {count} instrumentos de forex, metais, índices, energia, cripto e ações. Funciona no navegador, sem instalar nada.",
 
@@ -217,7 +217,7 @@ const dashboard: NsMessages<"dashboard"> = {
   "home.marketsTitle": "Mercados",
   "home.moreTitle": "Mais para você",
 
-  // Ask SwissCresta AI on the Overview
+  // Ask Aetheris Markets AI on the Overview
   "ai.title": "Pergunte ao {name}",
   "ai.subtitle": "Respostas instantâneas sobre sua conta, depósitos e trading.",
   "ai.placeholder": "Pergunte qualquer coisa sobre sua conta ou trading…",

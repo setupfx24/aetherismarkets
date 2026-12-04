@@ -1,6 +1,6 @@
 "use client";
 
-// "Market-maker rules": the public disclosure of how the SwissCresta market maker quotes on the options order book
+// "Market-maker rules": the public disclosure of how the Aetheris Markets market maker quotes on the options order book
 // (docs/OPTIONS-EXCHANGE.md §4): the same rules as every client (no priority, no early view, no last look, firm
 // quotes, never takes liquidity), what it does near the cut (the disclosed liquidity-provider exemption: it may keep
 // quoting until one minute before the cut, while clients can only close in the last 15 minutes), when it withdraws,

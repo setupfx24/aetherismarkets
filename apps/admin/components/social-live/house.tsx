@@ -4,7 +4,7 @@
  * House accounts (Social & Algo → House accounts). Platform-owned accounts that each run one automated strategy
  * on a live account through the ALGO runtime, so copy trading and the strategy marketplace are not empty at
  * launch. Their track record is only what they trade live; clients see them labelled "House strategy ·
- * Operated by SwissCresta". The backtest shown here is a backtest (simulated), never presented as live history.
+ * Operated by Aetheris Markets". The backtest shown here is a backtest (simulated), never presented as live history.
  *
  * Data: /api/house/* (app/api/house/[...path]/route.ts) → algo service /v1/admin/house/*.
  */
@@ -450,7 +450,7 @@ export function LiveHousePage() {
 
           <p className="mt-4 max-w-3xl text-[12px] leading-relaxed text-fg-3">
             House capital is booked on the ledger as <span className="font-mono">house_capital</span>, never as a client deposit, so it is not counted in deposit or FTD reports. House users cannot sign in and are left out of client lists. Clients see every house account labelled
-            &ldquo;House strategy · Operated by SwissCresta&rdquo; on the leaderboard, the master profile, their subscriptions and the marketplace.
+            &ldquo;House strategy · Operated by Aetheris Markets&rdquo; on the leaderboard, the master profile, their subscriptions and the marketplace.
           </p>
         </>
       )}

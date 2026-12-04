@@ -179,7 +179,7 @@ fn ctx(bearer: Option<&str>) -> Ctx {
 }
 
 async fn user(db: &TestDb, email: &str) -> i64 {
-    let hash = crypto::hash_password("SwissCresta@2026").unwrap();
+    let hash = crypto::hash_password("Aetheris Markets@2026").unwrap();
     sqlx::query_scalar(
         "INSERT INTO users (tenant_id, email, password_hash, first_name, last_name, phone_dial, phone, country, date_of_birth,
                             referral_code, terms_accepted_at, email_verified_at, utm_source, landing_page)
@@ -309,7 +309,7 @@ async fn hide_and_unhide_only_change_the_back_office_view() {
     assert_eq!((d["user"]["hidden_reason"].as_str(), d["user"]["hidden_by"].as_str()), (Some("QA test account"), Some("Staff admin")));
 
     // the client signs in as before; the mirrors get the flag
-    let r = crate::client_auth::login(st(), ctx(None), Ok(Json(crate::client_auth::LoginReq { email: "hide.a@example.com".into(), password: "SwissCresta@2026".into() }))).await;
+    let r = crate::client_auth::login(st(), ctx(None), Ok(Json(crate::client_auth::LoginReq { email: "hide.a@example.com".into(), password: "Aetheris Markets@2026".into() }))).await;
     assert!(r.is_ok(), "a hidden client can still sign in");
     let f = feed(&db).await;
     assert_eq!(f.iter().find(|u| u["id"] == a).unwrap()["hidden"], true);
@@ -431,9 +431,9 @@ async fn anonymize_keeps_the_record_and_erases_the_person() {
     // sign-in is impossible: sessions and view-only logins ended, the old address and the password lead nowhere
     assert!(identity::resolve_session(st, &ctx(Some(&client_tok)), Kind::User).await.is_err());
     assert_eq!(db.count("SELECT count(*) FROM client_viewers WHERE user_id = $1 AND revoked_at IS NULL", uid).await, 0);
-    let login = crate::client_auth::login(State(st.clone()), ctx(None), Ok(Json(crate::client_auth::LoginReq { email: "anon.me@example.com".into(), password: "SwissCresta@2026".into() }))).await;
+    let login = crate::client_auth::login(State(st.clone()), ctx(None), Ok(Json(crate::client_auth::LoginReq { email: "anon.me@example.com".into(), password: "Aetheris Markets@2026".into() }))).await;
     assert!(matches!(login, Err(ApiError::InvalidCredentials)));
-    assert!(!crypto::verify_password("SwissCresta@2026", &g("password_hash").unwrap()));
+    assert!(!crypto::verify_password("Aetheris Markets@2026", &g("password_hash").unwrap()));
     // KYC erased (rows and files), the open closure request completed, the referee keeps the link
     assert_eq!(db.count("SELECT count(*) FROM kyc_cases WHERE user_id = $1", uid).await, 0);
     assert!(!file.exists());

@@ -192,7 +192,7 @@ const kyc: NsMessages<"kyc"> = {
   "review.missing": "ขาดหาย",
   "review.flagged": "ถูกทำเครื่องหมายเพื่อตรวจสอบ",
   "review.passed": "ผ่านการตรวจสอบ",
-  "review.consent": "ข้าพเจ้ายืนยันว่าเอกสารเป็นของจริงและเป็นของข้าพเจ้า (หรือของบริษัทและเจ้าหน้าที่บริษัท) และยินยอมให้ SwissCresta ตรวจสอบตัวตนและคัดกรอง AML",
+  "review.consent": "ข้าพเจ้ายืนยันว่าเอกสารเป็นของจริงและเป็นของข้าพเจ้า (หรือของบริษัทและเจ้าหน้าที่บริษัท) และยินยอมให้ Aetheris Markets ตรวจสอบตัวตนและคัดกรอง AML",
 
   // More information requested by the review team
   "moreInfo.title": "เราต้องการข้อมูลเพิ่มเติมเล็กน้อยจากคุณ",
@@ -355,7 +355,7 @@ const kyc: NsMessages<"kyc"> = {
   // Client-side fallback errors
   "error.sessionEnded": "เซสชันของคุณสิ้นสุดแล้ว",
   "error.generic": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
-  "error.network": "ไม่สามารถเชื่อมต่อ SwissCresta ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+  "error.network": "ไม่สามารถเชื่อมต่อ Aetheris Markets ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "error.uploadFailed": "อัปโหลดไม่สำเร็จ โปรดลองอีกครั้ง",
   "error.uploadInterrupted": "การอัปโหลดถูกขัดจังหวะ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
 

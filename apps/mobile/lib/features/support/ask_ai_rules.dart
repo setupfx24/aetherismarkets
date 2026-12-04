@@ -1,4 +1,4 @@
-// Where an "Ask SwissCresta AI" question can go (port of apps/crm/lib/ask-ai.ts, pure; tested like
+// Where an "Ask Aetheris Markets AI" question can go (port of apps/crm/lib/ask-ai.ts, pure; tested like
 // apps/crm/tests/ask-ai.test.mjs in test/c1_support_test.dart).
 //
 // The support service keeps ONE open conversation per client (status <> 'resolved'), a client message always lands in

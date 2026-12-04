@@ -2,7 +2,7 @@
 
 /**
  * Options › Combo RFQs (docs/OPTIONS-EXCHANGE.md §5, decision O49): strategies traded by request for quote. A client
- * sends the legs and a size (open 30 s); the SwissCresta market maker always answers with a firm net bid / ask per strategy
+ * sends the legs and a size (open 30 s); the Aetheris Markets market maker always answers with a firm net bid / ask per strategy
  * unit (valid a few seconds, refreshed after that) and reserves for its worst side; accepting fills every leg at once
  * in one journal entry, or nothing. Live every 5 seconds: the open requests with the MM's current quote, and the
  * recent ones with their outcome.
@@ -91,7 +91,7 @@ export function RfqsPage() {
     <div className="pb-10">
       <PageHeader
         title="Combo RFQs"
-        subtitle="Strategies on the order book trade by request for quote: the SwissCresta market maker answers every request with a firm net price, and an accept fills every leg at once or nothing."
+        subtitle="Strategies on the order book trade by request for quote: the Aetheris Markets market maker answers every request with a firm net price, and an accept fills every leg at once or nothing."
         actions={
           <>
             <Segmented size="sm" value={kind} onChange={setKind} options={KIND_OPTIONS} />

@@ -1,6 +1,6 @@
 "use client";
 
-// The options instruments list: where Market Watch sits in CFD mode. Every underlying of SwissCresta FX Options with its
+// The options instruments list: where Market Watch sits in CFD mode. Every underlying of Aetheris Markets FX Options with its
 // spot, daily change and ATM implied vol, grouped by asset class; the ones not open here yet (NZDUSD…) are listed
 // as "soon". Picking one sets the underlying of the chain, the chart and the ticket.
 import * as React from "react";
@@ -84,7 +84,7 @@ export function InstrumentList({ mobile, onPick }: { mobile?: boolean; onPick?: 
   const listed = new Map<string, OptionUnderlying>(list.map((x) => [x.symbol, x]));
   const items: Item[] = [
     ...list.map((x) => ({ symbol: x.symbol, name: x.name, assetClass: x.assetClass, atmVol: x.atmVol, listed: true })),
-    // every underlying of SwissCresta FX Options; the ones not open here yet show as "soon"
+    // every underlying of Aetheris Markets FX Options; the ones not open here yet show as "soon"
     ...OPTION_UNDERLYINGS.filter((x) => !listed.has(x.symbol)).map((x) => ({ symbol: x.symbol, name: x.name, assetClass: x.assetClass, atmVol: null, listed: false })),
   ];
   // live accounts and guests: only underlyings that trade live (lib/scope.ts; today every underlying is a core market)

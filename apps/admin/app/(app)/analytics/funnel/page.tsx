@@ -75,7 +75,7 @@ function CountryTable({ scale }: { scale: number }) {
                   return (
                     <td key={s.key} className="px-1 py-0.5">
                       <div
-                        className={cn("k-num mx-auto grid h-8 max-w-[92px] place-items-center rounded-[10px] text-[12px] font-medium transition-transform group-hover:scale-[1.03]", t > 0.55 ? "text-[#1a1204]" : "text-fg")}
+                        className={cn("k-num mx-auto grid h-8 max-w-[92px] place-items-center rounded-[10px] text-[12px] font-medium transition-transform group-hover:scale-[1.03]", t > 0.55 ? "text-white" : "text-fg")}
                         style={{ background: heat(t) }}
                       >
                         {(v * 100).toFixed(1)}%
@@ -143,7 +143,7 @@ function TimeToFtd({ scale }: { scale: number }) {
             <div key={b.bucket} className="relative flex h-full flex-1 flex-col items-center justify-end" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
               <div className={cn("k-num mb-1.5 text-[11px] transition-colors", on ? "text-fg" : "text-fg-3")}>{((b.count / total) * 100).toFixed(0)}%</div>
               <motion.div
-                className={cn("w-full max-w-12 rounded-[10px] border", i < 3 ? "border-ember/40 bg-gradient-to-b from-[#ff8a3d] to-[#b8330f]" : "border-line bg-gradient-to-b from-surface-3 to-surface-2", on && "shadow-[0_0_30px_-6px_rgba(255,90,31,0.7)]")}
+                className={cn("w-full max-w-12 rounded-[10px] border", i < 3 ? "border-ember/40 bg-gradient-to-b from-[var(--k-ember-2)] to-[var(--k-ember)]" : "border-line bg-gradient-to-b from-surface-3 to-surface-2", on && "shadow-[0_0_30px_-6px_rgba(var(--k-ember-rgb),0.7)]")}
                 initial={{ height: 0 }}
                 animate={{ height: `${(b.count / max) * 150}px` }}
                 transition={{ duration: 0.8, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}

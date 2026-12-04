@@ -111,7 +111,7 @@ function Credentials({ c, creds }: { c: Contest; creds: NonNullable<JoinResult["
             ["Login", t("rewards.join.login"), String(creds.login)],
             ["Password", t("rewards.join.password"), creds.password],
             ["Investor password", t("rewards.join.investorPassword"), creds.investorPassword],
-            ["Server", t("rewards.join.server"), "SwissCresta-Demo"],
+            ["Server", t("rewards.join.server"), "Aetheris-Demo"],
           ] as const
         ).map(([k, label, v]) => (
           <div key={k} className="flex items-center gap-3 px-4 py-2.5">
@@ -433,7 +433,7 @@ export function PrizeCard({ c }: { c: Contest }) {
             <span className="k-num w-14 shrink-0 text-[12px] font-medium text-fg-2">{bandLabel(p)}</span>
             <div className="relative h-7 flex-1 overflow-hidden rounded-full bg-surface-2">
               <div className={cn("absolute inset-y-0 start-0 rounded-full", i === 0 ? "bg-gold" : i < 3 ? "bg-gold/35" : "bg-surface-3")} style={{ width: `${Math.max(14, (p.amount / max) * 100)}%` }} />
-              <span className={cn("k-num relative flex h-full items-center px-3 text-[12px] font-semibold", i === 0 ? "text-[#1a1204]" : "text-fg")}>
+              <span className={cn("k-num relative flex h-full items-center px-3 text-[12px] font-semibold", i === 0 ? "text-white" : "text-fg")}>
                 {fmtUsd(p.amount, 0)}
                 {p.rankTo > p.rankFrom ? ` ${t("rewards.value.each")}` : ""}
               </span>

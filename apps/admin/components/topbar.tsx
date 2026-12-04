@@ -10,8 +10,8 @@ import { NAV_COMMANDS } from "@/lib/live";
 import { signOut, useStaff } from "@/components/staff-session";
 
 const TENANTS = [
-  { id: "ezymex", name: "SwissCresta Markets", plan: "Owner", color: "#ff5a1f" },
-  { id: "aurum", name: "Aurum FX", plan: "Enterprise", color: "#e9b949" },
+  { id: "ezymex", name: "Aetheris Markets", plan: "Owner", color: "var(--k-ember)" },
+  { id: "aurum", name: "Aurum FX", plan: "Enterprise", color: "var(--k-gold)" },
   { id: "nova", name: "NovaTrade Asia", plan: "Growth", color: "#38bdf8" },
   { id: "dunes", name: "Dunes Capital", plan: "Growth", color: "#22c55e" },
 ];

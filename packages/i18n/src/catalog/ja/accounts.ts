@@ -88,7 +88,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "最初の口座を開設して取引を始めましょう。",
   "empty.noLive": "リアル口座はまだありません",
   "empty.noDemo": "デモ口座はまだありません",
-  "empty.liveText": "今すぐリアル口座を開設すると、ログインIDとパスワードがすぐに発行されます。SwissCrestaウォレットから入金してください。",
+  "empty.liveText": "今すぐリアル口座を開設すると、ログインIDとパスワードがすぐに発行されます。Aetheris Marketsウォレットから入金してください。",
   "empty.demoText": "デモ口座ではリアルタイム価格で仮想資金を使えるため、リスクなしで練習できます。",
   "error.unavailableTitle": "取引口座をご利用いただけません",
   "error.unavailableText": "取引サービスに接続できませんでした。口座と残高は安全です。しばらくしてからもう一度お試しください。",
@@ -110,13 +110,13 @@ const accounts: NsMessages<"accounts"> = {
   // Platforms card (demo build). WebTerminal is a product name.
   "platform.mt5Compatible": "MT5対応",
   "platform.title": "どこでも取引",
-  "platform.text": "SwissCresta WebTerminal、MetaTrader 5のデスクトップ版とモバイル版 — ひとつのログインで同じ認証情報。",
+  "platform.text": "Aetheris Markets WebTerminal、MetaTrader 5のデスクトップ版とモバイル版 — ひとつのログインで同じ認証情報。",
   "platform.downloading": "MetaTrader 5をダウンロード中",
   "platform.mt5Desktop": "MT5デスクトップ版",
 
   // Account types section on the accounts list
   "types.title": "口座タイプ",
-  "types.subtitle": "どのタイプでも同じ銘柄とSwissCresta Traderをご利用いただけます。ご自身に合った価格体系とポジションモードをお選びください。",
+  "types.subtitle": "どのタイプでも同じ銘柄とAetheris Traderをご利用いただけます。ご自身に合った価格体系とポジションモードをお選びください。",
   "types.footer": "すべての口座にマイナス残高保護 · レバレッジは保有ポジションがない場合のみ変更可能 · デモ残高は1日に数回補充できます。",
   "compare.title": "口座タイプを比較",
   "compare.subtitle": "同じ銘柄、プラットフォーム、保護 — 取引スタイルに合った価格体系をお選びください。",
@@ -152,7 +152,7 @@ const accounts: NsMessages<"accounts"> = {
   "mockFeature.pro.2": "優先サポート",
   "mockFeature.ecn.0": "0.0 pipsからのRAWスプレッド",
   "mockFeature.ecn.1": "成行執行、厚い流動性",
-  "mockFeature.ecn.2": "EAとスキャルピングに最適",
+  "mockFeature.ecn.2": "EAに最適",
   "mockFeature.cent.0": "残高はUSC表示（×100）",
   "mockFeature.cent.1": "極小リスク、実際の約定",
   "mockFeature.cent.2": "ヘッジングのみ",
@@ -160,7 +160,7 @@ const accounts: NsMessages<"accounts"> = {
   // Account row and its actions menu
   "row.trade": "取引",
   "row.refill": "補充",
-  "row.cantOpenTrader": "この口座はSwissCresta Traderで開けません",
+  "row.cantOpenTrader": "この口座はAetheris Traderで開けません",
   "row.openPositions": { other: "保有ポジション{count}件" },
   "row.pendingOrders": { other: "待機注文{count}件" },
   "row.floating": "含み損益",
@@ -194,7 +194,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "セント口座 (USC)",
   "fund.depositUsdt": "USDTを入金",
   "fund.transferFromWallet": "ウォレットから振替",
-  "fund.fromWallet": "SwissCrestaウォレットから入金",
+  "fund.fromWallet": "Aetheris Marketsウォレットから入金",
   "fund.text": "BNB ChainまたはTRONでUSDTをウォレットに入金し、この口座へ即時に振替できます。USDTはUSDに1:1で反映されます。",
   "fund.textCent": "BNB ChainまたはTRONでUSDTをウォレットに入金し、この口座へ即時に振替できます。USDTはUSDに1:1で反映され、セント口座ではUSCで×100表示されます。",
 
@@ -250,7 +250,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "スワップフリー（イスラム）口座",
   "wizard.swapFreeText": "オーバーナイトスワップはありません。一部の銘柄では5泊後に固定の管理手数料がかかる場合があります。",
   "wizard.setPasswordTitle": "取引パスワードを設定",
-  "wizard.setPasswordSubtitle": "MT5とSwissCrestaターミナル用のマスターパスワードです。投資家（閲覧専用）パスワードは自動生成されます。",
+  "wizard.setPasswordSubtitle": "MT5とAetheris Marketsターミナル用のマスターパスワードです。投資家（閲覧専用）パスワードは自動生成されます。",
   "wizard.agreeMock": "<client>顧客契約</client>および<risk>リスク開示</risk>に同意し、CFDには資金を失う高いリスクがあることを理解しています。",
   "wizard.clientAgreementOpened": "顧客契約を開きました",
   "wizard.riskDisclosureOpened": "リスク開示を開きました",
@@ -283,10 +283,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "リアルタイム価格でリスクなしに練習。",
   "kind.liveTextMock": "実際の資金で実際の市場を取引。USDTウォレットから即時入金。",
   "kind.demoTextMock": "リアルタイム価格で仮想資金を使い、リスクなしに練習。",
-  "kind.live.point1": "SwissCresta-Liveでの実際の執行",
+  "kind.live.point1": "Aetheris-Liveでの実際の執行",
   "kind.live.point2": "残高ゼロから開始、ウォレットから入金",
   "kind.live.point3": "ログインIDとパスワードを即時発行",
-  "kind.live.mock1": "SwissCresta-Liveサーバーでの実際の執行",
+  "kind.live.mock1": "Aetheris-Liveサーバーでの実際の執行",
   "kind.live.mock2": "USDTで即時入金、USDに1:1",
   "kind.live.mock3": "利益はいつでも出金可能（本人確認後）",
   "kind.demo.virtualFunds": "仮想資金（初期値 {amount}）",
@@ -302,12 +302,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Open account wizard: account created
   "created.title": "口座の準備ができました",
-  "created.liveText": "残高ゼロから開始します。SwissCrestaウォレットから入金し、この認証情報でSwissCresta Traderにログインしてください。",
+  "created.liveText": "残高ゼロから開始します。Aetheris Marketsウォレットから入金し、この認証情報でAetheris Traderにログインしてください。",
   "created.demoText": "{amount}の仮想資金が入金されています。",
   "created.demoExpires": "ターミナルへのログインがないまま{days}日経過すると期限切れになります。",
   "created.liveTextMock": "USDTウォレットから入金して、数秒で取引を開始できます。",
   "created.demoTextMock": "{amount}の仮想資金が入金されています。{days}日後に期限切れになります。",
-  "created.openInTrader": "SwissCresta Traderで開く",
+  "created.openInTrader": "Aetheris Traderで開く",
   "created.openTerminal": "ターミナルを開く",
   "created.viewAccount": "口座を表示",
   "created.credentials": "ログイン情報",
@@ -328,7 +328,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "このタイプの口座数の上限に達しました。",
   "error.invalid_leverage": "このレバレッジは口座のグループでは利用できません。",
   "error.unavailable": "取引サービスをご利用いただけません。しばらくしてからもう一度お試しください。",
-  "toast.openTraderFailed": "SwissCresta Traderを開けませんでした",
+  "toast.openTraderFailed": "Aetheris Traderを開けませんでした",
   "toast.exportStarted": "取引報告書のエクスポートを開始しました",
   "toast.exportDesc": "#{login} · {kind} · CSV、時間はUTC",
   "export.trades": "取引",
@@ -404,7 +404,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "閉鎖した口座はお客様ご自身では復元できません。再び必要になる可能性がある場合は、代わりに削除(アーカイブ)してください。",
   "close.blocked": "この口座は現在閉鎖できません",
   "close.finalTitle": "閉鎖は最終的な手続きです",
-  "close.final1": "取引、資金移動、SwissCresta Trader へのログインは完全に停止し、ログイン番号が再利用されることはありません。",
+  "close.final1": "取引、資金移動、Aetheris Trader へのログインは完全に停止し、ログイン番号が再利用されることはありません。",
   "close.final2": "明細と履歴は「口座 › アーカイブ」で引き続きご覧いただけます。",
   "close.final3": "コンプライアンスチームが申請を審査し、メールと通知でお知らせします。",
   "close.whyTitle": "この口座を閉鎖する理由を教えてください",
@@ -512,7 +512,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "休眠",
   "history.zip": "全履歴をダウンロード（ZIP）",
 
-  // SwissCresta FX Options in trade history, positions, orders and exports
+  // Aetheris Markets FX Options in trade history, positions, orders and exports
   "opt.tag": "オプション",
   "opt.call": "コール",
   "opt.put": "プット",
@@ -528,7 +528,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "オプション",
   "opt.emptyOptions": "この期間のオプション取引はありません",
-  "opt.emptyOptionsText": "SwissCresta Traderで売買したオプションが、それぞれの終わり方（決済・満期・ノックアウト）とともにここに表示されます。",
+  "opt.emptyOptionsText": "Aetheris Traderで売買したオプションが、それぞれの終わり方（決済・満期・ノックアウト）とともにここに表示されます。",
   "opt.emptyCfd": "この期間のCFD取引はありません",
   "opt.truncated": "条件に合う最新の{count}件の約定を表示しています。古い約定を見るには期間を短くしてください。",
   // How a deal was closed
@@ -550,7 +550,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "オプション決済",
   "ledgerKind.option_rebate": "メイカーリベート",
 
-  // Products: an account trades CFDs or SwissCresta FX Options, never both
+  // Products: an account trades CFDs or Aetheris Markets FX Options, never both
   "label.product": "商品",
   "product.cfd": "CFD",
   "product.options": "オプション",
@@ -563,7 +563,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "チャート、ワンクリック取引、コピートレード",
   "product.optionsPoint1": "コール、プット、スプレッド、バリアオプション",
   "product.optionsPoint2": "日次・週次・月次の満期",
-  "product.optionsPoint3": "SwissCresta Traderがオプションモードで直接開きます",
+  "product.optionsPoint3": "Aetheris Traderがオプションモードで直接開きます",
   "product.cfdOnly": "これはCFD口座です。オプションはオプション口座で取引します。",
   "product.optionsOnly": "これはオプション口座です。この口座ではCFD取引はできません。",
   "product.noOptionsAccount": "オプション口座はまだありません。クライアントエリアで開設してください。",

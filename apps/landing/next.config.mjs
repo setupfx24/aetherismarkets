@@ -47,8 +47,8 @@ const nextConfig = {
     remotePatterns: [
       { protocol: 'http', hostname: 'localhost' },
       // Own domain only — a wildcard would turn /_next/image into an open fetch proxy.
-      { protocol: 'https', hostname: 'swisscresta.com' },
-      { protocol: 'https', hostname: '**.swisscresta.com' },
+      { protocol: 'https', hostname: 'aetherismarkets.com' },
+      { protocol: 'https', hostname: '**.aetherismarkets.com' },
     ],
   },
 };

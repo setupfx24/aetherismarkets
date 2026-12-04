@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader desktop shell (see ../en/desk.ts).
+// Aetheris Trader desktop shell (see ../en/desk.ts).
 const desk: NsMessages<"desk"> = {
   // Top bar
   "top.search": "Tafuta masoko na vitendo",
@@ -58,7 +58,7 @@ const desk: NsMessages<"desk"> = {
   "help.tour": "Anza ziara",
   "help.topics": "Kituo cha msaada",
   "help.support": "Wasiliana na msaada",
-  "help.about": "Kuhusu SwissCresta Trader",
+  "help.about": "Kuhusu Aetheris Trader",
   "help.glossary": "Maana ya maneno ya biashara",
   "help.whatIs": "{term} ni nini?",
   "help.explain": "Eleza",

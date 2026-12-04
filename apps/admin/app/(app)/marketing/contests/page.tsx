@@ -78,7 +78,7 @@ function DemoContestsPage() {
                     key={c.id}
                     type="button"
                     onClick={() => setSel(c)}
-                    className={cn("k-row relative flex w-full flex-wrap items-center gap-4 px-3 py-3 text-left transition-all hover:bg-surface-3/60 sm:flex-nowrap", on && "border-ember/40 bg-ember-soft/40 shadow-[0_0_30px_-14px_rgba(255,90,31,0.8)]")}
+                    className={cn("k-row relative flex w-full flex-wrap items-center gap-4 px-3 py-3 text-left transition-all hover:bg-surface-3/60 sm:flex-nowrap", on && "border-ember/40 bg-ember-soft/40 shadow-[0_0_30px_-14px_rgba(var(--k-ember-rgb),0.8)]")}
                   >
                     {on && <motion.span layoutId="ct-sel" className="absolute inset-y-3 left-0 w-[3px] rounded-r-full bg-ember" />}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -209,7 +209,7 @@ function LeaderboardCard({ c }: { c: MktContest }) {
             return (
               <div key={l.login} className="flex w-[82px] flex-col items-center">
                 <div className="relative">
-                  <Avatar src={l.person.photo} name={l.person.name} size={rank === 0 ? 60 : 48} className={cn("rounded-full", rank === 0 && "ring-2 ring-gold/70 shadow-[0_0_30px_-4px_rgba(233,185,73,0.6)] rounded-full")} />
+                  <Avatar src={l.person.photo} name={l.person.name} size={rank === 0 ? 60 : 48} className={cn("rounded-full", rank === 0 && "ring-2 ring-gold/70 shadow-[0_0_30px_-4px_rgba(var(--k-gold-rgb),0.6)] rounded-full")} />
                   <Icon3D name={ic.name} size={26} className={cn("absolute -bottom-2 -right-2", ic.cls)} />
                 </div>
                 <div className="mt-3 w-full truncate text-center text-[12px] font-medium">{l.person.name.split(" ")[0]}</div>

@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Brand and network names stay as they are: SwissCresta, USDT, TRC20, BEP20, TRON, BNB Smart Chain, BNB Chain,
+// Brand and network names stay as they are: Aetheris Markets, USDT, TRC20, BEP20, TRON, BNB Smart Chain, BNB Chain,
 // MetaMask, TronLink, Tronscan, USD, USC, KYC.
 const wallet: NsMessages<"wallet"> = {
   // Shared labels
@@ -406,17 +406,17 @@ const wallet: NsMessages<"wallet"> = {
   "demo.linkCopied": "تم نسخ الرابط إلى الحافظة",
   "demo.sendOnlyWarning": "<b>أرسل USDT فقط عبر TRON (TRC20).</b> إرسال أي رمز آخر، أو استخدام ERC20 / BEP20، سيؤدي إلى فقدان الأموال نهائيًا.",
   "demo.arrival": "الوصول",
-  "demo.ezymexFee": "رسوم SwissCresta",
+  "demo.ezymexFee": "رسوم Aetheris Markets",
   "demo.noKycDeposit": "لا يلزم التحقق من الهوية (KYC) للإيداع. التحقق مطلوب فقط قبل أول عملية سحب.",
   // Withdraw
   "demo.addrStartT": "تبدأ عناوين TRC20 بالحرف «T»",
   "demo.addrLength": "يجب أن يتكون من 34 حرفًا ({length}/34)",
   "demo.addrChars": "يحتوي على أحرف غير صالحة (0 وO وI وl غير مسموح بها)",
-  "demo.addrOwn": "هذا هو عنوان إيداع SwissCresta الخاص بك",
+  "demo.addrOwn": "هذا هو عنوان إيداع Aetheris Markets الخاص بك",
   "demo.justNow": "الآن",
   "demo.codeConfirmed": "تم تأكيد الرمز عبر {email}",
   "demo.financeReviews": "يراجع الفريق المالي كل عملية سحب · عادةً خلال أقل من ساعتين",
-  "demo.sentFromHot": "تُرسل من المحفظة الساخنة لـ SwissCresta بعد الموافقة",
+  "demo.sentFromHot": "تُرسل من المحفظة الساخنة لـ Aetheris Markets بعد الموافقة",
   "demo.arriveAfter": "تصل الأموال إلى عنوانك بعد 20 تأكيدًا",
   "demo.pendingTitle": "عمليات السحب المعلّقة",
   "demo.awaitingCompletion": "{count} بانتظار الاكتمال",
@@ -475,7 +475,7 @@ const wallet: NsMessages<"wallet"> = {
   "demo.alwaysReviewed": "يراجعها الفريق المالي دائمًا",
   "demo.unrecoverable": "لا يمكن استرداد عمليات السحب إلى منصات تداول لا تدعم USDT على TRC20، أو إلى عناوين العقود الذكية.",
   // Transfer
-  "demo.ezymexWallet": "محفظة SwissCresta",
+  "demo.ezymexWallet": "محفظة Aetheris Markets",
   "demo.freeMargin": "الهامش الحر",
   "demo.assetAvailable": "{amount} {asset} متاح · {network}",
   "demo.throughWallet": "تمر التحويلات دائمًا عبر محفظتك.",
@@ -510,7 +510,7 @@ const wallet: NsMessages<"wallet"> = {
   "demo.rule4Title": "حماية الهامش الحر",
   "demo.rule4Text": "يمكنك نقل ما يسمح به هامشك الحر فقط، لتبقى صفقاتك المفتوحة في أمان.",
   "demo.into": "إلى",
-  "demo.intoEzymexWallet": "إلى محفظة SwissCresta الخاصة بك",
+  "demo.intoEzymexWallet": "إلى محفظة Aetheris Markets الخاصة بك",
   "demo.freeMarginAfter": "الهامش الحر بعد التحويل",
   "demo.marginLevelAfter": "مستوى الهامش بعد التحويل",
   "demo.convertedNote": "يتم تحويل {asset} إلى USD بالسعر المباشر ناقص هامش {markup}%. يتحدّث السعر مع كل تيك حتى تؤكد.",

@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// SwissCresta Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
+// Aetheris Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
 // Trading terms follow the MetaTrader 5 Japanese localisation.
 const order: NsMessages<"order"> = {
   // Order types (ticket type switcher)
@@ -270,9 +270,9 @@ const order: NsMessages<"order"> = {
 
   // Specification / About dialogs
   "spec.title": "仕様 · {symbol}",
-  "about.title": "SwissCresta Traderについて",
+  "about.title": "Aetheris Traderについて",
   "about.version": "バージョン {version} · ビルド {build} · Web x64",
-  "about.text": "SwissCresta Global Marketsのマルチアセット取引ルーム。レートはSwissCresta価格ゲートウェイから配信され、サーバー時間はGMT+3です。",
+  "about.text": "Aetheris Global Marketsのマルチアセット取引ルーム。レートはAetheris Markets価格ゲートウェイから配信され、サーバー時間はGMT+3です。",
 
   // Rejection reasons (MT5 journal wording)
   "reject.market_closed": "市場クローズ",

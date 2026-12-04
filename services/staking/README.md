@@ -1,4 +1,4 @@
-# SwissCresta staking (Earn)
+# Aetheris Markets staking (Earn)
 
 Rust service on `127.0.0.1:8105`, database `ezymex_staking` (created and migrated on start). Clients lock wallet funds
 in a plan for its term; the admin sets each month's return per plan; a monthly settlement is created from those rates

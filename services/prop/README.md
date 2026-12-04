@@ -1,6 +1,6 @@
 # prop
 
-The SwissCresta prop firm service (module 15, D147–D150): challenge plans, purchases paid from the USDT wallet, the phase state machine (Phase 1 → Phase 2 → Funded, or Failed), a real-time rule evaluator on top of the trading engine, funded payouts with profit split, the scaling plan, certificates with a public verify link, and banned-strategy heuristics for the risk desk. It is a Rust service (axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8097`.
+The Aetheris Markets prop firm service (module 15, D147–D150): challenge plans, purchases paid from the USDT wallet, the phase state machine (Phase 1 → Phase 2 → Funded, or Failed), a real-time rule evaluator on top of the trading engine, funded payouts with profit split, the scaling plan, certificates with a public verify link, and banned-strategy heuristics for the risk desk. It is a Rust service (axum 0.8, sqlx 0.9, PostgreSQL) on `127.0.0.1:8097`.
 
 Funded accounts are simulated (B-book, D150): the capital is a balance adjustment on an engine account in the plan's group, never client money.
 
@@ -107,7 +107,7 @@ Money is a JSON number (requests also accept numeric strings).
 ### Plan object
 
 ```json
-{"id": "classic-2-step", "name": "SwissCresta Classic 2-Step", "type": "1-step | 2-step | instant", "status": "draft | active | paused | archived",
+{"id": "classic-2-step", "name": "Aetheris Classic 2-Step", "type": "1-step | 2-step | instant", "status": "draft | active | paused | archived",
  "version": 3, "group": "prop",
  "sizes": [{"size": 10000, "fee": 89, "leverage": 100, "enabled": true}],
  "phases": [{"name": "Phase 1", "target": 8, "minDays": 4, "timeLimit": 0}, {"name": "Phase 2", "target": 5, "minDays": 4, "timeLimit": 0}],
@@ -259,12 +259,12 @@ cargo test -p prop
 
 ## Known gaps
 
-- **Options.** The engine refuses SwissCresta FX Options on prop groups (`prop*`), so prop accounts are CFD only. Defensively, option deals and positions (engine `option` / `instrument: "option"`, or an option series symbol) are flagged and their contracts never count as lots in the trading statistics; their P&L (real money on the account) still counts in equity, day profits and the rules.
+- **Options.** The engine refuses Aetheris Markets FX Options on prop groups (`prop*`), so prop accounts are CFD only. Defensively, option deals and positions (engine `option` / `instrument: "option"`, or an option series symbol) are flagged and their contracts never count as lots in the trading statistics; their P&L (real money on the account) still counts in equity, day profits and the rules.
 
 - **Polling, not streaming** (see [latency](#latency)). A server-to-server account stream in the engine would cut detection to the tick.
 - **Wallet transfers out of prop accounts.** The engine lets the wallet move `withdrawable` funds from any live account. The wallet must refuse transfers for accounts in prop groups (group `prop`, or any plan's `group`), otherwise simulated capital could be withdrawn.
 - **Account limit per group.** The engine's `maxAccountsPerUser` applies to prop groups too (seeded `prop`: 5). Raise it for the prop group in Back Office → Config → Account groups; a refused open refunds the fee.
 - **Heuristics** cover the five listed strategies; martingale / grid or other labels on a plan are shown to traders but not detected. Cross-account checks only see prop accounts.
 - **News calendar** is managed by staff in the Back Office; there is no feed ingest yet.
-- **Notifications** are stored in the prop inbox and pushed by `src/notifier.rs` (with the evaluator instance) to the support service: `prop.passed`, `prop.failed` (breach), `prop.funded`, `prop.phase_started`, `prop.scaled`, `prop.loss_warning`, `prop.violation`, `prop.payout_requested`, `prop.payout_paid`, `prop.payout_rejected`, links `/prop/mine` / `/prop/payouts`, `dedupeKey prop:n:<id>`. Support shows them in the Client Area and SwissCresta Trader bells and emails them per the trader's `prop` preference; delivery retries with backoff and never blocks the evaluator or a payout.
+- **Notifications** are stored in the prop inbox and pushed by `src/notifier.rs` (with the evaluator instance) to the support service: `prop.passed`, `prop.failed` (breach), `prop.funded`, `prop.phase_started`, `prop.scaled`, `prop.loss_warning`, `prop.violation`, `prop.payout_requested`, `prop.payout_paid`, `prop.payout_rejected`, links `/prop/mine` / `/prop/payouts`, `dedupeKey prop:n:<id>`. Support shows them in the Client Area and Aetheris Trader bells and emails them per the trader's `prop` preference; delivery retries with backoff and never blocks the evaluator or a payout.
 - **Certificates** use first name + last initial; there is no opt-out setting yet.

@@ -37,7 +37,7 @@ export function ContextPanel({ conv, className }: { conv: SupConversation; class
     <div className={cn("h-full min-h-0 overflow-y-auto", className)}>
     <div className="flex min-h-full flex-col">
       <div className="relative overflow-hidden px-4 pb-4 pt-5 text-center">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(255,90,31,0.18),transparent)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(var(--k-ember-rgb),0.18),transparent)]" />
         <Avatar src={conv.client.photo} name={conv.client.name} size={64} verified={c.kyc === "verified"} className="relative mx-auto" />
         <div className="relative mt-2.5 flex items-center justify-center gap-1.5 text-[15px] font-medium">
           {conv.client.name}
@@ -78,7 +78,7 @@ export function ContextPanel({ conv, className }: { conv: SupConversation; class
       </div>
 
       <div className="px-4 pb-4">
-        <div className="relative overflow-hidden rounded-[16px] border border-gold/25 bg-[linear-gradient(160deg,rgba(255,90,31,0.12),rgba(233,185,73,0.05)_60%,transparent)] p-3.5">
+        <div className="relative overflow-hidden rounded-[16px] border border-gold/25 bg-[linear-gradient(160deg,rgba(var(--k-ember-rgb),0.12),rgba(var(--k-gold-rgb),0.05)_60%,transparent)] p-3.5">
           <div className="flex items-center gap-2 text-[12px] font-medium">
             <AiSpark size={18} />
             <span className="text-gold">AI summary</span>

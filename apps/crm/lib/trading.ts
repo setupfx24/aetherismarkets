@@ -1,4 +1,4 @@
-// Server-only helpers for talking to the SwissCresta trading engine (services/trading, 127.0.0.1:8090).
+// Server-only helpers for talking to the Aetheris Markets trading engine (services/trading, 127.0.0.1:8090).
 // The browser never sees the engine or its internal token: route handlers under /api/trading resolve the
 // signed-in client from the gateway session cookie and forward the gateway user id as X-Ezymex-User-Id.
 // Contract: services/trading/README.md ("Client Area API").
@@ -10,7 +10,7 @@ const TRADING_URL = process.env.TRADING_URL ?? "http://127.0.0.1:8090";
 const TRADING_TOKEN = process.env.TRADING_INTERNAL_TOKEN ?? "";
 
 /**
- * SwissCresta Trader base URL. The Trade button opens `${TERMINAL_BASE}/?sso=<one-time token>`; the terminal
+ * Aetheris Trader base URL. The Trade button opens `${TERMINAL_BASE}/?sso=<one-time token>`; the terminal
  * redeems the token with POST /v1/terminal/sso (one-time, 60 s) and drops the query param.
  */
 export const TERMINAL_BASE = (process.env.NEXT_PUBLIC_TERMINAL_URL ?? "http://localhost:3002").replace(/\/+$/, "");

@@ -116,7 +116,7 @@ function KindCard({ kind, selected, onSelect, demoGroup }: { kind: AccountKind; 
       aria-pressed={selected}
       className={cn(
         "relative flex h-full flex-col overflow-hidden rounded-[20px] border p-6 text-start transition-colors duration-200",
-        selected ? (live ? "border-ember/60 bg-surface shadow-[0_0_0_4px_color-mix(in_oklab,var(--k-ember)_12%,transparent)]" : "border-gold/60 bg-surface shadow-[0_0_0_4px_rgba(233,185,73,0.12)]") : "k-card hover:border-[var(--k-border-top)]",
+        selected ? (live ? "border-ember/60 bg-surface shadow-[0_0_0_4px_color-mix(in_oklab,var(--k-ember)_12%,transparent)]" : "border-gold/60 bg-surface shadow-[0_0_0_4px_rgba(var(--k-gold-rgb),0.12)]") : "k-card hover:border-[var(--k-border-top)]",
       )}
     >
       <div className="flex items-start justify-between">
@@ -200,7 +200,7 @@ function Summary({ cfg, g, step, total, showProduct }: { cfg: Cfg; g: EngineGrou
 
 function Created({ res, cfg, g }: { res: OpenResult; cfg: Cfg; g: EngineGroup }) {
   const t = useT();
-  // the engine reports the product with the account (its group's); an Options account opens SwissCresta Trader in options mode
+  // the engine reports the product with the account (its group's); an Options account opens Aetheris Trader in options mode
   const a = { ...res.account, product: res.account.product ?? productOf(g) };
   const options = productOf(a) === "options";
   const c = res.credentials;

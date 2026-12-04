@@ -11,14 +11,14 @@ import { FeaturesProvider } from "@/lib/features";
 import { TerminalProviders } from "./providers";
 import "./globals.css";
 
-// The broker brand of the host (gateway tenant_domains); SwissCresta keeps its stock look.
+// The broker brand of the host (gateway tenant_domains); Aetheris Markets keeps its stock look.
 export async function generateMetadata(): Promise<Metadata> {
   const b = await tenantBrand();
-  const name = isCustomBrand(b) ? b.name : "SwissCresta";
+  const name = isCustomBrand(b) ? b.name : "Aetheris Markets";
   return {
     title: { default: `${name} Trader`, template: `%s · ${name} Trader` },
     description: `${name} professional trading room`,
-    icons: { icon: isCustomBrand(b) && b.logo_url ? b.logo_url : "/assets/brand/swisscresta-mark-192.png" },
+    icons: { icon: isCustomBrand(b) && b.logo_url ? b.logo_url : "/assets/brand/aetheris-mark-192.png" },
   };
 }
 

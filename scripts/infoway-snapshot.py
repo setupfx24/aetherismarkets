@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Snapshot of the Infoway instrument universe, the input of scripts/gen-catalogue.mjs.
 
-WHY: config/instruments.json lists every instrument SwissCresta carries. Its provider-catalogue rows are generated from
+WHY: config/instruments.json lists every instrument Aetheris Markets carries. Its provider-catalogue rows are generated from
 this snapshot (symbol lists, names, currencies, exchanges, a recent price and turnover per symbol), so the
 generation is reproducible and reviewable in git, and no service needs the provider at startup.
 

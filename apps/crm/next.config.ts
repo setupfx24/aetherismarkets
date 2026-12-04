@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
 
-const TERMINAL_URL = process.env.NEXT_PUBLIC_TERMINAL_URL ?? "http://localhost:3002";
 
 const config: NextConfig = {
   transpilePackages: ["@ezymex/ui", "@ezymex/mock", "@ezymex/i18n"],
@@ -13,10 +12,10 @@ const config: NextConfig = {
   // Client router cache: pages here are client components whose server payload carries no user data, so a page
   // visited in the last minute opens without a server round trip (data still refetches on mount).
   experimental: { staleTimes: { dynamic: 60 } },
-  // Trading lives in the separate SwissCresta Trader app (trade.ezymex.com); query params are forwarded.
+  // Trading lives in the separate Aetheris Trader app; /trade signs the client straight in (app/trade/launch).
   async redirects() {
     return [
-      { source: "/trade", destination: `${TERMINAL_URL}/`, permanent: false },
+      { source: "/trade", destination: "/trade/launch", permanent: false },
       // the Performance page moved from /portfolio/analytics (sidebar label and URL now agree)
       { source: "/portfolio/analytics", destination: "/performance", permanent: true },
       // the portfolio pages moved to the root, under the names the sidebar uses

@@ -1,4 +1,4 @@
-// Contract specs and accounts for the SwissCresta Trader tests (the engine's /v1/symbols and account shapes).
+// Contract specs and accounts for the Aetheris Trader tests (the engine's /v1/symbols and account shapes).
 import 'package:ezymex/features/terminal/core/models.dart';
 
 SymbolSpec spec(

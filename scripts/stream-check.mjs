@@ -1,5 +1,5 @@
 // Live stream check of the catalogue: subscribes to every forex / metals / energies / indices / crypto catalogue
-// symbol on a SwissCresta market-data stream (a client like any browser: no provider key) for N seconds and writes
+// symbol on a Aetheris Markets market-data stream (a client like any browser: no provider key) for N seconds and writes
 // config/provider/stream-check.json: live ticks, median raw spread and last mid per symbol.
 //
 // scripts/gen-catalogue.mjs reads it: the typical spread (base_spread) comes from the measured spread, and a symbol

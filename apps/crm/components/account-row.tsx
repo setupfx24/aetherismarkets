@@ -12,7 +12,7 @@ import { intlTag } from "@ezymex/i18n/locales";
 import { productOf } from "@/components/trading/api";
 import { ProductBadge } from "@/components/trading/ui";
 
-/** SwissCresta Trader on a (mock) account; an Options account opens in options mode. */
+/** Aetheris Trader on a (mock) account; an Options account opens in options mode. */
 export const traderHref = (a: Pick<TradingAccount, "login" | "product">) => `${TERMINAL_URL}/?account=${a.login}${productOf(a) === "options" ? "&mode=options" : ""}`;
 
 export function AccountBadge({ a }: { a: TradingAccount }) {

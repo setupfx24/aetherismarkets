@@ -1,5 +1,5 @@
 // Server-only: the browser host of the current request. The gateway resolves the broker (tenant) from it
-// (tenant_domains; X-Ezymex-Host wins over X-Ezymex-Tenant, unknown hosts such as localhost fall back to SwissCresta).
+// (tenant_domains; X-Ezymex-Host wins over X-Ezymex-Tenant, unknown hosts such as localhost fall back to Aetheris Markets).
 // Behind Caddy the Host header is the domain the visitor opened; Caddy only routes configured domains here.
 
 import { headers } from "next/headers";

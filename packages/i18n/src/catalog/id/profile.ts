@@ -4,7 +4,7 @@ const profile: NsMessages<"profile"> = {
   // Profile page (shared)
   title: "Profil",
   subtitle: "Data pribadi dan preferensi akun Anda.",
-  liveSubtitle: "Data pribadi Anda sebagaimana terdaftar di SwissCresta.",
+  liveSubtitle: "Data pribadi Anda sebagaimana terdaftar di Aetheris Markets.",
   memberSince: "Anggota sejak {date}",
   notVerified: "Belum terverifikasi",
   "photo.upload": "Unggah foto baru",
@@ -59,7 +59,7 @@ const profile: NsMessages<"profile"> = {
   "data.exportRequested": "Ekspor data diminta",
   "data.exportRequestedHint": "Anda akan menerima tautan unduhan melalui email dalam 72 jam.",
   "data.export": "Ekspor data saya",
-  "closure.title": "Tutup akun SwissCresta Anda",
+  "closure.title": "Tutup akun Aetheris Markets Anda",
   "closure.description": "Semua akun trading harus bersaldo nol dan tanpa posisi terbuka.",
   "closure.request": "Ajukan penutupan akun",
   "closure.submitted": "Permintaan penutupan dikirim",

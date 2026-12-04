@@ -1,4 +1,4 @@
-// SwissCresta: the Client Area and SwissCresta Trader as one native app (Android first). See README.md.
+// Aetheris Markets: the Client Area and Aetheris Trader as one native app (Android first). See README.md.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
