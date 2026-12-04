@@ -7,12 +7,18 @@
 #   sudo -iu aetherismarkets /home/aetherismarkets/aetherismarkets/deploy/deploy.sh && bash /home/aetherismarkets/aetherismarkets/deploy/install.sh
 set -euo pipefail
 ADMIN_EMAIL=${1:-admin@aetherismarkets.com}
-REPO_URL=${2:-https://github.com/ShivamKumar-123/Ezymax-website.git}
+REPO_URL=${2:-https://github.com/ovenaitech-web/aetherismarkets.git}
 [ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 1; }
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq build-essential pkg-config libssl-dev cmake clang git curl ca-certificates openssl postgresql nodejs npm >/dev/null
+apt-get install -y -qq build-essential pkg-config libssl-dev cmake clang git curl ca-certificates openssl postgresql >/dev/null
+# Node 22 LTS from NodeSource — the apt `nodejs` is too old for Next.js 16 / React 19. Skipped if a Node >=20 is already present.
+NODE_MAJOR=$(node -v 2>/dev/null | sed 's/^v\([0-9]*\).*/\1/') || true
+if [ -z "${NODE_MAJOR:-}" ] || [ "${NODE_MAJOR:-0}" -lt 20 ]; then
+  curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null
+  apt-get install -y -qq nodejs >/dev/null
+fi
 command -v pnpm >/dev/null || npm i -g -s pnpm@12.6.0
 id aetherismarkets >/dev/null 2>&1 || useradd -m -s /bin/bash aetherismarkets
 sudo -iu aetherismarkets bash -c '[ -x ~/.cargo/bin/cargo ] || curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal -q'

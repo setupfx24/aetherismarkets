@@ -35,14 +35,17 @@ else
   sudo nginx -t
   EDGE=nginx
 fi
-# Docker publishes ports past UFW (see deploy/docker-firewall.sh), so where docker is installed the
-# guard that keeps containers off the public interface is installed and started with everything else.
-if command -v docker >/dev/null; then
+# Docker publishes ports past UFW (see deploy/docker-firewall.sh). The guard hooks a DROP into the GLOBAL Docker
+# DOCKER-USER chain, which affects EVERY container on the host. The AetherisMarkets services are native systemd
+# (not Docker) and publish no Docker ports, so on a shared box that also runs other projects' containers this stays
+# OFF by default to avoid cutting their public access. Opt in only when this host is AetherisMarkets-only:
+#   AETHERIS_DOCKER_FIREWALL=1 bash deploy/install.sh
+if [ "${AETHERIS_DOCKER_FIREWALL:-0}" = 1 ] && command -v docker >/dev/null; then
   sudo install -m 755 deploy/docker-firewall.sh /usr/local/sbin/aetherismarkets-docker-firewall
 fi
 
 sudo systemctl daemon-reload
-if command -v docker >/dev/null; then
+if [ "${AETHERIS_DOCKER_FIREWALL:-0}" = 1 ] && command -v docker >/dev/null; then
   sudo systemctl enable --now aetherismarkets-docker-firewall >/dev/null
 fi
 sudo systemctl enable aetherismarkets-market-data aetherismarkets-gateway aetherismarkets-trading aetherismarkets-ib aetherismarkets-prop aetherismarkets-crm aetherismarkets-admin aetherismarkets-terminal >/dev/null
