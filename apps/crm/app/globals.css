@@ -325,6 +325,96 @@
       radial-gradient(120% 160% at 100% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
       linear-gradient(120deg, color-mix(in oklab, var(--k-info) 50%, #06121f), color-mix(in oklab, var(--k-info) 22%, #080e1c));
   }
+  /* ---- Account cards (components/trading/debit-card.tsx): one payment-card face per account type ----
+     Every finish is dark enough for white ink in both themes. Layers: the finish (--dc-bg), a fine guilloché
+     (::before) and a diagonal sheen plus edge light (::after). */
+  .k-dc {
+    background: var(--dc-bg);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.22) inset,
+      0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+      0 22px 40px -24px var(--dc-glow, rgba(0, 0, 0, 0.75)),
+      0 8px 18px -12px rgba(0, 0, 0, 0.55);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+  }
+  .k-dc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.16;
+    background:
+      repeating-radial-gradient(circle at 115% 120%, transparent 0 9px, rgba(255, 255, 255, 0.5) 9px 10px),
+      repeating-radial-gradient(circle at -15% -30%, transparent 0 13px, rgba(255, 255, 255, 0.35) 13px 14px);
+    mask-image: linear-gradient(120deg, transparent 15%, #000 55%, transparent 95%);
+  }
+  .k-dc::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 46%, rgba(255, 255, 255, 0.03) 54%, transparent 64%),
+      radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.14), transparent 55%);
+    pointer-events: none;
+  }
+  a:hover > .k-dc,
+  button:hover > .k-dc,
+  .k-dc-hover:hover .k-dc {
+    transform: translateY(-3px) rotate(-0.4deg);
+  }
+  .k-dc-selected {
+    outline: 2px solid color-mix(in oklab, var(--k-ember) 80%, #fff);
+    outline-offset: 3px;
+  }
+  .k-dc-badge {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+  }
+  .k-dc-emboss {
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), 0 -1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .k-dc-network {
+    color: var(--dc-accent, #fff);
+  }
+  .k-dc-chip { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
+
+  /* finishes */
+  .k-dc-teal {
+    --dc-glow: rgba(0, 100, 102, 0.75);
+    --dc-bg: radial-gradient(130% 120% at 100% 0%, #0f8a8c 0%, transparent 48%), radial-gradient(100% 120% at 0% 100%, #312244 0%, transparent 60%), linear-gradient(135deg, #006466 0%, #0b525b 42%, #062a30 100%);
+  }
+  .k-dc-copper {
+    --dc-glow: rgba(150, 85, 40, 0.65);
+    --dc-accent: #ffd9b8;
+    --dc-bg: radial-gradient(120% 110% at 100% 0%, #d39a6a 0%, transparent 46%), linear-gradient(135deg, #a8653a 0%, #6e3c1f 48%, #2a150b 100%);
+  }
+  .k-dc-graphite {
+    --dc-glow: rgba(0, 0, 0, 0.8);
+    --dc-bg: radial-gradient(120% 110% at 100% 0%, #5b6270 0%, transparent 45%), linear-gradient(135deg, #3a3f48 0%, #1b1e24 50%, #050608 100%);
+  }
+  .k-dc-plum {
+    --dc-glow: rgba(77, 25, 77, 0.8);
+    --dc-accent: #f1c8f1;
+    --dc-bg: radial-gradient(120% 110% at 100% 0%, #8a3a8a 0%, transparent 46%), radial-gradient(100% 120% at 0% 100%, #065a5c 0%, transparent 55%), linear-gradient(135deg, #4d194d 0%, #312244 50%, #120a1c 100%);
+  }
+  .k-dc-noir {
+    --dc-glow: rgba(0, 0, 0, 0.85);
+    --dc-accent: #e6c46a;
+    --dc-bg: radial-gradient(120% 110% at 100% 0%, rgba(230, 196, 106, 0.28) 0%, transparent 42%), linear-gradient(135deg, #1a1a1a 0%, #0b0b0c 55%, #000 100%);
+  }
+  .k-dc-noir .k-dc-ink { color: #e6c46a; }
+  .k-dc-silver {
+    --dc-glow: rgba(60, 70, 90, 0.7);
+    --dc-bg: radial-gradient(120% 110% at 100% 0%, #c3ccd9 0%, transparent 46%), linear-gradient(135deg, #8d99ae 0%, #4f596b 50%, #232833 100%);
+  }
+  .k-dc-frost {
+    --dc-glow: rgba(33, 47, 69, 0.7);
+    --dc-bg: radial-gradient(120% 110% at 100% 0%, #4a5c7a 0%, transparent 46%), repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 8px, transparent 8px 16px), linear-gradient(135deg, #2c3b55 0%, #1a2436 50%, #0a0f18 100%);
+  }
+
   .k-acct-empty {
     border: 2px dashed color-mix(in oklab, var(--k-ember) 35%, var(--k-border));
     background: color-mix(in oklab, var(--k-surface) 60%, transparent);

@@ -404,6 +404,7 @@ function toHero(a: EngineAccount): HeroAccount {
     code: a.cent || a.currency === "USC" ? "USC" : a.currency,
     cur: curOf(a),
     plan: a.groupName,
+    group: a.group,
     server: serverOf(a),
     balance: a.balance,
     profit: a.profit,

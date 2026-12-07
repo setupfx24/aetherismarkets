@@ -9,7 +9,7 @@ import { useT } from "@ezymex/i18n/react";
 import { isArchived, productOf, toUsd, useAccounts, useGroups, type EngineAccount } from "./api";
 import { ArchivedAccountRow } from "./archive";
 import { EngineGroupCard } from "./group-card";
-import { LiveAccountRow, isPropAccount, refillsLeft } from "./ui";
+import { LiveAccountCard, isPropAccount, refillsLeft } from "./ui";
 import { useReadOnly } from "@/components/session";
 
 export function AccountsError({ onRetry, message }: { onRetry: () => void; message?: string }) {
@@ -32,9 +32,9 @@ export function AccountsError({ onRetry, message }: { onRetry: () => void; messa
 
 export function RowsSkeleton({ n = 2 }: { n?: number }) {
   return (
-    <div className="space-y-3">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
       {Array.from({ length: n }, (_, i) => (
-        <Skeleton key={i} className="h-[138px] w-full rounded-[18px]" />
+        <Skeleton key={i} className="aspect-[1.586/1] w-full rounded-[22px]" />
       ))}
     </div>
   );
@@ -180,15 +180,36 @@ function Inner() {
                     }
                   />
                 )}
-                {list.map((a) =>
-                  active === "archived" ? <ArchivedAccountRow key={a.login} a={a} onChanged={reload} /> : <LiveAccountRow key={a.login} a={a} onChanged={reload} />,
+                {active === "archived" ? (
+                  list.map((a) => <ArchivedAccountRow key={a.login} a={a} onChanged={reload} />)
+                ) : (
+                  (list.length > 0 || !readOnly) && (
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                      {list.map((a) => (
+                        <LiveAccountCard key={a.login} a={a} onChanged={reload} />
+                      ))}
+                      {!readOnly && list.length > 0 && (
+                        <Link
+                          href={`/accounts/new?type=${active}`}
+                          className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[22px] border-2 border-dashed border-line text-[13.5px] font-medium text-fg-3 transition-colors hover:border-ember/40 hover:bg-ember-soft hover:text-ember"
+                        >
+                          <span className="grid size-12 place-items-center rounded-full bg-ember text-[var(--k-on-ember)] shadow-[0_10px_24px_-10px_var(--k-ember)]">
+                            <Plus className="size-5" />
+                          </span>
+                          {active === "demo" ? tt("accounts.list.openNewDemo") : tt("accounts.list.openNewLive")}
+                        </Link>
+                      )}
+                    </div>
+                  )
                 )}
-                {!readOnly && active !== "archived" && <Link
-                  href={`/accounts/new?type=${active}`}
-                  className="flex items-center justify-center gap-2 rounded-[14px] border border-dashed border-line py-4 text-[13.5px] text-fg-3 transition-colors hover:border-ember/40 hover:bg-ember-soft hover:text-ember"
-                >
-                  <Plus className="size-4" /> {active === "demo" ? tt("accounts.list.openNewDemo") : tt("accounts.list.openNewLive")}
-                </Link>}
+                {!readOnly && active !== "archived" && list.length === 0 && !loading && (
+                  <Link
+                    href={`/accounts/new?type=${active}`}
+                    className="flex items-center justify-center gap-2 rounded-[14px] border border-dashed border-line py-4 text-[13.5px] text-fg-3 transition-colors hover:border-ember/40 hover:bg-ember-soft hover:text-ember"
+                  >
+                    <Plus className="size-4" /> {active === "demo" ? tt("accounts.list.openNewDemo") : tt("accounts.list.openNewLive")}
+                  </Link>
+                )}
               </div>
             </Card>
           )}

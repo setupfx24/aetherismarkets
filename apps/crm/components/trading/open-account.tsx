@@ -11,7 +11,8 @@ import { Trans, useT } from "@ezymex/i18n/react";
 import type { MessageKey } from "@ezymex/i18n";
 import { PasswordInput } from "@/components/accounts/security";
 import { ApiError, modeLabel, productOf, serverOf, tradingApi, useAccounts, useGroups, type AccountKind, type AccountProduct, type EngineAccount, type EngineGroup, type OpenResult } from "./api";
-import { EngineGroupCard, commissionText, groupPhoto, spreadType } from "./group-card";
+import { EngineGroupCard, commissionText, spreadType } from "./group-card";
+import { DebitCard } from "./debit-card";
 import { FundButton, PasswordRules, SecretField, TradeButton, livePasswordOk } from "./ui";
 import { useFeatures } from "@/components/tenant-config";
 
@@ -158,18 +159,20 @@ function Summary({ cfg, g, step, total, showProduct }: { cfg: Cfg; g: EngineGrou
   const options = productOf(g) === "options";
   return (
     <Card className="overflow-hidden">
-      <div className="relative h-24 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={groupPhoto(g)} alt="" className="absolute inset-0 size-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--k-surface)] to-black/20" />
-        <div className="absolute bottom-3 start-5 flex items-center gap-2">
-          <Chip tone={cfg.kind === "live" ? "ember" : "gold"} className="font-semibold tracking-wider">
-            {cfg.kind === "live" ? t("accounts.badge.live") : t("accounts.badge.demo")}
-          </Chip>
-          <span className="text-[17px] font-semibold text-white">
-            {g.name} · {mode}
-          </span>
-        </div>
+      <div className="p-4 pb-2">
+        <DebitCard
+          tier={g.code}
+          demo={cfg.kind === "demo"}
+          name={g.name}
+          badge={cfg.kind === "live" ? t("accounts.badge.live") : t("accounts.badge.demo")}
+          number={cfg.nickname ? cfg.nickname.toUpperCase() : "•••• •••• ••••"}
+          primary={
+            cfg.kind === "demo"
+              ? { label: t("accounts.label.startBalance"), value: money(cfg.demoBalance, g.cent) }
+              : { label: t("accounts.label.minFirstDeposit"), value: g.minDeposit > 0 ? `$${g.minDeposit.toLocaleString("en-US")}` : t("common.none") }
+          }
+          secondary={options ? undefined : { label: t("accounts.label.leverage"), value: `1:${cfg.leverage.toLocaleString("en-US")}` }}
+        />
       </div>
       <div className="px-6 pb-5">
         <KeyValue

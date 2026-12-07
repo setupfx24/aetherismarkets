@@ -17,8 +17,8 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, ChevronDown, Eye, EyeOff, Gift, Plus, UserPlus } from "lucide-react";
 import { MASK, setBalancesHidden, useBalancesHidden } from "./hide-balances";
-import { Ribbon } from "./accounts-panel";
 import { Button, Card, Chip, Menu, Skeleton, cn } from "@/components/kit";
+import { DebitCard, cardNumber } from "@/components/trading/debit-card";
 import { useT } from "@ezymex/i18n/react";
 
 /** How often the Portfolio panel's data is refetched; also the figure its sub-line quotes. */
@@ -53,89 +53,101 @@ export type HeroAccount = {
   cur: string;
   /** The account's plan, e.g. "Standard". */
   plan: string;
+  /** Engine group code; picks the card finish. */
+  group?: string;
   server: string;
   balance: number;
   /** Floating P/L. */
   profit: number;
 };
 
-/** A translucent badge of the card's lower-start row. */
-function HeroBadge({ children }: { children: React.ReactNode }) {
-  return <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.07em] backdrop-blur-sm">{children}</span>;
-}
-
 export function AccountHero({ a, accounts, onSelect, canOpen = true }: { a: HeroAccount; accounts: HeroAccount[]; onSelect: (login: string) => void; canOpen?: boolean }) {
   const t = useT();
   const hidden = useBalancesHidden();
-  const live = a.type === "live" && !a.prop;
   const kind = a.prop ? t("accounts.badge.prop") : a.type === "live" ? t("dashboard.home.real") : t("accounts.badge.demo");
   return (
-    <div className={cn("k-acct-card relative w-full overflow-hidden rounded-[24px] p-5 text-white sm:p-7", "min-h-[232px] md:aspect-[3.3/1] md:min-h-[196px]", live ? "k-acct-live" : "k-acct-demo")}>
-      <Ribbon />
-      <div className="relative flex h-full flex-col">
+    <div className="k-card k-dc-hover relative grid w-full grid-cols-1 items-center gap-5 overflow-hidden rounded-[24px] p-4 sm:p-5 md:grid-cols-[minmax(0,380px)_1fr] md:gap-7">
+      <Link href={`/accounts/${a.login}`} aria-label={`${a.plan} #${a.login}`} className="block">
+        <DebitCard
+          tier={a.group}
+          demo={a.type === "demo"}
+          name={a.plan}
+          badge={kind}
+          number={cardNumber(a.login)}
+          primary={{ label: t("common.balance"), value: hidden ? MASK : `${a.cur}${num(a.balance)}` }}
+        />
+      </Link>
+
+      <div className="flex min-w-0 flex-col self-stretch py-1 md:pe-2">
         <div className="flex items-start justify-between gap-3">
-          <span className="k-acct-pill rounded-full px-2.5 py-1 text-[11px] font-bold tracking-[0.06em]">{a.code}</span>
-          <div className="flex items-center gap-1.5">
-            <div className="min-w-0 text-end">
-              <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-white/65">{t("dashboard.home.accountNumber")}</div>
-              <div dir="ltr" className="k-num truncate font-mono text-[15px] font-bold tracking-[0.08em] sm:text-[17px]">
+          <div className="min-w-0">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-fg-3">{t("dashboard.home.accountNumber")}</div>
+            <div className="mt-1 flex items-center gap-1">
+              <span dir="ltr" className="k-num truncate font-mono text-[17px] font-bold tracking-[0.08em] text-fg">
                 {a.login}
-              </div>
-            </div>
-            {accounts.length > 1 && (
-              <Menu
-                align="end"
-                width={260}
-                header={<span className="text-[12px] font-semibold text-fg-3">{t("dashboard.home.switchAccount")}</span>}
-                trigger={
-                  <button type="button" aria-label={t("dashboard.home.switchAccount")} className="grid size-8 shrink-0 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white">
-                    <ChevronDown className="size-[18px]" />
-                  </button>
-                }
-                items={accounts.map((x) => ({
-                  label: (
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span dir="ltr" className="k-num font-mono">
-                        #{x.login}
+              </span>
+              {accounts.length > 1 && (
+                <Menu
+                  align="end"
+                  width={260}
+                  header={<span className="text-[12px] font-semibold text-fg-3">{t("dashboard.home.switchAccount")}</span>}
+                  trigger={
+                    <button type="button" aria-label={t("dashboard.home.switchAccount")} className="grid size-8 shrink-0 place-items-center rounded-full text-fg-2 transition-colors hover:bg-surface-2 hover:text-fg">
+                      <ChevronDown className="size-[18px]" />
+                    </button>
+                  }
+                  items={accounts.map((x) => ({
+                    label: (
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span dir="ltr" className="k-num font-mono">
+                          #{x.login}
+                        </span>
+                        <span className="truncate text-fg-3">{x.plan}</span>
                       </span>
-                      <span className="truncate text-fg-3">{x.plan}</span>
-                    </span>
-                  ),
-                  onSelect: () => onSelect(x.login),
-                }))}
-              />
-            )}
-            {canOpen && (
-              <Link href="/accounts/new" aria-label={t("dashboard.accounts.open")} className="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 backdrop-blur-sm transition-colors hover:bg-white/30">
-                <Plus className="size-[18px]" />
-              </Link>
-            )}
+                    ),
+                    onSelect: () => onSelect(x.login),
+                  }))}
+                />
+              )}
+            </div>
           </div>
+          {canOpen && (
+            <Link href="/accounts/new" aria-label={t("dashboard.accounts.open")} className="grid size-10 shrink-0 place-items-center rounded-[14px] border border-line bg-surface-2 text-fg transition-colors hover:border-ember/40 hover:text-ember">
+              <Plus className="size-[18px]" />
+            </Link>
+          )}
         </div>
 
-        <div className="mt-auto pt-6">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <HeroBadge>{kind}</HeroBadge>
-            <HeroBadge>{a.server}</HeroBadge>
-            <HeroBadge>{a.plan}</HeroBadge>
-          </div>
-          <div className="mt-3 flex flex-wrap items-end gap-x-2.5 gap-y-1">
-            <span dir="ltr" className="k-display k-num text-[30px] font-bold leading-none tracking-[-0.02em] sm:text-[34px]">
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <Chip size="sm" tone={a.type === "live" && !a.prop ? "ember" : "gold"} className="font-semibold uppercase tracking-wider">
+            {kind}
+          </Chip>
+          <Chip size="sm">{a.plan}</Chip>
+          <Chip size="sm" className="font-mono">
+            {a.server}
+          </Chip>
+          <Chip size="sm">{a.code}</Chip>
+        </div>
+
+        <div className="mt-auto pt-5">
+          <div className="text-[12px] font-medium text-fg-3">{t("common.balance")}</div>
+          <div className="mt-1 flex flex-wrap items-end gap-x-2.5 gap-y-1">
+            <span dir="ltr" className="k-display k-num text-[32px] font-bold leading-none tracking-[-0.02em] text-fg sm:text-[38px]">
               {hidden ? MASK : num(a.balance)}
             </span>
-            <span className="text-[15px] font-medium text-white/80">{a.code}</span>
+            <span className="text-[15px] font-medium text-fg-2">{a.code}</span>
             <button
               type="button"
               onClick={() => setBalancesHidden(!hidden)}
               aria-pressed={hidden}
               aria-label={hidden ? t("dashboard.home.showBalances") : t("dashboard.home.hideBalances")}
-              className="ms-1 grid size-8 place-items-center rounded-full text-white/70 transition-colors hover:bg-white/15 hover:text-white"
+              className="ms-1 grid size-8 place-items-center rounded-full text-fg-3 transition-colors hover:bg-surface-2 hover:text-fg"
             >
               {hidden ? <Eye className="size-[17px]" /> : <EyeOff className="size-[17px]" />}
             </button>
           </div>
-          <div className="mt-2 flex items-center gap-2 text-[12.5px]">
-            <span className="text-white/70">{t("dashboard.home.floating")}</span>
+          <div className="mt-2 flex items-center gap-2 text-[13px]">
+            <span className="text-fg-3">{t("dashboard.home.floating")}</span>
             <span dir="ltr" className={cn("k-num font-semibold", pnlTone(a.profit))}>
               {hidden ? MASK : amount(a.profit, a.cur, true)}
             </span>
@@ -147,7 +159,7 @@ export function AccountHero({ a, accounts, onSelect, canOpen = true }: { a: Hero
 }
 
 export function AccountHeroSkeleton() {
-  return <Skeleton className="min-h-[232px] w-full rounded-[24px] md:aspect-[3.3/1] md:min-h-[196px]" />;
+  return <Skeleton className="h-[300px] w-full rounded-[24px] md:h-[272px]" />;
 }
 
 /** The hero's place when the trading service is unreachable, or the client has no account yet. */
