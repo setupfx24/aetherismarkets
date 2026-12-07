@@ -35,6 +35,11 @@ const POSTER_RATIO = 16 / 9;
  *  edge to edge on any realistic dashboard width - so the cap only ever catches something nearly square. */
 const POSTER_MAX_H = 600;
 
+/** Aetheris: the dashboard shows posters as a wide banner strip. Artwork taller than this (16:9 event and
+ *  booth photos) fills the full width and is trimmed top and bottom, keeping the middle band where the
+ *  wording sits, instead of a near full-screen picture with empty side bars. */
+const BANNER_MIN_RATIO = 3.2;
+
 function useReducedMotion() {
   const [reduced, setReduced] = React.useState(false);
   React.useEffect(() => {
@@ -123,7 +128,7 @@ export function HeroCarousel({ items, className }: { items: BannerView[]; classN
     >
       <div
         className={cn("relative", !poster && "h-[264px] sm:h-auto sm:aspect-[4/1] sm:min-h-[220px]")}
-        style={poster ? { aspectRatio: String(ratios[String(current.id)] ?? POSTER_RATIO), maxHeight: POSTER_MAX_H } : undefined}
+        style={poster ? { aspectRatio: String(Math.max(ratios[String(current.id)] ?? POSTER_RATIO, BANNER_MIN_RATIO)), maxHeight: POSTER_MAX_H } : undefined}
       >
         {slides.map((b, k) => (
           <Slide
@@ -247,7 +252,7 @@ function Slide({ b, active, label, onDismiss, onRatio }: { b: BannerView; active
                 }
               : undefined
           }
-          className={cn("absolute inset-0 -z-10 size-full", poster ? "k-poster-in object-contain" : "object-cover")}
+          className={cn("absolute inset-0 -z-10 size-full", poster ? "k-poster-in object-cover object-[50%_45%]" : "object-cover")}
           loading={active ? "eager" : "lazy"}
         />
       ) : (

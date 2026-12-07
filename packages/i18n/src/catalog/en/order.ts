@@ -326,7 +326,7 @@ const order = {
   "toast.volumeSetDesc": "Risking {amount} {ccy} over {pips} pips · TP at 1:2",
   "toast.marketIsClosed": "Market is closed",
   "toast.tradingDisabled": "Trading is disabled",
-  "toast.investorPassword": "You are connected with the investor (read-only) password.",
+  "toast.investorPassword": "This is a view-only session: trading is disabled.",
   "toast.readOnly": "Read-only session",
   "toast.readOnlyDesc": "Log in with the master password to trade.",
   "toast.buyFilled": "Buy {volume} {symbol} filled",

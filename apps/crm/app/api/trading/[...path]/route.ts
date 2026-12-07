@@ -25,7 +25,7 @@ import { dealCommission, dealPremiumsUsd, isOptionTrade, matchesInstrument, opti
 //   GET  accounts/{login}/ledger?from&to&page&limit
 //   GET  accounts/{login}/export?kind=history|ledger&from&to[&instrument=option|cfd]   CSV download (times in UTC)
 //   POST accounts/{login}/demo-refill
-//   POST accounts/{login}/passwords          {kind: trading|investor, password, stepup_token}
+//   POST accounts/{login}/passwords          always refused (no account passwords on Aetheris Markets)
 //   POST accounts/{login}/leverage           {leverage, stepup_token}
 //
 // Passwords and leverage need an emailed-code confirmation (D20): the browser gets a step-up token from
@@ -288,20 +288,9 @@ export async function POST(req: NextRequest, { params }: Ctx) {
       const r = await engine(`/v1/accounts/${login}/demo-refill`, { user, req, body: {} });
       return reply(r.status, r.data);
     }
-    case "passwords": {
-      if (body.kind !== "trading" && body.kind !== "investor") return error(422, "validation", "Choose the trading or investor password.");
-      const pw = body.password;
-      // same rules as the engine, checked before the one-time confirmation is spent
-      if (typeof pw !== "string" || pw.length < 8 || pw.length > 64 || !/\p{L}/u.test(pw) || !/\d/.test(pw)) {
-        return error(422, "validation", "Use 8 to 64 characters with letters and digits.");
-      }
-      const own = await ownAccount(req, user, login);
-      if (own) return own;
-      const denied = await stepup(req, user, body, body.kind === "trading" ? "trading_password" : "investor_password", login);
-      if (denied) return denied;
-      const r = await engine(`/v1/accounts/${login}/passwords`, { user, req, body: { kind: body.kind, password: pw } });
-      return reply(r.status, r.data);
-    }
+    case "passwords":
+      // Aetheris Markets: no trading / investor passwords — Aetheris Trader opens only through the Trade button (SSO)
+      return error(409, "password_login_removed", "Account-number and password login is not available. Sign in to the Aetheris Markets Client Area and press Trade.");
     case "leverage": {
       if (!Number.isInteger(body.leverage)) return error(422, "validation", "Invalid leverage.");
       const acct = await engine<{ account?: { leverage?: number; leverages?: number[]; positions?: number } }>(`/v1/accounts/${login}`, { user, req });

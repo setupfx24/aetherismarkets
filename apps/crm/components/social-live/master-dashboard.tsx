@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, Check, Clock, Copy as CopyIcon, Crown, FileText, KeyRound, Landmark, Layers, Link2, Loader2, Pencil, Percent, Plus, Send, ShieldCheck, TrendingDown, TriangleAlert, UserMinus, UserPlus, Users, UserX, Wallet, X as XIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar, Button, Card, CardHeader, Chip, DataTable, Dialog, EmptyState, Field, Input, KpiCard, Money, PageHeader, Segmented, StatusChip, cn, type Column } from "@/components/kit";
-import { Trans, useT } from "@ezymex/i18n/react";
+import { useT } from "@ezymex/i18n/react";
 import { RadioCard, RangeSlider } from "@/components/social/controls";
 import { SecretField, TradeButton } from "@/components/trading/ui";
 import { fmtDate, serverTime, useOptionsLogins } from "@/components/trading/api";
@@ -500,7 +500,7 @@ function FundFormDialog({ fund, settings, open, onOpenChange, onSaved }: { fund:
   if (creds) {
     const c = creds.credentials;
     const copyAll = () => {
-      const text = [`${t("social.md.fund.login")}: ${c.login}`, `${t("social.md.fund.server")}: Aetheris-Live`, c.password ? `${t("social.md.fund.tradingPassword")}: ${c.password}` : null, c.investorPassword ? `${t("social.md.fund.investorPassword")}: ${c.investorPassword}` : null].filter(Boolean).join("\n");
+      const text = [`${t("social.md.fund.login")}: ${c.login}`, `${t("social.md.fund.server")}: Aetheris-Live`].join("\n");
       navigator.clipboard?.writeText(text).then(
         () => toast.success(t("social.md.fund.credsCopied"), { description: t("social.md.fund.credsCopiedDesc") }),
         () => toast.error(t("social.md.fund.copyFailed")),
@@ -533,11 +533,7 @@ function FundFormDialog({ fund, settings, open, onOpenChange, onSaved }: { fund:
           </div>
           <SecretField label={t("social.md.fund.login")} value={String(c.login)} />
           <SecretField label={t("social.md.fund.server")} value="Aetheris-Live" />
-          {c.password && <SecretField label={t("social.md.fund.tradingPassword")} value={c.password} secret hint={t("social.md.fund.fullAccess")} />}
-          {c.investorPassword && <SecretField label={t("social.md.fund.investorPassword")} value={c.investorPassword} secret hint={t("social.md.fund.readOnly")} />}
-          <InfoBox tone="warn" icon={<TriangleAlert />}>
-            <Trans k="social.md.fund.onceWarning" tags={{ b: (c) => <b className="text-fg">{c}</b> }} />
-          </InfoBox>
+          <InfoBox>{t.dyn("social.md.fund.noPassword", "No password needed: press Trade and the fund account opens in Aetheris Trader.")}</InfoBox>
           <InfoBox>{t("social.md.fund.moneyNote")}</InfoBox>
         </div>
       </Dialog>

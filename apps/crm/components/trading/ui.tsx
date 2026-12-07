@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowDownToLine, ArrowLeftRight, CandlestickChart, Check, Coins, KeyRound, Layers, Loader2, Lock, MoreHorizontal, MoreVertical, PencilLine, RefreshCcw, Gauge as GaugeIcon, Star, StarOff, Trash2, Users, Wallet } from "lucide-react";
+import { ArrowDownToLine, ArrowLeftRight, CandlestickChart, Check, Coins, Layers, Loader2, Lock, MoreHorizontal, MoreVertical, PencilLine, RefreshCcw, Gauge as GaugeIcon, Star, StarOff, Trash2, Users, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Chip, CopyButton, Dialog, IconButton, Menu, Money, cn, type ButtonProps } from "@/components/kit";
 import { useT } from "@ezymex/i18n/react";
@@ -228,7 +228,6 @@ export function AccountActions({ a, onChanged, vertical }: { a: EngineAccount; o
           ...(special ? [] : [{ label: t("accounts.type.menu"), icon: <Layers />, onSelect: () => setTyping(true) }]),
           ...(live && !prop ? [{ label: t("accounts.between.menu"), icon: <ArrowLeftRight />, onSelect: () => setMoving(true) }] : []),
           ...(!live ? [{ label: t("accounts.demoBalance.menu"), icon: <Coins />, onSelect: () => setDemoBal(true) }] : []),
-          { label: t("accounts.menu.passwords"), icon: <KeyRound />, href: `/accounts/${a.login}?tab=credentials` },
           { label: t("accounts.menu.statements"), icon: <ArrowDownToLine />, href: `/accounts/${a.login}?tab=history` },
           { label: t("accounts.history.zip"), icon: <ArrowDownToLine />, onSelect: () => window.location.assign(`/api/trading/accounts/${a.login}/history-zip`) },
           { label: t("accounts.menu.rename"), icon: <PencilLine />, onSelect: () => setRenaming(true) },

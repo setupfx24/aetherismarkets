@@ -206,6 +206,9 @@ pub struct PasswordReq {
 /// Changes the trading or investor password (the CRM does the email-OTP step before calling, D20).
 /// Existing terminal sessions of that kind are revoked.
 pub async fn passwords(State(st): State<AppState>, ctx: Ctx, headers: HeaderMap, Path(login): Path<i64>, Query(q): Query<UserQ>, Body(r): Body<PasswordReq>) -> ApiResult<Json<Value>> {
+    if crate::rules::password_login_removed() {
+        return Err(ApiError::Conflict { code: "password_login_removed", message: crate::rules::PASSWORD_LOGIN_REMOVED_MSG.into() });
+    }
     let user = user_of(&headers, q.user_id)?;
     owned(&st, &ctx, login, user)?;
     auth::check_password(&r.password).map_err(|m| ApiError::Validation { field: "password", message: m.into() })?;

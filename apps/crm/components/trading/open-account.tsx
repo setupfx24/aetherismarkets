@@ -4,16 +4,15 @@ import * as React from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, Copy, Info, KeyRound, Lock, RotateCw, TriangleAlert, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Info, Lock, RotateCw, ShieldCheck, Wallet } from "lucide-react";
 import { toast } from "sonner";
-import { Button, Card, CardHeader, Chip, EmptyState, Field, Icon3D, Input, KeyValue, PageHeader, Reveal, Skeleton, Stepper, Toggle, cn } from "@/components/kit";
-import { Trans, useT } from "@ezymex/i18n/react";
+import { Button, Card, CardHeader, Chip, EmptyState, Field, Icon3D, Input, KeyValue, PageHeader, Reveal, Skeleton, Stepper, cn } from "@/components/kit";
+import { useT } from "@ezymex/i18n/react";
 import type { MessageKey } from "@ezymex/i18n";
-import { PasswordInput } from "@/components/accounts/security";
 import { ApiError, modeLabel, productOf, serverOf, tradingApi, useAccounts, useGroups, type AccountKind, type AccountProduct, type EngineAccount, type EngineGroup, type OpenResult } from "./api";
 import { EngineGroupCard, commissionText, spreadType } from "./group-card";
-import { DebitCard } from "./debit-card";
-import { FundButton, PasswordRules, SecretField, TradeButton, livePasswordOk } from "./ui";
+import { DebitCard, cardNumber } from "./debit-card";
+import { FundButton, TradeButton } from "./ui";
 import { useFeatures } from "@/components/tenant-config";
 
 // An account trades one product, CFDs or options (decided by its group's `product`, never by the group code): the
@@ -208,14 +207,7 @@ function Created({ res, cfg, g }: { res: OpenResult; cfg: Cfg; g: EngineGroup })
   const options = productOf(a) === "options";
   const c = res.credentials;
   const login = String(c.login);
-  const server = serverOf(a);
-  const copyAll = () => {
-    const text = [`${t("accounts.label.login")}: ${login}`, `${t("accounts.label.server")}: ${server}`, c.password ? `${t("accounts.label.tradingPassword")}: ${c.password}` : null, c.investorPassword ? `${t("accounts.label.investorPassword")}: ${c.investorPassword}` : null].filter(Boolean).join("\n");
-    navigator.clipboard?.writeText(text).then(
-      () => toast.success(t("accounts.created.copied"), { description: t("accounts.created.copiedDesc") }),
-      () => toast.error(t("accounts.created.copyFailed")),
-    );
-  };
+
   return (
     <Card className="overflow-hidden">
       <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:items-center">
@@ -248,28 +240,20 @@ function Created({ res, cfg, g }: { res: OpenResult; cfg: Cfg; g: EngineGroup })
             </Link>
           </div>
         </div>
-        <div className="rounded-[20px] border border-line bg-surface-2/60 p-5">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-[15px] font-medium">
-              <KeyRound className="size-4 text-fg-3" /> {t("accounts.created.credentials")}
-            </div>
-            <Button size="xs" variant="surface" onClick={copyAll}>
-              <Copy /> {t("accounts.created.copyAll")}
-            </Button>
+        <div>
+          <DebitCard
+            tier={g.code}
+            demo={a.type === "demo"}
+            name={g.name}
+            badge={a.type === "live" ? t("accounts.badge.live") : t("accounts.badge.demo")}
+            number={cardNumber(login)}
+            primary={{ label: t("common.balance"), value: `${a.cent ? "USC " : "$"}${a.balance.toLocaleString("en-US", { minimumFractionDigits: 2 })}` }}
+            secondary={options ? undefined : { label: t("accounts.label.leverage"), value: `1:${a.leverage.toLocaleString("en-US")}` }}
+          />
+          <div className="mt-4 flex items-start gap-2.5 rounded-[14px] border border-line bg-surface-2/60 px-4 py-3 text-[13px] text-fg-2">
+            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-up" />
+            <span>{t.dyn("accounts.created.noPassword", "No account password to remember. Press Open in Aetheris Trader any time and you go straight in, signed in as you.")}</span>
           </div>
-          <div className="space-y-3">
-            <SecretField label={t("accounts.label.login")} value={login} />
-            <SecretField label={t("accounts.label.server")} value={server} hint="GMT+3 / GMT+2" />
-            {c.password && <SecretField label={t("accounts.label.tradingPassword")} value={c.password} secret hint={t("accounts.hint.fullAccess")} />}
-            {c.investorPassword && <SecretField label={t("accounts.label.investorPassword")} value={c.investorPassword} secret hint={t("accounts.hint.readOnly")} />}
-          </div>
-          <div className="mt-4 flex items-start gap-2 rounded-[14px] border border-warn/25 bg-warn-soft px-3.5 py-3 text-[12.5px] text-fg-2">
-            <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warn" />
-            <span>
-              <Trans k="accounts.created.onceWarning" tags={{ b: (ch) => <b className="text-fg">{ch}</b> }} />
-            </span>
-          </div>
-          {cfg.ownPassword && <p className="mt-3 text-[12px] text-fg-3">{t("accounts.created.ownPasswordNote")}</p>}
         </div>
       </div>
     </Card>
@@ -350,7 +334,7 @@ function Wizard() {
   }, [booted, g?.code, cfg.group]);
 
   const full = g ? usedIn(accounts, g, cfg.kind) >= g.maxAccountsPerUser : false;
-  const pwOk = !cfg.ownPassword || (livePasswordOk(cfg.password) && cfg.password === cfg.confirm);
+  const pwOk = true; // no account passwords on Aetheris Markets
   const canNext = key === "type" ? !!g && !full : key === "configure" ? !!g && (optionsGroup || g.leverages.includes(cfg.leverage)) && pwOk : key === "confirm" ? cfg.agree && pwOk : true;
   const leverage = optionsGroup && g ? g.defaultLeverage : cfg.leverage;
 
@@ -369,7 +353,6 @@ function Wizard() {
           group: g.code,
           leverage,
           name: cfg.nickname.trim() || undefined,
-          password: cfg.ownPassword ? cfg.password : undefined,
           initialBalance: cfg.kind === "demo" ? cfg.demoBalance : undefined,
         },
       });
@@ -552,29 +535,6 @@ function Wizard() {
                         </Field>
                       </div>
 
-                      <div className="k-row p-4">
-                        <div className="flex items-center gap-4">
-                          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-surface-3 text-fg-2">
-                            <KeyRound className="size-4" />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-[14px] font-medium">{t("accounts.wizard.ownPassword")}</div>
-                            <div className="text-[12.5px] text-fg-3">{t("accounts.wizard.ownPasswordHint")}</div>
-                          </div>
-                          <Toggle checked={cfg.ownPassword} onChange={(v) => set("ownPassword", v)} label={t("accounts.wizard.ownPasswordToggle")} />
-                        </div>
-                        {cfg.ownPassword && (
-                          <div className="mt-4 space-y-3">
-                            <Field label={t("accounts.label.tradingPassword")}>
-                              <PasswordInput value={cfg.password} onChange={(v) => set("password", v)} generate />
-                            </Field>
-                            <PasswordRules password={cfg.password} />
-                            <Field label={t("accounts.label.confirmPassword")} error={cfg.confirm && cfg.confirm !== cfg.password ? t("accounts.wizard.passwordsMismatch") : undefined}>
-                              <PasswordInput value={cfg.confirm} onChange={(v) => set("confirm", v)} placeholder={t("accounts.wizard.repeatPassword")} />
-                            </Field>
-                          </div>
-                        )}
-                      </div>
                     </div>
                   </Card>
                 )}
@@ -593,7 +553,7 @@ function Wizard() {
                       </div>
                       <ul className="space-y-1.5 text-[13px] text-fg-2">
                         <li className="flex items-start gap-2">
-                          <Check className="mt-0.5 size-3.5 shrink-0 text-up" /> {cfg.ownPassword ? t("accounts.wizard.review.ownPassword") : t("accounts.wizard.review.generated")}
+                          <Check className="mt-0.5 size-3.5 shrink-0 text-up" /> {t.dyn("accounts.wizard.review.noPassword", "No password needed: press Trade to open it in Aetheris Trader.")}
                         </li>
                         {cfg.kind === "live" && (
                           <li className="flex items-start gap-2">

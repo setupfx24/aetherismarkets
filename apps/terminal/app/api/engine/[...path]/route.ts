@@ -360,13 +360,13 @@ async function handle(req: NextRequest, { params }: Ctx, method: "GET" | "POST" 
       return done(await forward(req, s, "/v1/terminal/options/preview", { method: "POST", body: o }));
     }
     if (method === "POST" && b === "orders" && path.length === 2) {
-      if (s.r) return error(403, "read_only", "Trading is disabled with the investor password.");
+      if (s.r) return error(403, "read_only", "This is a view-only session: trading is disabled.");
       const o = optionBody(body, true);
       if (o instanceof Response) return o;
       return done(await forward(req, s, "/v1/terminal/options/orders", { method: "POST", body: o }));
     }
     if (method === "POST" && b === "combos" && path.length === 4 && COMBO_RE.test(c ?? "") && path[3] === "close") {
-      if (s.r) return error(403, "read_only", "Trading is disabled with the investor password.");
+      if (s.r) return error(403, "read_only", "This is a view-only session: trading is disabled.");
       return done(await forward(req, s, `/v1/terminal/options/combos/${encodeURIComponent(c!)}/close`, { method: "POST" }));
     }
     if (method === "GET" && b === "settlements" && path.length === 2) {
@@ -375,7 +375,7 @@ async function handle(req: NextRequest, { params }: Ctx, method: "GET" | "POST" 
       return done(await forward(req, s, `/v1/terminal/options/settlements?limit=${limit}`));
     }
     // ---- order book
-    const readOnly = () => error(403, "read_only", "Trading is disabled with the investor password.");
+    const readOnly = () => error(403, "read_only", "This is a view-only session: trading is disabled.");
     if (b === "book") {
       const d = path[3];
       if (method === "POST" && c === "preview" && path.length === 3) {

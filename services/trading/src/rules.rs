@@ -73,6 +73,17 @@ pub fn options_removed() -> bool {
     !cfg!(test)
 }
 
+/// Aetheris Markets has no account-number + password login (owner decision, hard-coded, not a setting): a client
+/// reaches Aetheris Trader only through the Client Area's Trade button (`/v1/accounts/{login}/sso`), so trading /
+/// investor passwords are neither accepted nor changeable. Unit-test builds keep the old path for the existing
+/// engine tests.
+pub fn password_login_removed() -> bool {
+    !cfg!(test)
+}
+
+pub const PASSWORD_LOGIN_REMOVED_MSG: &str =
+    "Account-number and password login is not available. Sign in to the Aetheris Markets Client Area and press Trade.";
+
 pub fn options_removed_reject() -> crate::engine::Reject {
     crate::engine::Reject::new("options_removed", "Options trading is not available. Aetheris Markets accounts trade CFDs only.")
 }

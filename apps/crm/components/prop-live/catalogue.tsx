@@ -429,11 +429,9 @@ export function CheckoutDialog({ plan, size, open, onOpenChange, onBought }: { p
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <CredentialField label={t("prop.cred.login")} value={String(creds.login)} />
                 <CredentialField label={t("prop.cred.server")} value="Aetheris-Live" mono={false} />
-                <CredentialField label={t("prop.cred.password")} value={creds.password} secret />
-                <CredentialField label={t("prop.cred.investorPassword")} value={creds.investorPassword} secret />
               </div>
               <p className="text-[12.5px] text-fg-3">
-                {t("prop.checkout.savePasswords")}
+                {t.dyn("prop.checkout.noPassword", "No password needed: open the account from Trade and you go straight in.")}
               </p>
             </>
           ) : (

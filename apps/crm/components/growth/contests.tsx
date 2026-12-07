@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowUpRight, CalendarDays, Check, ChevronRight, Gift, Loader2, Medal, ShieldAlert, Timer, Trophy, Users } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, ChevronRight, Gift, Loader2, Medal, ShieldAlert, Timer, Trophy, Users } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar, Button, Card, CardHeader, Chip, CopyButton, DataTable, Dialog, DialogClose, Flag, Icon3D, Illustration, KeyValue, KpiCard, Money, PageHeader, Reveal, cn, type Column } from "@/components/kit";
 import { TERMINAL_URL } from "@/lib/live";
@@ -101,16 +101,10 @@ function Credentials({ c, creds }: { c: Contest; creds: NonNullable<JoinResult["
   const t = useT();
   return (
     <div className="space-y-3" data-testid="contest-credentials">
-      <div className="flex items-start gap-3 rounded-[14px] border border-warn/25 bg-warn-soft px-4 py-3 text-[12.5px] text-warn">
-        <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-        <span>{t("rewards.join.saveNow")}</span>
-      </div>
       <div className="divide-y divide-line rounded-[14px] border border-line bg-surface-2">
         {(
           [
             ["Login", t("rewards.join.login"), String(creds.login)],
-            ["Password", t("rewards.join.password"), creds.password],
-            ["Investor password", t("rewards.join.investorPassword"), creds.investorPassword],
             ["Server", t("rewards.join.server"), "Aetheris-Demo"],
           ] as const
         ).map(([k, label, v]) => (

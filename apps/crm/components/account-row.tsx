@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDownToLine, ArrowUpFromLine, CandlestickChart, KeyRound, MoreHorizontal, Pencil, RefreshCcw, Archive, Gauge as GaugeIcon } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, CandlestickChart, MoreHorizontal, Pencil, RefreshCcw, Archive, Gauge as GaugeIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Chip, CopyButton, IconButton, Menu, Money, cn } from "@/components/kit";
 import { freeMargin, marginLevel, type TradingAccount } from "@ezymex/mock";
@@ -48,7 +48,6 @@ export function AccountMenu({ a }: { a: TradingAccount }) {
         { label: t("accounts.menu.rename"), icon: <Pencil />, onSelect: () => toast(t("accounts.menu.renameToast"), { description: `#${a.login}` }) },
         // Options accounts don't use leverage
         ...(productOf(a) === "options" ? [] : [{ label: t("accounts.menu.changeLeverage"), icon: <GaugeIcon />, onSelect: () => toast(t("accounts.menu.leverageToast")) }]),
-        { label: t("accounts.menu.passwords"), icon: <KeyRound />, href: `/accounts/${a.login}?tab=credentials` },
         ...(a.type === "demo" ? [{ label: t("accounts.menu.refill", { count: a.refillsLeft }), icon: <RefreshCcw />, onSelect: () => toast.success(t("accounts.refill.done"), { description: t("accounts.menu.refillDesc", { login: a.login, amount: `$${a.balance.toLocaleString()}` }) }) }] : []),
         "sep" as const,
         { label: t("accounts.menu.archive"), icon: <Archive />, danger: true, onSelect: () => toast(t("accounts.menu.archiveRequested")) },

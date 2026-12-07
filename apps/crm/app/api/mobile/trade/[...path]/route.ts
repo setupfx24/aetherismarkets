@@ -81,6 +81,8 @@ const SERVERS: Record<string, "live" | "demo"> = { "Aetheris-Live": "live", "Aet
 function reply(status: number, data: unknown, headers?: Record<string, string>) {
   return NextResponse.json(data, { status, headers: { ...NO_STORE, ...headers } });
 }
+const PASSWORD_LOGIN_REMOVED = true;
+
 function error(status: number, code: string, message: string) {
   return reply(status, { error: { code, message } });
 }
@@ -214,6 +216,8 @@ async function handle(req: NextRequest, { params }: Ctx, method: Method): Promis
 
   // ---- MT5-style login: trading password = full access, investor password = read-only
   if (a === "login" && path.length === 1 && method === "POST") {
+    // Aetheris Markets: no account-number + password login (hard-coded). The app opens accounts through SSO only.
+    if (PASSWORD_LOGIN_REMOVED) return error(409, "password_login_removed", "Account-number and password login is not available. Sign in to the Aetheris Markets Client Area and press Trade.");
     const login = String(body.login ?? "").trim();
     const password = typeof body.password === "string" ? body.password : "";
     if (!LOGIN_RE.test(login)) return invalid("Enter your 8-digit account number (login).");

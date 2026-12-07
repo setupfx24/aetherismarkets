@@ -200,7 +200,7 @@ const REJECT: Record<string, string> = {
   not_hedging: "Close By needs a hedging account",
   invalid_close_by: "Invalid Close By",
   requote: "Requote",
-  read_only: "Trading is disabled (investor password)",
+  read_only: "Trading is disabled (view-only session)",
   forbidden: "Not allowed",
   positions_open: "Positions are open",
   refill_limit: "No refills left today",
