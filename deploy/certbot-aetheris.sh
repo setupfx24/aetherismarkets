@@ -27,7 +27,7 @@ cat > "$TMP" <<EOF
 server {
     listen 80;
     listen [::]:80;
-    server_name app.aetherismarkets.com trade.aetherismarkets.com admin.aetherismarkets.com api.aetherismarkets.com ib.aetherismarkets.com;
+    server_name aetherismarkets.com www.aetherismarkets.com app.aetherismarkets.com trade.aetherismarkets.com admin.aetherismarkets.com api.aetherismarkets.com ib.aetherismarkets.com;
     location /.well-known/acme-challenge/ { root $WEBROOT; }
     location / { return 404; }
 }
@@ -35,7 +35,7 @@ EOF
 nginx -t
 systemctl reload nginx
 
-args=(); for h in "${HOSTS[@]}"; do args+=(-d "$h.aetherismarkets.com"); done
+args=(-d aetherismarkets.com -d www.aetherismarkets.com); for h in "${HOSTS[@]}"; do args+=(-d "$h.aetherismarkets.com"); done
 set +e
 certbot certonly --webroot -w "$WEBROOT" --cert-name aetheris "${args[@]}" \
   --non-interactive --agree-tos --keep-until-expiring --expand -m "$EMAIL"

@@ -70,9 +70,10 @@ sudo systemctl enable aetherismarkets-reports >/dev/null && sudo systemctl resta
 sudo systemctl enable aetherismarkets-news >/dev/null && sudo systemctl restart aetherismarkets-news
 sudo systemctl enable aetherismarkets-options >/dev/null && sudo systemctl restart aetherismarkets-options
 sudo systemctl enable aetherismarkets-staking >/dev/null && sudo systemctl restart aetherismarkets-staking
+sudo systemctl enable aetherismarkets-landing >/dev/null && sudo systemctl restart aetherismarkets-landing
 sudo systemctl reload "$EDGE" || echo "$EDGE reload timed out (long-lived connections); config is validated, continuing"
 sleep 5
-for u in 127.0.0.1:8081/health 127.0.0.1:8080/health 127.0.0.1:8090/health 127.0.0.1:8096/health 127.0.0.1:8097/health 127.0.0.1:3000/login 127.0.0.1:3001/login 127.0.0.1:3002/login; do
+for u in 127.0.0.1:8081/health 127.0.0.1:8080/health 127.0.0.1:8090/health 127.0.0.1:8096/health 127.0.0.1:8097/health 127.0.0.1:3000/login 127.0.0.1:3001/login 127.0.0.1:3002/login 127.0.0.1:3003/; do
   printf "%-26s %s\n" "$u" "$(curl -s -o /dev/null -w '%{http_code}' "http://$u")"
 done
 printf "%-26s %s\n" 127.0.0.1:8098/health "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8098/health)"

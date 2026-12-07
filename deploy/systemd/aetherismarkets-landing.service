@@ -1,0 +1,17 @@
+[Unit]
+Description=Aetheris Markets marketing site (:3003)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=aetherismarkets
+WorkingDirectory=/opt/aetherismarkets/apps/landing
+Environment=NODE_ENV=production
+ExecStart=/opt/aetherismarkets/apps/landing/node_modules/.bin/next start -p 3003 -H 127.0.0.1
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

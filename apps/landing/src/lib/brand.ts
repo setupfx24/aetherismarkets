@@ -19,8 +19,11 @@ export const BRAND_LOGO = '';
  * The header sits on the white canvas so it takes the ink mark; the
  * footer bands are solid black so they take the reversed one.
  */
-export const BRAND_LOGO_DARK = '/images/logo1.png';
-export const BRAND_LOGO_LIGHT = '/images/logo.png';
+// Interim: blanked so the home page shows the brand name in type instead of the
+// previous brand's artwork (/images/logo*.png are renamed old logos). Restore the
+// real Aetheris marketing logos here once supplied.
+export const BRAND_LOGO_DARK = '';
+export const BRAND_LOGO_LIGHT = '';
 
 /** Support inbox shown across the marketing site. */
 export const BRAND_SUPPORT_EMAIL = `support@${BRAND_DOMAIN}`;

@@ -231,7 +231,7 @@ grep -q '^NEXT_PUBLIC_CRM_URL=' "$f" || printf 'NEXT_PUBLIC_CRM_URL=https://app.
 grep -q '^NEXT_PUBLIC_TRADE_URL=' "$f" || printf 'NEXT_PUBLIC_TRADE_URL=https://trade.aetherismarkets.com\n' >> "$f"
 f=apps/terminal/.env.production.local
 grep -q '^NEXT_PUBLIC_CLIENT_AREA_URL=' "$f" || printf 'NEXT_PUBLIC_CLIENT_AREA_URL=https://app.aetherismarkets.com\n' >> "$f"
-pnpm turbo run build --filter=@aetherismarkets/crm --filter=@aetherismarkets/admin --filter=@aetherismarkets/terminal --concurrency=1
+pnpm turbo run build --filter=@aetherismarkets/crm --filter=@aetherismarkets/admin --filter=@aetherismarkets/terminal --filter=@aetherismarkets/landing --concurrency=1
 
 # Installing the units / edge config and restarting needs root: done here when sudo works without a password,
 # otherwise root runs deploy/install.sh next (the deploy user doesn't need sudo).
