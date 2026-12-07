@@ -5,8 +5,8 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/staking
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/staking
+EnvironmentFile=/opt/aetherismarkets/.env.local
 Environment=RUST_LOG=info
 Environment=STAKING_ENV=production
 Environment=STAKING_BIND=127.0.0.1:8105
@@ -14,7 +14,7 @@ Environment=STAKING_BIND=127.0.0.1:8105
 Environment=GATEWAY_URL=http://127.0.0.1:8080
 Environment=WALLET_URL=http://127.0.0.1:8095
 Environment=NOTIFY_URL=http://127.0.0.1:8100
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/staking
+ExecStart=/opt/aetherismarkets/target/release/staking
 Restart=always
 RestartSec=3
 KillSignal=SIGINT

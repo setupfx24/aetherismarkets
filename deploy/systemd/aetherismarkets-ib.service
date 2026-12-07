@@ -5,12 +5,12 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/ib
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/ib
+EnvironmentFile=/opt/aetherismarkets/.env.local
 Environment=RUST_LOG=info
 Environment=IB_ENV=production
 Environment=IB_BIND=127.0.0.1:8096
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/ib
+ExecStart=/opt/aetherismarkets/target/release/ib
 Restart=always
 RestartSec=3
 KillSignal=SIGINT

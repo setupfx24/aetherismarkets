@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install what deploy.sh built: systemd units, the edge config (Caddy or nginx), restarts and health checks. Needs root;
 # deploy.sh runs it itself when sudo works without a password, otherwise run it as root after deploy.sh:
-#   bash /home/aetherismarkets/aetherismarkets/deploy/install.sh
+#   bash /opt/aetherismarkets/deploy/install.sh
 set -euo pipefail
 [ "$(id -u)" = 0 ] || exec sudo bash "$0" "$@"
 cd "$(dirname "$0")/.."

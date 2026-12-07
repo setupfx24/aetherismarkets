@@ -5,12 +5,12 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/trading
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/trading
+EnvironmentFile=/opt/aetherismarkets/.env.local
 Environment=RUST_LOG=info
 Environment=TRADING_ENV=production
 Environment=TRADING_BIND=127.0.0.1:8090
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/trading
+ExecStart=/opt/aetherismarkets/target/release/trading
 Restart=always
 RestartSec=3
 # let in-flight commits finish; state is rebuilt from the event store on start

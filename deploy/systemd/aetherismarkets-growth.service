@@ -5,12 +5,12 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/growth
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/growth
+EnvironmentFile=/opt/aetherismarkets/.env.local
 Environment=RUST_LOG=info
 Environment=GROWTH_ENV=production
 Environment=GROWTH_BIND=127.0.0.1:8101
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/growth
+ExecStart=/opt/aetherismarkets/target/release/growth
 Restart=always
 RestartSec=3
 KillSignal=SIGINT

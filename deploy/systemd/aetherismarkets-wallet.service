@@ -5,14 +5,14 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/wallet
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/wallet
+EnvironmentFile=/opt/aetherismarkets/.env.local
 Environment=RUST_LOG=info
 Environment=WALLET_ENV=production
 Environment=WALLET_BIND=127.0.0.1:8095
 # watcher / scanner / transfer recovery: this must be the only instance with workers on
 Environment=WALLET_WORKERS=true
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/wallet
+ExecStart=/opt/aetherismarkets/target/release/wallet
 Restart=always
 RestartSec=3
 KillSignal=SIGINT

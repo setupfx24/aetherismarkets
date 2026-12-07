@@ -3,4 +3,4 @@ Description=Aetheris Markets production watchdog
 
 [Service]
 Type=oneshot
-ExecStart=/home/aetherismarkets/aetherismarkets/deploy/healthcheck.sh
+ExecStart=/opt/aetherismarkets/deploy/healthcheck.sh

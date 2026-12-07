@@ -5,9 +5,9 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets-demo/apps/admin
+WorkingDirectory=/opt/aetherismarkets-demo/apps/admin
 Environment=NODE_ENV=production
-ExecStart=/home/aetherismarkets/aetherismarkets-demo/apps/admin/node_modules/.bin/next start -p 4001 -H 127.0.0.1
+ExecStart=/opt/aetherismarkets-demo/apps/admin/node_modules/.bin/next start -p 4001 -H 127.0.0.1
 Restart=always
 RestartSec=3
 NoNewPrivileges=true

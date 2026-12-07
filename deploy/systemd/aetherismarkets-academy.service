@@ -5,14 +5,14 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/academy
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/academy
+EnvironmentFile=/opt/aetherismarkets/.env.local
 Environment=RUST_LOG=info
 Environment=ACADEMY_ENV=production
 Environment=ACADEMY_BIND=127.0.0.1:8098
 # course content is versioned in the repo and re-seeded (idempotent upsert) on every start
-Environment=ACADEMY_CONTENT_DIR=/home/aetherismarkets/aetherismarkets/content/academy
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/academy
+Environment=ACADEMY_CONTENT_DIR=/opt/aetherismarkets/content/academy
+ExecStart=/opt/aetherismarkets/target/release/academy
 Restart=always
 RestartSec=3
 KillSignal=SIGINT

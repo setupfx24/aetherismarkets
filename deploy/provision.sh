@@ -3,8 +3,8 @@
 #   bash provision.sh [super-admin email] [git url]
 # Installs the build tools, Node + pnpm, PostgreSQL, a non-root `aetherismarkets` user with Rust, one database role for the
 # services (each creates its own database on first start; CREATEROLE lets the gateway create its tenant RLS role),
-# the checkout at /home/aetherismarkets/aetherismarkets and its first .env.local. Then build, install and start:
-#   sudo -iu aetherismarkets /home/aetherismarkets/aetherismarkets/deploy/deploy.sh && bash /home/aetherismarkets/aetherismarkets/deploy/install.sh
+# the checkout at /opt/aetherismarkets and its first .env.local. Then build, install and start:
+#   sudo -iu aetherismarkets /opt/aetherismarkets/deploy/deploy.sh && bash /opt/aetherismarkets/deploy/install.sh
 set -euo pipefail
 ADMIN_EMAIL=${1:-admin@aetherismarkets.com}
 REPO_URL=${2:-https://github.com/ovenaitech-web/aetherismarkets.git}
@@ -24,9 +24,9 @@ id aetherismarkets >/dev/null 2>&1 || useradd -m -s /bin/bash aetherismarkets
 sudo -iu aetherismarkets bash -c '[ -x ~/.cargo/bin/cargo ] || curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal -q'
 systemctl enable --now postgresql >/dev/null 2>&1
 
-[ -d /home/aetherismarkets/aetherismarkets/.git ] || sudo -iu aetherismarkets git clone -q "$REPO_URL" /home/aetherismarkets/aetherismarkets
+[ -d /opt/aetherismarkets/.git ] || sudo -iu aetherismarkets git clone -q "$REPO_URL" /opt/aetherismarkets
 
-ENV_FILE=/home/aetherismarkets/aetherismarkets/.env.local
+ENV_FILE=/opt/aetherismarkets/.env.local
 if [ ! -s "$ENV_FILE" ]; then
   PGPW=$(openssl rand -hex 24)
   if sudo -u postgres psql -tAc "SELECT 1 FROM pg_roles WHERE rolname = 'aetherismarkets'" | grep -q 1; then
@@ -50,4 +50,4 @@ EOF
   chown aetherismarkets:aetherismarkets "$ENV_FILE"
   echo "Back Office super admin: $ADMIN_EMAIL / $ADMIN_PW  (shown once; change it after the first sign-in)"
 fi
-echo "Provisioned. Next: sudo -iu aetherismarkets /home/aetherismarkets/aetherismarkets/deploy/deploy.sh && bash /home/aetherismarkets/aetherismarkets/deploy/install.sh"
+echo "Provisioned. Next: sudo -iu aetherismarkets /opt/aetherismarkets/deploy/deploy.sh && bash /opt/aetherismarkets/deploy/install.sh"

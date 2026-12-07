@@ -5,13 +5,13 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/options
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/options
+EnvironmentFile=/opt/aetherismarkets/.env.local
 Environment=RUST_LOG=info
 Environment=OPTIONS_ENV=production
 Environment=OPTIONS_BIND=127.0.0.1:8104
-Environment=OPTIONS_HOLIDAYS_DIR=/home/aetherismarkets/aetherismarkets/config/holidays
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/options
+Environment=OPTIONS_HOLIDAYS_DIR=/opt/aetherismarkets/config/holidays
+ExecStart=/opt/aetherismarkets/target/release/options
 Restart=always
 RestartSec=3
 KillSignal=SIGINT

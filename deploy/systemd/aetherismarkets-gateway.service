@@ -5,10 +5,10 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/gateway
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/gateway
+EnvironmentFile=/opt/aetherismarkets/.env.local
 Environment=RUST_LOG=info
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/gateway
+ExecStart=/opt/aetherismarkets/target/release/gateway
 Restart=always
 RestartSec=3
 NoNewPrivileges=true

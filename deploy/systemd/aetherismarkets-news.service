@@ -5,14 +5,14 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/news
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/news
+EnvironmentFile=/opt/aetherismarkets/.env.local
 # Claude key for the daily AI market brief (optional: the brief is skipped without it)
-EnvironmentFile=-/home/aetherismarkets/aetherismarkets/.env.claude
+EnvironmentFile=-/opt/aetherismarkets/.env.claude
 Environment=RUST_LOG=info
 Environment=NEWS_ENV=production
 Environment=NEWS_BIND=127.0.0.1:8103
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/news
+ExecStart=/opt/aetherismarkets/target/release/news
 Restart=always
 RestartSec=3
 KillSignal=SIGINT

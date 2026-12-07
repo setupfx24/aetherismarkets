@@ -5,13 +5,13 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/prop
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/prop
+EnvironmentFile=/opt/aetherismarkets/.env.local
 Environment=RUST_LOG=info
 Environment=PROP_ENV=production
 Environment=PROP_BIND=127.0.0.1:8097
 Environment=PROP_VERIFY_BASE_URL=https://app.aetherismarkets.com/verify
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/prop
+ExecStart=/opt/aetherismarkets/target/release/prop
 Restart=always
 RestartSec=3
 # the evaluator is stateless between polls; every transition is claimed in the database first

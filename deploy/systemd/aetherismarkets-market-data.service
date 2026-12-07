@@ -5,10 +5,10 @@ Wants=network-online.target
 
 [Service]
 User=aetherismarkets
-WorkingDirectory=/home/aetherismarkets/aetherismarkets/services/market-data
-EnvironmentFile=/home/aetherismarkets/aetherismarkets/.env.local
+WorkingDirectory=/opt/aetherismarkets/services/market-data
+EnvironmentFile=/opt/aetherismarkets/.env.local
 Environment=RUST_LOG=info
-ExecStart=/home/aetherismarkets/aetherismarkets/target/release/market-data
+ExecStart=/opt/aetherismarkets/target/release/market-data
 Restart=always
 RestartSec=3
 # on stop / restart it unsubscribes and closes every provider connection (at most 3 s each) before exiting
