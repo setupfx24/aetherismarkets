@@ -576,6 +576,9 @@ fn validate_group(g: &Group) -> ApiResult<()> {
     if g.spread_group.trim().is_empty() {
         return bad("spreadGroup", "spreadGroup is required (market-data spread group)");
     }
+    if g.product == Product::Options && g.enabled && crate::rules::options_removed() {
+        return bad("product", "Options trading has been removed: account types trade CFDs only (USD or cent)");
+    }
     if g.product == Product::Options && crate::engine::options::system_group(&g.code) {
         return bad("product", "copy, PAMM, MAM and prop groups trade CFDs");
     }

@@ -291,7 +291,7 @@ function Wizard() {
   // the broker can switch new demo accounts off (Back Office › Settings › Features); the BFF refuses them too
   const demoOn = features?.flags.demo_accounts !== false;
   // Options accounts while the broker has the Options module on (the BFF refuses them otherwise) and an options group
-  const optionsOn = features?.modules.options !== false && (!groupsQ.data || groups.some((x) => x.enabled && productOf(x) === "options"));
+  const optionsOn = false; // CFD-only platform: options account types are removed
   const flow = optionsOn ? FLOW : FLOW.slice(1);
   const wantProduct = sp.get("product");
   const [stepKey, setStepKey] = React.useState<StepKey>(wantProduct === "options" || wantProduct === "cfd" ? "account" : "product");

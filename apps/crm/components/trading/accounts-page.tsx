@@ -11,7 +11,6 @@ import { ArchivedAccountRow } from "./archive";
 import { EngineGroupCard } from "./group-card";
 import { LiveAccountRow, isPropAccount, refillsLeft } from "./ui";
 import { useReadOnly } from "@/components/session";
-import { useFeatures } from "@/components/tenant-config";
 
 export function AccountsError({ onRetry, message }: { onRetry: () => void; message?: string }) {
   const tt = useT();
@@ -82,7 +81,7 @@ function Inner() {
   const refills = t.demo.reduce((s, a) => s + refillsLeft(a), 0);
   const readOnly = useReadOnly();
   // Options account types are offered only while the broker has the Options module on
-  const optionsOn = useFeatures()?.modules.options !== false;
+  const optionsOn = false; // CFD-only platform: options account types are removed
   // cheapest first, the order the client meets them in everywhere else
   const types = (groups.data?.groups ?? []).filter((g) => optionsOn || productOf(g) !== "options").sort((a, b) => a.minDeposit - b.minDeposit || a.name.localeCompare(b.name));
 

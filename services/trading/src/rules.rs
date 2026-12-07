@@ -66,6 +66,17 @@ pub enum Product {
     Options,
 }
 
+/// Aetheris Markets is CFD-only: options trading is removed. Hard-coded on purpose (no setting brings it back):
+/// new option exposure is refused, options account types can't be created or enabled, and existing option
+/// positions can only be closed or settle. Unit tests of the (dormant) options engine run with it off.
+pub fn options_removed() -> bool {
+    !cfg!(test)
+}
+
+pub fn options_removed_reject() -> crate::engine::Reject {
+    crate::engine::Reject::new("options_removed", "Options trading is not available. Aetheris Markets accounts trade CFDs only.")
+}
+
 impl Product {
     pub fn as_str(self) -> &'static str {
         match self {

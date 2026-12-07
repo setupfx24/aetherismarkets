@@ -17,7 +17,6 @@ import type { MessageKey } from "@ezymex/i18n";
 import { LiveOpenAccount, ProductCard, stepNote } from "@/components/trading/open-account";
 import { productOf, type AccountProduct } from "@/components/trading/api";
 import { traderHref } from "@/components/account-row";
-import { useFeatures } from "@/components/tenant-config";
 
 // Like the live wizard: the Product step (CFD account / Options account) comes first while the broker has the Options
 // module on; `?product=` presets it, `?group=` of an options type means an Options account.
@@ -152,7 +151,7 @@ function Summary({ cfg, step, total, showProduct }: { cfg: Cfg; step: number; to
 function Wizard() {
   const t = useT();
   const sp = useSearchParams();
-  const optionsOn = useFeatures()?.modules.options !== false;
+  const optionsOn = false; // CFD-only platform: options account types are removed
   const flow = optionsOn ? FLOW : FLOW.slice(1);
   const wantGroup = ACCOUNT_GROUPS.find((g) => g.id === sp.get("group") && (optionsOn || productOf(g) === "cfd"));
   const wantProduct: AccountProduct = optionsOn && sp.get("product") === "options" ? "options" : "cfd";

@@ -63,6 +63,9 @@ fn venue(st: &AppState, s: &terminal::Session) -> ApiResult<AccountKind> {
 /// Requests for quotes reach the engine (`options::module_gate`) only when a quote is accepted: an opening request
 /// from a CFD account is refused up front.
 fn product_gate(st: &AppState, ctx: &Ctx, s: &terminal::Session) -> ApiResult<()> {
+    if crate::rules::options_removed() {
+        return Err(ApiError::reject(crate::rules::options_removed_reject()));
+    }
     let product = st.hub.meta(s.login).and_then(|m| ctx.tenant.groups.get(&m.group).map(|g| g.product)).unwrap_or_default();
     if product != crate::rules::Product::Options {
         return Err(ApiError::reject(crate::engine::trade::product_reject(product)));

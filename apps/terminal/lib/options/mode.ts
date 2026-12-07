@@ -49,7 +49,8 @@ export function useTradeMode(): TradeMode {
  */
 export function linkProduct(link: { mode?: string | null; symbol?: string | null; side?: string | null }): TradeMode | null {
   const m = link.mode?.toLowerCase();
-  if (m === "options" || m === "cfd") return m;
+  // CFD-only platform: options trading is removed, so a link asking for options opens CFD
+  if (m === "options" || m === "cfd") return "cfd";
   return link.symbol || link.side === "buy" || link.side === "sell" ? "cfd" : null;
 }
 

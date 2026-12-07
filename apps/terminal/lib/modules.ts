@@ -15,9 +15,13 @@ export type ModuleSwitches = Record<string, boolean>;
 export type Features = { modules: ModuleSwitches; flags: Record<string, boolean> };
 
 /** True unless the broker switched off what `expr` needs (empty / null = always on). */
+/** Modules removed from the platform: off for every broker and build (demo included), whatever the switches say.
+ *  Aetheris Markets is CFD-only, so options trading is gone. Same list as REMOVED_MODULES in services/gateway tenancy.rs. */
+export const REMOVED_MODULES: ReadonlySet<string> = new Set(["options"]);
+
 export function modulesOn(modules: ModuleSwitches | null | undefined, expr: string | null | undefined): boolean {
-  if (!expr || !modules) return true;
-  const on = (m: string) => modules[m] !== false;
+  if (!expr) return true;
+  const on = (m: string) => !REMOVED_MODULES.has(m) && (!modules || modules[m] !== false);
   return expr.includes("&") ? expr.split("&").every(on) : expr.split("|").some(on);
 }
 

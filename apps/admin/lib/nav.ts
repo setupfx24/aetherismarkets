@@ -16,7 +16,6 @@ import {
   Building2,
   Globe2,
   Settings,
-  Sigma,
   PiggyBank,
 } from "lucide-react";
 import type { NavModule } from "@ezymex/ui";
@@ -88,30 +87,6 @@ export const ADMIN_NAV: NavModule[] = [
       { href: "/config/margin", label: "Margin schedules" },
       { href: "/config/sessions", label: "Sessions & holidays" },
       { href: "/config/demo", label: "Demo rules" },
-    ],
-  },
-  {
-    key: "options",
-    label: "Options",
-    icon: Sigma,
-    href: "/options",
-    section: "ops",
-    sub: [
-      { href: "/options", label: "Overview & risk desk" },
-      { href: "/options/underlyings", label: "Underlyings & series" },
-      { href: "/options/surfaces", label: "Vol surfaces" },
-      { href: "/options/rates", label: "Rates" },
-      { href: "/options/holidays", label: "Holidays" },
-      { href: "/options/pricing", label: "Spreads, fees & limits" },
-      { href: "/options/market-maker", label: "Market maker" },
-      { href: "/options/books", label: "Order books" },
-      { href: "/options/rfqs", label: "Combo RFQs" },
-      { href: "/options/controls", label: "Dealer controls" },
-      { href: "/options/clearing", label: "Clearing & liquidations" },
-      { href: "/options/settlements", label: "Settlements" },
-      { href: "/options/book-enable", label: "Book rollout" },
-      { href: "/options/brokers", label: "Brokers access" },
-      { href: "/options/audit", label: "Audit" },
     ],
   },
   {

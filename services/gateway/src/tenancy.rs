@@ -43,8 +43,9 @@ pub const BUILTIN_FEATURES: &[FeatureDef] = &[
     FeatureDef { key: "academy", kind: "module", name: "Academy", description: "Courses, quizzes, exams and certificates.", default_enabled: true },
     FeatureDef { key: "wallet", kind: "module", name: "USDT wallet", description: "Crypto deposits, withdrawals and transfers.", default_enabled: true },
     FeatureDef { key: "rewards", kind: "module", name: "Rewards", description: "Contests, loyalty and cashback.", default_enabled: true },
-    // visibility switch only: whether options can be traded live / on demo stays with the options service (tenant_settings)
-    FeatureDef { key: "options", kind: "module", name: "FX Options", description: "The options page, the options mode of the trading terminal and options trading in the mobile app.", default_enabled: true },
+    // Aetheris Markets is CFD-only: options trading is removed. The key stays so every app gets an explicit
+    // `options: false` (apps treat an absent module as on); see REMOVED_MODULES.
+    FeatureDef { key: "options", kind: "module", name: "FX Options", description: "The options page, the options mode of the trading terminal and options trading in the mobile app.", default_enabled: false },
     FeatureDef { key: "news", kind: "module", name: "News", description: "Market headlines, the news map and the daily brief.", default_enabled: true },
     FeatureDef { key: "calendar", kind: "module", name: "Economic calendar", description: "Economic events, event reminders and high-impact alerts.", default_enabled: true },
     FeatureDef { key: "ai_assistant", kind: "module", name: "AI assistant", description: "Ask AI on the dashboard, the AI Trader, the academy's AI Coach and the AI strategy assistant.", default_enabled: true },
@@ -89,6 +90,14 @@ pub struct Feature {
     pub updated_at: Option<DateTime<Utc>>,
 }
 
+/// Modules removed from the platform: always off for every broker, hidden from the Back Office switches and
+/// refused if anyone tries to switch them on. Hard-coded on purpose (owner decision: CFD-only, USD and cent).
+pub const REMOVED_MODULES: [&str; 1] = ["options"];
+
+pub fn removed(key: &str) -> bool {
+    REMOVED_MODULES.contains(&key)
+}
+
 pub async fn features(pool: &PgPool, tenant_id: i64) -> ApiResult<Vec<Feature>> {
     let rows = sqlx::query(
         "SELECT f.key, f.kind, f.name, f.description, f.default_enabled, f.builtin, tf.enabled, tf.updated_at
@@ -110,7 +119,7 @@ pub async fn features(pool: &PgPool, tenant_id: i64) -> ApiResult<Vec<Feature>> 
                 description: r.get("description"),
                 default_enabled: def,
                 builtin: r.get("builtin"),
-                enabled: over.unwrap_or(def),
+                enabled: over.unwrap_or(def) && !removed(r.get::<&str, _>("key")),
                 overridden: over.is_some(),
                 updated_at: r.get("updated_at"),
             }
@@ -119,6 +128,9 @@ pub async fn features(pool: &PgPool, tenant_id: i64) -> ApiResult<Vec<Feature>> 
 }
 
 pub async fn enabled(pool: &PgPool, tenant_id: i64, key: &str) -> ApiResult<bool> {
+    if removed(key) {
+        return Ok(false);
+    }
     let v: Option<bool> = sqlx::query_scalar(
         "SELECT COALESCE(tf.enabled, f.default_enabled) FROM feature_flags f
          LEFT JOIN tenant_features tf ON tf.key = f.key AND tf.tenant_id = $1 WHERE f.key = $2",
@@ -264,7 +276,7 @@ pub async fn get_features(State(st): State<AppState>, ctx: Ctx) -> ApiResult<Jso
     let me = require_key(&st, &ctx, "settings.read").await?;
     let all = features(&st.pool, me.tenant_id).await?;
     Ok(Json(json!({
-        "modules": all.iter().filter(|f| f.kind == "module").map(feature_json).collect::<Vec<_>>(),
+        "modules": all.iter().filter(|f| f.kind == "module" && !removed(&f.key)).map(feature_json).collect::<Vec<_>>(),
         "flags": all.iter().filter(|f| f.kind == "flag").map(feature_json).collect::<Vec<_>>(),
         "can_edit_flags": me.can("settings.write"),
         "can_edit_modules": me.can("owner.tenants"),
@@ -279,6 +291,9 @@ pub struct FeatureReq {
 
 /// Sets (or clears) one tenant override and audits it. Modules need `owner.tenants`.
 pub async fn write_feature(st: &AppState, ctx: &Ctx, me: &Staff, tenant_id: i64, key: &str, value: Option<bool>) -> ApiResult<Value> {
+    if removed(key) {
+        return Err(ApiError::Coded { status: StatusCode::FORBIDDEN, code: "module_removed", message: "This module has been removed from the platform." });
+    }
     let f = features(&st.pool, tenant_id).await?.into_iter().find(|f| f.key == key).ok_or(ApiError::NotFound)?;
     if f.kind == "module" && !me.can("owner.tenants") {
         return Err(ApiError::Coded { status: StatusCode::FORBIDDEN, code: "forbidden", message: "Modules are switched by the platform owner." });
@@ -334,9 +349,14 @@ mod tests {
             assert!(!f.name.is_empty() && f.description.ends_with('.'), "texts of {}", f.key);
         }
         // every module the Client Area, Aetheris Trader and the mobile app switch (apps/crm/lib/modules.ts); all on by default
-        for k in ["copy_trading", "pamm", "prop", "ib", "algo", "api", "academy", "wallet", "rewards", "options", "news", "calendar", "ai_assistant", "support", "promotions"] {
+        for k in ["copy_trading", "pamm", "prop", "ib", "algo", "api", "academy", "wallet", "rewards", "news", "calendar", "ai_assistant", "support", "promotions"] {
             let f = BUILTIN_FEATURES.iter().find(|f| f.key == k).unwrap_or_else(|| panic!("missing module {k}"));
             assert!(f.kind == "module" && f.default_enabled, "{k}");
+        }
+        // removed modules stay in the catalogue (so apps get an explicit `false`) but are off by default
+        for k in REMOVED_MODULES {
+            let f = BUILTIN_FEATURES.iter().find(|f| f.key == k).unwrap_or_else(|| panic!("missing removed module {k}"));
+            assert!(f.kind == "module" && !f.default_enabled, "{k}");
         }
         // staking is a module too, but each broker switches it on itself
         let staking = BUILTIN_FEATURES.iter().find(|f| f.key == "staking").expect("staking module");

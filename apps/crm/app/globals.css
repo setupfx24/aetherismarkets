@@ -53,8 +53,8 @@
   --k-wash-1: rgba(141, 153, 174, 0.3);
   --k-wash-2: rgba(239, 35, 60, 0.08);
   --k-wash-3: rgba(141, 153, 174, 0.22);
-  --k-rail-bg: #000000;
-  --k-rail-bg-solid: #000000;
+  --k-rail-bg: #ffffff;
+  --k-rail-bg-solid: #ffffff;
   color-scheme: light;
 }
 
@@ -232,9 +232,13 @@
   }
   .dark .anim-icon { background: color-mix(in oklab, var(--ai-c) 17%, transparent); }
 
-  /* rail: vantablack in both themes, icons in light ink; the active item is a notched tab cut into the canvas */
+  /* rail: white with dark ink in light mode, vantablack with light ink in dark mode; the active item is a notched tab */
   .k-rail {
     background: var(--k-rail-bg);
+    color: var(--k-fg);
+    border-inline-end: 1px solid var(--k-border);
+  }
+  .dark .k-rail {
     color: #edf2f4;
     border-inline-end: 1px solid rgba(237, 242, 244, 0.06);
     --k-fg: #edf2f4;

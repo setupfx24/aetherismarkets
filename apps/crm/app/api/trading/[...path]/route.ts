@@ -207,7 +207,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
     // likewise the Options module off stops new Options accounts
     const features = await tenantConfig();
     if (type === "demo" && features?.flags.demo_accounts === false) return error(403, "feature_disabled", "Demo accounts aren't available right now.");
-    if (features?.modules.options === false && (await isOptionsGroup(user, req, body.group))) return error(403, "feature_disabled", "Options accounts aren't available right now.");
+    if (await isOptionsGroup(user, req, body.group)) return error(403, "feature_disabled", "Options accounts aren't available right now.");
     const open: Obj = { type, group: body.group };
     if (body.leverage !== undefined) {
       if (!Number.isInteger(body.leverage)) return error(422, "validation", "Invalid leverage.");

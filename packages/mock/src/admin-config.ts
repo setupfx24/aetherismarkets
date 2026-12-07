@@ -98,16 +98,6 @@ export const ADMIN_GROUPS: AdminGroup[] = [
     markup: { type: "fixed", value: 1.1, floor: 0.7 }, maxPositions: 500, maxLot: 50, clients: 4602, accounts: 5388, equity: 9_880_210, aBookShare: 22,
     volume30d: 121_600, status: "active", tone: "up", updatedBy: "Fatima Al-Sayed", updatedAt: "2026-09-18T10:05:00Z",
   },
-  {
-    // the Options account type: Standard's risk levels and deposits, one nominal leverage (option margin doesn't use
-    // it), no CFD commission or markup (option fees are set in Options › Spreads, fees & limits)
-    id: "options", name: "Options", product: "options", tagline: "FX, gold and oil options — calls, puts and spreads", mode: "hedging", cent: false, currency: "USD", server: "Aetheris Markets-Live01",
-    leverage: [100], defaultLeverage: 100, marginCall: 100, stopOut: 50, hedgedMargin: 50, minDeposit: 10,
-    swapFree: false, islamicFee: { enabled: false, perLot: 0, graceDays: 0, basis: "per-lot-night" }, route: "B",
-    autoRule: { aBookAboveLots: 0, toxicityScore: 0, profitableDays: 0 }, commission: { perLot: 0, chargeOn: "round" },
-    markup: { type: "fixed", value: 0, floor: 0 }, maxPositions: 500, maxLot: 50, clients: 1186, accounts: 1342, equity: 2_412_800, aBookShare: 0,
-    volume30d: 18_640, status: "active", tone: "gold", updatedBy: "Priya Nair", updatedAt: "2026-09-22T08:40:00Z",
-  },
 ];
 
 /** Groups that trade CFDs: the spread, commission and swap settings below apply to these only. */
@@ -461,7 +451,7 @@ export const DEMO_RULES = {
   deleteAfterDays: 90,
   maxPerClient: 5,
   leverages: [100, 200, 500, 1000],
-  groups: ["standard", "pro", "ecn", "cent", "options"],
+  groups: ["standard", "pro", "ecn", "cent"],
   nudgeToLive: true,
   server: "Aetheris-Demo",
 };

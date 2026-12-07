@@ -50,7 +50,7 @@
   --k-dot: rgba(237, 242, 244, 0.22);
   --k-canvas-glow: radial-gradient(70vw 60vh at 85% -10%, rgba(77, 25, 77, 0.45), transparent 70%),
     radial-gradient(60vw 55vh at 0% 0%, rgba(0, 100, 102, 0.35), transparent 70%);
-  /* rail is vantablack in both themes */
+  /* rail: vantablack in dark mode, white in light mode */
   --k-rail: #000000;
   --k-rail-fg: #edf2f4;
   --k-rail-fg-2: #8d99ae;
@@ -98,6 +98,9 @@
   --k-glass: rgba(255, 255, 255, 0.6);
   --k-glass-hover: rgba(255, 255, 255, 0.85);
   --k-glass-line: rgba(43, 45, 66, 0.12);
+  --k-rail: #ffffff;
+  --k-rail-fg: #2b2d42;
+  --k-rail-fg-2: #5f6b82;
   color-scheme: light;
 }
 
@@ -289,10 +292,13 @@
   }
   .k-glass:hover { background: var(--k-glass-hover); }
 
-  /* Vantablack rail (both themes) with a notched, curved tab for the active item */
+  /* Rail: vantablack in dark mode, white in light mode, with a notched, curved tab for the active item */
   .k-rail-black {
     background: var(--k-rail);
     color: var(--k-rail-fg);
+    border-color: var(--k-border);
+  }
+  .dark .k-rail-black {
     border-color: rgba(237, 242, 244, 0.06);
     --k-fg: #edf2f4;
     --k-fg-2: #8d99ae;

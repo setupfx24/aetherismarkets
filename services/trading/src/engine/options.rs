@@ -383,6 +383,9 @@ pub fn module_gate(env: &Env, st: &AccountState, snap: &OptSnapshot, underlying:
         return Err(rej("options_disabled", "Aetheris Markets FX Options are not available on copy-trading, PAMM, MAM or prop accounts"));
     }
     if opening {
+        if crate::rules::options_removed() {
+            return Err(crate::rules::options_removed_reject());
+        }
         product_gate(env, Product::Options)?;
     }
     let live = st.account.kind == AccountKind::Live;

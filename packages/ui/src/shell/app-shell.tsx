@@ -116,9 +116,9 @@ function IconRail({ modules, footer, side = "right" }: { modules: NavModule[]; f
   const fade = edges.top || edges.bottom ? `linear-gradient(to bottom, ${edges.top ? "transparent, #000 28px" : "#000"}, ${edges.bottom ? "#000 calc(100% - 28px), transparent" : "#000"})` : undefined;
   let lastSection: string | undefined;
   return (
-    <aside className="fixed inset-y-3 start-3 z-40 hidden w-[76px] flex-col items-center k-rail-black rounded-[22px] border py-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] lg:flex">
+    <aside className="fixed inset-y-3 start-3 z-40 hidden w-[76px] flex-col items-center k-rail-black rounded-[22px] border py-4 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.45)] lg:flex">
       <Link href="/" className="grid size-11 place-items-center">
-        <LogoMark size={22} variant="glyph" className="text-white" />
+        <LogoMark size={22} variant="glyph" className="text-[var(--k-rail-fg)]" />
       </Link>
       {/* navigation links prefetch their route in full (prefetch={true}): the Client Area and Back Office routes are
           dynamic (session cookie), which Next otherwise never prefetches, so every click waited a server round trip.
