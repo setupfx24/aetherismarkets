@@ -456,7 +456,7 @@ export function PermissionBuilder() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 80, opacity: 0 }}
             transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-            className="fixed inset-x-3 bottom-20 z-40 mx-auto flex max-w-[720px] items-center gap-3 rounded-full border border-[var(--k-border-top)] bg-surface-2/95 py-2 pl-5 pr-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,90,31,0.15)] backdrop-blur md:bottom-6"
+            className="fixed inset-x-3 bottom-20 z-40 mx-auto flex max-w-[720px] items-center gap-3 rounded-full border border-[var(--k-border-top)] bg-surface-2/95 py-2 pl-5 pr-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(var(--k-ember-rgb),0.15)] backdrop-blur md:bottom-6"
           >
             <span className="size-2 shrink-0 animate-pulse rounded-full bg-gold" />
             <span className="min-w-0 flex-1 truncate text-[13px]">

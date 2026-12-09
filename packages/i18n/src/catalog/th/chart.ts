@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
+// Aetheris Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
 const chart: NsMessages<"chart"> = {
   // แท็บกราฟ
   "tab.visibleInGrid": "แสดงในตาราง",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "ภาพวาดถูกล็อกอยู่",
   "tool.lockedText": "ปลดล็อกที่แถบเครื่องมือด้านซ้ายก่อน จึงจะย้ายหรือลบได้",
   "tool.coming": "{tool} กำลังจะมา",
-  "tool.comingText": "พร้อมใช้งานใน AetherisMarkets Trader รุ่นถัดไป",
+  "tool.comingText": "พร้อมใช้งานใน Aetheris Trader รุ่นถัดไป",
   "tool.deleteAll": "ลบวัตถุทั้งหมด",
   "tool.noObjects": "ไม่มีวัตถุบนกราฟนี้",
   "tool.deleted": { other: "ลบวัตถุ {count} รายการแล้ว" },

@@ -1,18 +1,18 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens AetherisMarkets Trader in options mode.
+// Aetheris Markets FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens Aetheris Trader in options mode.
 const options: NsMessages<"options"> = {
   // Navigation entry
   "nav.title": "Opciones",
 
   // Page header
-  "page.title": "AetherisMarkets FX Options",
-  "page.subtitle": "Compre o venda opciones sobre divisas, oro, plata y petróleo, directamente en AetherisMarkets Trader.",
+  "page.title": "Aetheris Markets FX Options",
+  "page.subtitle": "Compre o venda opciones sobre divisas, oro, plata y petróleo, directamente en Aetheris Trader.",
   "page.statusReady": "Listo para operar",
   "page.learnCourse": "Curso de opciones",
 
   // Hero card
-  "hero.eyebrow": "Novedad en AetherisMarkets Trader",
+  "hero.eyebrow": "Novedad en Aetheris Trader",
   "hero.title": "Opciones sobre 13 mercados, sin complicaciones",
   "hero.text": "Opciones europeas sobre los principales pares de divisas y cruces, oro, plata y petróleo crudo. Elija vencimientos diarios, semanales o mensuales. Todas las opciones se liquidan en efectivo, en dólares estadounidenses, por lo que nunca recibe la entrega física de nada.",
   "hero.feature.underlyings.title": "13 subyacentes",
@@ -56,16 +56,16 @@ const options: NsMessages<"options"> = {
   "terms.inShort": "En resumen",
   "terms.point.buy": "Comprar una opción: lo máximo que puede perder es lo que paga.",
   "terms.point.sell": "Vender una opción puede hacerle perder más de lo que recibe, y requiere margen.",
-  "terms.point.prices": "Los precios se forman en el libro de órdenes de AetherisMarkets y también los cotiza AetherisMarkets directamente.",
+  "terms.point.prices": "Los precios se forman en el libro de órdenes de Aetheris Markets y también los cotiza Aetheris Markets directamente.",
   "terms.point.settle": "Las opciones se liquidan en efectivo al vencimiento.",
   "terms.englishNote": "El texto completo que figura a continuación es la versión vinculante, en inglés.",
   "terms.acceptedOn": "Aceptó la versión {version} el {date}.",
   "terms.close": "Cerrar",
   "terms.unavailable": "Las condiciones de las opciones no están disponibles en este momento. Inténtelo de nuevo más tarde.",
 
-  // AetherisMarkets Trader button
-  "trade.ready": "Todo listo. Las opciones se abren en AetherisMarkets Trader, en la misma cuenta que sus CFD.",
-  "trade.cta": "Operar con opciones en AetherisMarkets Trader",
+  // Aetheris Trader button
+  "trade.ready": "Todo listo. Las opciones se abren en Aetheris Trader, en la misma cuenta que sus CFD.",
+  "trade.cta": "Operar con opciones en Aetheris Trader",
   "trade.chooseAccount": "Elija una cuenta",
   "trade.noAccount": "Necesita una cuenta de trading activa para operar con opciones.",
   "trade.openAccount": "Abrir una cuenta",
@@ -74,7 +74,7 @@ const options: NsMessages<"options"> = {
   "trade.demo": "Demo",
 
   // Key facts card
-  "facts.title": "Cómo funcionan las AetherisMarkets FX Options",
+  "facts.title": "Cómo funcionan las Aetheris Markets FX Options",
   "facts.style": "Estilo europeo: se ejercen automáticamente al vencimiento, nunca antes.",
   "facts.premium": "Prima en USD por contrato; los compradores la pagan íntegramente al abrir.",
   "facts.contracts": "Un contrato: 10,000 unidades de una divisa, 1 oz de oro, 50 oz de plata o 10 barriles de petróleo.",

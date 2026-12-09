@@ -409,7 +409,7 @@ pub async fn template_preview(State(st): State<AppState>, s: Staff, Path(kind): 
     let (subject, title, body) = (b["subject"].as_str().unwrap_or("{{title}}"), b["title"].as_str().unwrap_or("{{title}}"), b["body"].as_str().unwrap_or("{{body}}"));
     let (subject, title, body) = (fill(subject, &vars), fill(title, &vars), fill(body, &vars));
     let tag = PREF_KEYS.iter().find(|p| p.key == notify::pref_key(&kind)).map(|p| p.label).unwrap_or("Notice");
-    let (text, html) = crate::mailer::render(&crate::mailer::Mail { title: &title, tag, body: &body, facts: &[], note: None, button: Some(("Open AetherisMarkets", &st.cfg.app_url)), footer_note: "You get this email because these notifications are on. Change it in the Client Area under Profile -> Notifications.", app_url: &st.cfg.app_url });
+    let (text, html) = crate::mailer::render(&crate::mailer::Mail { title: &title, tag, body: &body, facts: &[], note: None, button: Some(("Open Aetheris Markets", &st.cfg.app_url)), footer_note: "You get this email because these notifications are on. Change it in the Client Area under Profile -> Notifications.", app_url: &st.cfg.app_url });
     Ok(Json(json!({"subject": subject, "title": title, "body": body, "text": text, "html": html, "variables": vars})))
 }
 
@@ -425,7 +425,7 @@ pub async fn template_test(State(st): State<AppState>, s: Staff, Path(kind): Pat
     let (subject, title, body) = (b["subject"].as_str().unwrap_or("{{title}}"), b["title"].as_str().unwrap_or("{{title}}"), b["body"].as_str().unwrap_or("{{body}}"));
     let (subject, title, body) = (fill(subject, &vars), fill(title, &vars), fill(body, &vars));
     let tag = PREF_KEYS.iter().find(|p| p.key == notify::pref_key(&kind)).map(|p| p.label).unwrap_or("Notice");
-    let (text, html) = crate::mailer::render(&crate::mailer::Mail { title: &title, tag, body: &body, facts: &[], note: None, button: Some(("Open AetherisMarkets", &st.cfg.app_url)), footer_note: "This is a test email sent from the Back Office.", app_url: &st.cfg.app_url });
+    let (text, html) = crate::mailer::render(&crate::mailer::Mail { title: &title, tag, body: &body, facts: &[], note: None, button: Some(("Open Aetheris Markets", &st.cfg.app_url)), footer_note: "This is a test email sent from the Back Office.", app_url: &st.cfg.app_url });
     notify::queue_email(&st, &s.agent.tenant, &to, &format!("[TEST] {subject}"), &text, &html, &format!("{kind}"), None).await?;
     audit::record(&st.pool, &s.agent.tenant, &s.agent.actor(), "email.test_sent", Some(format!("email_template:{kind}")), None, Some(json!({"to": to})), None).await?;
     Ok(Json(json!({"status": "queued", "to": to})))

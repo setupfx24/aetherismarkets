@@ -139,7 +139,7 @@ export function uiColors(c: Palette): Record<string, string> {
     "--tv-color-popup-element-toolbox-text-hover": fg,
     "--tv-color-popup-element-toolbox-background-hover": surface3,
     // our own header buttons (public/tv/aetherismarkets.css)
-    "--ezx-accent": solid(c.ember, "#ff5a1f"),
+    "--ezx-accent": solid(c.ember, "#006466"),
     "--ezx-text": fg2,
     "--ezx-text-hover": fg,
     "--ezx-hover": surface3,

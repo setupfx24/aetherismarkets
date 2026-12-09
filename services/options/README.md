@@ -16,7 +16,7 @@ This service holds the reference data and runs the market side of **Aetheris Mar
 | listing | every 30 s: daily (next 5 business days), weekly (next 4 Fridays, rolled), monthly (next 3 last Fridays, rolled), cut 10:00 New York (DST-aware). Strikes are ATM ± max(configured, about 2.5 σ√t) steps, up to 40 per side. When spot comes within `extend_threshold` steps of an edge, strikes are added. Strikes are never removed. Series code `EURUSD-20261009-1.1650-C`. |
 | fixings | 1 s raw mids in `[cut − 30 min, cut)` go to `twap_samples`. At the cut the expiry status becomes `fixing`; 8 s later (`FIXING_GRACE_SECS`: the sampler writes every 5 s, so the window's last seconds are stored first) the TWAP is computed (gaps hold the last mid). With coverage < 50 % (`OPTIONS_MIN_TWAP_COVERAGE`) it falls back to M1 candles after cut + 90 s. Each run is a `fixings` row recording samples, expected samples, coverage and the longest gap. Aetheris Markets staff can re-fix within 1 h, with a reason. |
 | chain | bid / ask / mark / IV / Greeks per strike for calls and puts, with the group's vol spread and minimum USD spread. REST, a 1 s cached public route, and a WebSocket that sends changed rows only, at most 4 frames/s per chain. |
-| premium candles | an option series' model mid premium (USD per contract) per underlying bar from market-data candles, for the Aetheris Markets Trader chart: it moves when the underlying moves, by the option's amount, and melts toward intrinsic as the cut approaches. History is cached 30 s; the latest bar is the live price. See [Premium candles](#premium-candles). |
+| premium candles | an option series' model mid premium (USD per contract) per underlying bar from market-data candles, for the Aetheris Trader chart: it moves when the underlying moves, by the option's amount, and melts toward intrinsic as the cut approaches. History is cached 30 s; the latest bar is the live price. See [Premium candles](#premium-candles). |
 | EOD marks | after 17:00 New York on weekdays, the model marks of every active series go to `marks_eod`. |
 | order book | docs/OPTIONS-EXCHANGE.md (O49). Per-underlying tick, bands, contract limits, liquidation / RFQ / mark parameters and the group maker / taker fees go to the engine in the snapshot, with the Aetheris Markets market maker's quoting parameters (`mm_settings` → `mm[]`). The engine's book feed is merged into chains (best bid / offer, sizes, last, change, OI, volume, the mark clamped inside the book, theo, implied vols, PCR), the stream (`depth` / `tape` ops) and public depth / trades / stats routes. Barriers stay RFQ only, Aetheris Markets-quoted. See [Order book](#order-book). |
 
@@ -107,7 +107,7 @@ Same gates as `/v1/options/chain`: internal token, `X-Aetheris Markets-Tenant`, 
   - 404: unknown series.
   - 503 `no_price`: no volatility, or no USD rate for a cross.
   - 503 `candles_unavailable`: market-data is down.
-- **Aetheris Markets Trader:** the terminal's options BFF must allow-list `GET /v1/options/candles` (the BFF is not changed here).
+- **Aetheris Trader:** the terminal's options BFF must allow-list `GET /v1/options/candles` (the BFF is not changed here).
 
 ### Public
 - `GET /v1/public/options/chain/{u}?expiry=`: guest chain (tenant `aetherismarkets`, default group, without `modelInputs`) plus `expiries[]`, cached for 1 s. It answers 404 until `publicChain` is switched on. Caddy exposes it on `api.*`.

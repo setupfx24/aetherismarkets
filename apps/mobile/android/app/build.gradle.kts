@@ -24,7 +24,7 @@ android {
     }
 
     defaultConfig {
-        // One app, "AetherisMarkets" (Client Area + AetherisMarkets Trader). Android 7.0+ (API 24).
+        // One app, "Aetheris Markets" (Client Area + Aetheris Trader). Android 7.0+ (API 24).
         applicationId = "com.aetherismarkets.app"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion

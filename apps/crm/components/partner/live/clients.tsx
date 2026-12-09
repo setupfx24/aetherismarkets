@@ -20,7 +20,7 @@ import {
   formatMoney,
   type Column,
 } from "@/components/kit";
-// engine symbols include AetherisMarkets FX Options series codes, which @aetherismarkets/ui SymbolAvatar / SymbolCell (static list) throw on
+// engine symbols include Aetheris Markets FX Options series codes, which @aetherismarkets/ui SymbolAvatar / SymbolCell (static list) throw on
 import { TradeSymbolAvatar as SymbolAvatar, symbolLabel } from "@/components/trading/instrument";
 import {
   fmtDate,
@@ -448,7 +448,7 @@ export function LivePartnerClients() {
     const { dropped } = downloadTablePdf(file, headers, rows, {
       title: t("partner.clients.pdfTitle"),
       subtitle: t("partner.clients.pdfSubtitle", { count: direct.length, date: fmtDate(new Date().toISOString()) }),
-      footer: "AetherisMarkets",
+      footer: "Aetheris Markets",
     });
     toast.success(t("partner.clients.pdfDone", { file: `${file}.pdf` }), {
       description: dropped > 0 ? t("partner.clients.pdfDropped") : t("partner.clients.pdfDoneDesc", { count: direct.length }),

@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Ticket d'ordine di AetherisMarkets Trader, finestra Nuovo ordine, DOM, finestre posizione/pendente e notifiche di trading.
+// Ticket d'ordine di Aetheris Trader, finestra Nuovo ordine, DOM, finestre posizione/pendente e notifiche di trading.
 const order: NsMessages<"order"> = {
   // Tipi di ordine
   "type.market": "Market",
@@ -269,9 +269,9 @@ const order: NsMessages<"order"> = {
 
   // Finestre Specifiche / Informazioni
   "spec.title": "Specifiche · {symbol}",
-  "about.title": "Informazioni su AetherisMarkets Trader",
+  "about.title": "Informazioni su Aetheris Trader",
   "about.version": "Versione {version} · build {build} · Web x64",
-  "about.text": "Sala di trading multi-asset di AetherisMarkets Global Markets. Le quotazioni arrivano dal gateway prezzi AetherisMarkets; l'ora del server è GMT+3.",
+  "about.text": "Sala di trading multi-asset di Aetheris Global Markets. Le quotazioni arrivano dal gateway prezzi Aetheris Markets; l'ora del server è GMT+3.",
 
   // Motivi di rifiuto (formulazione del giornale MT5)
   "reject.market_closed": "Mercato chiuso",

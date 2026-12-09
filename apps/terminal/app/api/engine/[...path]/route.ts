@@ -1,7 +1,7 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { clientAccount, csrf, engine, error, readSessions, reply, sessionFor, soft, streamUrl, writeSessions, type EngineSession, type Obj } from "@/lib/engine/server";
 
-// AetherisMarkets Trader trading BFF. Browser -> /api/engine/<route> (same origin, `X-AetherisMarkets-Login: <login>` picks which
+// Aetheris Trader trading BFF. Browser -> /api/engine/<route> (same origin, `X-AetherisMarkets-Login: <login>` picks which
 // of this browser's sessions acts) -> engine /v1/terminal/<route> with that session's bearer token + the
 // internal token. Neither token reaches the browser. CSRF: the cookie is SameSite=Lax and every write must
 // be a same-origin JSON request. Investor sessions are read-only in the engine (403 read_only).
@@ -19,7 +19,7 @@ import { clientAccount, csrf, engine, error, readSessions, reply, sessionFor, so
 //   POST   demo-refill                      demo accounts: top the balance back up (Client Area API, owner resolved here)
 //   GET    mam?symbol&volume                MAM role of the account + allocation summary (manager) / managing programme (client)
 //
-// AetherisMarkets FX Options (same account, same session; investor sessions are read-only):
+// Aetheris Markets FX Options (same account, same session; investor sessions are read-only):
 //   POST   options/preview                  {legs:[{series, side, contracts}], type, limitPremium?} -> margin / P&L preview
 //   POST   options/orders                   {legs, type, limitPremium?, sl?, tp?, trigger?:{symbol, op, price}, tif?, clientOrderId}
 //   POST   options/combos/{comboId}/close   close every leg of a strategy at once (all-or-nothing)
@@ -27,7 +27,7 @@ import { clientAccount, csrf, engine, error, readSessions, reply, sessionFor, so
 //   (closing one option position, also partially: positions/{ticket}/close {volume}; on a book-venue position the
 //   engine closes it reduce-only at market through the book: {status: filled|partial, filled, avgPrice, left})
 //
-// AetherisMarkets FX Options order book (docs/OPTIONS-EXCHANGE.md §2, §5, §12; prices per unit in the quote currency):
+// Aetheris Markets FX Options order book (docs/OPTIONS-EXCHANGE.md §2, §5, §12; prices per unit in the quote currency):
 //   POST   options/book/preview             same body as an order (clientOrderId optional) -> reserve, est. avg price, fee
 //   POST   options/book/orders              {series, side, type: limit|market|stop_market|stop_limit, qty, price?,
 //                                            tif: gtc|ioc|fok|gtd, expireAt?, postOnly?, reduceOnly?,
@@ -126,7 +126,7 @@ function optionBody(b: Obj, order: boolean): Obj | NextResponse {
     if (l.side !== "buy" && l.side !== "sell") return error(422, "validation", "Invalid side.");
     if (contracts === undefined || contracts <= 0 || contracts > 100_000) return error(422, "validation", "Invalid contracts.");
     const leg: Obj = { series: l.series, side: l.side, contracts };
-    // a barrier leg (AetherisMarkets-quoted, house ticket): {kind: UO|DO|UI|DI, level, rebate?}
+    // a barrier leg (Aetheris Markets-quoted, house ticket): {kind: UO|DO|UI|DI, level, rebate?}
     if (l.barrier !== undefined && l.barrier !== null) {
       const x = l.barrier as Obj;
       const level = num(x.level);
@@ -352,7 +352,7 @@ async function handle(req: NextRequest, { params }: Ctx, method: "GET" | "POST" 
     const r = await engine<Obj>(`/v1/accounts/${s.l}/demo-refill`, { method: "POST", req, headers: { "x-aetherismarkets-user-id": String(acc.userId ?? "") } });
     return reply(r.status, scrub(r.data));
   }
-  // ---- AetherisMarkets FX Options
+  // ---- Aetheris Markets FX Options
   if (a === "options") {
     if (method === "POST" && b === "preview" && path.length === 2) {
       const o = optionBody(body, false);
@@ -360,13 +360,13 @@ async function handle(req: NextRequest, { params }: Ctx, method: "GET" | "POST" 
       return done(await forward(req, s, "/v1/terminal/options/preview", { method: "POST", body: o }));
     }
     if (method === "POST" && b === "orders" && path.length === 2) {
-      if (s.r) return error(403, "read_only", "Trading is disabled with the investor password.");
+      if (s.r) return error(403, "read_only", "This is a view-only session: trading is disabled.");
       const o = optionBody(body, true);
       if (o instanceof Response) return o;
       return done(await forward(req, s, "/v1/terminal/options/orders", { method: "POST", body: o }));
     }
     if (method === "POST" && b === "combos" && path.length === 4 && COMBO_RE.test(c ?? "") && path[3] === "close") {
-      if (s.r) return error(403, "read_only", "Trading is disabled with the investor password.");
+      if (s.r) return error(403, "read_only", "This is a view-only session: trading is disabled.");
       return done(await forward(req, s, `/v1/terminal/options/combos/${encodeURIComponent(c!)}/close`, { method: "POST" }));
     }
     if (method === "GET" && b === "settlements" && path.length === 2) {
@@ -375,7 +375,7 @@ async function handle(req: NextRequest, { params }: Ctx, method: "GET" | "POST" 
       return done(await forward(req, s, `/v1/terminal/options/settlements?limit=${limit}`));
     }
     // ---- order book
-    const readOnly = () => error(403, "read_only", "Trading is disabled with the investor password.");
+    const readOnly = () => error(403, "read_only", "This is a view-only session: trading is disabled.");
     if (b === "book") {
       const d = path[3];
       if (method === "POST" && c === "preview" && path.length === 3) {

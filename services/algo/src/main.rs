@@ -1,4 +1,4 @@
-//! AetherisMarkets ALGO service (:8099). See services/algo/README.md.
+//! Aetheris Markets ALGO service (:8099). See services/algo/README.md.
 
 use std::collections::HashMap;
 use std::net::SocketAddr;

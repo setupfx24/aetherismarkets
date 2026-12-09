@@ -1,6 +1,6 @@
 "use client";
 
-// CFD or Options: what AetherisMarkets Trader trades. Not a choice: an account trades one product (its account type decides),
+// CFD or Options: what Aetheris Trader trades. Not a choice: an account trades one product (its account type decides),
 // so the mode is the active account's `product` (missing = CFD). lib/store.tsx sets it whenever the active account
 // changes; a guest (no account) follows the link that opened the terminal. A tiny external store (kept outside
 // lib/store.tsx) so the options chunks can read it without the terminal context.
@@ -49,7 +49,8 @@ export function useTradeMode(): TradeMode {
  */
 export function linkProduct(link: { mode?: string | null; symbol?: string | null; side?: string | null }): TradeMode | null {
   const m = link.mode?.toLowerCase();
-  if (m === "options" || m === "cfd") return m;
+  // CFD-only platform: options trading is removed, so a link asking for options opens CFD
+  if (m === "options" || m === "cfd") return "cfd";
   return link.symbol || link.side === "buy" || link.side === "sell" ? "cfd" : null;
 }
 

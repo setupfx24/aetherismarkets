@@ -10,7 +10,7 @@ takeaways:
   - "One lot means a very different amount of money on different symbols, so never copy a lot size from one market to another."
   - "Lot size is the main dial that sets how much a pip or point is worth, and therefore how much you can gain or lose."
 practice:
-  label: "Open the contract specification for XAUUSD and US30 in Aetheris Markets Trader and write down the contract size, digits and minimum lot for each."
+  label: "Open the contract specification for XAUUSD and US30 in Aetheris Trader and write down the contract size, digits and minimum lot for each."
   symbol: "XAUUSD"
 quiz:
   - question: "How many units of the base currency are in a 0.25 lot EURUSD position?"
@@ -72,7 +72,7 @@ For non-FX symbols the lot is defined by the **contract size** in the symbol spe
 - **Silver (XAGUSD), indices, energies and crypto:** contract sizes vary between brokers and symbols. As an illustration, on a 1-unit-per-point index contract, 1 lot of US30 is worth 1 USD per index point; on a 1-coin-per-lot crypto contract, 0.10 lot of BTCUSD is 0.1 BTC.
 - **Stock CFDs (AAPL, TSLA, NVDA and others):** often defined per share, but check the specification rather than assuming.
 
-The rule is simple: check the contract specification in Aetheris Markets Trader for each symbol before trading it the first time. It shows contract size, digits, minimum and maximum volume and the volume step.
+The rule is simple: check the contract specification in Aetheris Trader for each symbol before trading it the first time. It shows contract size, digits, minimum and maximum volume and the volume step.
 
 ## Notional value: your real exposure
 

@@ -18,7 +18,7 @@ void main() {
     expect(a.equity, closeTo(5123.45, 1e-9));
     expect(a.margin, 100);
     expect(a.freeMargin, closeTo(5023.45, 1e-9));
-    expect(a.server, 'AetherisMarkets-Demo');
+    expect(a.server, 'Aetheris-Demo');
     expect(a.refillsLeft, 2);
     expect(a.spreadGroup, 'standard');
     expect(a.group, 'Cent');

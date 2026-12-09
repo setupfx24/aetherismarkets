@@ -248,7 +248,7 @@ async function gate(req: NextRequest): Promise<NextResponse> {
 
 export const config = {
   // everything except API routes, Next internals and static files
-  // (/trade is redirected to AetherisMarkets Trader by next.config before the proxy runs)
+  // (/trade is redirected to /trade/launch by next.config; the launcher needs a session like any app page)
   // (API routes only pass the maintenance / module gate above)
   matcher: ["/((?!_next/|assets/|favicon\\.ico|.*\\.[a-zA-Z0-9]+$).*)"],
 };

@@ -1,6 +1,6 @@
 # Aetheris Markets
 
-White-label multi-asset trading platform: three Next.js apps (Client Area CRM, Back Office admin, Aetheris Markets Trader terminal) plus a Rust market-data service for live prices, candles and spreads.
+White-label multi-asset trading platform: three Next.js apps (Client Area CRM, Back Office admin, Aetheris Trader terminal) plus a Rust market-data service for live prices, candles and spreads.
 Live builds (default) show only real data; `NEXT_PUBLIC_AETHERIS_MODE=demo` builds show the full mock showcase (see `packages/mock/src/mode.ts`).
 
 ## Run locally
@@ -16,7 +16,7 @@ pnpm dev            # starts all apps
 |---|---|
 | Client Area | http://localhost:3000 (sign-in at `/login`) |
 | Back Office | http://localhost:3001 (staff sign-in at `/login`) |
-| Aetheris Markets Trader (trading room) | http://localhost:3002 (opened from any **Trade** button, or MT5-style login at `/login`) |
+| Aetheris Trader (trading room) | http://localhost:3002 (opened from any **Trade** button, or MT5-style login at `/login`) |
 
 Run a single app with `pnpm dev:crm`, `pnpm dev:admin` or `pnpm dev:terminal` (or `pnpm --filter @aetherismarkets/<crm|admin|terminal> dev`). Build with `pnpm build`.
 
@@ -99,7 +99,7 @@ Its settings (`GROWTH_*`) live in `.env.local` at the repo root; the Client Area
 ```
 apps/crm        Client Area — Next.js 16 (port 3000)
 apps/admin      Back Office — Next.js 16 (port 3001)
-apps/terminal   Aetheris Markets Trader — standalone MT5/cTrader-style trading room (port 3002)
+apps/terminal   Aetheris Trader — standalone MT5/cTrader-style trading room (port 3002)
 packages/ui     Design system: tokens, shell, charts, tables, effects
 packages/mock   Mock data + price feed client (live from market-data, simulator fallback)
 services/market-data  Rust market-data service (prices, candles, spreads) — :8081

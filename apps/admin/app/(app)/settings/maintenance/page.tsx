@@ -42,7 +42,7 @@ function MaintenancePage() {
   const [on, setOn] = React.useState(false);
   const [confirm, setConfirm] = React.useState(false);
   const [scope, setScope] = React.useState<string[]>(["Client Area", "Trading terminal", "API"]);
-  const [title, setTitle] = React.useState("We're upgrading AetherisMarkets");
+  const [title, setTitle] = React.useState("We're upgrading Aetheris Markets");
   const [message, setMessage] = React.useState("Scheduled maintenance is in progress. Trading, deposits and withdrawals will be back by 04:00 server time (GMT+3). Open positions are safe; stop-loss and take-profit orders stay active on the server.");
   const [until, setUntil] = React.useState("04:00");
   const [banner, setBanner] = React.useState(true);
@@ -81,7 +81,7 @@ function MaintenancePage() {
           <Card hot={on} className={cn("h-full overflow-hidden transition-colors", on && "border-ember/30")}>
             {on && <Starfield density={40} />}
             <div className="relative flex flex-wrap items-center gap-4 px-6 pt-6">
-              <span className={cn("grid size-14 place-items-center rounded-full border transition-colors [&_svg]:size-6", on ? "border-ember/40 bg-ember-soft text-ember shadow-[0_0_40px_-6px_rgba(255,90,31,0.7)]" : "border-line bg-surface-2 text-up")}>
+              <span className={cn("grid size-14 place-items-center rounded-full border transition-colors [&_svg]:size-6", on ? "border-ember/40 bg-ember-soft text-ember shadow-[0_0_40px_-6px_rgba(var(--k-ember-rgb),0.7)]" : "border-line bg-surface-2 text-up")}>
                 {on ? <Wrench /> : <Power />}
               </span>
               <div className="min-w-0 flex-1">
@@ -168,12 +168,12 @@ function MaintenancePage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/assets/photos/trading-screen.jpg" alt="" className={cn("absolute inset-0 size-full object-cover transition-opacity", preview === "page" ? "opacity-15" : "opacity-30")} />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-bg/60 to-bg" />
-                <div className="pointer-events-none absolute inset-x-0 -top-20 h-48 bg-[radial-gradient(360px_140px_at_50%_0%,rgba(255,92,31,0.5),transparent_70%)]" />
+                <div className="pointer-events-none absolute inset-x-0 -top-20 h-48 bg-[radial-gradient(360px_140px_at_50%_0%,rgba(var(--k-ember-rgb),0.5),transparent_70%)]" />
                 <AnimatePresence mode="wait">
                   {preview === "page" ? (
                     <motion.div key="page" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="relative flex h-full min-h-[340px] flex-col items-center justify-center px-6 py-8 text-center">
-                      <BrandImg src="/assets/brand/aetherismarkets-logo-on-dark.png" className="h-5" />
-                      <span className="mt-6 grid size-14 place-items-center rounded-full border border-ember/40 bg-ember-soft text-ember shadow-[0_0_40px_-6px_rgba(255,90,31,0.7)]">
+                      <BrandImg src="/assets/brand/aetheris-logo-on-dark.png" className="h-5" />
+                      <span className="mt-6 grid size-14 place-items-center rounded-full border border-ember/40 bg-ember-soft text-ember shadow-[0_0_40px_-6px_rgba(var(--k-ember-rgb),0.7)]">
                         <Wrench className="size-6" />
                       </span>
                       <h3 className="mt-5 text-[20px] font-medium tracking-tight">{title || "Maintenance"}</h3>

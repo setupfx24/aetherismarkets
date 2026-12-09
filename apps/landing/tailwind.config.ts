@@ -71,7 +71,7 @@ const config: Config = {
           purple: '#9775FA',
           pink: '#F06595',
         },
-        /* Landing-page palette — AetherisMarkets brand */
+        /* Landing-page palette — Aetheris Markets brand */
         'primary': {
           bg: '#FFFFFF',
           secondary: '#FAFAFA',

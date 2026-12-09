@@ -56,7 +56,7 @@ export function EquityChart({
 
   React.useEffect(() => {
     if (!el.current) return;
-    const line = cssVar(`--k-${color}`) || "#e9b949";
+    const line = cssVar(`--k-${color}`) || "var(--k-gold)";
     const fg3 = cssVar("--k-fg-3");
     const fg2 = cssVar("--k-fg-2");
     const chart = createChart(el.current, {

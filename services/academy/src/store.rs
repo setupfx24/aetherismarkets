@@ -292,7 +292,7 @@ impl TreePhase {
         self.sections.iter().flat_map(|s| s.chapters.iter())
     }
 
-    /// A product phase (e.g. phase 9, AetherisMarkets FX Options: a single `options` section) rather than a core
+    /// A product phase (e.g. phase 9, Aetheris Markets FX Options: a single `options` section) rather than a core
     /// fundamental + technical phase. Shown to clients as an elective; it never depends on earlier phases.
     pub fn is_elective(&self) -> bool {
         let tracks: Vec<String> = self.sections.iter().map(|s| s.node.s("track")).collect();

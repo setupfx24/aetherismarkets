@@ -53,7 +53,7 @@ pub fn public_name(full: &str) -> String {
     match (parts.next(), parts.last()) {
         (Some(f), Some(l)) => format!("{f} {}.", l.chars().next().unwrap_or(' ')),
         (Some(f), None) => f.to_string(),
-        _ => "AetherisMarkets trader".into(),
+        _ => "Aetheris Markets trader".into(),
     }
 }
 
@@ -198,7 +198,7 @@ mod tests {
     fn names_and_money() {
         assert_eq!(public_name("Shivam Kumar Singh"), "Shivam S.");
         assert_eq!(public_name("Madonna"), "Madonna");
-        assert_eq!(public_name("  "), "AetherisMarkets trader");
+        assert_eq!(public_name("  "), "Aetheris Markets trader");
         assert_eq!(money_text(D::from(100000)), "$100,000");
         assert_eq!(money_text(D::from_str("1234.5").unwrap()), "$1,234.50");
         assert_eq!(money_text(D::from_str("999.999").unwrap()), "$1,000");

@@ -69,7 +69,7 @@ pub struct Config {
     pub keys: Arc<Keys>,
     pub infoway_rest: String,
     pub infoway_ws: String,
-    /// Relay mode (development): take quotes from another AetherisMarkets market-data stream instead of the provider,
+    /// Relay mode (development): take quotes from another Aetheris Markets market-data stream instead of the provider,
     /// e.g. wss://api.aetherismarkets.com/v1/stream. The provider allows one connection per key, so only
     /// production connects to it. Backfill and reconciliation are off in relay mode.
     pub upstream: String,

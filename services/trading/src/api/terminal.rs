@@ -1,4 +1,4 @@
-//! AetherisMarkets Trader terminal API: MT5-style login per account (trading or investor password), SSO from the
+//! Aetheris Trader terminal API: MT5-style login per account (trading or investor password), SSO from the
 //! CRM, account state, orders and positions. Investor sessions are view-only: every write is rejected here
 //! on the server (D107), whatever the UI shows.
 
@@ -105,6 +105,9 @@ pub struct LoginReq {
 }
 
 pub async fn login(State(st): State<AppState>, ctx: Ctx, Body(r): Body<LoginReq>) -> ApiResult<Json<Value>> {
+    if crate::rules::password_login_removed() {
+        return Err(ApiError::Conflict { code: "password_login_removed", message: crate::rules::PASSWORD_LOGIN_REMOVED_MSG.into() });
+    }
     st.limiter.hit(&format!("tlogin:ip:{}", ctx.ip), 30, StdDuration::from_secs(300)).map_err(ApiError::RateLimited)?;
     st.limiter.hit(&format!("tlogin:login:{}", r.login), 10, StdDuration::from_secs(900)).map_err(ApiError::RateLimited)?;
     if r.password.is_empty() || r.password.len() > 128 {

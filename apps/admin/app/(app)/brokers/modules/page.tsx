@@ -96,7 +96,7 @@ function ModulesPage() {
                 <div className="k-label pb-3">Module</div>
                 <div className="k-label pb-3 text-right">Add-on / mo</div>
                 {BRK_PLANS.map((p) => (
-                  <div key={p.key} className={cn("relative rounded-t-[16px] border border-b-0 border-line px-4 pb-3 pt-4 text-center", p.key === "enterprise" ? "bg-[linear-gradient(180deg,rgba(233,185,73,.14),transparent)]" : p.key === "growth" ? "bg-[linear-gradient(180deg,rgba(56,189,248,.10),transparent)]" : "bg-surface-2/60")}>
+                  <div key={p.key} className={cn("relative rounded-t-[16px] border border-b-0 border-line px-4 pb-3 pt-4 text-center", p.key === "enterprise" ? "bg-[linear-gradient(180deg,rgba(var(--k-gold-rgb),.14),transparent)]" : p.key === "growth" ? "bg-[linear-gradient(180deg,rgba(56,189,248,.10),transparent)]" : "bg-surface-2/60")}>
                     {p.key === "growth" && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-info px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-bg">Most sold</span>}
                     <div className="text-[14px] font-medium">{p.name}</div>
                     <div className="k-num mt-1 text-lg font-semibold">

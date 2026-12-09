@@ -312,7 +312,7 @@ function DemoPartnerNetworkPage() {
                 <Donut
                   size={160}
                   thickness={18}
-                  data={TIERS.map((t, i) => ({ label: `L${t.tier}`, value: tierLots[i]!, color: ["var(--k-ember)", "#e9b949", "#22c55e"][i] }))}
+                  data={TIERS.map((t, i) => ({ label: `L${t.tier}`, value: tierLots[i]!, color: ["var(--k-ember)", "var(--k-gold)", "#22c55e"][i] }))}
                   center={
                     <div>
                       <div className="k-num text-[20px] font-semibold">{PARTNER.monthlyLots.toFixed(0)}</div>
@@ -323,7 +323,7 @@ function DemoPartnerNetworkPage() {
                 <div className="w-full flex-1 space-y-2">
                   {TIERS.map((t, i) => (
                     <div key={t.tier} className="k-row flex items-center gap-3 px-3.5 py-2">
-                      <span className="size-2.5 rounded-full" style={{ background: ["var(--k-ember)", "#e9b949", "#22c55e"][i] }} />
+                      <span className="size-2.5 rounded-full" style={{ background: ["var(--k-ember)", "var(--k-gold)", "#22c55e"][i] }} />
                       <span className="flex-1 text-[12.5px]">Tier {t.tier}</span>
                       <span className="k-num text-[12.5px] font-medium">{tierLots[i]!.toFixed(1)}</span>
                       <span className="k-num w-12 text-right text-[11.5px] text-fg-3">{((tierLots[i]! / PARTNER.monthlyLots) * 100).toFixed(1)}%</span>

@@ -77,9 +77,9 @@ export function FunnelViz({ stages, className }: { stages: FunnelStage[]; classN
         <svg viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="none" className="block h-[200px] w-full sm:h-[220px]">
           <defs>
             <linearGradient id={`${id}-g`} x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#ff5a1f" stopOpacity="0.95" />
-              <stop offset="0.55" stopColor="#ff8a3d" stopOpacity="0.9" />
-              <stop offset="1" stopColor="#e9b949" stopOpacity="0.95" />
+              <stop offset="0" stopColor="var(--k-ember)" stopOpacity="0.95" />
+              <stop offset="0.55" stopColor="var(--k-ember-2)" stopOpacity="0.9" />
+              <stop offset="1" stopColor="var(--k-gold)" stopOpacity="0.95" />
             </linearGradient>
             <linearGradient id={`${id}-s`} x1="0" x2="0" y1="0" y2="1">
               <stop offset="0" stopColor="#fff" stopOpacity="0.28" />

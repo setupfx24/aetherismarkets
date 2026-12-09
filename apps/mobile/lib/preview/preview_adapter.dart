@@ -23,7 +23,7 @@ class PreviewAdapter implements HttpClientAdapter {
     final (int status, Object data) =
         previewC1(o.method, path, body, o.uri.queryParameters) ??
         previewC2(o.method, path, body, o.uri.queryParameters) ??
-        // AetherisMarkets Trader: the preview trade server (agent D, lib/features/terminal/preview)
+        // Aetheris Trader: the preview trade server (agent D, lib/features/terminal/preview)
         PreviewServer.instance.answer(o.method, path, o.uri.queryParameters, body, o.headers['X-AetherisMarkets-Trade'] as String?) ??
         _answer(o.method, path, body);
     // images (the wallet's private QR codes and payment screenshots) answer with their bytes

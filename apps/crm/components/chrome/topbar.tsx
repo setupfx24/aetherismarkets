@@ -14,6 +14,7 @@ import { ChevronDown, CreditCard, PanelLeftClose, PanelLeftOpen } from "lucide-r
 import { Avatar, Menu, cn, type NavModule, type SubNavItem } from "@/components/kit";
 import { useLocale, useT } from "@aetherismarkets/i18n/react";
 import { fmt, useWallet, usdtAvailable, type Overview } from "@/components/wallet-live/api";
+import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { activeSub } from "./nav-utils";
 
 /** The module's pages as text tabs with an accent underline. `fit` (desktop): as many tabs as the space allows, the
@@ -163,7 +164,8 @@ export function RailToggle({ expanded, onToggle, label }: { expanded: boolean; o
  *  own. A stale or invented number next to a deposit button is worse than no number at all. */
 export function WalletChip({ enabled }: { enabled: boolean }) {
   const t = useT();
-  const o = useWallet<Overview>(enabled ? "overview" : null);
+  // demo builds have no real session: asking the live wallet would answer 401 and sign the visitor out
+  const o = useWallet<Overview>(enabled && !IS_DEMO ? "overview" : null);
   const balance = o.data ? usdtAvailable(o.data) : null;
   if (!enabled) return null;
   return (

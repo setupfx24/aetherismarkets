@@ -228,7 +228,7 @@ export const SEED_POSITIONS_EXTRA: TPosition[] = [
 
 export const SOURCE_LABEL: Record<TradeSource, string> = { manual: "Manual", copy: "Copy", api: "API", strategy: "Strategy", ai: "AI", pamm: "PAMM", mam: "MAM" };
 
-export const SERVERS = ["AetherisMarkets-Live01", "AetherisMarkets-Live02", "AetherisMarkets-Demo", "AetherisMarkets-Prop01"] as const;
+export const SERVERS = ["Aetheris Markets-Live01", "Aetheris Markets-Live02", "Aetheris-Demo", "Aetheris Markets-Prop01"] as const;
 
 export const DEFAULT_SYMBOLS = ["XAUUSD", "EURUSD", "NAS100", "BTCUSD"];
 export const ALL_SYMBOLS = INSTRUMENTS.map((i) => i.symbol);

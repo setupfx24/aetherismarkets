@@ -138,8 +138,6 @@ function CredentialsDialog({ creds, onClose }: { creds: Record<string, unknown> 
     <Dialog open={!!creds} onOpenChange={(o) => !o && onClose()} title={t("social.mm.creds.title")} description={t("social.mm.creds.description")} footer={<Button variant="ember" onClick={onClose}>{t("common.done")}</Button>}>
       <div className="space-y-3">
         <SecretField label={t("social.md.fund.login")} value={String(creds.login ?? "")} />
-        <SecretField label={t("social.md.fund.tradingPassword")} value={String(creds.password ?? "")} secret />
-        <SecretField label={t("social.mm.creds.investorPassword")} value={String(creds.investorPassword ?? "")} secret />
         {funding?.status === "failed" && (
           <InfoBox tone="warn" icon={<ShieldAlert />}>
             {funding.message}

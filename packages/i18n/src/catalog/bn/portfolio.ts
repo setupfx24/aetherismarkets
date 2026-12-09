@@ -72,7 +72,7 @@ const portfolio: NsMessages<"portfolio"> = {
   "kpi.demo": "{count}টি ডেমো",
   "alloc.title": "ইকুইটি বণ্টন",
   "alloc.subtitle": "লাইভ অ্যাকাউন্ট, USD সমতুল্য",
-  "alloc.noEquity": "আপনার লাইভ অ্যাকাউন্টে এখনও কোনো ইকুইটি নেই। আপনার AetherisMarkets ওয়ালেট থেকে সেগুলিতে ফান্ড করুন।",
+  "alloc.noEquity": "আপনার লাইভ অ্যাকাউন্টে এখনও কোনো ইকুইটি নেই। আপনার Aetheris Markets ওয়ালেট থেকে সেগুলিতে ফান্ড করুন।",
   "alloc.noLive": "এখানে আপনার ইকুইটি বণ্টন দেখতে একটি লাইভ অ্যাকাউন্ট খুলুন।",
   "accounts.subtitle": "প্রতিটি অ্যাকাউন্টের ইকুইটি ও মার্জিন",
   "accounts.manage": "পরিচালনা করুন",

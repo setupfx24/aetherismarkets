@@ -10,7 +10,7 @@ import { ArrowLeft, RotateCw, Server } from "lucide-react";
 import { Button, Card, CardHeader, Chip, CopyButton, EmptyState, Gauge, KeyValue, Money, Reveal, Skeleton, Tabs, cn } from "@/components/kit";
 import { STATUS_LABEL, curOf, fmtAmount, isArchived, fmtDate, fmtLevel, fmtPrice, levelTone, modeLabel, productOf, serverOf, serverTime, usePoll, type AccountDetail, type EngineAccount, type EnginePosition, type EngineOrder, type HistoryPage } from "./api";
 import { DealsTable, HistoryPanel, LedgerPanel } from "./activity";
-import { CredentialsPanel, SettingsPanel } from "./manage";
+import { SettingsPanel } from "./manage";
 import { AccountActions, FundButton, KindBadge, ProductBadge, RefillButton, StatusBadge, TradeButton, isPropAccount } from "./ui";
 import { FlavorChip, RestoreButton, accountFlavor, copyingName } from "./archive";
 import { ClosureBanner } from "./closure";
@@ -20,7 +20,8 @@ import { Trans, useT } from "@aetherismarkets/i18n/react";
 import { OptionPremium, OptionTag, TradeSymbolAvatar, fmtContracts, symbolLabel } from "./instrument";
 import { isOptionTrade, optionTerms, positionPremiumsUsd, usdFactorOf } from "./option-deal";
 
-const TAB_KEYS = ["overview", "positions", "history", "ledger", "analytics", "credentials", "settings"] as const;
+// no "credentials" tab: Aetheris Markets accounts have no trading / investor passwords (Trade button = SSO only)
+const TAB_KEYS = ["overview", "positions", "history", "ledger", "analytics", "settings"] as const;
 type TabKey = (typeof TAB_KEYS)[number];
 
 function StatTile({ label, children, tone }: { label: string; children: React.ReactNode; tone?: "up" | "down" | "warn" }) {
@@ -529,7 +530,7 @@ function Detail() {
             { value: "ledger", label: t("accountDetail.tab.ledger") },
             { value: "analytics", label: t("accountDetail.tab.analytics") },
             // a view-only login (D90) never sees credentials or settings
-            ...(readOnly || archived ? [] : [{ value: "credentials" as const, label: t("accountDetail.tab.credentials") }, { value: "settings" as const, label: t("accountDetail.tab.settings") }]),
+            ...(readOnly || archived ? [] : [{ value: "settings" as const, label: t("accountDetail.tab.settings") }]),
           ]}
         />
       </div>
@@ -542,7 +543,6 @@ function Detail() {
             {tab === "history" && <HistoryPanel a={a} />}
             {tab === "ledger" && <LedgerPanel a={a} />}
             {tab === "analytics" && <AccountAnalyticsPanel login={a.login} />}
-            {tab === "credentials" && !readOnly && !archived && <CredentialsPanel a={a} />}
             {tab === "settings" && !readOnly && !archived && <SettingsPanel a={a} onChanged={reload} />}
           </motion.div>
         </AnimatePresence>

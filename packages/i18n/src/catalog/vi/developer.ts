@@ -233,8 +233,8 @@ const developer: NsMessages<"developer"> = {
   "assetClass.crypto": "tiền mã hóa",
   "assetClass.stocks": "cổ phiếu",
 
-  // Code editor (AetherisMarkets strategy language)
-  "code.language": "Ngôn ngữ chiến lược AetherisMarkets",
+  // Code editor (Aetheris Markets strategy language)
+  "code.language": "Ngôn ngữ chiến lược Aetheris Markets",
   "code.checking": "Đang kiểm tra…",
   "code.errors": { other: "{count} lỗi" },
   "code.compiles": "Biên dịch thành công",
@@ -281,7 +281,7 @@ const developer: NsMessages<"developer"> = {
   // Kill switch
   "kill.title": "Công tắc dừng khẩn cấp",
   "kill.subtitle": "Dừng mọi chiến lược, webhook và lệnh API trên các tài khoản của bạn",
-  "kill.globalPaused": "Giao dịch tự động đang bị tạm dừng trên toàn nền tảng bởi bộ phận quản lý rủi ro AetherisMarkets.",
+  "kill.globalPaused": "Giao dịch tự động đang bị tạm dừng trên toàn nền tảng bởi bộ phận quản lý rủi ro Aetheris Markets.",
   "kill.onSince": "Bật từ {at}",
   "kill.release": "Tắt công tắc dừng khẩn cấp",
   "kill.stopAll": "Dừng mọi tự động hóa",
@@ -473,9 +473,9 @@ const developer: NsMessages<"developer"> = {
 
   // Strategy marketplace
   "market.title": "Chợ chiến lược",
-  "market.subtitle": "Chiến lược có thành tích đã xác minh từ tài khoản AetherisMarkets. Sao chép một chiến lược vào tài khoản của bạn, hoặc đăng chiến lược của riêng bạn và kiếm tiền từ lượt đăng ký.",
-  "market.houseChip": "Chiến lược nội bộ · Vận hành bởi AetherisMarkets",
-  "market.houseNote": "Chiến lược nội bộ do AetherisMarkets vận hành: một tài khoản thực thuộc sở hữu của sàn chạy chiến lược này. Thành tích chỉ gồm các giao dịch thực của chính nó kể từ khi bắt đầu; không có gì được mô phỏng hay bổ sung ngược.",
+  "market.subtitle": "Chiến lược có thành tích đã xác minh từ tài khoản Aetheris Markets. Sao chép một chiến lược vào tài khoản của bạn, hoặc đăng chiến lược của riêng bạn và kiếm tiền từ lượt đăng ký.",
+  "market.houseChip": "Chiến lược nội bộ · Vận hành bởi Aetheris Markets",
+  "market.houseNote": "Chiến lược nội bộ do Aetheris Markets vận hành: một tài khoản thực thuộc sở hữu của sàn chạy chiến lược này. Thành tích chỉ gồm các giao dịch thực của chính nó kể từ khi bắt đầu; không có gì được mô phỏng hay bổ sung ngược.",
   // Date range, e.g. "2025-01-01 to 2025-12-31"
   "market.range": "{from} đến {to}",
   "market.backtestSimulated": "Backtest · mô phỏng",
@@ -502,7 +502,7 @@ const developer: NsMessages<"developer"> = {
   "market.subscriptionStatus": "Đăng ký {status}",
   "market.reviewSaved": "Đã lưu đánh giá",
   "market.reviewFailed": "Không thể lưu đánh giá",
-  "market.trackNote": "Thành tích từ triển khai của chính tác giả trên AetherisMarkets từ {since}: {days} ngày, ròng {net}. Được tính từ các giao dịch đã đóng trên máy chủ giao dịch, không do tác giả nhập.",
+  "market.trackNote": "Thành tích từ triển khai của chính tác giả trên Aetheris Markets từ {since}: {days} ngày, ròng {net}. Được tính từ các giao dịch đã đóng trên máy chủ giao dịch, không do tác giả nhập.",
   "market.riskSettings": "Cài đặt rủi ro",
   "market.riskLine": "Khối lượng {size} · dừng lỗ {stop} · mục tiêu {target}",
   "market.riskPct": "Rủi ro {pct}%",
@@ -520,7 +520,7 @@ const developer: NsMessages<"developer"> = {
   "market.cloneRules": "Nhân bản quy tắc",
   "market.subscribePaid": "Đăng ký · {price} USDT / tháng",
   "market.subscribeFree": "Đăng ký miễn phí",
-  "market.paidNote": "Thanh toán từ ví AetherisMarkets (USDT). Tự gia hạn mỗi 30 ngày; hủy bất cứ lúc nào.",
+  "market.paidNote": "Thanh toán từ ví Aetheris Markets (USDT). Tự gia hạn mỗi 30 ngày; hủy bất cứ lúc nào.",
   "market.reviews": "Đánh giá ({n})",
   "market.stars": { other: "{count} sao" },
   "market.reviewPlaceholder": "Chiến lược giao dịch thế nào với bạn?",
@@ -552,7 +552,7 @@ const developer: NsMessages<"developer"> = {
   "market.popular": "Phổ biến",
   "market.emptyTitle": "Chưa có chiến lược nào được đăng",
   "market.emptyText": "Hãy là người đầu tiên: triển khai chiến lược trên tài khoản demo, sau đó đăng cùng thành tích đã xác minh.",
-  "market.disclaimer": "Hiệu suất trong quá khứ không đảm bảo kết quả tương lai. Thành tích đến từ tài khoản thực hoặc demo trên AetherisMarkets và được ghi nhãn tương ứng. Phí nền tảng cho đăng ký trả phí: {pct}%.",
+  "market.disclaimer": "Hiệu suất trong quá khứ không đảm bảo kết quả tương lai. Thành tích đến từ tài khoản thực hoặc demo trên Aetheris Markets và được ghi nhãn tương ứng. Phí nền tảng cho đăng ký trả phí: {pct}%.",
   "market.mode": "Chế độ",
   "market.renews": "Gia hạn",
   "market.copyOn": "sao chép trên #{login}",

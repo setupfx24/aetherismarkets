@@ -284,7 +284,7 @@ pub async fn run_one(app: &App, id: i64, trigger: &str, actor: &Actor) -> ApiRes
         );
         match &app.mailer {
             Some(m) => {
-                m.send(Mail { to: &recipients, subject: &format!("AetherisMarkets report: {name} ({span})"), text: &text, html: &html, attachment: Some((&file, ctype, bytes)) }).await?;
+                m.send(Mail { to: &recipients, subject: &format!("Aetheris Markets report: {name} ({span})"), text: &text, html: &html, attachment: Some((&file, ctype, bytes)) }).await?;
                 Ok(("sent".to_string(), size))
             }
             None => {
@@ -360,7 +360,7 @@ mod tests {
 
     #[test]
     fn validates_recipients() {
-        let mut s = ScheduleIn { name: "Daily P&L".into(), report: "pnl".into(), format: None, frequency: "daily".into(), weekday: None, month_day: None, hour: Some(7), recipients: vec!["Ops@AetherisMarkets.com ".into()], enabled: None };
+        let mut s = ScheduleIn { name: "Daily P&L".into(), report: "pnl".into(), format: None, frequency: "daily".into(), weekday: None, month_day: None, hour: Some(7), recipients: vec!["Ops@Aetheris Markets.com ".into()], enabled: None };
         s.validate().unwrap();
         assert_eq!(s.recipients, vec!["ops@aetherismarkets.com"]);
         s.recipients = vec!["bad".into()];

@@ -1,10 +1,10 @@
 slug: "phase-9"
 order: 9
-title: "AetherisMarkets FX Options"
+title: "Aetheris Markets FX Options"
 level: "Intermediate"
-summary: "An elective course on AetherisMarkets FX Options that you can take at any time: what calls and puts are, how premiums, expiries and settlement work, payoffs and the Greeks, common strategies, barrier options and the real risks of selling options."
+summary: "An elective course on Aetheris Markets FX Options that you can take at any time: what calls and puts are, how premiums, expiries and settlement work, payoffs and the Greeks, common strategies, barrier options and the real risks of selling options."
 sections:
   - slug: "p9-options"
     track: "options"
-    title: "Trading options on AetherisMarkets"
+    title: "Trading options on Aetheris Markets"
     summary: "European, cash-settled options on 9 FX pairs, gold, silver and oil: premiums, payoffs, breakevens, Greeks, strategies, barriers, margin for sellers and sizing rules, with worked examples in USD per contract."

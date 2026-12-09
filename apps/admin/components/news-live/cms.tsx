@@ -150,7 +150,7 @@ function SourcesDialog({ open, onOpenChange, canWrite, onChanged }: { open: bool
       onOpenChange={onOpenChange}
       width={760}
       title="News sources"
-      description="Feeds aggregated into the Client Area, world map and AetherisMarkets Trader. Only headline, a short teaser and the link are stored; every story links to the publisher."
+      description="Feeds aggregated into the Client Area, world map and Aetheris Trader. Only headline, a short teaser and the link are stored; every story links to the publisher."
     >
       <div className="space-y-2" data-testid="sources-list">
         {!src.data && <Skeleton className="h-64 w-full" />}
@@ -285,7 +285,7 @@ export function LiveNewsCms() {
     <div className="pb-16">
       <PageHeader
         title="News"
-        subtitle="Pin, hide and retag the headlines your clients see on the dashboard, the news page, the world map and AetherisMarkets Trader."
+        subtitle="Pin, hide and retag the headlines your clients see on the dashboard, the news page, the world map and Aetheris Trader."
         actions={
           <>
             <Link href="/content/calendar">

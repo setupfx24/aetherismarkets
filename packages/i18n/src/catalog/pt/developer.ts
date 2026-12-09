@@ -233,8 +233,8 @@ const developer: NsMessages<"developer"> = {
   "assetClass.crypto": "cripto",
   "assetClass.stocks": "ações",
 
-  // Editor de código (linguagem de estratégias AetherisMarkets)
-  "code.language": "Linguagem de estratégias AetherisMarkets",
+  // Editor de código (linguagem de estratégias Aetheris Markets)
+  "code.language": "Linguagem de estratégias Aetheris Markets",
   "code.checking": "Verificando…",
   "code.errors": { one: "{count} erro", other: "{count} erros" },
   "code.compiles": "Compila",
@@ -281,7 +281,7 @@ const developer: NsMessages<"developer"> = {
   // Kill switch
   "kill.title": "Kill switch",
   "kill.subtitle": "Interrompe todas as estratégias, webhooks e ordens via API nas suas contas",
-  "kill.globalPaused": "A negociação automatizada está pausada em toda a plataforma pela gestão de risco da AetherisMarkets.",
+  "kill.globalPaused": "A negociação automatizada está pausada em toda a plataforma pela gestão de risco da Aetheris Markets.",
   "kill.onSince": "Ativado desde {at}",
   "kill.release": "Desativar o kill switch",
   "kill.stopAll": "Parar toda a automação",
@@ -472,9 +472,9 @@ const developer: NsMessages<"developer"> = {
 
   // Marketplace de estratégias
   "market.title": "Marketplace de estratégias",
-  "market.subtitle": "Estratégias com histórico verificado em contas AetherisMarkets. Copie uma para a sua conta, ou publique a sua e ganhe com assinaturas.",
-  "market.houseChip": "Estratégia da casa · Operada pela AetherisMarkets",
-  "market.houseNote": "Estratégia da casa operada pela AetherisMarkets: uma conta real da corretora executando esta estratégia. O histórico inclui apenas as próprias negociações reais desde o início; nada é simulado ou preenchido retroativamente.",
+  "market.subtitle": "Estratégias com histórico verificado em contas Aetheris Markets. Copie uma para a sua conta, ou publique a sua e ganhe com assinaturas.",
+  "market.houseChip": "Estratégia da casa · Operada pela Aetheris Markets",
+  "market.houseNote": "Estratégia da casa operada pela Aetheris Markets: uma conta real da corretora executando esta estratégia. O histórico inclui apenas as próprias negociações reais desde o início; nada é simulado ou preenchido retroativamente.",
   // Intervalo de datas, ex.: "2025-01-01 a 2025-12-31"
   "market.range": "{from} a {to}",
   "market.backtestSimulated": "Backtest · simulado",
@@ -501,7 +501,7 @@ const developer: NsMessages<"developer"> = {
   "market.subscriptionStatus": "Assinatura {status}",
   "market.reviewSaved": "Avaliação salva",
   "market.reviewFailed": "Não foi possível salvar a avaliação",
-  "market.trackNote": "Histórico da própria implantação do autor na AetherisMarkets desde {since}: {days} dias, líquido {net}. Calculado a partir das operações fechadas no mecanismo de negociação, não informado pelo autor.",
+  "market.trackNote": "Histórico da própria implantação do autor na Aetheris Markets desde {since}: {days} dias, líquido {net}. Calculado a partir das operações fechadas no mecanismo de negociação, não informado pelo autor.",
   "market.riskSettings": "Configurações de risco",
   "market.riskLine": "Volume {size} · stop {stop} · alvo {target}",
   "market.riskPct": "{pct}% de risco",
@@ -519,7 +519,7 @@ const developer: NsMessages<"developer"> = {
   "market.cloneRules": "Clonar as regras",
   "market.subscribePaid": "Assinar · {price} USDT / mês",
   "market.subscribeFree": "Assinar gratuitamente",
-  "market.paidNote": "Pago com a sua carteira AetherisMarkets (USDT). Renova a cada 30 dias; cancele quando quiser.",
+  "market.paidNote": "Pago com a sua carteira Aetheris Markets (USDT). Renova a cada 30 dias; cancele quando quiser.",
   "market.reviews": "Avaliações ({n})",
   "market.stars": { one: "{count} estrela", other: "{count} estrelas" },
   "market.reviewPlaceholder": "Como ela negociou para você?",
@@ -551,7 +551,7 @@ const developer: NsMessages<"developer"> = {
   "market.popular": "Populares",
   "market.emptyTitle": "Nenhuma estratégia listada ainda",
   "market.emptyText": "Seja o primeiro: implante uma estratégia em uma conta demo e depois publique-a com o seu histórico verificado.",
-  "market.disclaimer": "Resultados passados não garantem resultados futuros. Os históricos vêm de contas reais ou demo na AetherisMarkets e são identificados como tal. Taxa da plataforma sobre assinaturas pagas: {pct}%.",
+  "market.disclaimer": "Resultados passados não garantem resultados futuros. Os históricos vêm de contas reais ou demo na Aetheris Markets e são identificados como tal. Taxa da plataforma sobre assinaturas pagas: {pct}%.",
   "market.mode": "Modo",
   "market.renews": "Renova",
   "market.copyOn": "cópia na #{login}",

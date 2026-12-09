@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Top banner of AetherisMarkets Trader for the active account (gateway client_controls.rs, engine controls.rs):
+ * Top banner of Aetheris Trader for the active account (gateway client_controls.rs, engine controls.rs):
  * - a staff session opened from the Back Office: "Staff session as <client> — started by <staff> · End";
  * - restrictions the broker set on the account's owner (trading disabled, close-only, …).
  * Polled every 30 s and whenever the active account changes. Nothing shows for normal, unrestricted sessions.
@@ -10,6 +10,7 @@ import * as React from "react";
 import { LogOut, ShieldAlert, UserRound } from "lucide-react";
 import { useT } from "@aetherismarkets/i18n/react";
 import { useTerminal } from "@/lib/store";
+import { CLIENT_AREA } from "@/lib/guest";
 
 type Controls = { login: number; accountName?: string | null; clientName?: string; readOnly: boolean; restrictions: string[]; staff: { id: number; name: string } | null; expiresAt: string };
 
@@ -62,7 +63,8 @@ export function ControlsBanner() {
     if (!login) return;
     setEnding(true);
     await fetch("/api/engine/staff-end", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ login }) }).catch(() => null);
-    window.location.replace("/login?logout=1");
+    // the staff session is over: back to the Client Area (the trading room has no login page to land on)
+    window.location.replace(CLIENT_AREA);
   }
 
   if (!staff && !kinds.length) return null;

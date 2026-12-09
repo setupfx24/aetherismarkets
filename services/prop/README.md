@@ -107,7 +107,7 @@ Money is a JSON number (requests also accept numeric strings).
 ### Plan object
 
 ```json
-{"id": "classic-2-step", "name": "Aetheris Markets Classic 2-Step", "type": "1-step | 2-step | instant", "status": "draft | active | paused | archived",
+{"id": "classic-2-step", "name": "Aetheris Classic 2-Step", "type": "1-step | 2-step | instant", "status": "draft | active | paused | archived",
  "version": 3, "group": "prop",
  "sizes": [{"size": 10000, "fee": 89, "leverage": 100, "enabled": true}],
  "phases": [{"name": "Phase 1", "target": 8, "minDays": 4, "timeLimit": 0}, {"name": "Phase 2", "target": 5, "minDays": 4, "timeLimit": 0}],
@@ -266,5 +266,5 @@ cargo test -p prop
 - **Account limit per group.** The engine's `maxAccountsPerUser` applies to prop groups too (seeded `prop`: 5). Raise it for the prop group in Back Office → Config → Account groups; a refused open refunds the fee.
 - **Heuristics** cover the five listed strategies; martingale / grid or other labels on a plan are shown to traders but not detected. Cross-account checks only see prop accounts.
 - **News calendar** is managed by staff in the Back Office; there is no feed ingest yet.
-- **Notifications** are stored in the prop inbox and pushed by `src/notifier.rs` (with the evaluator instance) to the support service: `prop.passed`, `prop.failed` (breach), `prop.funded`, `prop.phase_started`, `prop.scaled`, `prop.loss_warning`, `prop.violation`, `prop.payout_requested`, `prop.payout_paid`, `prop.payout_rejected`, links `/prop/mine` / `/prop/payouts`, `dedupeKey prop:n:<id>`. Support shows them in the Client Area and Aetheris Markets Trader bells and emails them per the trader's `prop` preference; delivery retries with backoff and never blocks the evaluator or a payout.
+- **Notifications** are stored in the prop inbox and pushed by `src/notifier.rs` (with the evaluator instance) to the support service: `prop.passed`, `prop.failed` (breach), `prop.funded`, `prop.phase_started`, `prop.scaled`, `prop.loss_warning`, `prop.violation`, `prop.payout_requested`, `prop.payout_paid`, `prop.payout_rejected`, links `/prop/mine` / `/prop/payouts`, `dedupeKey prop:n:<id>`. Support shows them in the Client Area and Aetheris Trader bells and emails them per the trader's `prop` preference; delivery retries with backoff and never blocks the evaluator or a payout.
 - **Certificates** use first name + last initial; there is no opt-out setting yet.

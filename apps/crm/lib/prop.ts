@@ -1,4 +1,4 @@
-// Server-only helpers for talking to the AetherisMarkets prop service (services/prop, 127.0.0.1:8097).
+// Server-only helpers for talking to the Aetheris Markets prop service (services/prop, 127.0.0.1:8097).
 // The browser never sees the service or its internal token: route handlers under /api/prop resolve the signed-in
 // client from the gateway session cookie and forward X-AetherisMarkets-User-Id / -Name / -Kyc. The public certificate
 // page (/verify/<code>) calls the public routes server-side with the same token.

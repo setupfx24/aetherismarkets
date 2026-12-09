@@ -67,7 +67,6 @@ export interface AuthResult {
 
 export const engineApi = {
   sessions: () => call<{ sessions: SessionInfo[]; unavailable?: boolean }>("GET", "/api/engine/sessions"),
-  login: (login: string, password: string, server?: string) => call<AuthResult>("POST", "/api/engine/login", { body: { login, password, server } }),
   sso: (token: string) => call<AuthResult>("POST", "/api/engine/sso", { body: { token } }),
   logout: (login?: string) => call<{ status: string; sessions: string[] }>("POST", "/api/engine/logout", { body: login ? { login } : {} }),
 

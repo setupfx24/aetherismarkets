@@ -1,4 +1,4 @@
-// Server-only helpers for the AetherisMarkets trading engine (services/trading, 127.0.0.1:8090).
+// Server-only helpers for the Aetheris Markets trading engine (services/trading, 127.0.0.1:8090).
 // The browser never talks to the engine's HTTP API and never sees the internal token or a terminal
 // session token: route handlers under /api/engine/* hold the engine session tokens in an HttpOnly cookie
 // and forward each call with `Authorization: Bearer <session>` + `X-AetherisMarkets-Internal`.

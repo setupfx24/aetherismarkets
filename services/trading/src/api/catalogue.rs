@@ -7,7 +7,7 @@
 //! * `GET  /v1/admin/symbols/catalogue/audit`         the last changes
 //!
 //! Reading is open to the dealing and configuration roles of any broker. Changing the live switch or a template is
-//! a platform decision: only the platform owner / super admin of the AetherisMarkets platform tenant may do it (the
+//! a platform decision: only the platform owner / super admin of the Aetheris Markets platform tenant may do it (the
 //! founder's switch for risky money features). Core instruments are not affected by either.
 
 use axum::Json;

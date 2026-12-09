@@ -224,7 +224,7 @@ function SelectionBar({ onTrade }: { onTrade: () => void }) {
   if (legs.length > 1)
     return (
       <div className="shrink-0 border-t border-line bg-panel px-2 py-2">
-        <button onClick={onTrade} className="flex h-11 w-full items-center justify-between rounded-[12px] bg-ember px-4 text-[13px] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(255,90,31,0.9)]">
+        <button onClick={onTrade} className="flex h-11 w-full items-center justify-between rounded-[12px] bg-ember px-4 text-[13px] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(var(--k-ember-rgb),0.9)]">
           <span>{t("trader.opt.ticket.strategy", { count: legs.length })}</span>
           <span>{t("trader.opt.ticket.review")}</span>
         </button>

@@ -1,11 +1,11 @@
 <!doctype html>
 <!--
-  Aetheris Markets Trader chart page for the app's WebView (Android). The same engine as the web terminal: TradingView
+  Aetheris Trader chart page for the app's WebView (Android). The same engine as the web terminal: TradingView
   Lightweight Charts 5.2.1, bundled OFFLINE next to this file (lightweight-charts.standalone.production.js, Apache 2.0,
   LICENSE-lightweight-charts.txt), and the web terminal's own indicators (indicators.bundle.js, generated from
   apps/terminal by tool/build_chart_indicators.mjs: the same maths, overlays, sub-windows and levels as the web).
   The app owns the data and sends it as JSON to window.K.recv(msg) or, coalesced, window.K.batch("[msg, …]"); this page
-  draws it and posts gestures back on the `Aetheris MarketsChart` channel (lib/features/terminal/chart/chart_bridge.dart):
+  draws it and posts gestures back on the `AetherisMarketsChart` channel (lib/features/terminal/chart/chart_bridge.dart):
     in:  init {digits, intraday, palette, symbol, tf, step, chartType, indicators, texts} · bars {bars}
          · older {bars, exhausted} · bar {bar} · quote {bid, ask} · lines {lines: [{id, kind, price, label, side, drag,
          note, tone, close, addSl, addTp, stops}]} · palette {palette} · indicators {indicators} · chartType {chartType}
@@ -197,7 +197,7 @@
       (function () {
         "use strict";
         const LC = window.LightweightCharts;
-        const KI = window.Aetheris MarketsInd;
+        const KI = window.AetherisMarketsInd;
         const host = document.getElementById("c");
         const chipsEl = document.getElementById("chips");
         const ghost = document.getElementById("ghost");
@@ -207,18 +207,18 @@
         const plegsEl = document.getElementById("plegs");
         const post = (m) => {
           try {
-            window.Aetheris MarketsChart.postMessage(JSON.stringify(m));
+            window.AetherisMarketsChart.postMessage(JSON.stringify(m));
           } catch (e) {
             /* no channel (opened in a browser) */
           }
         };
 
-        // Aetheris Markets glyph (assets/chart/aetherismarkets-glyph.png, a copy of assets/brand/aetherismarkets-glyph.png kept
+        // Aetheris Markets glyph (assets/chart/aetheris-glyph.png, a copy of assets/brand/aetheris-glyph.png kept
         // beside this page because the chart server only serves assets/chart/). The artwork is raster, so it is
         // drawn with drawImage instead of the Path2D the old monochrome mark used; its shape lives in the alpha
         // channel, so a `source-in` composite still tints it, and the tinted result is cached per colour.
-        const MARK_W = 836,
-          MARK_H = 659;
+        const MARK_W = 800,
+          MARK_H = 680;
         let markImg = null,
           markReady = false;
         const markTints = new Map();
@@ -230,7 +230,7 @@
               onReady();
             };
             markImg.onerror = () => {};
-            markImg.src = "aetherismarkets-glyph.png";
+            markImg.src = "aetheris-glyph.png";
           }
           if (!markReady) return null;
           const key = color + "@" + w + "x" + h;

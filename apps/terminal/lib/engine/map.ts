@@ -6,7 +6,7 @@ import type { PendingOrder, TClosed, TPosition, TradeSource } from "../trading";
 import { pointSize } from "../trading";
 import type { EngAccount, EngDeal, EngOrder, EngPosition } from "./types";
 
-export const serverName = (type: "live" | "demo") => (type === "demo" ? "AetherisMarkets-Demo" : "AetherisMarkets-Live");
+export const serverName = (type: "live" | "demo") => (type === "demo" ? "Aetheris-Demo" : "Aetheris-Live");
 
 const SOURCES: Record<string, TradeSource> = { manual: "manual", ai: "ai", api: "api", fix: "api", webhook: "api", strategy: "strategy", copy: "copy", pamm: "pamm", mam: "mam" };
 export const mapSource = (s: string): TradeSource => SOURCES[s] ?? "manual";
@@ -200,7 +200,7 @@ const REJECT: Record<string, string> = {
   not_hedging: "Close By needs a hedging account",
   invalid_close_by: "Invalid Close By",
   requote: "Requote",
-  read_only: "Trading is disabled (investor password)",
+  read_only: "Trading is disabled (view-only session)",
   forbidden: "Not allowed",
   positions_open: "Positions are open",
   refill_limit: "No refills left today",

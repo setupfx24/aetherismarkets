@@ -62,7 +62,7 @@ export function ChipPicker<T extends string>({
             onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
             className={cn(
               "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-all",
-              on ? "border-ember/40 bg-ember-soft text-ember shadow-[0_0_18px_-8px_rgba(255,90,31,0.8)]" : "border-line bg-surface-2 text-fg-2 hover:border-fg-3/40 hover:text-fg",
+              on ? "border-ember/40 bg-ember-soft text-ember shadow-[0_0_18px_-8px_rgba(var(--k-ember-rgb),0.8)]" : "border-line bg-surface-2 text-fg-2 hover:border-fg-3/40 hover:text-fg",
             )}
           >
             {on && <Check className="size-3.5" />}
@@ -168,7 +168,7 @@ export function BannerPreview({
         className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
       />
       <div className={cn("absolute inset-0 -z-10", tall ? "bg-gradient-to-t from-black via-black/70 to-black/10" : "bg-gradient-to-r from-black/95 via-black/70 to-black/5")} />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_0%_100%,rgba(255,90,31,0.28),transparent_60%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_0%_100%,rgba(var(--k-ember-rgb),0.28),transparent_60%)]" />
       <div className={cn("flex h-full flex-col p-4 sm:p-5", tall ? "justify-end" : "justify-center")}>
         {eyebrow && <span className="mb-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10.5px] font-medium uppercase tracking-[0.08em] text-white/85 backdrop-blur">{eyebrow}</span>}
         <div className={cn("font-medium leading-tight tracking-tight text-white", tall ? "text-[19px]" : "max-w-[70%] text-[17px] sm:text-[19px]")}>{headline || "Your headline"}</div>

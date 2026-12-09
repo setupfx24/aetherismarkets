@@ -26,7 +26,7 @@ export function ChannelBadge({ channel, withLabel, className }: { channel: SupCh
 export function AiSpark({ size = 18, className }: { size?: number; className?: string }) {
   return (
     <span
-      className={cn("grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ff8a3d] via-ember to-gold text-white shadow-[0_0_14px_-2px_rgba(255,90,31,0.7)]", className)}
+      className={cn("grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-[var(--k-ember-2)] via-ember to-gold text-white shadow-[0_0_14px_-2px_rgba(var(--k-ember-rgb),0.7)]", className)}
       style={{ width: size, height: size }}
     >
       <Sparkles style={{ width: size * 0.58, height: size * 0.58 }} strokeWidth={2.2} />

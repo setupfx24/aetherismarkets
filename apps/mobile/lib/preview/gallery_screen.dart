@@ -101,7 +101,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
     );
     return KPageScroll(
       children: [
-        const KPageHeader(title: 'Design system', subtitle: Text('AetherisMarkets iOS · lib/ui')),
+        const KPageHeader(title: 'Design system', subtitle: Text('Aetheris Markets iOS · lib/ui')),
         label('Buttons (one primary per screen)'),
         Wrap(
           spacing: 8,
@@ -219,7 +219,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
             children: [
               const KIconTile(icon: LucideIcons.candlestickChart, size: 44),
               const SizedBox(width: 12),
-              Expanded(child: Text('AetherisMarkets Trader', style: context.text.title2)),
+              Expanded(child: Text('Aetheris Trader', style: context.text.title2)),
               const KChangeChip('+1.25%'),
             ],
           ),

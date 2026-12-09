@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
+// Aetheris Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
 const chart: NsMessages<"chart"> = {
   // Chart tabs
   "tab.visibleInGrid": "கிரிடில் தெரியும்",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "வரைதல்கள் பூட்டப்பட்டுள்ளன",
   "tool.lockedText": "அவற்றை நகர்த்த அல்லது நீக்க, இடது டூல்பாரில் பூட்டை நீக்குங்கள்.",
   "tool.coming": "{tool} விரைவில் வருகிறது",
-  "tool.comingText": "AetherisMarkets Trader இன் அடுத்த பதிப்பில் கிடைக்கும்.",
+  "tool.comingText": "Aetheris Trader இன் அடுத்த பதிப்பில் கிடைக்கும்.",
   "tool.deleteAll": "எல்லா ஆப்ஜெக்ட்களையும் நீக்கு",
   "tool.noObjects": "இந்த சார்ட்டில் ஆப்ஜெக்ட்கள் இல்லை",
   "tool.deleted": { one: "{count} ஆப்ஜெக்ட் நீக்கப்பட்டது", other: "{count} ஆப்ஜெக்ட்கள் நீக்கப்பட்டன" },

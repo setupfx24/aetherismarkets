@@ -99,7 +99,6 @@ function DemoAccountsPage() {
             items={[
               { label: "Change leverage", icon: <SlidersHorizontal />, onSelect: () => setAct({ k: "leverage", a: r }) },
               { label: "Change group", icon: <Layers />, onSelect: () => setAct({ k: "group", a: r }) },
-              { label: "Reset password", icon: <KeyRound />, onSelect: () => setAct({ k: "password", a: r }) },
               "sep",
               // dealer trades and A/B routes are CFD only (options are always B-book)
               ...(r.product === "options" ? [] : [{ label: "Create trade", icon: <CandlestickChart />, onSelect: () => setAct({ k: "trade", a: r }) }]),
@@ -132,7 +131,7 @@ function DemoAccountsPage() {
 
   return (
     <div className="pb-10">
-      <PageHeader title="Trading accounts" subtitle="Every live account across AetherisMarkets-Live01 and AetherisMarkets-Live02 — group, leverage, margin and routing." />
+      <PageHeader title="Trading accounts" subtitle="Every live account across Aetheris Markets-Live01 and Aetheris Markets-Live02 — group, leverage, margin and routing." />
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <KpiCard label="Live accounts" icon={<Wallet />} value={<span className="k-num">{rows.length}</span>} chip={`${accounts.length} total`} />
         <KpiCard label="Equity (filtered)" icon={<GaugeIcon />} value={<span className="k-num">{formatMoney(total, "USD", 0)}</span>} chip="USD equivalent" delay={0.04} />

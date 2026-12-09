@@ -51,7 +51,7 @@ function Hero() {
       <div className="relative grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
         <div className="max-w-2xl">
           <Chip tone="gold" className="mb-4">
-            <Sparkles className="size-3.5" /> AetherisMarkets Prop · simulated capital, real payouts
+            <Sparkles className="size-3.5" /> Aetheris Prop · simulated capital, real payouts
           </Chip>
           <h2 className="text-[28px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[40px]">
             Trade up to <span className="bg-gradient-to-r from-[color-mix(in_oklab,var(--k-ember)_55%,#fff)] to-[var(--k-ember)] bg-clip-text text-transparent">$200,000</span>.
@@ -115,7 +115,7 @@ function PhaseTrack({ modelId }: { modelId: PropModelId }) {
             className={cn("k-row flex-1 px-3.5 py-3", s.name === "Funded" && "border-gold/30 bg-gold-soft")}
           >
             <div className="flex items-center gap-2 text-[11px] text-fg-3">
-              <span className={cn("grid size-5 place-items-center rounded-full text-[10px] font-semibold", s.name === "Funded" ? "bg-gold text-[#1a1204]" : "bg-surface-3 text-fg-2")}>{i + 1}</span>
+              <span className={cn("grid size-5 place-items-center rounded-full text-[10px] font-semibold", s.name === "Funded" ? "bg-gold text-white" : "bg-surface-3 text-fg-2")}>{i + 1}</span>
               {s.name}
             </div>
             <div className="k-num mt-1.5 text-[15px] font-semibold">{s.target ? `${s.target}% target` : s.name === "Funded" ? `${m.split} split` : "No target"}</div>
@@ -214,7 +214,7 @@ function Configurator({ modelId, setModelId, size, setSize }: { modelId: PropMod
           <div className="k-label mb-2.5">Included with every challenge</div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {[
-              { n: "chart_increasing", t: "MT5 + AetherisMarkets WebTrader", d: "Forex, metals, indices & crypto CFDs" },
+              { n: "chart_increasing", t: "MT5 + Aetheris Markets WebTrader", d: "Forex, metals, indices & crypto CFDs" },
               { n: "shield", t: "Live rules dashboard", d: "Countdown, warnings & breach reports" },
               { n: "robot", t: "EAs & AI Coach", d: "Automate your edge, get daily feedback" },
               { n: "money_with_wings", t: "Payouts to your wallet", d: "USDT on TRC20, approved in ~7h" },

@@ -631,7 +631,7 @@ class OrderStatusChip extends StatelessWidget {
   }
 }
 
-/// Barrier legs and house positions are priced by AetherisMarkets, not traded on the order book.
+/// Barrier legs and house positions are priced by Aetheris Markets, not traded on the order book.
 class AetherisMarketsQuotedTag extends StatelessWidget {
   const AetherisMarketsQuotedTag({super.key});
 
@@ -652,7 +652,7 @@ class AetherisMarketsQuotedTag extends StatelessWidget {
   }
 }
 
-/// The ticket's "AetherisMarkets-quoted" note while the book is on.
+/// The ticket's "Aetheris Markets-quoted" note while the book is on.
 class HouseRouteNote extends StatelessWidget {
   const HouseRouteNote({super.key});
 

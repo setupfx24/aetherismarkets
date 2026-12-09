@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader left panels: Market Watch (quotes list), segment chips and Navigator.
+// Aetheris Trader left panels: Market Watch (quotes list), segment chips and Navigator.
 const market: NsMessages<"market"> = {
   // Market Watch header and tabs
   title: "Market Watch",
@@ -72,7 +72,7 @@ const market: NsMessages<"market"> = {
   "nav.guest": "tamu",
   "nav.noAccount": "Belum ada akun trading",
   "nav.openAccount": "Buka akun",
-  "nav.openAccountTitle": "Buat akun AetherisMarkets Anda (membuka Client Area)",
+  "nav.openAccountTitle": "Buat akun Aetheris Markets Anda (membuka Client Area)",
   "nav.signIn": "Masuk",
   "nav.signInTitle": "Masuk ke Client Area",
   "nav.accountType.live": "nyata",

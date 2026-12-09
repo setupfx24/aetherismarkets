@@ -1,7 +1,7 @@
 // Server-only: trading-engine and options-service access for the mobile app (/api/mobile/trade/*,
 // docs/MOBILE-API.md).
 //
-// The app obtains engine access like AetherisMarkets Trader on the web:
+// The app obtains engine access like Aetheris Trader on the web:
 // - `POST trade/sessions {login}`: the Client Area mints a one-time SSO token for the client's OWN account (engine
 //   Client Area API, X-AetherisMarkets-User-Id from the gateway session) and redeems it at once for a terminal session
 //   (POST /v1/terminal/sso) — the Trade button's flow, without the browser hop;

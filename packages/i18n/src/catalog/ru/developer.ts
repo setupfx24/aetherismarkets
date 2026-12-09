@@ -236,8 +236,8 @@ const developer: NsMessages<"developer"> = {
   "assetClass.crypto": "криптовалюты",
   "assetClass.stocks": "акции",
 
-  // Code editor (AetherisMarkets strategy language)
-  "code.language": "Язык стратегий AetherisMarkets",
+  // Code editor (Aetheris Markets strategy language)
+  "code.language": "Язык стратегий Aetheris Markets",
   "code.checking": "Проверка…",
   "code.errors": {
     one: "{count} ошибка",
@@ -291,7 +291,7 @@ const developer: NsMessages<"developer"> = {
   // Kill switch
   "kill.title": "Аварийная остановка",
   "kill.subtitle": "Останавливает все стратегии, вебхуки и API-ордера на Ваших счетах",
-  "kill.globalPaused": "Автоматическая торговля приостановлена на всей платформе отделом управления рисками AetherisMarkets.",
+  "kill.globalPaused": "Автоматическая торговля приостановлена на всей платформе отделом управления рисками Aetheris Markets.",
   "kill.onSince": "Включена с {at}",
   "kill.release": "Отключить аварийную остановку",
   "kill.stopAll": "Остановить всю автоматизацию",
@@ -480,9 +480,9 @@ const developer: NsMessages<"developer"> = {
 
   // Strategy marketplace
   "market.title": "Маркетплейс стратегий",
-  "market.subtitle": "Стратегии с подтверждённой историей торговли на счетах AetherisMarkets. Копируйте их на свой счёт или публикуйте свои и зарабатывайте на подписках.",
-  "market.houseChip": "Собственная стратегия · Под управлением AetherisMarkets",
-  "market.houseNote": "Собственная стратегия AetherisMarkets: реальный счёт брокера, торгующий по этой стратегии. История торговли включает только её реальные сделки с момента запуска; ничего не смоделировано и не добавлено задним числом.",
+  "market.subtitle": "Стратегии с подтверждённой историей торговли на счетах Aetheris Markets. Копируйте их на свой счёт или публикуйте свои и зарабатывайте на подписках.",
+  "market.houseChip": "Собственная стратегия · Под управлением Aetheris Markets",
+  "market.houseNote": "Собственная стратегия Aetheris Markets: реальный счёт брокера, торгующий по этой стратегии. История торговли включает только её реальные сделки с момента запуска; ничего не смоделировано и не добавлено задним числом.",
   // Date range, e.g. "2025-01-01 to 2025-12-31"
   "market.range": "{from} — {to}",
   "market.backtestSimulated": "Бэктест · моделирование",
@@ -509,7 +509,7 @@ const developer: NsMessages<"developer"> = {
   "market.subscriptionStatus": "Подписка: {status}",
   "market.reviewSaved": "Отзыв сохранён",
   "market.reviewFailed": "Не удалось сохранить отзыв",
-  "market.trackNote": "История торговли по собственному запуску автора в AetherisMarkets с {since}: {days} дн., итог {net}. Рассчитывается по закрытым сделкам торгового движка, а не вводится автором.",
+  "market.trackNote": "История торговли по собственному запуску автора в Aetheris Markets с {since}: {days} дн., итог {net}. Рассчитывается по закрытым сделкам торгового движка, а не вводится автором.",
   "market.riskSettings": "Параметры риска",
   "market.riskLine": "Объём {size} · стоп {stop} · цель {target}",
   "market.riskPct": "риск {pct}%",
@@ -527,7 +527,7 @@ const developer: NsMessages<"developer"> = {
   "market.cloneRules": "Скопировать правила",
   "market.subscribePaid": "Подписаться · {price} USDT / месяц",
   "market.subscribeFree": "Подписаться бесплатно",
-  "market.paidNote": "Оплата с Вашего кошелька AetherisMarkets (USDT). Продлевается каждые 30 дней; отменить можно в любой момент.",
+  "market.paidNote": "Оплата с Вашего кошелька Aetheris Markets (USDT). Продлевается каждые 30 дней; отменить можно в любой момент.",
   "market.reviews": "Отзывы ({n})",
   "market.stars": {
     one: "{count} звезда",
@@ -569,7 +569,7 @@ const developer: NsMessages<"developer"> = {
   "market.popular": "Популярные",
   "market.emptyTitle": "Опубликованных стратегий пока нет",
   "market.emptyText": "Будьте первым: запустите стратегию на демо-счёте, затем опубликуйте её с подтверждённой историей торговли.",
-  "market.disclaimer": "Прошлые результаты не гарантируют будущих. История торговли берётся с реальных или демо-счетов AetherisMarkets и имеет соответствующую пометку. Комиссия платформы с платных подписок: {pct}%.",
+  "market.disclaimer": "Прошлые результаты не гарантируют будущих. История торговли берётся с реальных или демо-счетов Aetheris Markets и имеет соответствующую пометку. Комиссия платформы с платных подписок: {pct}%.",
   "market.mode": "Режим",
   "market.renews": "Продление",
   "market.copyOn": "копирование на #{login}",

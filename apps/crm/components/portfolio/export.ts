@@ -45,7 +45,7 @@ export function downloadPdf(name: string, title: string, rows: Record<string, st
     name,
     head,
     rows.map((r) => head.map((h) => r[h] ?? "")),
-    { title, subtitle, footer: "AetherisMarkets" },
+    { title, subtitle, footer: "Aetheris Markets" },
   );
   toast.success(tr("portfolio.export.done", { file: `${name}.pdf` }), {
     description: dropped > 0 ? tr("portfolio.export.pdfDropped") : tr("portfolio.export.doneDesc", { count: rows.length }),

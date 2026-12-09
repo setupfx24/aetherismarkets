@@ -37,7 +37,7 @@ import {
 import { useT } from "@aetherismarkets/i18n/react";
 import { CardEmpty, PageFallback, SkeletonGrid, TierChip } from "./ui";
 
-const TIER_COLORS = ["var(--k-ember)", "#e9b949", "#22c55e", "#38bdf8", "#a1a1aa"];
+const TIER_COLORS = ["var(--k-ember)", "var(--k-gold)", "#22c55e", "#38bdf8", "#a1a1aa"];
 
 type Tree = {
   kids: Map<number, NetworkNode[]>;

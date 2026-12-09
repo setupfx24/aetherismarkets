@@ -101,13 +101,13 @@ const prop: NsMessages<"prop"> = {
 
   // Página pública de verificação de certificado (/verify/<code>)
   "verify.shellTitle": "Verificação de certificado",
-  "verify.footer": "As contas AetherisMarkets Prop são simuladas. Os certificados mostram os resultados de um trader em um desafio AetherisMarkets Prop; o nome do trader é abreviado para o primeiro nome e a inicial do sobrenome.",
+  "verify.footer": "As contas Aetheris Prop são simuladas. Os certificados mostram os resultados de um trader em um desafio Aetheris Prop; o nome do trader é abreviado para o primeiro nome e a inicial do sobrenome.",
   "verify.linkCopied": "Link copiado",
   "verify.copyFailed": "Não foi possível copiar o link",
   "verify.copyLink": "Copiar link",
   "verify.downloadPng": "Baixar PNG",
   "verify.notFoundTitle": "Certificado não encontrado",
-  "verify.notFoundText": "Não existe certificado AetherisMarkets Prop com este número. Verifique o link ou peça ao trader que o compartilhe novamente.",
+  "verify.notFoundText": "Não existe certificado Aetheris Prop com este número. Verifique o link ou peça ao trader que o compartilhe novamente.",
   "verify.unavailableTitle": "A verificação está indisponível no momento",
   "verify.unavailableText": "Não foi possível verificar este certificado agora. Tente novamente em alguns minutos.",
   "verify.kind.pass": "Fase aprovada",
@@ -121,9 +121,9 @@ const prop: NsMessages<"prop"> = {
   "verify.row.issued": "Emitido em",
   "verify.row.number": "Nº do certificado",
   "verify.validTitle": "Certificado válido",
-  "verify.validText": "Emitido pela AetherisMarkets Prop e verificado em nossos registros.",
+  "verify.validText": "Emitido pela Aetheris Prop e verificado em nossos registros.",
   "verify.revokedTitle": "Certificado revogado",
-  "verify.revokedText": "Este certificado foi revogado pela AetherisMarkets e não é mais válido.",
+  "verify.revokedText": "Este certificado foi revogado pela Aetheris Markets e não é mais válido.",
   "verify.valid": "Válido",
   "verify.revoked": "Revogado",
   // Títulos dos certificados
@@ -248,8 +248,8 @@ const prop: NsMessages<"prop"> = {
   "checkout.goToMine": "Ir para Meus desafios",
   "checkout.readyTitle": "Seu desafio está pronto",
   "checkout.paidText": "{fee} foi pago com sua carteira USDT e sua conta de {size} está aberta. As regras valem a partir de agora.",
-  "checkout.savePasswords": "Salve estas senhas agora: elas são exibidas apenas uma vez e não as armazenamos. O botão Negociar conecta você ao AetherisMarkets Trader sem senha, então você sempre pode negociar a partir daqui.",
-  "checkout.passwordsShown": "As senhas de negociação foram exibidas quando esta compra foi confirmada pela primeira vez. Use o botão Negociar para abrir o AetherisMarkets Trader: ele conecta você sem senha.",
+  "checkout.savePasswords": "Salve estas senhas agora: elas são exibidas apenas uma vez e não as armazenamos. O botão Negociar conecta você ao Aetheris Trader sem senha, então você sempre pode negociar a partir daqui.",
+  "checkout.passwordsShown": "As senhas de negociação foram exibidas quando esta compra foi confirmada pela primeira vez. Use o botão Negociar para abrir o Aetheris Trader: ele conecta você sem senha.",
 
   // Credenciais da conta
   "cred.login": "Login",
@@ -376,7 +376,7 @@ const prop: NsMessages<"prop"> = {
   "account.passed": "Aprovada · somente leitura",
   "account.failed": "Reprovada · desativada",
   "account.opening": "Abrindo",
-  "account.tradableText": "Negociar abre o AetherisMarkets Trader conectado a esta conta. As senhas foram exibidas uma única vez na compra.",
+  "account.tradableText": "Negociar abre o Aetheris Trader conectado a esta conta. As senhas foram exibidas uma única vez na compra.",
   "account.passedText": "Esta fase está concluída. A conta é somente leitura; negocie na sua próxima fase.",
   "account.failedText": "A negociação nesta conta está desativada.",
   "account.unavailableText": "A negociação não está disponível nesta conta.",

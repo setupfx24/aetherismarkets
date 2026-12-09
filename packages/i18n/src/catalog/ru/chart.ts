@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// Графики AetherisMarkets Trader: панель инструментов, графические объекты, легенда, торговые линии, контекстное меню, панель торговли в один клик.
+// Графики Aetheris Trader: панель инструментов, графические объекты, легенда, торговые линии, контекстное меню, панель торговли в один клик.
 const chart: NsMessages<"chart"> = {
   // Вкладки графиков
   "tab.visibleInGrid": "Отображается в сетке",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "Объекты заблокированы",
   "tool.lockedText": "Разблокируйте их на левой панели, чтобы переместить или удалить.",
   "tool.coming": "{tool}: скоро",
-  "tool.comingText": "Будет доступно в следующей сборке AetherisMarkets Trader.",
+  "tool.comingText": "Будет доступно в следующей сборке Aetheris Trader.",
   "tool.deleteAll": "Удалить все объекты",
   "tool.noObjects": "На этом графике нет объектов",
   "tool.deleted": {

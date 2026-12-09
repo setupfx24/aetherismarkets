@@ -42,7 +42,7 @@ export async function tenantConfig(host?: string): Promise<TenantConfig | null> 
   return load;
 }
 
-/** The broker brand of the current request (null: gateway unreachable → the stock AetherisMarkets look). */
+/** The broker brand of the current request (null: gateway unreachable → the stock Aetheris Markets look). */
 export async function tenantBrand(host?: string): Promise<TenantBrand | null> {
   return (await tenantConfig(host))?.branding ?? null;
 }

@@ -42,7 +42,7 @@ export const usdK = (v: number) => {
 export const int = (v: number | null | undefined) => (v === null || v === undefined ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: 0 }));
 export const lots = (v: number | null | undefined, d = 2) => (v === null || v === undefined ? "—" : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: Math.max(d, 4) }));
 /* ------------------------------------------------------------------ */
-/* Options (AetherisMarkets FX Options): paid per contract, never per lot        */
+/* Options (Aetheris Markets FX Options): paid per contract, never per lot        */
 /* ------------------------------------------------------------------ */
 
 /** Engine option series code, e.g. EURUSD-20261009-1.1650-C (same rule as services/ib `is_option_series`). */

@@ -25,7 +25,7 @@ export interface Level {
   cpaAmount: number;
   /** USD per standard lot, per symbol group key. */
   rates: Record<string, number>;
-  /** AetherisMarkets FX Options: USD per option contract (0 = options earn no commission). */
+  /** Aetheris Markets FX Options: USD per option contract (0 = options earn no commission). */
   optionsRate?: number;
 }
 

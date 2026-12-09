@@ -63,7 +63,7 @@ Sum:             72 + 58 + 91 + 64 + 70 = 355
 Average range:   355 / 5 = 71 pips
 ```
 
-A more refined version of this idea, the Average True Range (ATR), also accounts for gaps between candles. It is available in the Volatility category of the indicators menu in Aetheris Markets Trader and is covered in Phase 4.
+A more refined version of this idea, the Average True Range (ATR), also accounts for gaps between candles. It is available in the Volatility category of the indicators menu in Aetheris Trader and is covered in Phase 4.
 
 ## Comparing volatility across instruments
 
@@ -93,7 +93,7 @@ On an exchange, **volume** is the number of shares or contracts traded in each p
 
 Spot FX and most CFDs are OTC, so there is no central volume figure. Charts instead show **tick volume**, the number of price updates in each period. More participants and more orders produce more price changes, so tick volume tends to track real activity reasonably well, even though it does not measure lots traded.
 
-You can display it in Aetheris Markets Trader with the **Volumes** indicator in the Volume category. Useful first observations:
+You can display it in Aetheris Trader with the **Volumes** indicator in the Volume category. Useful first observations:
 
 - Tick volume rises sharply around session opens and news, and falls around the daily rollover and holidays.
 - A strong move with rising volume suggests broad participation.
@@ -115,4 +115,4 @@ Before you trade any symbol, answer three questions:
 - **Ignoring the clock.** Judging a market as "dead" during Asian hours and then being surprised by the London open.
 - **Treating tick volume as exchange volume.** It is an activity proxy, not a count of lots.
 
-Measure the average range of three symbols on a free demo account in Aetheris Markets Trader and rank them by percentage volatility.
+Measure the average range of three symbols on a free demo account in Aetheris Trader and rank them by percentage volatility.

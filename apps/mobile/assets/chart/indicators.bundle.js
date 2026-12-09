@@ -17,7 +17,7 @@
   defs["indicators"] = function (module, exports, require) {
 "use strict";
 /**
- * AetherisMarkets indicator library — pure maths, no DOM / chart dependencies (safe to import from workers, the AI trader, tests).
+ * Aetheris Markets indicator library — pure maths, no DOM / chart dependencies (safe to import from workers, the AI trader, tests).
  *
  * Every indicator is a registry entry ({@link INDICATOR_DEFS}) with typed params, outputs and a `calc(ctx, from)` kernel that
  * fills output arrays for bar indices `[from, n)`. Arrays are aligned with the input bars and hold NaN until warm.

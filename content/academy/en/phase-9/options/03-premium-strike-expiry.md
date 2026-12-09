@@ -97,7 +97,7 @@ Aetheris Markets lists three expiry cycles on every underlying:
 - **Weekly** options expire on Fridays.
 - **Monthly** options expire on the last Friday of the month.
 
-If an expiry falls on a holiday, it moves to the **previous** business day. Options expire at the **cut**, 10:00 New York time by default, which is 17:00 server time in Aetheris Markets Trader.
+If an expiry falls on a holiday, it moves to the **previous** business day. Options expire at the **cut**, 10:00 New York time by default, which is 17:00 server time in Aetheris Trader.
 
 The settlement price is the **time-weighted average (TWAP) of the mid price** from 09:30 to 10:00 New York time. The mid is halfway between bid and ask, so a wider spread does not by itself move the settlement. Every passing minute fixes more of the average, so a sharp move at 09:58 has only a small effect.
 

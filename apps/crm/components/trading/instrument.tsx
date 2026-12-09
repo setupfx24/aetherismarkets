@@ -1,6 +1,6 @@
 "use client";
 
-// Symbol display for anything the trading engine sends: CFD symbols, AetherisMarkets FX Options series codes
+// Symbol display for anything the trading engine sends: CFD symbols, Aetheris Markets FX Options series codes
 // (`EURUSD-20261002-1.1000-C`) and symbols the static instrument list (@aetherismarkets/mock INSTRUMENTS) doesn't carry.
 // `SymbolAvatar` / `SymbolCell` from @aetherismarkets/ui look the symbol up in that list and throw for anything else, so
 // engine data goes through `TradeSymbolAvatar` / `TradeSymbolCell` here instead.

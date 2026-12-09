@@ -5,7 +5,7 @@
 // What it guards: engine sessions are minted server-side for the client's own account and handed out as trade tokens
 // bound to that client; another client's trade token (or a bare engine token) is refused; orders carry the phone's
 // platform; the options reads use the acting account's kind and group; view-only and read-only staff sessions never
-// trade; the paid AI routes keep AetherisMarkets Trader's per-client budget.
+// trade; the paid AI routes keep Aetheris Trader's per-client budget.
 
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -280,7 +280,7 @@ test("state is scrubbed and carries the spread group; the stream ticket names th
 
 test("MT5-style login: investor = read-only, any account; wrong server refused; the trade token is bound to the client", async () => {
   const m = await load();
-  const inv = await call(m, "POST", "login", { token: TOKENS.user, body: { login: "50000009", password: "Investor1", server: "AetherisMarkets-Live" } });
+  const inv = await call(m, "POST", "login", { token: TOKENS.user, body: { login: "50000009", password: "Investor1", server: "Aetheris-Live" } });
   assert.equal(inv.status, 200);
   const d = await inv.json();
   assert.equal(d.readOnly, true);
@@ -296,7 +296,7 @@ test("MT5-style login: investor = read-only, any account; wrong server refused; 
   assert.equal((await o.json()).error.code, "read_only");
   assert.equal(calls.filter((c) => c.path === "/v1/terminal/options/orders").length, before);
   // wrong server: the engine session is closed again
-  const wrong = await call(m, "POST", "login", { token: TOKENS.user, body: { login: "50000005", password: "Trading1", server: "AetherisMarkets-Live" } });
+  const wrong = await call(m, "POST", "login", { token: TOKENS.user, body: { login: "50000005", password: "Trading1", server: "Aetheris-Live" } });
   assert.equal(wrong.status, 409);
   assert.equal((await wrong.json()).error.code, "wrong_server");
   assert.equal(bearer({ headers: calls.findLast((c) => c.path === "/v1/terminal/logout").headers }), ENGINE.demo);
@@ -307,7 +307,7 @@ test("MT5-style login: investor = read-only, any account; wrong server refused; 
 
 test("demo refill acts for the account's owner (the engine's view), never a read-only session", async () => {
   const m = await load();
-  const demo = (await (await call(m, "POST", "login", { token: TOKENS.user, body: { login: "50000005", password: "Trading1", server: "AetherisMarkets-Demo" } })).json()).token;
+  const demo = (await (await call(m, "POST", "login", { token: TOKENS.user, body: { login: "50000005", password: "Trading1", server: "Aetheris-Demo" } })).json()).token;
   const r = await call(m, "POST", "demo-refill", { token: TOKENS.user, trade: demo, body: {} });
   assert.equal(r.status, 200);
   const sent = calls.findLast((c) => c.path === "/v1/accounts/50000005/demo-refill");
@@ -423,7 +423,7 @@ test("the AI routes are wired to the gate (no model call without a session) and 
     if (saved === undefined) delete process.env.ANTHROPIC_API_KEY;
     else process.env.ANTHROPIC_API_KEY = saved;
   }
-  // the ported strategy checks match AetherisMarkets Trader's
+  // the ported strategy checks match Aetheris Trader's
   const { validateSpec } = await import("../lib/ai-trader/schema.ts");
   assert.ok(validateSpec({ symbol: "XAUUSD", timeframe: "M5", sizing: { mode: "lots", lots: 0.001 } }).errors.includes("Volume must be at least 0.01 lot"));
 });

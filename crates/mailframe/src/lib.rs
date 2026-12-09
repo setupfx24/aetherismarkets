@@ -1,4 +1,4 @@
-//! The one HTML frame every AetherisMarkets email is sent in: a dark card on the brand's volcanic ground, the logo and a
+//! The one HTML frame every Aetheris Markets email is sent in: a dark card on the brand's volcanic ground, the logo and a
 //! category tag at the top, a big title with its last words in the brand red, the hero coin beside the words, an
 //! optional strip of facts, an optional green note, the orange button, and the reason the email was sent.
 //!
@@ -35,16 +35,16 @@ pub struct Frame<'a> {
     pub bg_src: Option<&'a str>,
 }
 
-pub const BG: &str = "#070708";
-pub const CARD: &str = "#0e0e11";
-pub const CARD_LINE: &str = "#3a1616";
-pub const PANEL: &str = "#141418";
-pub const LINE: &str = "#26262e";
-pub const FG: &str = "#f5f5f7";
-pub const FG2: &str = "#c7c7cf";
-pub const FG3: &str = "#8e8e98";
-pub const RED: &str = "#ff3b3b";
-pub const EMBER: &str = "#ff5a1f";
+pub const BG: &str = "#000000";
+pub const CARD: &str = "#07090c";
+pub const CARD_LINE: &str = "#144552";
+pub const PANEL: &str = "#0d1117";
+pub const LINE: &str = "#1b3a4b";
+pub const FG: &str = "#edf2f4";
+pub const FG2: &str = "#c3ccd8";
+pub const FG3: &str = "#8d99ae";
+pub const RED: &str = "#ef233c";
+pub const EMBER: &str = "#14898b";
 pub const GREEN: &str = "#22c55e";
 pub const GREEN_BG: &str = "#0f2a1b";
 pub const GREEN_LINE: &str = "#1f5a35";
@@ -216,16 +216,16 @@ mod tests {
             body_html: "<p>body</p>",
             facts: &facts,
             note: Some("Open positions are not affected & safe"),
-            button: Some(("Open AetherisMarkets", "https://app.example/?a=1&b=2")),
+            button: Some(("Open Aetheris Markets", "https://app.example/?a=1&b=2")),
             footer_html: "why",
             site_url: "https://aetherismarkets.com",
-            brand: "AetherisMarkets",
+            brand: "Aetheris Markets",
             year: 2026,
             bg_src: Some("https://app.example/bg.jpg"),
             ..Default::default()
         };
         let h = html(&f);
-        for part in ["pre &lt;x&gt;", "cid:logo", "Platform notice", r##"<span style="color:#ff3b3b">on Sunday</span>"##, "hero.png", "<p>body</p>", "Sunday, 9 Nov", "not affected &amp; safe", "?a=1&amp;b=2", "Open AetherisMarkets &rarr;", "why", "aetherismarkets.com", "&copy; 2026 AetherisMarkets", "bg.jpg"] {
+        for part in ["pre &lt;x&gt;", "cid:logo", "Platform notice", r##"<span style="color:#ff3b3b">on Sunday</span>"##, "hero.png", "<p>body</p>", "Sunday, 9 Nov", "not affected &amp; safe", "?a=1&amp;b=2", "Open Aetheris Markets &rarr;", "why", "aetherismarkets.com", "&copy; 2026 Aetheris Markets", "bg.jpg"] {
             assert!(h.contains(part), "missing {part}");
         }
         assert!(!h.contains("<x>"));

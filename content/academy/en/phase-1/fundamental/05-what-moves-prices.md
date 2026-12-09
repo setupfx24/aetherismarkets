@@ -99,7 +99,7 @@ Watching how a price reacts to news is therefore informative. A market that cann
 
 ## In practice
 
-You do not need to predict every data point. What helps immediately is to know **when** important news is due, so you are not surprised by a sudden move. The economic calendar in the Aetheris Markets Client Area lists scheduled releases with their expected impact and consensus forecasts, and the News section follows unscheduled events. A simple habit is to check the calendar before every trading session and to note which of your open positions could be affected.
+You do not need to predict every data point. What helps immediately is to know **when** important news is due, so you are not surprised by a sudden move. The economic calendar in the Aetheris Client Area lists scheduled releases with their expected impact and consensus forecasts, and the News section follows unscheduled events. A simple habit is to check the calendar before every trading session and to note which of your open positions could be affected.
 
 ## Common mistakes
 
@@ -107,4 +107,4 @@ You do not need to predict every data point. What helps immediately is to know *
 - **Assuming one cause for every move.** Markets weigh many factors at once; the explanation offered afterwards is often simpler than reality.
 - **Ignoring shared drivers.** Being long gold and long NAS100 can look diversified, but both may fall on the same hawkish rates surprise.
 
-Pick one scheduled release this week, note the consensus, then watch the reaction on your demo account in Aetheris Markets Trader.
+Pick one scheduled release this week, note the consensus, then watch the reaction on your demo account in Aetheris Trader.

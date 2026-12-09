@@ -1,7 +1,7 @@
 // Keys for this namespace. English is the source; translations live in ../<lang>/desk.ts.
-// AetherisMarkets Trader desktop shell (apps/terminal, docs/TERMINAL-DESIGN.md): top bar, settings and help menus, command
+// Aetheris Trader desktop shell (apps/terminal, docs/TERMINAL-DESIGN.md): top bar, settings and help menus, command
 // palette, account health strip, activity panel, order panel, first-run tour and the plain-language glossary.
-// Keep brand names (AetherisMarkets, AetherisMarkets Trader), keyboard keys (F1, F9, F10, F11, Ctrl, Alt, Esc), "GMT+3", symbols
+// Keep brand names (Aetheris Markets, Aetheris Trader), keyboard keys (F1, F9, F10, F11, Ctrl, Alt, Esc), "GMT+3", symbols
 // (EURUSD) and abbreviations used as units (SL, TP, P&L). Write for a first-time trader: short, plain, friendly.
 const desk = {
   // Top bar
@@ -60,7 +60,7 @@ const desk = {
   "help.tour": "Take the tour",
   "help.topics": "Help center",
   "help.support": "Contact support",
-  "help.about": "About AetherisMarkets Trader",
+  "help.about": "About Aetheris Trader",
   "help.glossary": "Trading terms explained",
   "help.whatIs": "What is {term}?",
   "help.explain": "Explain",

@@ -11,7 +11,7 @@ takeaways:
   - "Most retail CFD accounts lose money; the risk comes mainly from oversized positions and behaviour, not from the product being mysterious."
   - "Practising on a demo account and keeping position sizes small relative to your balance are the most effective early protections."
 practice:
-  label: "On a demo account with 1,000 USD, open 0.01 lot of EURUSD and watch how the margin level in Aetheris Markets Trader changes as the price moves."
+  label: "On a demo account with 1,000 USD, open 0.01 lot of EURUSD and watch how the margin level in Aetheris Trader changes as the price moves."
   symbol: "EURUSD"
 quiz:
   - question: "A 1,000 USD account on 1:500 leverage buys 1 lot of EURUSD at 1.0851. Ignoring the spread, how much will the account lose if EURUSD falls 50 pips?"
@@ -127,7 +127,7 @@ Stop-out is a last line of defence for the account, not a risk-management plan. 
 
 ## In practice: sensible habits from day one
 
-1. Start on a free demo account in Aetheris Markets Trader and stay there until you can follow a plan consistently.
+1. Start on a free demo account in Aetheris Trader and stay there until you can follow a plan consistently.
 2. Size positions so that a normal daily move against you is a small percentage of your balance.
 3. Use a stop loss on every trade, and accept that it is a limit in normal conditions, not a guarantee.
 4. Check the economic calendar and be aware of weekends before holding positions.

@@ -671,10 +671,10 @@ html {
  * fixed at the top and absolutely-positions each toast, so if its width
  * is unbounded the toasts can spill past the modal regardless of the
  * inner max-width. */
-.aetherismarkets-toaster,
-.aetherismarkets-toaster > div,
-.aetherismarkets-toaster div[role="status"],
-.aetherismarkets-toaster * {
+.aetheris-toaster,
+.aetheris-toaster > div,
+.aetheris-toaster div[role="status"],
+.aetheris-toaster * {
   max-width: min(440px, calc(100vw - 32px)) !important;
   box-sizing: border-box;
 }
@@ -682,7 +682,7 @@ html {
 /* Override the inline transform-positioning wrapper react-hot-toast
  * generates per-toast. The lib computes width: auto on it so the toast
  * grows to content; clamp it here too. */
-.aetherismarkets-toaster > div > div {
+.aetheris-toaster > div > div {
   max-width: min(440px, calc(100vw - 32px)) !important;
   width: auto !important;
   white-space: normal !important;
@@ -690,7 +690,7 @@ html {
   word-break: break-word !important;
 }
 
-.aetherismarkets-hot-toast {
+.aetheris-hot-toast {
   background: var(--toast-bg) !important;
   color: var(--toast-fg) !important;
   border: 1px solid var(--toast-border) !important;
@@ -718,7 +718,7 @@ html {
  * width — that's exactly what let long backend error strings stretch the
  * toast past its max-width and spill outside the box. flex:1 1 auto +
  * min-width:0 + overflow-wrap force the text to wrap inside the bounds. */
-.aetherismarkets-hot-toast > div[role="status"] {
+.aetheris-hot-toast > div[role="status"] {
   flex: 1 1 auto;
   min-width: 0 !important;
   margin: 0 !important;
@@ -729,19 +729,19 @@ html {
 
 /* The status icon (✓ / ✕ / spinner) — the non-role child. Keep it at its
  * natural size so it never shrinks or wraps. */
-.aetherismarkets-hot-toast > div:not([role="status"]) {
+.aetheris-hot-toast > div:not([role="status"]) {
   flex-shrink: 0;
   margin-right: 2px;
 }
 
 /* Tighten the close-button (×) for toasts that ship with one. */
-.aetherismarkets-hot-toast button {
+.aetheris-hot-toast button {
   flex-shrink: 0;
   color: var(--toast-fg) !important;
   opacity: 0.55;
   transition: opacity 0.15s ease;
 }
-.aetherismarkets-hot-toast button:hover {
+.aetheris-hot-toast button:hover {
   opacity: 1;
 }
 

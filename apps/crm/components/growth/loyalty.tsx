@@ -117,7 +117,7 @@ function TierTrack({ r }: { r: Rewards }) {
         <div className="relative">
           <div className="absolute start-5 end-5 top-5 h-1.5 -translate-y-1/2 rounded-full bg-surface-3" />
           <div className="absolute start-5 end-5 top-5 h-1.5 -translate-y-1/2">
-            <div className="h-full rounded-full bg-gradient-to-r from-[#d98b4a] via-[#e9b949] to-[var(--k-ember-2)] transition-[width] duration-500" style={{ width: `${overall}%` }} />
+            <div className="h-full rounded-full bg-gradient-to-r from-[var(--k-ember)] via-[var(--k-gold)] to-[var(--k-ember-2)] transition-[width] duration-500" style={{ width: `${overall}%` }} />
           </div>
           <div className="relative flex justify-between">
             {tiers.map((tier, i) => {

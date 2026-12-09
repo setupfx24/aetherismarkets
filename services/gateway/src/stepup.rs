@@ -50,22 +50,22 @@ pub fn clean_target(raw: Option<&str>) -> Option<String> {
     Some(t.to_string())
 }
 
-/// Human wording of the change, used in the email: "You asked to <describe> in the AetherisMarkets Client Area."
+/// Human wording of the change, used in the email: "You asked to <describe> in the Aetheris Client Area."
 pub fn describe(action: &str, target: &str) -> String {
     let acct = |what: &str| if target.is_empty() { format!("change the {what} of a trading account") } else { format!("change the {what} of trading account #{target}") };
     match action {
         "trading_password" => acct("trading password"),
         "investor_password" => acct("investor password"),
         "leverage" => acct("leverage"),
-        "withdrawal" => "withdraw funds from your AetherisMarkets wallet".into(),
+        "withdrawal" => "withdraw funds from your Aetheris Markets wallet".into(),
         "account_password" => "change your Client Area password".into(),
-        "profile_email" => "change the email address of your AetherisMarkets account".into(),
-        "profile_phone" => "change the phone number of your AetherisMarkets account".into(),
+        "profile_email" => "change the email address of your Aetheris Markets account".into(),
+        "profile_phone" => "change the phone number of your Aetheris Markets account".into(),
         "viewer_access" => "create a view-only login or set a new password for one".into(),
         "account_archive" => if target.is_empty() { "delete (archive) a live trading account".into() } else { format!("delete (archive) live trading account #{target}") },
         "account_close" => if target.is_empty() { "close a live trading account permanently".into() } else { format!("close live trading account #{target} permanently") },
         "internal_transfer" => if target.is_empty() { "move money between your trading accounts".into() } else { format!("move money out of trading account #{target} to another of your accounts") },
-        _ => "make a change to your AetherisMarkets account".into(),
+        _ => "make a change to your Aetheris Markets account".into(),
     }
 }
 

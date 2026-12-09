@@ -53,7 +53,7 @@ This chapter brings the whole phase together. You will place one complete trade 
 
 1. Open a free demo account from the Accounts module in the Client Area and choose a balance you could realistically fund in future. We use 10,000 USD and 1:100 leverage.
 2. Confirm the position mode, netting or hedging, so you know how a second order would behave.
-3. Launch Aetheris Markets Trader and open a EURUSD chart. Choose a timeframe you can follow calmly, for example H1.
+3. Launch Aetheris Trader and open a EURUSD chart. Choose a timeframe you can follow calmly, for example H1.
 4. Open the EURUSD contract specification and note contract size (100,000), digits (typically 5), minimum volume (0.01) and the swap long and short values.
 5. Check the economic calendar for high-impact USD or EUR events in the next few hours. If one is due within 30 minutes, wait until it has passed.
 

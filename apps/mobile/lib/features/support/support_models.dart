@@ -158,7 +158,7 @@ class SupportMessage {
 }
 
 class SupportSettings {
-  const SupportSettings({this.botName = 'AetherisMarkets AI', this.greeting = '', this.ai = true, this.agentsOnline = 0, this.maxAttachmentMb = 10});
+  const SupportSettings({this.botName = 'Aetheris Markets AI', this.greeting = '', this.ai = true, this.agentsOnline = 0, this.maxAttachmentMb = 10});
   final String botName;
   final String greeting;
   final bool ai;
@@ -169,7 +169,7 @@ class SupportSettings {
     final j = raw is Map ? raw.cast<String, dynamic>() : const <String, dynamic>{};
     final name = j['botName'];
     return SupportSettings(
-      botName: name is String && name.isNotEmpty ? name : 'AetherisMarkets AI',
+      botName: name is String && name.isNotEmpty ? name : 'Aetheris Markets AI',
       greeting: '${j['greeting'] ?? ''}',
       ai: j['ai'] != false,
       agentsOnline: (j['agentsOnline'] as num?)?.toInt() ?? 0,

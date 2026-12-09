@@ -1308,7 +1308,7 @@ List<Map<String, Object?>> _listings() {
     'house': house,
   };
   return [
-    l(1, 'EURUSD trend rider', 'AetherisMarkets', 'EURUSD', 'H1', 0, 9.84, 51.2, 86, 4.3, 4.6, 23, 214, house: true),
+    l(1, 'EURUSD trend rider', 'Aetheris Markets', 'EURUSD', 'H1', 0, 9.84, 51.2, 86, 4.3, 4.6, 23, 214, house: true),
     l(2, 'EMA trend H1', 'Amir M.', 'EURUSD', 'H1', 0, 6.12, 46.9, 64, 6.1, 4.2, 11, 58, clone: true),
     l(3, 'London breakout · gold', 'Ravi K.', 'XAUUSD', 'M15', 19, 14.36, 41.8, 152, 8.7, 4.8, 37, 312),
     l(4, 'Bitcoin swing', 'Sara L.', 'BTCUSD', 'H4', 29, -3.42, 37.5, 24, 12.9, 3.4, 5, 19),

@@ -9,19 +9,19 @@ import { cn } from "../lib/cn";
 /* ------------------------------------------------------------------ */
 
 export const buttonVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ember/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-[12px] font-medium tracking-[-0.005em] transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ember/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        ember: "k-ember-btn hover:brightness-110 active:brightness-95",
-        surface: "bg-surface-2 text-fg border border-line shadow-[inset_0_1px_0_var(--k-border-top)] hover:bg-surface-3",
-        ghost: "text-fg-2 hover:text-fg hover:bg-surface-3",
-        outline: "border border-line text-fg hover:border-fg-3 hover:bg-surface-2",
+        ember: "k-ember-btn hover:brightness-110 active:brightness-95 active:translate-y-px",
+        surface: "k-glass text-fg",
+        ghost: "text-fg-2 hover:text-fg hover:bg-[var(--k-glass)]",
+        outline: "border border-[var(--k-glass-line)] text-fg hover:border-fg-3 hover:bg-[var(--k-glass)]",
         buy: "bg-up text-white hover:brightness-110 shadow-[0_8px_20px_-10px_var(--k-up)]",
         sell: "bg-down text-white hover:brightness-110 shadow-[0_8px_20px_-10px_var(--k-down)]",
         "up-outline": "border border-up/40 text-up bg-up-soft hover:bg-up/20",
         "down-outline": "border border-down/40 text-down bg-down-soft hover:bg-down/20",
-        gold: "bg-gradient-to-br from-[#f3cf6b] to-[#c9971f] text-[#1a1204] hover:brightness-110",
+        gold: "bg-gradient-to-br from-[var(--k-gold)] to-[var(--k-gold-deep)] text-white hover:brightness-110",
       },
       size: {
         xs: "h-7 px-3 text-xs",
@@ -52,7 +52,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
 });
 
 /* ------------------------------------------------------------------ */
-/* Round icon button                                                   */
+/* Square glass icon button                                                  */
 /* ------------------------------------------------------------------ */
 
 export const IconButton = React.forwardRef<
@@ -64,7 +64,7 @@ export const IconButton = React.forwardRef<
     <button
       ref={ref}
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center rounded-full border border-line bg-surface/70 text-fg-2 shadow-[inset_0_1px_0_var(--k-border-top)] transition-colors hover:bg-surface-3 hover:text-fg focus-visible:ring-2 focus-visible:ring-ember/50 outline-none",
+        "k-glass relative inline-flex shrink-0 items-center justify-center rounded-[12px] text-fg-2 transition-colors hover:text-fg focus-visible:ring-2 focus-visible:ring-ember/50 outline-none",
         active && "border-ember/30 bg-ember-soft text-ember",
         s,
         className,

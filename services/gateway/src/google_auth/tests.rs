@@ -188,13 +188,13 @@ async fn google_flows() {
     assert_eq!(db.count("SELECT count(*) FROM trusted_devices WHERE subject_id = $1", uid).await, 2);
 
     // existing verified password account with the same email -> linked, password kept
-    let priya = password_user(&db, "priya@gmail.com", true, "AetherisMarkets@2026").await;
+    let priya = password_user(&db, "priya@gmail.com", true, "Aetheris Markets@2026").await;
     let Json(v) = google(st(), ctx("device-cccccccccccc"), Ok(Json(greq("222", "priya@gmail.com", true)))).await.unwrap();
     assert_eq!(v["status"], "ok");
     assert_eq!(v["user"]["id"], priya);
     assert_eq!(db.count("SELECT count(*) FROM audit_log WHERE actor_id = $1 AND action = 'user.google_linked'", priya).await, 1);
     let hash: String = sqlx::query_scalar("SELECT password_hash FROM users WHERE id = $1").bind(priya).fetch_one(&db.st.pool).await.unwrap();
-    assert!(crypto::verify_password("AetherisMarkets@2026", &hash));
+    assert!(crypto::verify_password("Aetheris Markets@2026", &hash));
 
     // a different Google account with an already-linked email is refused
     let e = google(st(), ctx("device-cccccccccccc"), Ok(Json(greq("333", "priya@gmail.com", true)))).await.unwrap_err();
@@ -217,7 +217,7 @@ async fn google_flows() {
     // a Google sign-up for an email that registered in the meantime is refused
     let Json(v) = google(st(), ctx("device-eeeeeeeeeeee"), Ok(Json(greq("555", "race@gmail.com", true)))).await.unwrap();
     let race_ticket = v["ticket"].as_str().unwrap().to_string();
-    password_user(&db, "race@gmail.com", true, "AetherisMarkets@2026").await;
+    password_user(&db, "race@gmail.com", true, "Aetheris Markets@2026").await;
     let e = complete(st(), ctx("device-eeeeeeeeeeee"), Ok(Json(creq(&race_ticket, "1990-01-01")))).await.unwrap_err();
     assert_eq!(code(&e), "email_taken");
 
@@ -245,7 +245,7 @@ async fn google_flows() {
 async fn google_sign_up_follows_the_referral_link_rule() {
     let Some(db) = TestDb::new("Google sign-up referral").await else { return };
     let stub = crate::referral::tests::Stub::default();
-    let referrer = password_user(&db, "ref@example.com", true, "AetherisMarkets@2026").await;
+    let referrer = password_user(&db, "ref@example.com", true, "Aetheris Markets@2026").await;
     let code = crate::referral::new_code();
     sqlx::query("UPDATE users SET referral_code = $2 WHERE id = $1").bind(referrer).bind(&code).execute(&db.st.pool).await.unwrap();
     let sign_up = |sub: &'static str, email: &'static str, device: &'static str| {

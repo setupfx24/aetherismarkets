@@ -16,7 +16,7 @@ import type { DealOption, InstrumentFilter, PositionOption } from "./option-deal
 /* ------------------------------------------------------------------ */
 
 export type AccountKind = "live" | "demo";
-/** What an account trades, from its group: CFDs, or AetherisMarkets FX Options only (never both). Missing (older engine) = cfd. */
+/** What an account trades, from its group: CFDs, or Aetheris Markets FX Options only (never both). Missing (older engine) = cfd. */
 export type AccountProduct = "cfd" | "options";
 
 export interface EngineAccount {
@@ -105,7 +105,7 @@ export interface EnginePosition {
   source: string;
   platform: string;
   comment: string;
-  /** AetherisMarkets FX Options position: `symbol` is the series code, `volume` the contracts, prices are premiums per unit
+  /** Aetheris Markets FX Options position: `symbol` is the series code, `volume` the contracts, prices are premiums per unit
    *  of the underlying (null on CFD positions). */
   option?: PositionOption | null;
   /** Options: value now and signed premium booked at open, both in the account currency. */
@@ -130,7 +130,7 @@ export interface EngineOrder {
   doneAt?: string | null;
   fillPrice?: number | null;
   reason?: string | null;
-  /** AetherisMarkets FX Options pending order (`symbol` = the first leg's series code). */
+  /** Aetheris Markets FX Options pending order (`symbol` = the first leg's series code). */
   option?: { legs?: { series: string; side: "buy" | "sell"; contracts: number; option?: PositionOption }[]; limitPremium?: number | null } | null;
 }
 
@@ -155,7 +155,7 @@ export interface EngineDeal {
   source: string;
   comment: string;
   reversed?: boolean;
-  /** "option" for AetherisMarkets FX Options deals (volume = contracts, price = premium per unit), "cfd" otherwise. */
+  /** "option" for Aetheris Markets FX Options deals (volume = contracts, price = premium per unit), "cfd" otherwise. */
   instrument?: "option" | "cfd" | null;
   option?: DealOption | null;
 }
@@ -324,7 +324,7 @@ export function withOptionsMode(url: string): string {
 }
 
 /**
- * Trade button: asks for a one-time SSO token and opens AetherisMarkets Trader at `/?sso=<token>`, an Options account in
+ * Trade button: asks for a one-time SSO token and opens Aetheris Trader at `/?sso=<token>`, an Options account in
  * options mode. The tab is opened synchronously (inside the click) so popup blockers let it through.
  */
 export async function openTerminal(login: number, product: AccountProduct = "cfd") {
@@ -359,7 +359,7 @@ export const modeLabel = (m: string) => (m === "netting" ? "Netting" : "Hedging"
 export const accountTitle = (a: Pick<EngineAccount, "groupName" | "mode">) => `${a.groupName} · ${modeLabel(a.mode)}`;
 
 /** MT5-style server name shown next to the login (D4). */
-export const serverOf = (a: { type: AccountKind }) => (a.type === "live" ? "AetherisMarkets-Live" : "AetherisMarkets-Demo");
+export const serverOf = (a: { type: AccountKind }) => (a.type === "live" ? "Aetheris-Live" : "Aetheris-Demo");
 
 export function levelTone(ml: number | null | undefined): "up" | "warn" | "down" | undefined {
   if (ml === null || ml === undefined || !Number.isFinite(ml)) return undefined;

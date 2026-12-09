@@ -57,7 +57,7 @@ margin = notional value in account currency / leverage   (x symbol margin %)
 notional = contract size x lots x price
 ```
 
-The symbol margin percentage is normally 100%. Some symbols, for example crypto or single stocks, may carry a lower maximum leverage than your account, which has the same effect as a higher margin percentage. The contract specification in Aetheris Markets Trader shows the figure for each symbol.
+The symbol margin percentage is normally 100%. Some symbols, for example crypto or single stocks, may carry a lower maximum leverage than your account, which has the same effect as a higher margin percentage. The contract specification in Aetheris Trader shows the figure for each symbol.
 
 ## Worked margin calculations
 
@@ -105,7 +105,7 @@ effective leverage = total notional of open positions / equity
 
 This is why experienced traders pay attention to effective leverage and keep it modest, even on accounts that allow 1:500 or 1:1000. The size of a position relative to equity, not the leverage setting, decides how quickly an account can be damaged.
 
-> **Risk warning:** CFDs are leveraged products. A small adverse price move can produce a loss that is large relative to your deposit, and losses can exceed what you expected when you opened the trade. Only trade with money you can afford to lose, and practise on a free demo account in Aetheris Markets Trader first.
+> **Risk warning:** CFDs are leveraged products. A small adverse price move can produce a loss that is large relative to your deposit, and losses can exceed what you expected when you opened the trade. Only trade with money you can afford to lose, and practise on a free demo account in Aetheris Trader first.
 
 ## Leverage settings on Aetheris Markets
 

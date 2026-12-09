@@ -39,7 +39,7 @@ const SAMPLE: Record<string, string> = {
   eta: "4 business hours",
   agent_name: "Priya Nair",
   kb_link: "aetherismarkets.com/help/news-spreads",
-  tenant_name: "AetherisMarkets",
+  tenant_name: "Aetheris Markets",
   deposit_id: "TX904412",
   leverage: "1:500",
 };
@@ -280,7 +280,7 @@ function DemoCannedRepliesPage() {
                       <span className="k-num text-fg-3">{formatNumber(c.usage, 0)}</span>
                     </div>
                     <div className="mt-1 h-2 overflow-hidden rounded-full bg-surface-3">
-                      <div className={cn("h-full rounded-full", i === 0 ? "bg-gradient-to-r from-ember to-[#ff8a3d] shadow-[0_0_12px_rgba(255,90,31,0.6)]" : "bg-fg-3/50")} style={{ width: `${(c.usage / max) * 100}%` }} />
+                      <div className={cn("h-full rounded-full", i === 0 ? "bg-gradient-to-r from-ember to-[var(--k-ember-2)] shadow-[0_0_12px_rgba(var(--k-ember-rgb),0.6)]" : "bg-fg-3/50")} style={{ width: `${(c.usage / max) * 100}%` }} />
                     </div>
                   </div>
                 ))}

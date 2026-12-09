@@ -70,7 +70,7 @@ function DemoAcademyPage() {
         subtitle="Courses, lessons and quizzes shown in the Client Area Academy. Completion feeds the AI Coach and Rewards."
         actions={
           <>
-            <Button variant="surface" onClick={() => toast.success("Certificates", { description: "12,480 issued · template “AetherisMarkets Academy 2026” · auto-sent at 100% completion" })}>
+            <Button variant="surface" onClick={() => toast.success("Certificates", { description: "12,480 issued · template “Aetheris Academy 2026” · auto-sent at 100% completion" })}>
               <Award /> Certificates
             </Button>
             <Button variant="ember" shimmer onClick={create}>
@@ -120,7 +120,7 @@ function DemoAcademyPage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={c.cover} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0e] via-black/25 to-black/10" />
-                  <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_0%_100%,rgba(255,90,31,0.25),transparent_60%)]" />
+                  <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_0%_100%,rgba(var(--k-ember-rgb),0.25),transparent_60%)]" />
                   <div className="absolute left-3 top-3 flex gap-1.5">
                     <Chip size="sm" tone={LEVEL_TONE[c.level]} className="bg-black/60 backdrop-blur">
                       {c.level}

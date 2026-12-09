@@ -13,13 +13,13 @@ import { realtime } from "@/lib/realtime";
 
 const OPEN_EVENT = "aetherismarkets:support-open";
 
-/** Opens the floating support chat (e.g. "Continue in chat" from the dashboard's Ask AetherisMarkets AI). */
+/** Opens the floating support chat (e.g. "Continue in chat" from the dashboard's Ask Aetheris Markets AI). */
 export function openSupportChat() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
 
 /**
- * Floating support button on every Client Area page (not on /support itself, and never in AetherisMarkets Trader).
+ * Floating support button on every Client Area page (not on /support itself, and never in Aetheris Trader).
  * Opens the same live chat as the Support page in a compact panel; shows a dot when an agent replied.
  */
 export function SupportLauncher() {

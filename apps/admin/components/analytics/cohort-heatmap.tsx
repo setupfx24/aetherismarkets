@@ -57,9 +57,9 @@ export function CohortHeatmap({ cohorts, mode }: { cohorts: AnlCohort[]; mode: "
                     onMouseEnter={() => setHover({ r, c: m })}
                     className={cn(
                       "k-num grid h-9 cursor-default place-items-center rounded-[9px] text-[11.5px] font-medium transition-[filter,box-shadow]",
-                      dark ? "text-[#1a1204]" : "text-fg",
+                      dark ? "text-white" : "text-fg",
                       hover && !on && "brightness-[0.7]",
-                      hover?.r === r && hover.c === m && "ring-1 ring-white/60 shadow-[0_0_24px_-4px_rgba(233,185,73,0.7)]",
+                      hover?.r === r && hover.c === m && "ring-1 ring-white/60 shadow-[0_0_24px_-4px_rgba(var(--k-gold-rgb),0.7)]",
                     )}
                     style={{ background: bg }}
                     title={`${c.month} · M${m}: ${fmt(v)}`}

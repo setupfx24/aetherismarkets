@@ -38,7 +38,7 @@ export interface TradingAccount {
   login: string;
   type: "live" | "demo";
   group: string; // Standard / Pro / ECN / Cent / Options
-  /** What the account trades (its account type decides): CFDs, or AetherisMarkets FX Options only. Missing = cfd. */
+  /** What the account trades (its account type decides): CFDs, or Aetheris Markets FX Options only. Missing = cfd. */
   product?: AccountProduct;
   mode: AccountMode;
   cent: boolean;
@@ -57,12 +57,11 @@ export interface TradingAccount {
 }
 
 export const ACCOUNTS: TradingAccount[] = [
-  { login: "80412337", type: "live", group: "Pro", mode: "hedging", cent: false, server: "AetherisMarkets-Live01", leverage: 500, currency: "USD", balance: 25000, equity: 26204.18, credit: 0, margin: 2041.1, nickname: "Main swing", createdAt: "2024-02-12", swapFree: false },
-  { login: "80412512", type: "live", group: "Standard", mode: "netting", cent: false, server: "AetherisMarkets-Live01", leverage: 200, currency: "USD", balance: 18450.2, equity: 18200.45, credit: 250, margin: 612.4, nickname: "Gold scalps", createdAt: "2024-05-03", swapFree: true },
-  { login: "80413001", type: "live", group: "Cent", mode: "hedging", cent: true, server: "AetherisMarkets-Live02", leverage: 1000, currency: "USC", balance: 1240500, equity: 1251097, credit: 0, margin: 18420, createdAt: "2024-08-19", swapFree: false },
-  { login: "90022871", type: "demo", group: "Pro", mode: "hedging", cent: false, server: "AetherisMarkets-Demo", leverage: 500, currency: "USD", balance: 100000, equity: 102418.62, credit: 0, margin: 3120, createdAt: "2026-09-18", expiresAt: "2026-09-28", refillsLeft: 2, swapFree: false },
-  { login: "90022904", type: "demo", group: "ECN", mode: "netting", cent: false, server: "AetherisMarkets-Demo", leverage: 100, currency: "USD", balance: 10000, equity: 9612.4, credit: 0, margin: 402.5, createdAt: "2026-09-21", expiresAt: "2026-10-01", refillsLeft: 3, swapFree: false },
-  { login: "90023115", type: "demo", group: "Options", product: "options", mode: "hedging", cent: false, server: "AetherisMarkets-Demo", leverage: 100, currency: "USD", balance: 10000, equity: 10184.5, credit: 0, margin: 0, nickname: "Options practice", createdAt: "2026-09-24", expiresAt: "2026-10-04", refillsLeft: 3, swapFree: false },
+  { login: "80412337", type: "live", group: "Pro", mode: "hedging", cent: false, server: "Aetheris Markets-Live01", leverage: 500, currency: "USD", balance: 25000, equity: 26204.18, credit: 0, margin: 2041.1, nickname: "Main swing", createdAt: "2024-02-12", swapFree: false },
+  { login: "80412512", type: "live", group: "Standard", mode: "netting", cent: false, server: "Aetheris Markets-Live01", leverage: 200, currency: "USD", balance: 18450.2, equity: 18200.45, credit: 250, margin: 612.4, nickname: "Gold scalps", createdAt: "2024-05-03", swapFree: true },
+  { login: "80413001", type: "live", group: "Cent", mode: "hedging", cent: true, server: "Aetheris Markets-Live02", leverage: 1000, currency: "USC", balance: 1240500, equity: 1251097, credit: 0, margin: 18420, createdAt: "2024-08-19", swapFree: false },
+  { login: "90022871", type: "demo", group: "Pro", mode: "hedging", cent: false, server: "Aetheris-Demo", leverage: 500, currency: "USD", balance: 100000, equity: 102418.62, credit: 0, margin: 3120, createdAt: "2026-09-18", expiresAt: "2026-09-28", refillsLeft: 2, swapFree: false },
+  { login: "90022904", type: "demo", group: "ECN", mode: "netting", cent: false, server: "Aetheris-Demo", leverage: 100, currency: "USD", balance: 10000, equity: 9612.4, credit: 0, margin: 402.5, createdAt: "2026-09-21", expiresAt: "2026-10-01", refillsLeft: 3, swapFree: false },
 ];
 
 export function accountUsd(a: TradingAccount, field: "balance" | "equity" | "margin" | "credit") {
@@ -76,7 +75,6 @@ export const ACCOUNT_GROUPS = [
   { id: "pro", product: "cfd" as AccountProduct, name: "Pro", tagline: "Tight raw-feel spreads for active traders", minDeposit: 200, spreadFrom: "0.3", commission: "None", leverage: [50, 100, 200, 500], modes: ["hedging", "netting"], cent: false, photo: "/assets/photos/london.jpg", popular: true },
   { id: "ecn", product: "cfd" as AccountProduct, name: "ECN", tagline: "Raw spreads from 0.0 + $3.5/lot/side", minDeposit: 500, spreadFrom: "0.0", commission: "$3.5 / lot / side", leverage: [50, 100, 200, 500], modes: ["netting", "hedging"], cent: false, photo: "/assets/photos/nyc.jpg", popular: false },
   { id: "cent", product: "cfd" as AccountProduct, name: "Cent", tagline: "Trade in cents — ideal to test strategies live", minDeposit: 10, spreadFrom: "1.0", commission: "None", leverage: [100, 500, 1000, 2000], modes: ["hedging"], cent: true, photo: "/assets/photos/singapore.jpg", popular: false },
-  { id: "options", product: "options" as AccountProduct, name: "Options", tagline: "Calls, puts and spreads on forex, gold, silver and oil", minDeposit: 10, spreadFrom: "—", commission: "$0.25 / contract", leverage: [100], modes: ["hedging"], cent: false, photo: "/assets/photos/charts.jpg", popular: false },
 ];
 
 /* ------------------------------------------------------------------ */

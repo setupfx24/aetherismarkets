@@ -52,7 +52,7 @@ function AddNoteDialog({ onAdd }: { onAdd: (n: JournalNote) => void }) {
             disabled={!title.trim()}
             onClick={() => {
               onAdd({ id: `j${Date.now()}`, date: new Date().toISOString(), title: title.trim(), body: body.trim() || "No details added.", tags, mood, symbol });
-              toast.success("Journal note saved", { description: "AetherisMarkets Coach will factor it into your next review." });
+              toast.success("Journal note saved", { description: "Aetheris Coach will factor it into your next review." });
               setOpen(false);
               reset();
             }}

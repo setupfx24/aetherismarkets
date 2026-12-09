@@ -1,5 +1,5 @@
 // Keys for this namespace. English is the source; translations live in ../<lang>/toolbox.ts.
-// AetherisMarkets Trader bottom panel ("Toolbox", MT5 style): Trade, History, Exposure, News, Calendar, Alerts, Journal.
+// Aetheris Trader bottom panel ("Toolbox", MT5 style): Trade, History, Exposure, News, Calendar, Alerts, Journal.
 const toolbox = {
   // Panel header
   title: "Toolbox",

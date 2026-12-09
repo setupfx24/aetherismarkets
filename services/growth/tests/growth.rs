@@ -202,7 +202,7 @@ impl Env {
         deals::ingest(&self.st, &p, &d).await.unwrap()
     }
 
-    /// A AetherisMarkets FX Options closing deal (volume = contracts).
+    /// A Aetheris Markets FX Options closing deal (volume = contracts).
     async fn option_deal(&self, login: i64, user: i64, contracts: &str, profit: &str, opened_ago_min: i64) -> (i64, Option<deals::Produced>) {
         let p = Programme::load(&self.st, "aetherismarkets").await.unwrap();
         let now = Utc::now();

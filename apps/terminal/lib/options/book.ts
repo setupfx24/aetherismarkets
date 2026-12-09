@@ -96,7 +96,7 @@ export function mapOptionOrder(o: EngOrder | Obj): OptOrder {
 /** Why an option position (or part of it) closed. */
 /**
  * Why an option position (or part of it) closed. `liquidation`: risk control closed it on the order book (a
- * reduce-only order, or the AetherisMarkets market maker's backstop: `fillKind`), `bust`: the dealing desk cancelled the fill
+ * reduce-only order, or the Aetheris Markets market maker's backstop: `fillKind`), `bust`: the dealing desk cancelled the fill
  * and reversed it (a correction).
  */
 export type OptCloseReason = "closed" | "expired" | "knocked_out" | "stop_out" | "liquidation" | "bust" | "sl" | "tp" | "dealer" | "other";

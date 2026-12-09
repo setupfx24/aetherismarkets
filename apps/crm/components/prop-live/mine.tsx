@@ -26,7 +26,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Button, Card, CardHeader, Chip, CopyButton, DataTable, EmptyState, Gauge, KpiCard, Money, PageHeader, Progress, Reveal, Segmented, Skeleton, Stepper,  cn, type Column } from "@/components/kit";
-// engine symbols include AetherisMarkets FX Options series codes, which @aetherismarkets/ui SymbolAvatar / SymbolCell (static list) throw on
+// engine symbols include Aetheris Markets FX Options series codes, which @aetherismarkets/ui SymbolAvatar / SymbolCell (static list) throw on
 import { TradeSymbolAvatar as SymbolAvatar, symbolLabel } from "@/components/trading/instrument";
 import type { T } from "@aetherismarkets/i18n";
 import { Trans, useT } from "@aetherismarkets/i18n/react";
@@ -258,7 +258,7 @@ function Overview({ c, a, v }: { c: ChallengeDetail; a: PhaseAccount; v: View })
             </div>
             <div>
               <div className="mb-1.5 text-[11px] text-fg-3">{t("prop.cred.server")}</div>
-              <div className="flex h-10 items-center rounded-[12px] border border-line bg-surface-2 px-3 text-[13px]">AetherisMarkets-Live</div>
+              <div className="flex h-10 items-center rounded-[12px] border border-line bg-surface-2 px-3 text-[13px]">Aetheris-Live</div>
             </div>
           </div>
           <p className="mt-3 text-[12px] text-fg-3">

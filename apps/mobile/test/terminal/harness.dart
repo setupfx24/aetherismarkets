@@ -1,4 +1,4 @@
-// A AetherisMarkets Trader test harness: a provider container on the preview trade server (lib/features/terminal/preview), with
+// A Aetheris Trader test harness: a provider container on the preview trade server (lib/features/terminal/preview), with
 // the account stream on a fake socket the test drives, notifications recorded instead of shown, and English texts.
 import 'dart:async';
 import 'dart:convert';

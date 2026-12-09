@@ -259,9 +259,9 @@ const List<_Seed> _seeds = [
   ),
   (
     id: 104,
-    nick: 'AetherisMarkets Quant Desk',
+    nick: 'Aetheris Markets Quant Desk',
     strategy: 'Automated multi-asset momentum',
-    desc: 'A systematic momentum model across FX, gold, oil and US indices, rebalanced daily. Operated by AetherisMarkets.',
+    desc: 'A systematic momentum model across FX, gold, oil and US indices, rebalanced daily. Operated by Aetheris Markets.',
     program: 'copy',
     fee: 10,
     period: 'monthly',

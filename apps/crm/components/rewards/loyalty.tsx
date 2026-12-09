@@ -52,7 +52,7 @@ export function TierTrack() {
           <div className="absolute left-5 right-5 top-5 h-1.5 -translate-y-1/2 rounded-full bg-surface-3" />
           <div className="absolute left-5 right-5 top-5 h-1.5 -translate-y-1/2">
             <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-[#d98b4a] via-[#e9b949] to-[var(--k-ember-2)] shadow-[0_0_18px_-2px_rgba(233,185,73,0.7)]"
+              className="h-full rounded-full bg-gradient-to-r from-[var(--k-ember)] via-[var(--k-gold)] to-[var(--k-ember-2)] shadow-[0_0_18px_-2px_rgba(var(--k-gold-rgb),0.7)]"
               initial={{ width: 0 }}
               animate={{ width: `${overall}%` }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
@@ -89,7 +89,7 @@ export function TierTrack() {
               </span>
             </div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-3">
-              <motion.div className="h-full rounded-full bg-gradient-to-r from-[#c9971f] to-[#f3cf6b]" initial={{ width: 0 }} animate={{ width: `${segPct * 100}%` }} transition={{ duration: 1, delay: 0.2 }} />
+              <motion.div className="h-full rounded-full bg-gradient-to-r from-[var(--k-gold)] to-[var(--k-gold)]" initial={{ width: 0 }} animate={{ width: `${segPct * 100}%` }} transition={{ duration: 1, delay: 0.2 }} />
             </div>
             <div className="mt-2.5 text-[13px]">
               <span className="k-num font-semibold text-gold">{next ? (next.min - q).toLocaleString() : 0} pts</span>

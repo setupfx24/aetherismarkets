@@ -20,12 +20,12 @@ import { dealCommission, dealPremiumsUsd, isOptionTrade, matchesInstrument, opti
 //                                            group only while the broker's Options module is on
 //   GET  accounts/{login}                    {account, positions[], orders[]}
 //   GET  accounts/{login}/history?from&to&page&limit[&instrument=option|cfd]
-//                                            instrument: only AetherisMarkets FX Options deals (or only CFD deals); the BFF pages
+//                                            instrument: only Aetheris Markets FX Options deals (or only CFD deals); the BFF pages
 //                                            through the period itself so the paging and totals match the filter
 //   GET  accounts/{login}/ledger?from&to&page&limit
 //   GET  accounts/{login}/export?kind=history|ledger&from&to[&instrument=option|cfd]   CSV download (times in UTC)
 //   POST accounts/{login}/demo-refill
-//   POST accounts/{login}/passwords          {kind: trading|investor, password, stepup_token}
+//   POST accounts/{login}/passwords          always refused (no account passwords on Aetheris Markets)
 //   POST accounts/{login}/leverage           {leverage, stepup_token}
 //
 // Passwords and leverage need an emailed-code confirmation (D20): the browser gets a step-up token from
@@ -207,7 +207,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
     // likewise the Options module off stops new Options accounts
     const features = await tenantConfig();
     if (type === "demo" && features?.flags.demo_accounts === false) return error(403, "feature_disabled", "Demo accounts aren't available right now.");
-    if (features?.modules.options === false && (await isOptionsGroup(user, req, body.group))) return error(403, "feature_disabled", "Options accounts aren't available right now.");
+    if (await isOptionsGroup(user, req, body.group)) return error(403, "feature_disabled", "Options accounts aren't available right now.");
     const open: Obj = { type, group: body.group };
     if (body.leverage !== undefined) {
       if (!Number.isInteger(body.leverage)) return error(422, "validation", "Invalid leverage.");
@@ -288,20 +288,9 @@ export async function POST(req: NextRequest, { params }: Ctx) {
       const r = await engine(`/v1/accounts/${login}/demo-refill`, { user, req, body: {} });
       return reply(r.status, r.data);
     }
-    case "passwords": {
-      if (body.kind !== "trading" && body.kind !== "investor") return error(422, "validation", "Choose the trading or investor password.");
-      const pw = body.password;
-      // same rules as the engine, checked before the one-time confirmation is spent
-      if (typeof pw !== "string" || pw.length < 8 || pw.length > 64 || !/\p{L}/u.test(pw) || !/\d/.test(pw)) {
-        return error(422, "validation", "Use 8 to 64 characters with letters and digits.");
-      }
-      const own = await ownAccount(req, user, login);
-      if (own) return own;
-      const denied = await stepup(req, user, body, body.kind === "trading" ? "trading_password" : "investor_password", login);
-      if (denied) return denied;
-      const r = await engine(`/v1/accounts/${login}/passwords`, { user, req, body: { kind: body.kind, password: pw } });
-      return reply(r.status, r.data);
-    }
+    case "passwords":
+      // Aetheris Markets: no trading / investor passwords — Aetheris Trader opens only through the Trade button (SSO)
+      return error(409, "password_login_removed", "Account-number and password login is not available. Sign in to the Aetheris Markets Client Area and press Trade.");
     case "leverage": {
       if (!Number.isInteger(body.leverage)) return error(422, "validation", "Invalid leverage.");
       const acct = await engine<{ account?: { leverage?: number; leverages?: number[]; positions?: number } }>(`/v1/accounts/${login}`, { user, req });
@@ -526,7 +515,7 @@ async function exportCsv(req: NextRequest, user: GatewayUser, login: string) {
   let table: (string | number | null | undefined)[][];
   let textCols: ReadonlySet<number>;
   if (kind === "history") {
-    // AetherisMarkets FX Options deals: Volume = contracts, Price / Open price = premium per unit of the underlying (quote
+    // Aetheris Markets FX Options deals: Volume = contracts, Price / Open price = premium per unit of the underlying (quote
     // currency); the option columns give the terms and the premiums in USD per contract
     const usdFactor = rows.some((d) => isOptionTrade(d as unknown as DealRow)) ? await accountUsdFactor(req, user, login) : 1;
     head = ["Time (UTC)", "Deal", "Position", "Order", "Symbol", "Type", "Direction", "Volume", "Price", "Open price", "Open time (UTC)", "Commission", "Swap", "Profit", "Reason", "Comment", "Instrument", "Underlying", "Call/Put", "Strike", "Expiry", "Quote currency", "Premium per contract (USD)", "Open premium per contract (USD)"];
@@ -556,7 +545,7 @@ async function exportCsv(req: NextRequest, user: GatewayUser, login: string) {
     const { bytes } = buildTablePdf(head, table, {
       title: kind === "history" ? "Trade history" : "Ledger",
       subtitle: `Account ${login} · ${period} · times in UTC`,
-      footer: "AetherisMarkets",
+      footer: "Aetheris Markets",
     });
     return new NextResponse(bytes, {
       status: 200,

@@ -44,7 +44,7 @@ export function ComboChart({
     <div className={cn("select-none", className)}>
       <div className="mb-3 flex flex-wrap items-center gap-4 text-[12px] text-fg-3">
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-[3px] bg-gradient-to-b from-[#ff8a3d] to-[#c4381a]" /> {aLabel}
+          <span className="size-2.5 rounded-[3px] bg-gradient-to-b from-[var(--k-ember-2)] to-[#c4381a]" /> {aLabel}
         </span>
         <span className="flex items-center gap-1.5">
           {mode === "bars" ? <span className="size-2.5 rounded-[3px] bg-gold" /> : <span className="h-0.5 w-3.5 rounded-full bg-gold" />} {bLabel}
@@ -67,7 +67,7 @@ export function ComboChart({
             <div key={x.label} className="relative flex h-full flex-1 items-end justify-center gap-[2px]" style={{ paddingInline: `${14 / n}%` }} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
               {i === sel && <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 border-l border-dashed border-fg-3/50" />}
               <motion.div
-                className={cn("w-full max-w-[18px] rounded-t-[5px]", i === sel ? "bg-gradient-to-b from-[#ff8a3d] to-[#c4381a] shadow-[0_0_24px_-6px_rgba(255,90,31,0.8)]" : "bg-gradient-to-b from-ember/70 to-ember/20")}
+                className={cn("w-full max-w-[18px] rounded-t-[5px]", i === sel ? "bg-gradient-to-b from-[var(--k-ember-2)] to-[#c4381a] shadow-[0_0_24px_-6px_rgba(var(--k-ember-rgb),0.8)]" : "bg-gradient-to-b from-ember/70 to-ember/20")}
                 initial={{ height: 0 }}
                 animate={{ height: `${(x.a / max) * 100}%` }}
                 transition={{ duration: 0.7, delay: i * 0.02, ease: [0.16, 1, 0.3, 1] }}

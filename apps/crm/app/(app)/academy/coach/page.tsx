@@ -17,7 +17,7 @@ export default function CoachPage() {
     <div className="pb-16">
       <PageHeader
         title="AI Coach"
-        subtitle="AetherisMarkets Coach reads your trade history and journal, then explains what's working in plain language."
+        subtitle="Aetheris Coach reads your trade history and journal, then explains what's working in plain language."
         actions={
           <Button variant="surface" onClick={() => toast.success("Weekly review exported", { description: "aetherismarkets-coach-review-2026-W39.pdf" })}>
             <Download /> Export review

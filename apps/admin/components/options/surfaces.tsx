@@ -580,11 +580,11 @@ function DraftSmileCard({ current, draft }: { current: Pillar[]; draft: Pillar[]
     view === "smile"
       ? [
           { key: "cur", label: "Published", color: "#a1a1aa", values: deltaSmile(cur), dashed: true },
-          { key: "draft", label: "Draft", color: "#ff5a1f", values: deltaSmile(nxt), area: true },
+          { key: "draft", label: "Draft", color: "var(--k-ember)", values: deltaSmile(nxt), area: true },
         ]
       : [
           { key: "cur", label: "Published ATM", color: "#a1a1aa", values: term(current), dashed: true },
-          { key: "draft", label: "Draft ATM", color: "#ff5a1f", values: term(draft), area: true },
+          { key: "draft", label: "Draft ATM", color: "var(--k-ember)", values: term(draft), area: true },
         ];
   const any = series.some((s) => s.values.some((v) => v !== null));
   return (

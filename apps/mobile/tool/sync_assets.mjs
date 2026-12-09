@@ -1,16 +1,16 @@
-// Copies the shared AetherisMarkets assets into the Flutter app and draws its brand images. Run from the repo root after the
+// Copies the shared Aetheris Markets assets into the Flutter app and draws its brand images. Run from the repo root after the
 // repo's `pnpm install` (sharp, geist and flag-icons come from the root node_modules):
 //
 //   node apps/mobile/tool/sync_assets.mjs
 //   cd apps/mobile && dart run flutter_launcher_icons && dart run flutter_native_splash:create
 //
 // Writes (everything below apps/mobile, rewritten on every run):
-// - assets/brand/: the logos (aetherismarkets-logo-on-light.png, aetherismarkets-logo-on-dark.png, aetherismarkets-mark.png,
-//   aetherismarkets-mark-tile.png, aetherismarkets-glyph.png, aetherismarkets_logo_black.png, aetherismarkets_logo_white.png) and
-//   the images drawn from the AetherisMarkets mark (the red tile on the canvas #07070A), after the old Expo app's
+// - assets/brand/: the logos (aetheris-logo-on-light.png, aetheris-logo-on-dark.png, aetheris-mark.png,
+//   aetheris-mark-tile.png, aetheris-glyph.png, aetheris-logo-on-light.png, aetheris-logo-on-dark.png) and
+//   the images drawn from the Aetheris Markets mark (the red tile on the canvas #000000), after the old Expo app's
 //   recipe (git show df273f4^:apps/mobile/scripts/brand-assets.mjs):
 //     icon.png                     1024 px, opaque: the launcher icon (legacy Android, web)
-//     adaptive-icon.png            1024 px, transparent: the adaptive icon's foreground (background is #07070A)
+//     adaptive-icon.png            1024 px, transparent: the adaptive icon's foreground (background is #000000)
 //     adaptive-icon-monochrome.png 1024 px, white on transparent: Android 13 themed icons
 //     splash.png                   600 px wide ember mark: the launch screen before Android 12 (xxxhdpi)
 //     splash-android12.png         1152 px, the mark inside the 768 px circle Android 12+ shows
@@ -30,7 +30,7 @@ const root = join(app, "..", "..");
 const require = createRequire(join(root, "package.json"));
 const sharp = require("sharp");
 
-const BG = "#07070A";
+const BG = "#000000";
 
 const out = (...p) => join(app, ...p);
 const fresh = (dir) => {
@@ -42,19 +42,18 @@ const fresh = (dir) => {
 
 const brandDir = out("assets", "brand");
 fresh(brandDir);
-// The AetherisMarkets artwork is raster and full colour: the wordmark ships in two inks (the app picks one by theme),
+// The Aetheris Markets artwork is raster and full colour: the wordmark ships in two inks (the app picks one by theme),
 // the mark is the red tile, and `glyph` is the knocked-out shape in alpha only, which is what still takes a tint.
-for (const f of ["aetherismarkets-logo-on-light.png", "aetherismarkets-logo-on-dark.png", "aetherismarkets-mark.png", "aetherismarkets-mark-tile.png", "aetherismarkets-glyph.png"]) {
+for (const f of ["aetheris-logo-on-light.png", "aetheris-logo-on-dark.png", "aetheris-mark.png", "aetheris-mark-tile.png", "aetheris-glyph.png"]) {
   copyFileSync(join(root, "assets", "brand", f), join(brandDir, f));
 }
-for (const f of ["aetherismarkets_logo_black.png", "aetherismarkets_logo_white.png"]) copyFileSync(join(root, "brand", f), join(brandDir, f));
 
-const TILE = join(root, "assets", "brand", "aetherismarkets-mark-tile.png");
-const GLYPH = join(root, "assets", "brand", "aetherismarkets-glyph.png");
+const TILE = join(root, "assets", "brand", "aetheris-mark-tile.png");
+const GLYPH = join(root, "assets", "brand", "aetheris-glyph.png");
 
 // The chart's watermark is drawn by assets/chart/chart.html, and the loopback server behind that page serves
 // assets/chart/ and nothing else — so the glyph needs its own copy there (small size: it draws at ~18 px).
-copyFileSync(join(root, "assets", "brand", "aetherismarkets-glyph-128.png"), out("assets", "chart", "aetherismarkets-glyph.png"));
+copyFileSync(join(root, "assets", "brand", "aetheris-glyph-128.png"), out("assets", "chart", "aetheris-glyph.png"));
 
 /** `art` scaled to `scale` of `size` and centred on a `size` square of `bg`. */
 async function onSquare(size, bg, art, scale) {
@@ -76,7 +75,7 @@ const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 
 // launcher icon: opaque, the mark on the canvas colour
 await sharp(await (await onSquare(1024, BG, TILE, 0.56)).toBuffer()).removeAlpha().png().toFile(join(brandDir, "icon.png"));
-// adaptive icon foreground: the mark alone (inside the 66 % safe zone), on the #07070A background layer
+// adaptive icon foreground: the mark alone (inside the 66 % safe zone), on the #000000 background layer
 await (await onSquare(1024, CLEAR, TILE, 0.42)).toFile(join(brandDir, "adaptive-icon.png"));
 // Android 13 themed icons are a single-colour stencil, so they take the glyph rather than the full-colour tile
 await (await onSquare(1024, CLEAR, await tinted("#FFFFFF"), 0.42)).toFile(join(brandDir, "adaptive-icon-monochrome.png"));

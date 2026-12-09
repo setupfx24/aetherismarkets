@@ -1,7 +1,7 @@
 //! HTTP API (internal; every route except /health needs `X-AetherisMarkets-Internal`). `X-AetherisMarkets-Tenant` picks the
 //! tenant whose staff decisions (pin / hide / retag) apply; default "aetherismarkets".
 //!
-//! Read API (Client Area, AetherisMarkets Trader and Back Office BFFs; no user needed):
+//! Read API (Client Area, Aetheris Trader and Back Office BFFs; no user needed):
 //!
 //! | route                                  | query                                                        | response                                   |
 //! |----------------------------------------|--------------------------------------------------------------|--------------------------------------------|

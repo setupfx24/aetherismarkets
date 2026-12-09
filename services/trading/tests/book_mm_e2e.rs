@@ -10,7 +10,7 @@
 //! 3. **Combo RFQ**: the MM answers a call spread, the client accepts at the ask: both legs fill in one journal
 //!    entry, one outbox item per account, the MM's hold is released, the tape shows the legs and a combo print.
 //! 4. **Liquidation**: a client past its stop-out level is closed on the book first (within the band, against a
-//!    resting order) and the rest by the AetherisMarkets backstop at mark + fee; every step is logged.
+//!    resting order) and the rest by the Aetheris Markets backstop at mark + fee; every step is logged.
 //! 5. **Bust** (four-eyes): a fill is reversed on both sides with `bust:` keys; positions move back.
 //! 6. **Back Office** monitors answer; halt / resume and MM pause / resume work.
 //! 7. Money: every transaction balances, clearing accounts net to 0, reserves 0 when idle, the account replay and
@@ -141,7 +141,7 @@ async fn market_maker_rfq_liquidation_enable_and_bust_end_to_end() {
     let rid = r["rfq"]["id"].as_str().unwrap().to_string();
     let Json(g) = api::options_book::rfq_get(State(st.clone()), rig.ctx(&tb), Path(rid.clone())).await.unwrap();
     let quote = g["quotes"][0].clone();
-    assert_eq!(quote["responder"], "aetherismarkets-mm", "the AetherisMarkets MM always answers: {g}");
+    assert_eq!(quote["responder"], "aetherismarkets-mm", "the Aetheris Markets MM always answers: {g}");
     let (qb, qa) = (dec(&quote["bid"]), dec(&quote["ask"]));
     assert!(qb < qa, "{quote}");
     let mm_hold = hub.read(mm, Box::new(|x| json!(x.unwrap().0.book.rfq_holds.len()))).await;

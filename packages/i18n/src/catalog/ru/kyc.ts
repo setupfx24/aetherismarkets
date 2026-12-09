@@ -199,7 +199,7 @@ const kyc: NsMessages<"kyc"> = {
   "review.missing": "Отсутствует",
   "review.flagged": "Отмечено для проверки",
   "review.passed": "Проверки пройдены",
-  "review.consent": "Я подтверждаю, что документы подлинные и принадлежат мне (или компании и её должностным лицам), и даю согласие на проверку личности и AML-скрининг со стороны AetherisMarkets.",
+  "review.consent": "Я подтверждаю, что документы подлинные и принадлежат мне (или компании и её должностным лицам), и даю согласие на проверку личности и AML-скрининг со стороны Aetheris Markets.",
 
   // More information requested by the review team
   "moreInfo.title": "Нам нужно ещё кое-что",
@@ -373,7 +373,7 @@ const kyc: NsMessages<"kyc"> = {
   // Client-side fallback errors
   "error.sessionEnded": "Ваш сеанс завершён.",
   "error.generic": "Что-то пошло не так. Пожалуйста, попробуйте ещё раз.",
-  "error.network": "Нет связи с AetherisMarkets. Проверьте подключение и попробуйте ещё раз.",
+  "error.network": "Нет связи с Aetheris Markets. Проверьте подключение и попробуйте ещё раз.",
   "error.uploadFailed": "Не удалось загрузить. Пожалуйста, попробуйте ещё раз.",
   "error.uploadInterrupted": "Загрузка прервана. Проверьте подключение и попробуйте ещё раз.",
 

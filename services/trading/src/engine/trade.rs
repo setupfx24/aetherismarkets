@@ -654,6 +654,54 @@ impl CloseMeta {
     }
 }
 
+/// Anti-scalping: a position must stay open at least this long before the client can take it off.
+/// Hard-coded on purpose: it applies to every account type, group and tenant, and no setting, account type or
+/// staff toggle switches it off. Only risk exits (stop loss, stop-out), dealer actions and engine events
+/// (expiry, knock-out, corporate actions, copy/PAMM/MAM mirrors of a master that obeyed the same rule) skip it.
+pub const MIN_HOLD_SECS: i64 = 90;
+
+/// Exits the client chooses (manual close, partial close, Close By, an opposite netting order, a pending order
+/// that reduces the position) and take profit wait out [`MIN_HOLD_SECS`]. A take profit reached earlier is
+/// not lost: it fills on the first tick after the hold ends while price is still at or beyond it.
+pub fn min_hold_applies(reason: DealReason, source: Source) -> bool {
+    let chosen = matches!(reason, DealReason::Client | DealReason::Tp | DealReason::CloseBy | DealReason::Reversal | DealReason::PendingFill);
+    chosen && !matches!(source, Source::Dealer | Source::Copy | Source::Pamm | Source::Mam)
+}
+
+/// Seconds `p` still has to stay open, 0 when it may close.
+pub fn hold_left(p: &Position, now: DateTime<Utc>) -> i64 {
+    if !min_hold_enforced() {
+        return 0;
+    }
+    (MIN_HOLD_SECS - (now - p.open_time).num_seconds()).max(0)
+}
+
+/// Always on in the service. Unit tests written before the rule open and close inside one instant, so test
+/// builds start with it off and the min-hold tests switch it on for their thread.
+#[cfg(not(test))]
+#[inline]
+fn min_hold_enforced() -> bool {
+    true
+}
+#[cfg(test)]
+thread_local! {
+    pub static TEST_ENFORCE_MIN_HOLD: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+#[cfg(test)]
+fn min_hold_enforced() -> bool {
+    TEST_ENFORCE_MIN_HOLD.with(|c| c.get())
+}
+
+pub fn min_hold_gate(p: &Position, now: DateTime<Utc>) -> Result<(), Reject> {
+    match hold_left(p, now) {
+        0 => Ok(()),
+        left => Err(Reject::new(
+            "min_hold",
+            format!("Scalping is not allowed: positions must stay open at least {MIN_HOLD_SECS} seconds. #{} can be closed in {left} s", p.ticket),
+        )),
+    }
+}
+
 /// Closes `volume` of position `ticket` at `price`. Books price P&L + the closed share of the accrued swap
 /// on the balance (one ledger transaction), records the exit deal. Returns (deal id, profit).
 pub fn close_part(tx: &mut Tx, env: &Env, ticket: i64, volume: D, price: D, meta: CloseMeta) -> Result<(i64, D), Reject> {
@@ -661,6 +709,9 @@ pub fn close_part(tx: &mut Tx, env: &Env, ticket: i64, volume: D, price: D, meta
     if p.option.is_some() {
         // option exits are priced by the options pricer (engine::options::close), never at a CFD price
         return Err(Reject::new("not_supported", format!("#{ticket} is an option position")));
+    }
+    if min_hold_applies(meta.reason, meta.source) {
+        min_hold_gate(&p, env.now)?;
     }
     let spec = env.spec(&p.symbol)?.clone();
     let acc = tx.st.account.clone();

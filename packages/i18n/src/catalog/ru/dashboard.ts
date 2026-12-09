@@ -6,9 +6,9 @@ const dashboard: NsMessages<"dashboard"> = {
   "greeting.afternoon": "Добрый день, {name}",
   "greeting.evening": "Добрый вечер, {name}",
   "greeting.welcome": "Добро пожаловать, {name}",
-  "subtitle.live": "Добро пожаловать в AetherisMarkets. Здесь Ваш аккаунт и рынки на сегодня.",
+  "subtitle.live": "Добро пожаловать в Aetheris Markets. Здесь Ваш аккаунт и рынки на сегодня.",
   "subtitle.demo": "Результаты Ваших счетов за сегодня.",
-  launchTrader: "Запустить AetherisMarkets Trader",
+  launchTrader: "Запустить Aetheris Trader",
   openTerminal: "Открыть торговый терминал",
 
   // Getting started checklist
@@ -72,7 +72,7 @@ const dashboard: NsMessages<"dashboard"> = {
   "account.memberSince": "Клиент с",
   "account.profile": "Профиль",
 
-  // AetherisMarkets Trader banner
+  // Aetheris Trader banner
   "trader.chip": "Котировки онлайн",
   "trader.text": "Котировки и графики в реальном времени по {count} инструментам: форекс, металлы, индексы, энергоносители, криптовалюты и акции. Работает в браузере, ничего не нужно устанавливать.",
 
@@ -234,7 +234,7 @@ const dashboard: NsMessages<"dashboard"> = {
   "home.marketsTitle": "Рынки",
   "home.moreTitle": "Ещё для вас",
 
-  // Ask AetherisMarkets AI on the Overview
+  // Ask Aetheris Markets AI on the Overview
   "ai.title": "Спросить {name}",
   "ai.subtitle": "Мгновенные ответы о вашем счёте, пополнениях и торговле.",
   "ai.placeholder": "Спросите что угодно о счёте или торговле…",

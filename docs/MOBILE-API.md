@@ -24,7 +24,7 @@ Tests: `node --test apps/crm/tests` (`mobile.test.mjs`, `mobile-trade.test.mjs`)
   `register`, `verify-email`, `resend`, `forgot`, `reset`) mints one and returns it as `device`. Store it next to the
   session and keep it for the life of the install. The gateway trusts a device
   after its first email code, so a known device skips the new-device code at the next sign-in.
-- **Trade token.** Aetheris Markets Trader calls need a second token, `X-Aetheris Markets-Trade`, for the trading account being used (see
+- **Trade token.** Aetheris Trader calls need a second token, `X-Aetheris Markets-Trade`, for the trading account being used (see
   section 6). It is bound to the signed-in client and useless with anyone else's session.
 - **Policies are the web's.** Most paths are rewrites of the Client Area's cookie routes, so the same rules apply
   unchanged: view-only logins (D90), read-only staff sessions, module switches, maintenance mode, step-up codes and the
@@ -41,7 +41,7 @@ Tests: `node --test apps/crm/tests` (`mobile.test.mjs`, `mobile-trade.test.mjs`)
 | `X-Aetheris Markets-Locale` | every call | one of the 22 locales (`en`, `hi`, `ar`, …). The gateway writes codes, emails and some errors in it |
 | `X-Aetheris Markets-Trade` | `trade/*` account calls | the trade token from `trade/sessions` or `trade/login` |
 | `X-Aetheris Markets-Stepup` | step-up protected writes | alternative to the `stepup_token` body field |
-| `User-Agent` | every call | please send something descriptive, e.g. `Aetheris MarketsApp/1.0.0 (Android 15; Pixel 8)`. The Security page shows it in the session list |
+| `User-Agent` | every call | please send something descriptive, e.g. `AetherisMarketsApp/1.0.0 (Android 15; Pixel 8)`. The Security page shows it in the session list |
 | `Content-Type` | writes | `application/json`, except the uploads (section 8) |
 
 ## 3. Errors
@@ -138,9 +138,9 @@ No session needed. Read it at start-up and refresh it on resume. It still answer
 - `minAppVersion`: when set (env `MOBILE_MIN_APP_VERSION`), an older app must ask the user to update.
 - A white-label broker's `terminal` and `engine` / `options` streams use its own trade domain.
 
-## 6. Aetheris Markets Trader — `/api/mobile/trade/*` (native)
+## 6. Aetheris Trader — `/api/mobile/trade/*` (native)
 
-The same routes and validation as Aetheris Markets Trader's web BFF (`apps/terminal/app/api/engine/*`, `app/api/options/*`).
+The same routes and validation as Aetheris Trader's web BFF (`apps/terminal/app/api/engine/*`, `app/api/options/*`).
 
 ### Trade tokens
 
@@ -149,7 +149,7 @@ The same routes and validation as Aetheris Markets Trader's web BFF (`apps/termi
    returns `{token, expiresAt, readOnly, login, account}`. `account` is the engine's account view, without dealer
    fields and with `spreadGroup` added.
 2. **Or log in MT5-style** (the Account tab's "add account login"):
-   `POST trade/login {login, password, server?}` with the bearer token. `server` is `Aetheris Markets-Live` or `Aetheris Markets-Demo`.
+   `POST trade/login {login, password, server?}` with the bearer token. `server` is `Aetheris-Live` or `Aetheris-Demo`.
    - A trading password gives full access, and an investor password gives read-only access (`readOnly: true`).
    - Any account works, as in MT5.
    - The answer has the same shape as `trade/sessions`.

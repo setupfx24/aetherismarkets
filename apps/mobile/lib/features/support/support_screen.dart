@@ -173,7 +173,7 @@ class _HistoryCardState extends ConsumerState<_HistoryCard> {
             style: ctx.text.footnote.copyWith(color: ctx.k.fg3),
           ),
           const SizedBox(height: 16),
-          for (final m in msgs) ...[MessageRow(m: m, botName: 'AetherisMarkets AI', meName: me?.name ?? ''), const SizedBox(height: 16)],
+          for (final m in msgs) ...[MessageRow(m: m, botName: 'Aetheris Markets AI', meName: me?.name ?? ''), const SizedBox(height: 16)],
         ],
       ),
     );

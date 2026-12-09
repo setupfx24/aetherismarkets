@@ -29,8 +29,8 @@ function ProgressRing({ done, total, size = 176 }: { done: number; total: number
       <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 -rotate-90">
         <defs>
           <linearGradient id="int-ring" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor="#ff8a3d" />
-            <stop offset="1" stopColor="#e8431a" />
+            <stop offset="0" stopColor="var(--k-ember-2)" />
+            <stop offset="1" stopColor="var(--k-ember)" />
           </linearGradient>
           <filter id="int-glow" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="6" />
@@ -95,7 +95,7 @@ export default function IntegrationsPage() {
     <div className="pb-16">
       <PageHeader
         title="Integrations"
-        subtitle="Every credential and input the Super Admin must fill before AetherisMarkets goes live. Secrets are encrypted at rest and every change is audited."
+        subtitle="Every credential and input the Super Admin must fill before Aetheris Markets goes live. Secrets are encrypted at rest and every change is audited."
         actions={
           <>
             <Button variant="surface" onClick={() => toast.success("Go-live checklist exported", { description: "aetherismarkets-go-live-checklist-2026-09-24.pdf" })}>

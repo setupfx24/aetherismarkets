@@ -76,9 +76,9 @@ async for msg in client.ws.subscribe(
     login="80412337",
 ):
     print(msg.channel, msg.data)`,
-  js: `import { AetherisMarkets } from "@aetherismarkets/sdk";
+  js: `import { Aetheris Markets } from "@aetherismarkets/sdk";
 
-const aetherismarkets = new AetherisMarkets({ key: "kk_live_EXAMPLE1", secret: process.env.AETHERIS_SECRET });
+const aetherismarkets = new Aetheris Markets({ key: "kk_live_EXAMPLE1", secret: process.env.AETHERIS_SECRET });
 const ws = aetherismarkets.ws();
 
 ws.subscribe({ channels: ["quotes"], symbols: ["XAUUSD", "EURUSD"] });
@@ -140,7 +140,7 @@ function DemoDocsPage() {
           }
           actions={
             <>
-              <Button variant="surface" size="lg" onClick={() => toast.success("openapi.yaml downloaded", { description: "AetherisMarkets API v1 · OpenAPI 3.1" })}>
+              <Button variant="surface" size="lg" onClick={() => toast.success("openapi.yaml downloaded", { description: "Aetheris Markets API v1 · OpenAPI 3.1" })}>
                 <Download /> OpenAPI spec
               </Button>
               <Link href="/developer">
@@ -274,7 +274,7 @@ function DemoDocsPage() {
               title="Signal webhooks"
               intro={
                 <>
-                  POST a JSON signal to your webhook URL (from TradingView or any system). AetherisMarkets validates the secret, then fans the order out to every target account using its sizing rule — fixed lot,
+                  POST a JSON signal to your webhook URL (from TradingView or any system). Aetheris Markets validates the secret, then fans the order out to every target account using its sizing rule — fixed lot,
                   multiplier or risk %. Orders are tagged <span className="font-mono text-fg">source=webhook</span>.
                 </>
               }

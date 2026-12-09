@@ -2,7 +2,7 @@
 
 // A chart slot on TradingView Advanced Charts (docs/TERMINAL-DESIGN.md Part 7). The library brings its header (symbol,
 // resolutions, chart type, indicators, templates, undo / redo, settings, screenshot), its drawing toolbar and its bottom
-// bar (date ranges, the server clock, %, log, auto) in AetherisMarkets colours; New order, alerts, layout and Full chart are our
+// bar (date ranges, the server clock, %, log, auto) in Aetheris Markets colours; New order, alerts, layout and Full chart are our
 // buttons in its header. Our trading sits on top (trade-overlay.tsx): chips with TP / SL handles, the one-click box,
 // trade lines drawn as locked library shapes (so screenshots carry them), Buy / Sell Limit / Stop and alerts in the
 // library's context menu. One widget per slot stays alive while the slot's tab, symbol or timeframe change.
@@ -111,7 +111,7 @@ export function TvChart({ tab, active, onActivate, compact, variant = "desktop",
   const cm = useContextMenu(248);
   const layoutItems = useLayoutItems();
 
-  const broker = useBrand()?.name || "AetherisMarkets";
+  const broker = useBrand()?.name || "Aetheris Markets";
   // the latest of everything the library's callbacks read (they are registered once per widget)
   const live = React.useRef({ T, t, tab, onActivate, layoutItems, cm, broker });
   live.current = { T, t, tab, onActivate, layoutItems, cm, broker };

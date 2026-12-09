@@ -19,7 +19,7 @@ const academy: NsMessages<"academy"> = {
   "practice.demo": "Esercitati in demo",
   "practice.openFreeDemo": "Apri un conto demo gratuito",
   "practice.openDemo": "Apri demo",
-  "practice.inTrader": "Esercitati in AetherisMarkets Trader",
+  "practice.inTrader": "Esercitati in Aetheris Trader",
 
   // Livelli
   "level.beginner": "Principiante",
@@ -30,12 +30,12 @@ const academy: NsMessages<"academy"> = {
   // Percorsi
   "track.fundamental": "Analisi fondamentale",
   "track.technical": "Analisi tecnica",
-  // Product track of the AetherisMarkets FX Options elective (phase 9)
+  // Product track of the Aetheris Markets FX Options elective (phase 9)
   "track.options": "Trading di opzioni",
   "trackShort.fundamental": "Fondamentale",
   "trackShort.technical": "Tecnica",
   "trackShort.options": "Opzioni",
-  // Chip on a product course (e.g. AetherisMarkets FX Options) that sits outside the eight core phases and can be taken at any time
+  // Chip on a product course (e.g. Aetheris Markets FX Options) that sits outside the eight core phases and can be taken at any time
   elective: "Facoltativa",
 
   // Durate (h = ore, m = minuti)
@@ -51,7 +51,7 @@ const academy: NsMessages<"academy"> = {
   "home.pathText": "Ogni fase principale ha un percorso fondamentale e uno tecnico, un esame finale e un certificato.",
   // Section under the learning path listing the electives
   "home.electivesTitle": "Corsi facoltativi",
-  "home.electivesText": "Corsi sui prodotti AetherisMarkets. Seguili quando vuoi: ognuno ha il proprio esame finale e il proprio certificato.",
+  "home.electivesText": "Corsi sui prodotti Aetheris Markets. Seguili quando vuoi: ognuno ha il proprio esame finale e il proprio certificato.",
   "hero.allDone": "Tutti i capitoli completati",
   "hero.continue": "Continua a studiare",
   "hero.upNext": "Prossimo",
@@ -218,7 +218,7 @@ const academy: NsMessages<"academy"> = {
   "callout.example": "Esempio",
   "callout.tip": "Suggerimento",
   "callout.note": "Nota",
-  "callout.inAetherisMarketsTrader": "In AetherisMarkets Trader",
+  "callout.inAetherisMarketsTrader": "In Aetheris Trader",
   diagram: "Diagramma",
 };
 export default academy;

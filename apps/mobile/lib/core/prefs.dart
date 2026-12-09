@@ -28,7 +28,7 @@ class Prefs {
   ThemeMode get themeMode => _mode(_p.getString(_kTheme), ThemeMode.dark);
   Future<void> setThemeMode(ThemeMode m) => _p.setString(_kTheme, m.name);
 
-  /// AetherisMarkets Trader theme: dark by default, like the web terminal.
+  /// Aetheris Trader theme: dark by default, like the web terminal.
   ThemeMode get traderThemeMode => _mode(_p.getString(_kTraderTheme), ThemeMode.dark);
   Future<void> setTraderThemeMode(ThemeMode m) => _p.setString(_kTraderTheme, m.name);
 
@@ -66,7 +66,7 @@ class Prefs {
 
   Future<void> setEventLog(String userKey, List<Map<String, dynamic>> events) => _p.setString('aetherismarkets.events.$userKey', jsonEncode(events));
 
-  /// A feature's own settings as one JSON object under `aetherismarkets.<key>` (AetherisMarkets Trader's workspace: favourites, one-click
+  /// A feature's own settings as one JSON object under `aetherismarkets.<key>` (Aetheris Trader's workspace: favourites, one-click
   /// trading, volume…).
   Map<String, dynamic>? featureJson(String key) => _json('aetherismarkets.$key');
   Future<void> setFeatureJson(String key, Map<String, dynamic> v) => _p.setString('aetherismarkets.$key', jsonEncode(v));

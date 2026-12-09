@@ -10,7 +10,7 @@ takeaways:
   - "Swaps are charged or paid at 00:00 server time, tripled on Wednesday for FX and metals and on Friday for indices, energies and stocks, and applied every night on crypto."
   - "Spreads usually widen around rollover, major news and market opens, so costs are not constant through the day."
 practice:
-  label: "Open the contract specification for EURUSD and XAUUSD in Aetheris Markets Trader and note the current spread and the swap long and swap short values."
+  label: "Open the contract specification for EURUSD and XAUUSD in Aetheris Trader and note the current spread and the swap long and swap short values."
   symbol: "EURUSD"
 quiz:
   - question: "EURUSD is quoted 1.0850 / 1.0851. You buy 0.30 lot. What is the spread cost?"
@@ -109,7 +109,7 @@ US30 long 1 lot at 39,200 (1 USD per point), financing 5.5% a year, 360-day basi
   39,200 x 0.055 / 360 = 5.99 USD per night; Friday night x3 = 17.97 USD
 ```
 
-Current swap values are shown in each symbol's contract specification in Aetheris Markets Trader. **Swap-free accounts** exist for clients who cannot pay or receive overnight interest; they may carry other conditions, so check the account terms.
+Current swap values are shown in each symbol's contract specification in Aetheris Trader. **Swap-free accounts** exist for clients who cannot pay or receive overnight interest; they may carry other conditions, so check the account terms.
 
 ## In practice
 

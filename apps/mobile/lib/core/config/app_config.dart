@@ -46,7 +46,7 @@ class AppConfig {
   final String appUrl, terminalUrl, marketDataHttp, marketDataWs, engineStream, optionsStream, supportStream;
   final String tenantSlug, tenantName;
 
-  /// The stock AetherisMarkets look (no white-label branding).
+  /// The stock Aetheris Markets look (no white-label branding).
   final bool tenantDefault;
   final String? logoUrl;
 
@@ -80,7 +80,7 @@ class AppConfig {
         'support': 'wss://app.aetherismarkets.com/support/stream',
       },
     },
-    'tenant': {'slug': 'aetherismarkets', 'name': 'AetherisMarkets', 'default': true},
+    'tenant': {'slug': 'aetherismarkets', 'name': 'Aetheris Markets', 'default': true},
   });
 
   static AppConfig fromJson(Map<String, dynamic> j) {
@@ -103,7 +103,7 @@ class AppConfig {
       optionsStream: s(streams['options'], 'wss://trade.aetherismarkets.com/options/stream'),
       supportStream: s(streams['support'], 'wss://app.aetherismarkets.com/support/stream'),
       tenantSlug: s(tenant['slug'], 'aetherismarkets'),
-      tenantName: s(tenant['name'], 'AetherisMarkets'),
+      tenantName: s(tenant['name'], 'Aetheris Markets'),
       tenantDefault: tenant['default'] != false,
       logoUrl: tenant['logoUrl'] as String?,
       primary: parseHex(tenant['primary'] as String?),

@@ -109,7 +109,7 @@ Three costs appear on almost every CFD trade:
 2. **Commission.** Some account types charge a fixed commission per lot, usually in exchange for tighter spreads.
 3. **Swap (overnight financing).** A position still open at 00:00 server time is credited or debited a swap, reflecting interest-rate differences and financing. FX and metals take a triple swap on Wednesday night to cover the weekend; indices, energies and stocks do so on Friday; crypto is charged every night. Swap-free accounts are available for clients who need them.
 
-For a trade held a few hours, the spread is usually the main cost. For a trade held for weeks, swaps can become significant, so check the swap rates in the symbol's contract specification in Aetheris Markets Trader.
+For a trade held a few hours, the spread is usually the main cost. For a trade held for weeks, swaps can become significant, so check the swap rates in the symbol's contract specification in Aetheris Trader.
 
 ## Common mistakes
 
@@ -117,4 +117,4 @@ For a trade held a few hours, the spread is usually the main cost. For a trade h
 - **Forgetting the spread on the close.** A buy closes at the bid. If the spread widens when you exit, your result is worse than the chart suggests.
 - **Holding CFDs like investments without checking swaps.** Holding a leveraged index CFD for months can cost more in financing than expected.
 
-Try both a buy and a sell on a free demo account in Aetheris Markets Trader and check that your results match the formula above.
+Try both a buy and a sell on a free demo account in Aetheris Trader and check that your results match the formula above.

@@ -82,7 +82,7 @@ export function DomLadder({ symbol }: { symbol: string }) {
         </button>
         <div className={cn("k-num relative text-center font-medium", side === "ask" ? "text-down" : "text-up")}>
           {key}
-          {my && <span className="absolute -end-1 top-1/2 -translate-y-1/2 rounded-[3px] bg-gold px-0.5 text-[9.5px] leading-3 text-[#1a1204]">{my}</span>}
+          {my && <span className="absolute -end-1 top-1/2 -translate-y-1/2 rounded-[3px] bg-gold px-0.5 text-[9.5px] leading-3 text-white">{my}</span>}
         </div>
         <button
           disabled={T.readOnly || side === "bid"}

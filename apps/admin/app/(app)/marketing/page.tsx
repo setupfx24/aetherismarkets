@@ -210,7 +210,7 @@ function GrantsCard() {
 
 function FlowCard() {
   const split = MKT_BONUS_CAMPAIGNS.filter((c) => c.creditIssued > 0).map((c) => ({ label: c.name, value: c.creditIssued }));
-  const colors = ["#ff5a1f", "#e9b949", "#22c55e", "#38bdf8", "#ff8a3d"];
+  const colors = ["var(--k-ember)", "var(--k-gold)", "#22c55e", "#38bdf8", "var(--k-ember-2)"];
   const total = split.reduce((s, x) => s + x.value, 0);
   return (
     <Card className="flex h-full flex-col">

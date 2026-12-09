@@ -1,6 +1,6 @@
-# Aetheris Markets Trader: terminal design
+# Aetheris Trader: terminal design
 
-The design of Aetheris Markets Trader (`apps/terminal`) on desktop, CFD and Options modes. It has four parts: what the terminal can do (the feature inventory) with the problems found in the old shell, the design spec the redesign follows, the result of the first redesign (v2, exchange columns), and the current chart-first layout (v3, MT5 web clean + Delta Exchange page scroll, Part 4), which is what the code does now. The phone layout (`components/mobile`, `components/options/mobile.tsx`) follows the same principles and tokens; see 3.4 "Notes for the phone layout".
+The design of Aetheris Trader (`apps/terminal`) on desktop, CFD and Options modes. It has four parts: what the terminal can do (the feature inventory) with the problems found in the old shell, the design spec the redesign follows, the result of the first redesign (v2, exchange columns), and the current chart-first layout (v3, MT5 web clean + Delta Exchange page scroll, Part 4), which is what the code does now. The phone layout (`components/mobile`, `components/options/mobile.tsx`) follows the same principles and tokens; see 3.4 "Notes for the phone layout".
 
 Screens referenced below: `scratchpad/redesign/before/*` (old shell) and `scratchpad/redesign/after/*` (new shell), captured at 1600×950, 1470×900 (the founder's MacBook width) and 1366×768, dark and light, on the local demo build (`NEXT_PUBLIC_AETHERIS_MODE=demo`, account 80412337).
 
@@ -16,7 +16,7 @@ Every control, menu item, shortcut, setting and action the old desktop terminal 
 
 | ID | Feature | Old place |
 |---|---|---|
-| A1 | Brand (logo, "Aetheris Markets Trader") | title bar |
+| A1 | Brand (logo, "Aetheris Trader") | title bar |
 | A2 | CFD / Options mode: follows the active account's product (CFD or Options account type), no switch; product badge on the account pill and in the switcher | title bar |
 | A3 | Cent (USC) badge, Read-only badge | title bar |
 | A4 | Account switcher: every login with type, group, mode, leverage, server, live equity; switch account | title bar chip ▾ |
@@ -290,7 +290,7 @@ The chart-first layout (v3, the founder's MT5 web / Delta Exchange directions of
 
 ```
 ┌ Top bar 48 (sticky, frosted over the scrolling page) ─────────────────────────────────────────────────┐
-│ ☰  K Aetheris Markets Trader  [CFD|Options]  🔍 Search markets and actions ⌘K     LIVE 80412337 ▣ 26,308 USD ▾ [Deposit] 🔔 ◯ │
+│ ☰  K Aetheris Trader  [CFD|Options]  🔍 Search markets and actions ⌘K     LIVE 80412337 ▣ 26,308 USD ▾ [Deposit] 🔔 ◯ │
 ├───────────────────────────────────────────────────────────────────────────────┬──────────────────────┤
 │ [Au XAU/USD 15m ×] [EUR/USD 1h] [NAS100 5m] [BTC/USD 4h] +                         (n ▾ when full) │ Instruments | Order book | Ticks » │
 │ ⊕ | 1m 15m 30m 1h 4h D ▾ | ▥▾ ∿2 ⧉ ▦ | ↶ ↷ | 🛒 New order ⊕ ⊖ ⛶ |  💾 🔔 📷 ⤢ ⛶ [SELL 2,653.74 │18│ 2,653.92 BUY] │ 🔍 Search symbol  ≣ ▦ │
@@ -479,7 +479,7 @@ Every item of 1.1 is present. "Clicks" = clicks to reach the control from the de
 | B31 | Settings ⚙ › All settings… | 2 ✓ |
 | B32 | Status bar Shortcuts; Help ? › Keyboard shortcuts (F1) | 1 ✓ |
 | B33 | Help ? › Help center / Contact support; status bar Support | 1–2 ✓ |
-| B34 | Help ? › About Aetheris Markets Trader | 2 ✓ |
+| B34 | Help ? › About Aetheris Trader | 2 ✓ |
 | C1 | Markets list / cards toggle; ★ Favourites chip | 1 ✓ |
 | C2 | Status bar server time (GMT+3) | 0 ✓ |
 | C3 | Markets chips (with counts in tooltips; ★ shows its count) | 1 ✓ |
@@ -693,7 +693,7 @@ The founder's request, with a reference screenshot of a TradingView-style broker
 
 ## Part 7. TradingView Advanced Charts (2026-10-09)
 
-The owner holds a TradingView Advanced Charts v31 licence and asked for TradingView's own chart in Aetheris Markets Trader: its header (timeframes, chart type, indicators), drawing toolbar, bottom bar and candles, in Aetheris Markets colours (dark, rising blue `--t-buy`, falling red `--k-down`), with our trading kept on the chart. In this edition the library's position / order lines are Trading Platform only, so the trade lines, chips and the one-click box stay ours, placed over the library's frame. The library is licensed and never committed (docs/INTEGRATIONS.md); without it the terminal keeps the chart of Parts 4–6.
+The owner holds a TradingView Advanced Charts v31 licence and asked for TradingView's own chart in Aetheris Trader: its header (timeframes, chart type, indicators), drawing toolbar, bottom bar and candles, in Aetheris Markets colours (dark, rising blue `--t-buy`, falling red `--k-down`), with our trading kept on the chart. In this edition the library's position / order lines are Trading Platform only, so the trade lines, chips and the one-click box stay ours, placed over the library's frame. The library is licensed and never committed (docs/INTEGRATIONS.md); without it the terminal keeps the chart of Parts 4–6.
 
 ### 7.1 What changed
 

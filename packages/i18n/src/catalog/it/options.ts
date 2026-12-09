@@ -1,18 +1,18 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens AetherisMarkets Trader in options mode.
+// Aetheris Markets FX Options in the Client Area: the Options page, a friendly three-card intro and the button that opens Aetheris Trader in options mode.
 const options: NsMessages<"options"> = {
   // Navigation entry
   "nav.title": "Opzioni",
 
   // Page header
-  "page.title": "AetherisMarkets FX Options",
-  "page.subtitle": "Compra o vendi opzioni su forex, oro, argento e petrolio, direttamente in AetherisMarkets Trader.",
+  "page.title": "Aetheris Markets FX Options",
+  "page.subtitle": "Compra o vendi opzioni su forex, oro, argento e petrolio, direttamente in Aetheris Trader.",
   "page.statusReady": "Pronto per operare",
   "page.learnCourse": "Corso sulle opzioni",
 
   // Hero card
-  "hero.eyebrow": "Novità in AetherisMarkets Trader",
+  "hero.eyebrow": "Novità in Aetheris Trader",
   "hero.title": "Opzioni su 13 mercati, in tutta semplicità",
   "hero.text": "Opzioni europee sulle principali coppie forex e sui cross, oro, argento e petrolio greggio. Scegli scadenze giornaliere, settimanali o mensili. Ogni opzione è regolata in contanti, in dollari USA, quindi non ricevi mai alcuna consegna fisica.",
   "hero.feature.underlyings.title": "13 sottostanti",
@@ -56,16 +56,16 @@ const options: NsMessages<"options"> = {
   "terms.inShort": "In breve",
   "terms.point.buy": "Acquistare un'opzione: il massimo che puoi perdere è quanto paghi.",
   "terms.point.sell": "Vendere un'opzione può farti perdere più di quanto incassi e richiede margine.",
-  "terms.point.prices": "I prezzi si formano nel book di negoziazione di AetherisMarkets e sono anche quotati direttamente da AetherisMarkets.",
+  "terms.point.prices": "I prezzi si formano nel book di negoziazione di Aetheris Markets e sono anche quotati direttamente da Aetheris Markets.",
   "terms.point.settle": "Le opzioni sono regolate in contanti a scadenza.",
   "terms.englishNote": "Il testo completo qui sotto, in inglese, è la versione vincolante.",
   "terms.acceptedOn": "Hai accettato la versione {version} il {date}.",
   "terms.close": "Chiudi",
   "terms.unavailable": "Le condizioni delle opzioni non sono disponibili al momento. Riprova più tardi.",
 
-  // AetherisMarkets Trader button
-  "trade.ready": "Tutto pronto. Le opzioni si aprono in AetherisMarkets Trader, sullo stesso conto dei tuoi CFD.",
-  "trade.cta": "Fai trading di opzioni in AetherisMarkets Trader",
+  // Aetheris Trader button
+  "trade.ready": "Tutto pronto. Le opzioni si aprono in Aetheris Trader, sullo stesso conto dei tuoi CFD.",
+  "trade.cta": "Fai trading di opzioni in Aetheris Trader",
   "trade.chooseAccount": "Scegli un conto",
   "trade.noAccount": "Ti serve un conto di trading attivo per negoziare opzioni.",
   "trade.openAccount": "Apri un conto",
@@ -74,7 +74,7 @@ const options: NsMessages<"options"> = {
   "trade.demo": "Demo",
 
   // Key facts card
-  "facts.title": "Come funzionano le AetherisMarkets FX Options",
+  "facts.title": "Come funzionano le Aetheris Markets FX Options",
   "facts.style": "Stile europeo: esercizio automatico alla scadenza, mai prima.",
   "facts.premium": "Premio in USD per contratto; chi acquista lo paga per intero all'apertura.",
   "facts.contracts": "Un contratto: 10,000 unità di una valuta, 1 oz di oro, 50 oz di argento o 10 barili di petrolio.",

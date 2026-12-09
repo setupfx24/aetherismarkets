@@ -1,4 +1,4 @@
-//! AetherisMarkets IB service (127.0.0.1:8096). See README.md.
+//! Aetheris Markets IB service (127.0.0.1:8096). See README.md.
 
 use ib::{api, config, db, state::AppState, workers};
 

@@ -1,5 +1,5 @@
 //! Tells partners when a commission payout lands in their wallet: `POST $SUPPORT_URL/v1/notify` with type
-//! `ib.commission_paid` (bell in the Client Area and AetherisMarkets Trader, realtime, email per the `ib` preference).
+//! `ib.commission_paid` (bell in the Client Area and Aetheris Trader, realtime, email per the `ib` preference).
 //!
 //! The `payouts` row is the outbox: it is marked paid in the transfer step's transaction and announced
 //! afterwards by this pass (run after every transfer step), so a support outage never holds a payout back.

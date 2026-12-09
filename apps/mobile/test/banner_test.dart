@@ -42,11 +42,11 @@ void main() {
     expect(find.text('Order filled'), findsOneWidget);
     expect(find.text(_body), findsOneWidget);
     expect(find.text('Just now'), findsOneWidget);
-    // the AetherisMarkets launcher icon, no coloured icon tile
+    // the Aetheris Markets launcher icon, no coloured icon tile
     expect(find.byType(KLogoMark), findsOneWidget);
     expect(find.byType(KIconTile), findsNothing);
     // the live region reads the whole notification
-    final s = tester.getSemantics(find.bySemanticsLabel(RegExp('AetherisMarkets. Order filled')));
+    final s = tester.getSemantics(find.bySemanticsLabel(RegExp('Aetheris Markets. Order filled')));
     expect(s.flagsCollection.isLiveRegion, isTrue);
     await _done(tester, c);
   });

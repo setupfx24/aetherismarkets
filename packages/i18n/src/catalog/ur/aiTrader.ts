@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader AI Trader tab: strategy composer, list, strategy card, log and activation dialog.
+// Aetheris Trader AI Trader tab: strategy composer, list, strategy card, log and activation dialog.
 const aiTrader: NsMessages<"aiTrader"> = {
   // Tab header
   strategies: "اسٹریٹیجیز",

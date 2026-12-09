@@ -1,4 +1,4 @@
-// Contract maths of AetherisMarkets Trader: the engine's formulas (symbol_margin, pnl), USD internally and USC on cent accounts,
+// Contract maths of Aetheris Trader: the engine's formulas (symbol_margin, pnl), USD internally and USC on cent accounts,
 // JPY-quoted pairs converted through USDJPY, market hours and server time.
 import 'package:aetherismarkets/features/terminal/core/market_hours.dart';
 import 'package:aetherismarkets/features/terminal/core/models.dart';

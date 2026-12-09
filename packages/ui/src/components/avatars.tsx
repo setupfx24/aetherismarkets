@@ -54,7 +54,7 @@ export function CoinIcon({ coin, size = 32, className }: { coin: string; size?: 
 }
 
 /**
- * Accent icon for KPIs, heroes and empty states. Formerly a 3D emoji PNG; now the AetherisMarkets animated line icon
+ * Accent icon for KPIs, heroes and empty states. Formerly a 3D emoji PNG; now the Aetheris Markets animated line icon
  * (same `name` keys, see ANIM_ICONS).
  */
 export function Icon3D({ name, size = 64, className }: { name: string; size?: number; className?: string }) {
@@ -90,7 +90,7 @@ function IconBody({ icon, size }: { icon: SymbolIcon; size: number }) {
           style={{
             width: size,
             height: size,
-            background: icon.metal === "gold" ? "radial-gradient(circle at 30% 25%, #fff3c4, #e9b949 45%, #9c6f14)" : "radial-gradient(circle at 30% 25%, #ffffff, #c7ccd4 45%, #7a818c)",
+            background: icon.metal === "gold" ? "radial-gradient(circle at 30% 25%, #fff3c4, var(--k-gold) 45%, #9c6f14)" : "radial-gradient(circle at 30% 25%, #ffffff, #c7ccd4 45%, #7a818c)",
           }}
         >
           {icon.metal === "gold" ? "Au" : "Ag"}

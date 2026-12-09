@@ -214,7 +214,7 @@ class _FundedCard extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  '#${f.login} · AetherisMarkets-Live',
+                  '#${f.login} · Aetheris-Live',
                   textDirection: TextDirection.ltr,
                   style: context.text.mono(12, color: k.fg2),
                 ),

@@ -313,7 +313,7 @@ export function LiveChat({ variant = "page", onClose, onUnread }: { variant?: "p
   }, [msgs.length, stream?.text, agentTyping, conv?.status]);
 
   const settings = home?.settings;
-  const botName = settings?.botName ?? "AetherisMarkets AI";
+  const botName = settings?.botName ?? "Aetheris Markets AI";
   const status = conv?.status;
   const resolved = status === "resolved";
   const human = status === "waiting" || status === "assigned";

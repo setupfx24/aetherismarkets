@@ -1,5 +1,5 @@
 name: aetherismarkets
-description: "AetherisMarkets: the Client Area and AetherisMarkets Trader as one native app (Android first)."
+description: "Aetheris Markets: the Client Area and Aetheris Trader as one native app (Android first)."
 publish_to: 'none'
 
 # versionName+versionCode (sent as X-AetherisMarkets-App-Version, compared with config.minAppVersion)
@@ -68,7 +68,7 @@ flutter:
     - assets/stocks/
     - assets/people/
     - assets/flags/
-    # AetherisMarkets Trader's chart page: the licensed TradingView library (assets/chart/tv, copied in by
+    # Aetheris Trader's chart page: the licensed TradingView library (assets/chart/tv, copied in by
     # scripts/sync-assets.mjs and never committed) with lightweight-charts 5.2.1 as the fallback when a build
     # has no copy of it. Flutter will not build if a listed folder is missing, so the sync always creates
     # assets/chart/tv even when it has nothing to put in it.
@@ -94,7 +94,7 @@ flutter:
           weight: 700
         - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
           weight: 800
-    # AetherisMarkets Trader text and the fallback for scripts Plus Jakarta Sans lacks, OFL: assets/fonts/Geist-OFL.txt
+    # Aetheris Trader text and the fallback for scripts Plus Jakarta Sans lacks, OFL: assets/fonts/Geist-OFL.txt
     - family: Geist
       fonts:
         - asset: assets/fonts/Geist-Regular.ttf

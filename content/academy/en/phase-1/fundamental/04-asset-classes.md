@@ -7,11 +7,11 @@ version: 1
 takeaways:
   - "Aetheris Markets offers CFDs on six asset classes: forex, metals, stock indices, energies, cryptocurrencies and US shares."
   - "Each class has its own drivers, trading hours and typical volatility, so the same position size carries very different risk across classes."
-  - "Contract sizes differ by symbol, so always check the contract specification in Aetheris Markets Trader before sizing a trade."
+  - "Contract sizes differ by symbol, so always check the contract specification in Aetheris Trader before sizing a trade."
   - "Crypto trades every day of the week, US shares only during New York exchange hours, and the other classes Monday to Friday."
   - "Many instruments are linked, for example the US dollar, gold and US indices, so several trades can end up being one bet."
 practice:
-  label: "Open the symbol specification for EURUSD, XAUUSD, US30 and BTCUSD in Aetheris Markets Trader and write down the contract size and trading hours of each."
+  label: "Open the symbol specification for EURUSD, XAUUSD, US30 and BTCUSD in Aetheris Trader and write down the contract size and trading hours of each."
   symbol: "US30"
 quiz:
   - question: "Which asset class on Aetheris Markets can be traded on Saturday and Sunday?"
@@ -61,7 +61,7 @@ A trading account on Aetheris Markets gives you access to far more than currenci
 | Crypto | BTCUSD, ETHUSD, SOLUSD, XRPUSD | Cryptocurrency prices in USD | 24 hours, 7 days a week |
 | US shares | AAPL, TSLA, NVDA, META, NFLX | Individual company share prices | 09:30 to 16:00 New York time |
 
-Exact trading hours, including any daily breaks, are listed in each symbol's specification in Aetheris Markets Trader.
+Exact trading hours, including any daily breaks, are listed in each symbol's specification in Aetheris Trader.
 
 ## Forex and metals
 
@@ -109,4 +109,4 @@ The same lot size, or the same margin, can represent completely different risk d
 - **Holding share CFDs through earnings without realising it.** Check the company's reporting date in the economic calendar or news.
 - **Forgetting weekend crypto trading.** A crypto position stays open and exposed on Saturday and Sunday, when you might not be watching.
 
-Explore each class on a free demo account in Aetheris Markets Trader before trading any of them with real money.
+Explore each class on a free demo account in Aetheris Trader before trading any of them with real money.

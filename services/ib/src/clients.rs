@@ -101,11 +101,11 @@ pub struct EngineDeal {
     pub close_time: DateTime<Utc>,
     pub kind: String,
     pub reversed: bool,
-    /// AetherisMarkets FX Options deal (`option` / `instrument` in the feed, or an option series symbol): volume = contracts.
+    /// Aetheris Markets FX Options deal (`option` / `instrument` in the feed, or an option series symbol): volume = contracts.
     pub option: bool,
 }
 
-/// Whether an engine deal JSON is a AetherisMarkets FX Options deal: the `option` object or `instrument: "option"`, with
+/// Whether an engine deal JSON is a Aetheris Markets FX Options deal: the `option` object or `instrument: "option"`, with
 /// the series code as a fallback for feeds that do not carry either.
 pub fn is_option_deal(v: &Value) -> bool {
     v["option"].is_object() || v["instrument"].as_str() == Some("option") || v["symbol"].as_str().is_some_and(crate::model::is_option_series)

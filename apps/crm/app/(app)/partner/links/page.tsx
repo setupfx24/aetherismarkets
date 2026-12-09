@@ -245,7 +245,7 @@ function QrCard({ campaigns }: { campaigns: Campaign[] }) {
         />
         <div className="grid place-items-center rounded-[18px] border border-line py-6" style={{ background: theme === "light" ? "radial-gradient(circle at 50% 30%, color-mix(in oklab, var(--k-ember) 18%, transparent), transparent 70%)" : undefined }}>
           <div className="rounded-[16px] p-3.5 shadow-[0_20px_50px_-20px_color-mix(in_oklab,var(--k-ember)_60%,transparent)] transition-all" style={{ background: bg }}>
-            <QRCodeSVG value={linkFor(c)} size={px} level="H" fgColor={fg} bgColor={bg} imageSettings={logo ? { src: "/assets/brand/aetherismarkets-mark-tile.png", width: px * 0.2, height: (px * 0.2 * 940) / 1048, excavate: true } : undefined} />
+            <QRCodeSVG value={linkFor(c)} size={px} level="H" fgColor={fg} bgColor={bg} imageSettings={logo ? { src: "/assets/brand/aetheris-mark-tile.png", width: px * 0.2, height: px * 0.2, excavate: true } : undefined} />
           </div>
           <div className="mt-3 max-w-full truncate px-4 font-mono text-[11.5px] text-fg-2">{short(linkFor(c))}</div>
         </div>
@@ -263,7 +263,7 @@ function QrCard({ campaigns }: { campaigns: Campaign[] }) {
           <Segmented size="xs" value={size} onChange={setSize} options={["S", "M", "L"] as const} className="w-full justify-between" />
         </div>
         <div className="flex items-center justify-between text-[13px] text-fg-2">
-          AetherisMarkets mark in centre
+          Aetheris Markets mark in centre
           <Toggle checked={logo} onChange={setLogo} label="Logo" />
         </div>
         <div className="mt-auto grid grid-cols-2 gap-2">

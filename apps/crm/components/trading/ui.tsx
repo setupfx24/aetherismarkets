@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowDownToLine, ArrowLeftRight, CandlestickChart, Check, Coins, KeyRound, Layers, Loader2, Lock, MoreHorizontal, MoreVertical, PencilLine, RefreshCcw, Gauge as GaugeIcon, Star, StarOff, Trash2, Users, Wallet } from "lucide-react";
+import { ArrowDownToLine, ArrowLeftRight, CandlestickChart, Check, Coins, Layers, Loader2, Lock, MoreHorizontal, MoreVertical, PencilLine, RefreshCcw, Gauge as GaugeIcon, Star, StarOff, Trash2, Users, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Chip, CopyButton, Dialog, IconButton, Menu, Money, cn, type ButtonProps } from "@/components/kit";
 import { useT } from "@aetherismarkets/i18n/react";
@@ -12,6 +12,7 @@ import { STATUS_LABEL, curOf, errorToast, fmtLevel, levelTone, openTerminal, pro
 import { DeleteAccountDialog, FlavorChip, RenameDialog, accountFlavor, copyingName } from "./archive";
 import { CloseAccountDialog } from "./closure";
 import { ChangeTypeDialog, DefaultStar, DemoBalanceDialog, TransferBetweenDialog, setDefaultAccount } from "./extras";
+import { DebitCard, cardNumber } from "./debit-card";
 
 /** Prop-challenge accounts live in engine groups named prop*: simulated capital that is never funded from the
  * wallet (the wallet refuses transfers to them) and never counted in the client's own live equity. */
@@ -60,7 +61,7 @@ export function StatusBadge({ a }: { a: Pick<EngineAccount, "status"> }) {
   );
 }
 
-/** Opens AetherisMarkets Trader signed in to this account (one-time SSO token); an Options account opens in options mode. */
+/** Opens Aetheris Trader signed in to this account (one-time SSO token); an Options account opens in options mode. */
 export function TradeButton({ a, size = "sm", label, ...rest }: { a: Pick<EngineAccount, "login" | "status" | "product"> } & Omit<ButtonProps, "onClick"> & { label?: string }) {
   const t = useT();
   const [busy, setBusy] = React.useState(false);
@@ -227,7 +228,6 @@ export function AccountActions({ a, onChanged, vertical }: { a: EngineAccount; o
           ...(special ? [] : [{ label: t("accounts.type.menu"), icon: <Layers />, onSelect: () => setTyping(true) }]),
           ...(live && !prop ? [{ label: t("accounts.between.menu"), icon: <ArrowLeftRight />, onSelect: () => setMoving(true) }] : []),
           ...(!live ? [{ label: t("accounts.demoBalance.menu"), icon: <Coins />, onSelect: () => setDemoBal(true) }] : []),
-          { label: t("accounts.menu.passwords"), icon: <KeyRound />, href: `/accounts/${a.login}?tab=credentials` },
           { label: t("accounts.menu.statements"), icon: <ArrowDownToLine />, href: `/accounts/${a.login}?tab=history` },
           { label: t("accounts.history.zip"), icon: <ArrowDownToLine />, onSelect: () => window.location.assign(`/api/trading/accounts/${a.login}/history-zip`) },
           { label: t("accounts.menu.rename"), icon: <PencilLine />, onSelect: () => setRenaming(true) },
@@ -250,7 +250,7 @@ export function AccountActions({ a, onChanged, vertical }: { a: EngineAccount; o
   );
 }
 
-/** AetherisMarkets Trader for a copy-trading account: the copy service trades it, the client watches P&L and manages the copy. */
+/** Aetheris Trader for a copy-trading account: the copy service trades it, the client watches P&L and manages the copy. */
 function CopyActions({ a }: { a: EngineAccount }) {
   const t = useT();
   const copyOn = usePageOn()("/social/copy");
@@ -355,6 +355,97 @@ export function LiveAccountRow({ a, onChanged, compact }: { a: EngineAccount; on
           </span>
         )}
       </div>
+    </div>
+  );
+}
+
+/** One account as a payment card: the card face (type finish, account number, balance, leverage), then its live
+ *  figures and actions. Same data and actions as `LiveAccountRow`, laid out for a card grid. */
+export function LiveAccountCard({ a, onChanged }: { a: EngineAccount; onChanged?: () => void }) {
+  const t = useT();
+  const cur = curOf(a);
+  const tone = levelTone(a.marginLevel);
+  const readOnly = useReadOnly();
+  const flavor = accountFlavor(a);
+  const copying = flavor === "copy" ? copyingName(a) : null;
+  const prop = isPropAccount(a);
+  const kind = prop ? t("accounts.badge.prop") : a.type === "live" ? t("accounts.badge.live") : t("accounts.badge.demo");
+  return (
+    <div className="k-row k-dc-hover flex flex-col p-3 transition-colors hover:border-[var(--k-border-top)]">
+      <Link href={`/accounts/${a.login}`} aria-label={`${a.groupName} #${a.login}`} className="block">
+        <DebitCard
+          tier={a.group}
+          demo={a.type === "demo"}
+          name={a.groupName}
+          badge={kind}
+          number={cardNumber(a.login)}
+          primary={{ label: t("common.balance"), value: <Money value={a.balance} currency={cur} countUp={false} /> }}
+          secondary={productOf(a) !== "options" ? { label: t("accounts.label.leverage"), value: `1:${a.leverage.toLocaleString("en-US")}` } : undefined}
+        />
+      </Link>
+
+      <div className="mt-3 flex flex-wrap items-center gap-1.5 px-1">
+        <span className="inline-flex items-center gap-1 text-[12.5px] text-fg-2">
+          {t.dyn(`accounts.mode.${a.mode}`, a.mode)} · <span className="font-mono">{serverOf(a)}</span>
+          <CopyButton value={String(a.login)} label={t("accounts.label.login")} />
+        </span>
+        <FlavorChip a={a} />
+        {a.cent && (
+          <Chip size="sm" tone="gold">
+            USC
+          </Chip>
+        )}
+        <DefaultStar a={a} />
+        <StatusBadge a={a} />
+        {a.closureRequest?.status === "pending" && (
+          <Chip size="sm" tone="info">
+            {t("accounts.close.pendingChip")}
+          </Chip>
+        )}
+        {a.dormantSince && (
+          <Chip size="sm" tone="warn">
+            {t("accounts.dormant.chip")}
+          </Chip>
+        )}
+        {a.name && <span className="truncate text-[12.5px] text-fg-3">“{a.name}”</span>}
+      </div>
+
+      <div className="mt-3 grid grid-cols-3 divide-x divide-line rounded-[14px] border border-line bg-surface-2 rtl:divide-x-reverse">
+        <div className="min-w-0 px-3 py-2.5">
+          <div className="truncate text-[11px] text-fg-3">{t("common.equity")}</div>
+          <Money value={a.equity} currency={cur} countUp={false} className="mt-0.5 block truncate text-[14px] font-semibold" />
+        </div>
+        <div className="min-w-0 px-3 py-2.5">
+          <div className="truncate text-[11px] text-fg-3">{t("accounts.label.freeMargin")}</div>
+          <Money value={a.freeMargin} currency={cur} countUp={false} className="mt-0.5 block truncate text-[14px] font-semibold" />
+        </div>
+        <div className="min-w-0 px-3 py-2.5">
+          <div className="truncate text-[11px] text-fg-3">{t("accounts.label.marginLevel")}</div>
+          <div className={cn("k-num mt-0.5 truncate text-[14px] font-semibold", tone === "up" && "text-up", tone === "warn" && "text-warn", tone === "down" && "text-down")}>{fmtLevel(a.marginLevel)}</div>
+        </div>
+      </div>
+
+      <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 px-1 text-[11.5px] text-fg-3">
+        {copying && <span className="font-medium text-fg-2">{t("accounts.copy.copying", { name: copying })}</span>}
+        {a.positions > 0 || a.orders > 0 ? (
+          <span>
+            {t("accounts.row.openPositions", { count: a.positions })} · {t("accounts.row.floating")} <Money value={a.profit} currency={cur} signed tone="auto" countUp={false} />
+          </span>
+        ) : (
+          <span>{t("accounts.row.noPositions")}</span>
+        )}
+        {a.type === "live" && a.balance === 0 && a.equity === 0 && <span className="text-warn">{t("accounts.row.notFunded")}</span>}
+        {a.type === "demo" && a.demo && <span>{t("accounts.row.demoRefills", { left: refillsLeft(a), total: a.demo.refillsPerDay, days: a.demo.expiryDays })}</span>}
+      </div>
+
+      {!readOnly && (
+        <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-line px-1 pt-3">
+          <AccountActions a={a} onChanged={onChanged} />
+          <div className="flex-1" />
+          {a.type === "live" ? !prop && <FundButton a={a} /> : <RefillButton a={a} onDone={onChanged} />}
+          {flavor === "copy" ? <CopyActions a={a} /> : <TradeButton a={a} />}
+        </div>
+      )}
     </div>
   );
 }

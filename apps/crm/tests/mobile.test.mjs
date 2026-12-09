@@ -23,12 +23,12 @@ const TOKENS = {
   staffFull: `s.${"f".repeat(43)}`,
   blocked: "b".repeat(43),
 };
-const USER = { id: 42, email: "arjun@example.com", first_name: "Arjun", last_name: "Mehta", name: "Arjun Mehta", kyc_status: "verified", referral_active: false, referral_inactive_reason: "no_deposit", tenant: { slug: "aetherismarkets", name: "AetherisMarkets" } };
+const USER = { id: 42, email: "arjun@example.com", first_name: "Arjun", last_name: "Mehta", name: "Arjun Mehta", kyc_status: "verified", referral_active: false, referral_inactive_reason: "no_deposit", tenant: { slug: "aetherismarkets", name: "Aetheris Markets" } };
 const VIEWER = { id: 7, label: "Accountant", username: "acc", accounts: ["50000001"], sections: ["accounts", "wallet"], expires_at: null, status: "active", last_login_at: null, created_at: "2026-09-01T00:00:00Z" };
 const SESSION = { token: TOKENS.user, expires_at: "2026-10-15T00:00:00Z" };
 
 const TENANTS = {
-  "app.aetherismarkets.com": { tenant: { slug: "aetherismarkets", name: "AetherisMarkets", status: "active", brand: {} }, maintenance: { active: false, enabled: false, message: "", until: null }, modules: { wallet: true, prop: true }, flags: { demo_accounts: true }, branding: { slug: "aetherismarkets", name: "AetherisMarkets", default: true, urls: { trade: "https://trade.aetherismarkets.com" } } },
+  "app.aetherismarkets.com": { tenant: { slug: "aetherismarkets", name: "Aetheris Markets", status: "active", brand: {} }, maintenance: { active: false, enabled: false, message: "", until: null }, modules: { wallet: true, prop: true }, flags: { demo_accounts: true }, branding: { slug: "aetherismarkets", name: "Aetheris Markets", default: true, urls: { trade: "https://trade.aetherismarkets.com" } } },
   "app.broker.test": { tenant: { slug: "acme", name: "Acme FX", status: "active", brand: {} }, maintenance: { active: false, enabled: false, message: "", until: null }, modules: { prop: false }, flags: {}, branding: { slug: "acme", name: "Acme FX", default: false, logo_url: "https://cdn.acme.test/logo.png", primary: "#12AB34", accent: "red", support_email: "help@acme.test", urls: { trade: "https://trade.broker.test", website: "https://acme.test" } } },
   "down.broker.test": { tenant: { slug: "down", name: "Down", status: "active", brand: {} }, maintenance: { active: true, enabled: true, message: "Back at 10:00", until: "2026-10-08T10:00:00Z" }, modules: {}, flags: {} },
 };

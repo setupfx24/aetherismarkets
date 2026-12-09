@@ -85,7 +85,7 @@ A detail worth attention is **"crosses above" versus "is above"**. "RSI is above
 
 ## Verify by hand before you test
 
-Before running a single backtest, find three to five signals manually on the chart in Aetheris Markets Trader and compare them with what the strategy should do.
+Before running a single backtest, find three to five signals manually on the chart in Aetheris Trader and compare them with what the strategy should do.
 
 ```text
 Manual check of one signal, EURUSD H1

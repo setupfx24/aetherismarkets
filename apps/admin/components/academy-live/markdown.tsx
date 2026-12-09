@@ -156,7 +156,7 @@ const CALLOUT: Record<string, { cls: string; label: string }> = {
   example: { cls: "border-info/25 bg-info-soft [&_.lbl]:text-info", label: "Example" },
   tip: { cls: "border-up/25 bg-up-soft [&_.lbl]:text-up", label: "Tip" },
   note: { cls: "border-line bg-surface-2 [&_.lbl]:text-fg-2", label: "Note" },
-  "in aetherismarkets trader": { cls: "border-ember/30 bg-ember-soft [&_.lbl]:text-ember", label: "In AetherisMarkets Trader" },
+  "in aetherismarkets trader": { cls: "border-ember/30 bg-ember-soft [&_.lbl]:text-ember", label: "In Aetheris Trader" },
 };
 
 function Callout({ text }: { text: string }) {

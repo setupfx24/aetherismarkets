@@ -4,7 +4,7 @@ These rules apply to anyone, human or AI, working in the Aetheris Markets monore
 
 - `apps/crm`: Client Area, http://localhost:3000
 - `apps/admin`: Back Office, http://localhost:3001
-- `apps/terminal`: Aetheris Markets Trader trading terminal, http://localhost:3002
+- `apps/terminal`: Aetheris Trader trading terminal, http://localhost:3002
 - `services/market-data`: Rust market-data service (prices, candles, spreads), http://localhost:8081; see `services/market-data/README.md`
 
 The page and design rules below apply to the three Next.js apps.

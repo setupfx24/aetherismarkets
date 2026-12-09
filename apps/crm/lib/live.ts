@@ -24,9 +24,10 @@ export function soonFor(pathname: string): SoonModule | undefined {
   return SOON_MODULES.find((m) => pathname === m.prefix || pathname.startsWith(m.prefix + "/"));
 }
 
-/** AetherisMarkets Trader (the trading terminal) — charts and prices there are live. Absolute (same default as
- * next.config.ts), so <Link>s to it are never prefetched through the cross-origin /trade redirect. */
-export const TERMINAL_URL = (process.env.NEXT_PUBLIC_TERMINAL_URL ?? "http://localhost:3002").replace(/\/+$/, "");
+/** Aetheris Trader entry. Every link into the trading room goes through the Client Area's one-click launcher
+ * (app/trade/launch/route.ts), which signs the client straight in with a one-time SSO token — the terminal has no
+ * login of its own. Links append `/?symbol=…`, `/?account=…` etc.; the launcher forwards them. */
+export const TERMINAL_URL = "/trade/launch";
 
 export const SUPPORT_EMAIL = "support@aetherismarkets.com";
 

@@ -1,5 +1,5 @@
 // Academy building blocks (web components/academy/live/shared.tsx and the small pieces the pages share): the
-// unavailable / not-found state, back link, chapter segments, status dots, track badges, "Practise in AetherisMarkets Trader",
+// unavailable / not-found state, back link, chapter segments, status dots, track badges, "Practise in Aetheris Trader",
 // the risk note, phase covers, certificate image and its actions.
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -322,7 +322,7 @@ class CoverWash extends StatelessWidget {
   }
 }
 
-/// "Practise in AetherisMarkets Trader": opens the client's active demo account in AetherisMarkets Trader, or offers a free demo account.
+/// "Practise in Aetheris Trader": opens the client's active demo account in Aetheris Trader, or offers a free demo account.
 class PracticeButton extends ConsumerWidget {
   const PracticeButton({super.key, this.small = false, this.label});
   final bool small;

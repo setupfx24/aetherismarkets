@@ -87,7 +87,7 @@ export default function WebhooksPage() {
                   tabIndex={0}
                   onClick={() => setSel(h.id)}
                   onKeyDown={(e) => e.key === "Enter" && setSel(h.id)}
-                  className={cn("k-row cursor-pointer p-4 transition-colors hover:bg-surface-3/60", sel === h.id && "border-ember/35 bg-ember-soft/40 shadow-[0_0_0_1px_rgba(255,90,31,0.15)]")}
+                  className={cn("k-row cursor-pointer p-4 transition-colors hover:bg-surface-3/60", sel === h.id && "border-ember/35 bg-ember-soft/40 shadow-[0_0_0_1px_rgba(var(--k-ember-rgb),0.15)]")}
                 >
                   <div className="flex items-start gap-3">
                     <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", h.status === "active" ? "bg-up shadow-[0_0_10px_var(--k-up)]" : h.status === "failing" ? "animate-pulse bg-down" : "bg-fg-3")} />

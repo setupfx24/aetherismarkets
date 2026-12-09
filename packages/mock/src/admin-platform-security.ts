@@ -17,7 +17,7 @@ export type OrgStatus = "active" | "invited" | "suspended";
 export type OrgTwoFa = "hardware" | "totp" | "sms" | "none";
 
 export const ORG_TENANTS = [
-  { key: "aetherismarkets", name: "AetherisMarkets", color: "#ff5a1f", short: "KM" },
+  { key: "aetherismarkets", name: "Aetheris Markets", color: "#ff5a1f", short: "KM" },
   { key: "aurum", name: "Aurum FX", color: "#e9b949", short: "AU" },
   { key: "nova", name: "NovaTrade Asia", color: "#38bdf8", short: "NT" },
   { key: "dunes", name: "Dunes Capital", color: "#22c55e", short: "DC" },
@@ -490,7 +490,7 @@ const CITIES: [string, string, string][] = [
   ["pk", "Karachi", "39.40."], ["ph", "Manila", "112.198."], ["za", "Johannesburg", "102.65."], ["de", "Frankfurt", "85.214."], ["sg", "Singapore", "116.14."],
 ];
 const DEVICES: [SecUserEvent["device"], string, string][] = [
-  ["desktop", "Windows 11", "Chrome 129"], ["desktop", "macOS 15", "Safari 18"], ["mobile", "iPhone 16", "AetherisMarkets iOS 4.12"], ["mobile", "Galaxy S24", "AetherisMarkets Android 4.12"],
+  ["desktop", "Windows 11", "Chrome 129"], ["desktop", "macOS 15", "Safari 18"], ["mobile", "iPhone 16", "Aetheris Markets iOS 4.12"], ["mobile", "Galaxy S24", "Aetheris Markets Android 4.12"],
   ["desktop", "Windows 10", "Edge 129"], ["mobile", "Pixel 9", "Chrome 129"], ["tablet", "iPad Air", "Safari 18"], ["desktop", "Ubuntu 24.04", "Firefox 131"], ["desktop", "MetaTrader 5", "MT5 build 4620"],
 ];
 const EVENT_W: SecUserEventType[] = ["login", "login", "login", "login", "login", "login", "login_failed", "login_failed", "password_reset", "2fa_enabled", "withdrawal_request", "withdrawal_request", "api_key_created", "device_added"];
@@ -591,7 +591,7 @@ export interface SecSession {
 
 export const SEC_SESSIONS: SecSession[] = [
   { id: "ses_9a41c2", staff: 4, device: "desktop", deviceName: "MacBook Pro 16", browser: "Chrome 129", ip: "94.200.18.41", city: "Dubai", country: "ae", started: "2026-09-24T08:02:11+03:00", lastSeen: "2026-09-24T14:32:00+03:00", current: true, mfa: "hardware", risk: "ok", tenant: "aetherismarkets" },
-  { id: "ses_9a3f07", staff: 4, device: "mobile", deviceName: "iPhone 16 Pro", browser: "AetherisMarkets Admin iOS 2.4", ip: "5.195.64.12", city: "Dubai", country: "ae", started: "2026-09-23T21:40:55+03:00", lastSeen: "2026-09-24T07:18:02+03:00", mfa: "hardware", risk: "ok", tenant: "aetherismarkets" },
+  { id: "ses_9a3f07", staff: 4, device: "mobile", deviceName: "iPhone 16 Pro", browser: "Aetheris Markets Admin iOS 2.4", ip: "5.195.64.12", city: "Dubai", country: "ae", started: "2026-09-23T21:40:55+03:00", lastSeen: "2026-09-24T07:18:02+03:00", mfa: "hardware", risk: "ok", tenant: "aetherismarkets" },
   { id: "ses_9a40d8", staff: 19, device: "desktop", deviceName: "Windows 11 workstation", browser: "Edge 129", ip: "185.44.76.9", city: "Limassol", country: "cy", started: "2026-09-24T06:55:40+03:00", lastSeen: "2026-09-24T14:30:48+03:00", mfa: "hardware", risk: "ok", tenant: "aetherismarkets" },
   { id: "ses_9a40e1", staff: 12, device: "desktop", deviceName: "MacBook Air 13", browser: "Safari 18", ip: "185.44.76.12", city: "Limassol", country: "cy", started: "2026-09-24T07:58:03+03:00", lastSeen: "2026-09-24T14:26:10+03:00", mfa: "hardware", risk: "ok", tenant: "aetherismarkets" },
   { id: "ses_9a4102", staff: 15, device: "desktop", deviceName: "Windows 11 workstation", browser: "Chrome 129", ip: "88.255.102.4", city: "Istanbul", country: "tr", started: "2026-09-24T08:30:17+03:00", lastSeen: "2026-09-24T14:28:33+03:00", mfa: "totp", risk: "ok", tenant: "aurum" },

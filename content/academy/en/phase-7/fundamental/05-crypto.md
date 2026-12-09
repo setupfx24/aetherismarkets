@@ -65,7 +65,7 @@ Bitcoin commonly moves 2% to 5% in a day, and larger altcoins can move more. EUR
 
 ```text
 Example contract: 1 BTC per lot (check the contract specification
-in Aetheris Markets Trader for each crypto symbol)
+in Aetheris Trader for each crypto symbol)
 
 Buy 0.05 lot BTCUSD at 64,000
 A 4% fall takes price to 61,440

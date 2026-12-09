@@ -280,7 +280,7 @@ function Editor({ sel, lang, canWrite, onSaved }: { sel: Sel; lang: string; canW
               </label>
             ) : sel.kind === "chapter" ? (
               <label className="block">
-                <span className="mb-1.5 block text-[12.5px] font-medium text-fg-2">Practise in AetherisMarkets Trader · symbol</span>
+                <span className="mb-1.5 block text-[12.5px] font-medium text-fg-2">Practise in Aetheris Trader · symbol</span>
                 <input value={d.practice?.symbol ?? ""} disabled={ro} placeholder="e.g. EURUSD" onChange={(e) => set({ practice: { label: d.practice?.label ?? "", symbol: e.target.value || null } })} className={inputCls} />
               </label>
             ) : (

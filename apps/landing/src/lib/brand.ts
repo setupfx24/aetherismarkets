@@ -1,5 +1,5 @@
 /** Dashboard / in-app product name. */
-export const BRAND_NAME = 'AetherisMarkets';
+export const BRAND_NAME = 'Aetheris Markets';
 
 /** Lowercase machine-safe slug (storage keys, ids). */
 export const BRAND_SLUG = 'aetherismarkets';
@@ -41,7 +41,7 @@ export const STORAGE_KEY_UI = 'aetherismarkets-ui';
  * Order: most recent → oldest. Safe to drop entries once every live
  * user has hit the app at least once on the new brand and had their
  * preferences migrated. */
-export const STORAGE_KEY_UI_LEGACY_KEYS = ['novafx-ui', 'fxartha-ui'] as const;
+export const STORAGE_KEY_UI_LEGACY_KEYS = ['aetherismarkets-ui', 'novafx-ui', 'fxartha-ui'] as const;
 
 /** @deprecated kept so existing imports compile; prefer
  *  STORAGE_KEY_UI_LEGACY_KEYS which surfaces the full chain. */

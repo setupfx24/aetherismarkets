@@ -144,8 +144,8 @@ impl Config {
             smtp_port: var("SMTP_PORT", "587").parse().unwrap_or(587),
             smtp_user: var("SMTP_USER", ""),
             smtp_password: var("SMTP_PASSWORD", ""),
-            smtp_from: var("REPORTS_SMTP_FROM", &var("SMTP_FROM", "AetherisMarkets Reports <no-reply@aetherismarkets.com>")),
-            company_name: var("REPORTS_COMPANY_NAME", "AetherisMarkets"),
+            smtp_from: var("REPORTS_SMTP_FROM", &var("SMTP_FROM", "Aetheris Markets Reports <no-reply@aetherismarkets.com>")),
+            company_name: var("REPORTS_COMPANY_NAME", "Aetheris Markets"),
             company_site: var("REPORTS_COMPANY_SITE", "aetherismarkets.com"),
             support_email: var("REPORTS_SUPPORT_EMAIL", "support@aetherismarkets.com"),
             support_url: {

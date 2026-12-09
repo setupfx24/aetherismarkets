@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
+// Aetheris Trader charts: toolbar, drawing tools, legend, trade lines, context menu, one-click panel.
 const chart: NsMessages<"chart"> = {
   // Chart tabs
   "tab.visibleInGrid": "نمایش در شبکه",
@@ -88,7 +88,7 @@ const chart: NsMessages<"chart"> = {
   "tool.locked": "ترسیم‌ها قفل هستند",
   "tool.lockedText": "برای جابه‌جایی یا حذف، قفل آن‌ها را در نوار ابزار ترسیم باز کنید.",
   "tool.coming": "{tool} به‌زودی",
-  "tool.comingText": "در نسخه بعدی AetherisMarkets Trader در دسترس خواهد بود.",
+  "tool.comingText": "در نسخه بعدی Aetheris Trader در دسترس خواهد بود.",
   "tool.deleteAll": "حذف همه اشیا",
   "tool.noObjects": "شیئی روی این نمودار وجود ندارد",
   "tool.deleted": { one: "{count} شیء حذف شد", other: "{count} شیء حذف شد" },

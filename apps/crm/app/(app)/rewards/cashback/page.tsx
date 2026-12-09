@@ -79,7 +79,7 @@ function WithdrawDialog({ available, onDone, trigger }: { available: number; onD
       <div className="k-row mt-4 flex items-center gap-3 px-4 py-3">
         <CoinIcon coin="usdt" size={30} />
         <div className="flex-1">
-          <div className="text-[13px] font-medium">AetherisMarkets Wallet · USDT</div>
+          <div className="text-[13px] font-medium">Aetheris Wallet · USDT</div>
           <div className="font-mono text-[11.5px] text-fg-3">TRC20 · TQ7x…9KfE</div>
         </div>
         <Chip size="sm" tone="up">
@@ -202,7 +202,7 @@ function DemoCashbackPage() {
           <div className="grid grid-cols-1 items-center gap-6 px-4 pb-6 pt-4 sm:px-6 lg:grid-cols-[220px_1fr]">
             <div className="flex justify-center">
               <Donut
-                data={CASHBACK_BY_ACCOUNT.map((a, i) => ({ label: a.login, value: a.earned, color: ["var(--k-ember)", "#e9b949", "#a1a1aa"][i] }))}
+                data={CASHBACK_BY_ACCOUNT.map((a, i) => ({ label: a.login, value: a.earned, color: ["var(--k-ember)", "var(--k-gold)", "#a1a1aa"][i] }))}
                 size={190}
                 thickness={20}
                 center={
@@ -217,7 +217,7 @@ function DemoCashbackPage() {
               {CASHBACK_BY_ACCOUNT.map((a, i) => (
                 <div key={a.login} className="k-row grid grid-cols-2 items-center gap-3 px-4 py-3 sm:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
                   <div className="flex items-center gap-3">
-                    <span className="size-2.5 shrink-0 rounded-full" style={{ background: ["var(--k-ember)", "#e9b949", "#a1a1aa"][i] }} />
+                    <span className="size-2.5 shrink-0 rounded-full" style={{ background: ["var(--k-ember)", "var(--k-gold)", "#a1a1aa"][i] }} />
                     <div>
                       <div className="font-mono text-[13px] font-medium">#{a.login}</div>
                       <div className="text-[11.5px] text-fg-3">{a.group}</div>

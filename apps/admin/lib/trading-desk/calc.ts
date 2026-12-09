@@ -169,7 +169,7 @@ function liveRow(a: LiveAccount): AdminAccountRow {
     credit: a.credit,
     margin: a.margin,
     route: a.route,
-    server: a.type === "demo" ? "AetherisMarkets-Demo" : "AetherisMarkets-Live",
+    server: a.type === "demo" ? "Aetheris-Demo" : "Aetheris-Live",
     openPositions: a.positions,
     created: a.createdAt,
     status: a.status === "active" ? "active" : a.status === "close_only" || a.status === "read_only" ? "read-only" : "disabled",

@@ -292,7 +292,7 @@ fn yes() -> bool {
     true
 }
 
-/// The AetherisMarkets market maker's quoting parameters (options service `mm_settings`, docs §4), delivered as `mm[]`. The
+/// The Aetheris Markets market maker's quoting parameters (options service `mm_settings`, docs §4), delivered as `mm[]`. The
 /// most specific row for (tenant, kind, underlying) wins: tenant > kind > underlying.
 #[derive(Clone, Debug, Deserialize, serde::Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]

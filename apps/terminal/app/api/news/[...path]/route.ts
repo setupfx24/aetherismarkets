@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { Memo } from "@/lib/memo";
 import { moduleOn } from "@/lib/tenant-brand";
 
-// AetherisMarkets Trader news + economic calendar BFF (read-only). Browser -> /api/news/<route> (same origin) ->
+// Aetheris Trader news + economic calendar BFF (read-only). Browser -> /api/news/<route> (same origin) ->
 // services/news /v1/… with the internal token (never sent to the browser). Headlines and the calendar are
 // public reads: guests see them too.
 //

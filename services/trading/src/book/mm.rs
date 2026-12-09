@@ -1,4 +1,4 @@
-//! The AetherisMarkets market maker (docs/OPTIONS-EXCHANGE.md §4, decision O49): it quotes every listed vanilla series of
+//! The Aetheris Markets market maker (docs/OPTIONS-EXCHANGE.md §4, decision O49): it quotes every listed vanilla series of
 //! every underlying both sides from the model, under the SAME rules as any client.
 //!
 //! * **Same path.** Quotes go through `entry::mass_quote` → `engine::options_book::enter_mass` → `enter`, the gates,
@@ -194,7 +194,7 @@ pub async fn account(st: &AppState, tenant_id: i64, kind: AccountKind) -> anyhow
         return Ok(l);
     }
     let user = st.cfg.options_mm_user;
-    anyhow::ensure!(user > 0, "OPTIONS_MM_USER_ID is not set: the AetherisMarkets market maker has no user");
+    anyhow::ensure!(user > 0, "OPTIONS_MM_USER_ID is not set: the Aetheris Markets market maker has no user");
     let t = st.hub.shared.registry.get(tenant_id).ok_or_else(|| anyhow::anyhow!("unknown tenant {tenant_id}"))?;
     let pick = |code: &str| t.groups.get(code).filter(|g| g.allows(kind.as_str()) && !g.cent).map(|g| g.clone());
     let g = pick(super::LP_GROUP).or_else(|| pick("standard")).ok_or_else(|| anyhow::anyhow!("no USD group for the market-maker account"))?;
@@ -215,7 +215,7 @@ pub async fn account(st: &AppState, tenant_id: i64, kind: AccountKind) -> anyhow
         cent: false,
         leverage: g.default_leverage,
         status: Status::Active,
-        name: "AetherisMarkets market maker (options order book)".into(),
+        name: "Aetheris Markets market maker (options order book)".into(),
         route_override: None,
         controls: Controls::default(),
         // demo: the capital is the demo funding; the account never expires and is never refilled

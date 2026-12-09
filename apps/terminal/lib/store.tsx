@@ -41,7 +41,17 @@ import { aiTrader } from "./ai-trader/runtime";
 import { migrateIndicators, type IndicatorInstance } from "./indicators";
 import { tvCharts } from "./tv/loader";
 import { forgetAllTvState, forgetTvState } from "./tv/storage";
-import { GUEST_ACCOUNT, GUEST_LOGIN, guestNotice } from "./guest";
+import { GUEST_ACCOUNT, GUEST_LOGIN, LAUNCH_URL, guestNotice } from "./guest";
+
+/** Anti-scalping, the same hard rule the trading engine enforces (services/trading engine/trade.rs MIN_HOLD_SECS):
+ *  every account type, no override. Client closes and take profit wait; stop loss and stop-out do not. */
+export const MIN_HOLD_SECS = 90;
+const holdLeft = (p: { openTime?: string }) => (p.openTime ? Math.max(0, Math.ceil(MIN_HOLD_SECS - (Date.now() - Date.parse(p.openTime)) / 1000)) : 0);
+const holdBlocked = (p: { ticket: string; openTime?: string }) => {
+  const left = holdLeft(p);
+  if (left > 0) toast.error("Scalping is not allowed", { description: `Positions must stay open at least ${MIN_HOLD_SECS} seconds. #${p.ticket} can be closed in ${left} s.` });
+  return left > 0;
+};
 import { engineApi } from "./engine/client";
 import { engineActions } from "./engine/actions";
 import { AccountStream } from "./engine/stream";
@@ -674,7 +684,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
   );
 
   const accountTypeRef = React.useRef<string>("demo");
-  const account: TradingAccount = engine ? (engAccounts[session.login] ?? { ...GUEST_ACCOUNT, login: session.login, server: session.server, type: session.server === "AetherisMarkets-Demo" ? "demo" : "live" }) : accountOf(session.login);
+  const account: TradingAccount = engine ? (engAccounts[session.login] ?? { ...GUEST_ACCOUNT, login: session.login, server: session.server, type: session.server === "Aetheris-Demo" ? "demo" : "live" }) : accountOf(session.login);
   accountTypeRef.current = account.type;
   // live accounts and guests only see markets that trade live (lib/scope.ts); demo accounts see everything
   syncRestricted(guest || account.type === "live");
@@ -715,7 +725,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       const feed = priceFeed();
       let last = feed.mode;
       const report = () => {
-        if (feed.mode === "live") log("Network", "market data: connected to the AetherisMarkets market-data stream");
+        if (feed.mode === "live") log("Network", "market data: connected to the Aetheris Markets market-data stream");
         else if (feed.mode === "sim") log("Network", "market data: service unreachable, showing reference prices until it reconnects", "warn");
       };
       const off = feed.onMode(() => {
@@ -724,22 +734,22 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       });
       if (guestBooted.current) return () => void off();
       guestBooted.current = true;
-      log("Terminal", `AetherisMarkets Trader started · ${navigator.platform || "Web"}, ${INSTRUMENTS.length - feed.unavailable.size} symbols`);
+      log("Terminal", `Aetheris Trader started · ${navigator.platform || "Web"}, ${INSTRUMENTS.length - feed.unavailable.size} symbols`);
       log("Terminal", "guest mode: charts and quotes only, no trading account connected");
       report();
       return () => void off();
     }
     if (engine) {
-      log("Terminal", `AetherisMarkets Trader started · ${navigator.platform || "Web"}, ${INSTRUMENTS.length - priceFeed().unavailable.size} symbols, ${serverZone()} server time`);
+      log("Terminal", `Aetheris Trader started · ${navigator.platform || "Web"}, ${INSTRUMENTS.length - priceFeed().unavailable.size} symbols, ${serverZone()} server time`);
       return;
     }
     const a = accountOf(initialSession.login);
     const n = coreRef.current.positions.filter((p) => p.login === a.login).length;
     const o = coreRef.current.pendings.filter((p) => p.login === a.login).length;
-    log("Terminal", "AetherisMarkets Trader x64 build 5120 started for AetherisMarkets Global Markets Ltd");
+    log("Terminal", "Aetheris Trader x64 build 5120 started for Aetheris Global Markets Ltd");
     log("Terminal", `${navigator.platform || "Web"}, ${navigator.hardwareConcurrency ?? 8} cores, ${INSTRUMENTS.length} symbols, ${serverZone()} server time`);
     log("Network", `'${a.login}': authorized on ${a.server} through Access Point EU Frankfurt (ping 38.2 ms)${initialSession.investor ? ", investor mode (read-only)" : ""}`);
-    log("Network", `'${a.login}': terminal synchronized with AetherisMarkets Global: ${n} positions, ${o} orders, ${INSTRUMENTS.length} symbols, 0 spreads`);
+    log("Network", `'${a.login}': terminal synchronized with Aetheris Global: ${n} positions, ${o} orders, ${INSTRUMENTS.length} symbols, 0 spreads`);
     log("Trade", `'${a.login}': ${a.mode} account, leverage 1:${a.leverage}, ${accCcy(a)}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -966,6 +976,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       if (sessionRef.current.investor) return void toast.error(tr("order.toast.readOnly"));
       const p = coreRef.current.positions.find((x) => x.ticket === ticket);
       if (p && !isMarketOpen(p.symbol)) return void marketClosed(`'${p.login}': close #${ticket} ${p.side} ${fmtVol(volume ?? p.volume)} ${p.symbol}`);
+      if (p && holdBlocked(p)) return;
       closeInternal(ticket, volume, reason);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1000,6 +1011,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       const pb = c.positions.find((x) => x.ticket === b);
       if (!pa || !pb || pa.symbol !== pb.symbol || pa.side === pb.side) return void toast.error(tr("order.toast.closeByNeedsOpposite"));
       if (!isMarketOpen(pa.symbol)) return void marketClosed(`'${pa.login}': close position #${a} by position #${b} ${pa.symbol}`);
+      if (holdBlocked(pa) || holdBlocked(pb)) return;
       const vol = Math.min(pa.volume, pb.volume);
       // pa closes at pb's open price, pb closes at its own open price (zero gross), saving one spread
       closeInternal(a, vol, "close by", pb.openPrice, true);
@@ -1069,7 +1081,9 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       });
       if (!list.length) return void toast(tr("order.toast.nothingToClose"), { description: tr("order.toast.noPositionsMatch") });
       // positions on closed markets stay open (MT5 rejects them with "Market closed")
-      const open = list.filter((p) => isMarketOpen(p.symbol));
+      const young = list.filter((p) => isMarketOpen(p.symbol) && holdLeft(p) > 0);
+      if (young.length) toast.error("Scalping is not allowed", { description: `${young.length} position(s) opened less than ${MIN_HOLD_SECS} s ago stay open.` });
+      const open = list.filter((p) => isMarketOpen(p.symbol) && holdLeft(p) === 0);
       const blocked = list.filter((p) => !isMarketOpen(p.symbol));
       for (const p of blocked) marketClosed(`'${login}': close #${p.ticket} ${p.side} ${fmtVol(p.volume)} ${p.symbol}`, true);
       const blockedSyms = [...new Set(blocked.map((p) => p.symbol))].join(", ");
@@ -1262,7 +1276,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       const a = mapAccount(st.account);
       priceFeed().setGroup(a.engine.spreadGroup);
       log("Network", `'${login}': authorized on ${a.server}${st.readOnly ? ", investor mode (read-only)" : ""}`);
-      log("Network", `'${login}': terminal synchronized with AetherisMarkets: ${st.positions.length} positions, ${st.orders.length} orders, ${st.history.deals.length} recent deals`);
+      log("Network", `'${login}': terminal synchronized with Aetheris Markets: ${st.positions.length} positions, ${st.orders.length} orders, ${st.history.deals.length} recent deals`);
       log("Trade", `'${login}': ${a.mode} account, ${a.group}, leverage 1:${a.leverage}, ${a.currency}`);
     });
     const stream = new AccountStream(login, {
@@ -1445,7 +1459,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
             closeInternal(p.ticket, undefined, "sl", p.sl);
             continue;
           }
-          if (p.tp !== undefined && (p.side === "buy" ? px >= p.tp : px <= p.tp)) {
+          if (p.tp !== undefined && (p.side === "buy" ? px >= p.tp : px <= p.tp) && holdLeft(p) === 0) {
             closeInternal(p.ticket, undefined, "tp", p.tp);
             continue;
           }
@@ -1555,6 +1569,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
         const p = coreRef.current.positions.find((x) => x.ticket === ticket);
         if (!p) return false;
         if (!isMarketOpen(p.symbol)) return marketClosed(`'${p.login}': ${reason}: close #${ticket} ${p.side} ${fmtVol(p.volume)} ${p.symbol}`, true);
+        if (holdLeft(p) > 0) return false;
         closeInternal(ticket, undefined, reason);
         return true;
       },
@@ -1703,7 +1718,7 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
       setSession(s);
       writeSession(s);
       log("Network", `'${login}': authorized on ${a.server} through Access Point EU Frankfurt (ping ${(30 + Math.random() * 14).toFixed(1)} ms)`);
-      log("Network", `'${login}': terminal synchronized with AetherisMarkets Global`);
+      log("Network", `'${login}': terminal synchronized with Aetheris Global`);
       toast.success(tr(a.type === "demo" ? "order.toast.switchedDemo" : "order.toast.switchedLive", { login }), { description: `${a.group} · ${tr.dyn(`order.mode.${a.mode}`, a.mode)} · ${a.server}` });
     },
     [log],
@@ -1790,7 +1805,8 @@ export function TerminalProvider({ initialSession, engineSessions, guestMode, ch
     });
   }, [engine, logoutMock, log, dropSession]);
 
-  const openLogin = React.useCallback(() => setUiState((u) => ({ ...u, loginDialog: true })), []);
+  // no terminal login: "log in" always goes through the Client Area launcher (one-click SSO)
+  const openLogin = React.useCallback(() => window.location.assign(LAUNCH_URL), []);
 
   const accountAdded = React.useCallback(
     async (login: string) => {

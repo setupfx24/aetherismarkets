@@ -88,7 +88,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "டிரேடிங்கைத் தொடங்க உங்கள் முதல் கணக்கைத் திறங்கள்.",
   "empty.noLive": "இன்னும் லைவ் கணக்குகள் இல்லை",
   "empty.noDemo": "இன்னும் டெமோ கணக்குகள் இல்லை",
-  "empty.liveText": "இப்போதே லைவ் கணக்கைத் திறந்து, உங்கள் லாகின் மற்றும் கடவுச்சொற்களை உடனே பெறுங்கள். உங்கள் AetherisMarkets வாலட்டிலிருந்து நிதியளியுங்கள்.",
+  "empty.liveText": "இப்போதே லைவ் கணக்கைத் திறந்து, உங்கள் லாகின் மற்றும் கடவுச்சொற்களை உடனே பெறுங்கள். உங்கள் Aetheris Markets வாலட்டிலிருந்து நிதியளியுங்கள்.",
   "empty.demoText": "டெமோ கணக்கில் நிகழ்நேர விலைகளில் மெய்நிகர் நிதி கிடைக்கும், எனவே அபாயமின்றிப் பயிற்சி செய்யலாம்.",
   "error.unavailableTitle": "டிரேடிங் கணக்குகள் கிடைக்கவில்லை",
   "error.unavailableText": "டிரேடிங் சேவையை அடைய முடியவில்லை. உங்கள் கணக்குகளும் பேலன்ஸ்களும் பாதுகாப்பாக உள்ளன; சிறிது நேரத்தில் மீண்டும் முயலவும்.",
@@ -110,13 +110,13 @@ const accounts: NsMessages<"accounts"> = {
   // Platforms card
   "platform.mt5Compatible": "MT5 இணக்கமானது",
   "platform.title": "எங்கிருந்தும் டிரேட் செய்யுங்கள்",
-  "platform.text": "AetherisMarkets WebTerminal, MetaTrader 5 டெஸ்க்டாப் மற்றும் மொபைல் — ஒரே லாகின், அதே நற்சான்றுகள்.",
+  "platform.text": "Aetheris Markets WebTerminal, MetaTrader 5 டெஸ்க்டாப் மற்றும் மொபைல் — ஒரே லாகின், அதே நற்சான்றுகள்.",
   "platform.downloading": "MetaTrader 5 பதிவிறக்குகிறது",
   "platform.mt5Desktop": "MT5 டெஸ்க்டாப்",
 
   // Account types section
   "types.title": "கணக்கு வகைகள்",
-  "types.subtitle": "ஒவ்வொரு வகையிலும் அதே கருவிகள் மற்றும் AetherisMarkets Trader. உங்களுக்குப் பொருத்தமான விலை நிர்ணயம் மற்றும் பொசிஷன் பயன்முறையைத் தேர்வுசெய்யுங்கள்.",
+  "types.subtitle": "ஒவ்வொரு வகையிலும் அதே கருவிகள் மற்றும் Aetheris Trader. உங்களுக்குப் பொருத்தமான விலை நிர்ணயம் மற்றும் பொசிஷன் பயன்முறையைத் தேர்வுசெய்யுங்கள்.",
   "types.footer": "ஒவ்வொரு கணக்கிலும் எதிர்மறை பேலன்ஸ் பாதுகாப்பு · திறந்த பொசிஷன்கள் இல்லாதபோது மட்டுமே லீவரேஜை மாற்றலாம் · டெமோ பேலன்ஸ்களை ஒரு நாளில் சில முறை நிரப்பலாம்.",
   "compare.title": "கணக்கு வகைகளை ஒப்பிடுங்கள்",
   "compare.subtitle": "அதே கருவிகள், தளங்கள் மற்றும் பாதுகாப்பு — உங்கள் பாணிக்கு ஏற்ற விலை நிர்ணயத்தைத் தேர்வுசெய்யுங்கள்.",
@@ -152,7 +152,7 @@ const accounts: NsMessages<"accounts"> = {
   "mockFeature.pro.2": "முன்னுரிமை உதவி",
   "mockFeature.ecn.0": "0.0 பிப்ஸ் முதல் ரா ஸ்ப்ரெட்கள்",
   "mockFeature.ecn.1": "மார்க்கெட் எக்ஸிகியூஷன், ஆழமான லிக்விடிட்டி",
-  "mockFeature.ecn.2": "EA-கள் & ஸ்கால்ப்பிங்கிற்குச் சிறந்தது",
+  "mockFeature.ecn.2": "EA-களுக்குச் சிறந்தது",
   "mockFeature.cent.0": "USC இல் பேலன்ஸ்கள் (×100)",
   "mockFeature.cent.1": "மிகக் குறைந்த அபாயம், உண்மையான நிறைவேற்றங்கள்",
   "mockFeature.cent.2": "ஹெட்ஜிங் மட்டும்",
@@ -160,7 +160,7 @@ const accounts: NsMessages<"accounts"> = {
   // Account row and its actions menu
   "row.trade": "டிரேட்",
   "row.refill": "நிரப்பு",
-  "row.cantOpenTrader": "இந்தக் கணக்கை AetherisMarkets Trader இல் திறக்க முடியாது",
+  "row.cantOpenTrader": "இந்தக் கணக்கை Aetheris Trader இல் திறக்க முடியாது",
   "row.openPositions": { one: "{count} திறந்த பொசிஷன்", other: "{count} திறந்த பொசிஷன்கள்" },
   "row.pendingOrders": { one: "{count} பெண்டிங் ஆர்டர்", other: "{count} பெண்டிங் ஆர்டர்கள்" },
   "row.floating": "ஃப்ளோட்டிங்",
@@ -194,7 +194,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "சென்ட் கணக்கு (USC)",
   "fund.depositUsdt": "USDT டெபாசிட்",
   "fund.transferFromWallet": "வாலட்டிலிருந்து பரிமாற்று",
-  "fund.fromWallet": "உங்கள் AetherisMarkets வாலட்டிலிருந்து நிதியளிக்கப்படும்",
+  "fund.fromWallet": "உங்கள் Aetheris Markets வாலட்டிலிருந்து நிதியளிக்கப்படும்",
   "fund.text": "BNB Chain அல்லது TRON இல் USDT ஐ உங்கள் வாலட்டுக்கு டெபாசிட் செய்து, பின்னர் அதை இந்தக் கணக்கிற்கு உடனே பரிமாற்றுங்கள். USDT, USD இல் 1:1 ஆக வரவு வைக்கப்படும்.",
   "fund.textCent": "BNB Chain அல்லது TRON இல் USDT ஐ உங்கள் வாலட்டுக்கு டெபாசிட் செய்து, பின்னர் அதை இந்தக் கணக்கிற்கு உடனே பரிமாற்றுங்கள். USDT, USD இல் 1:1 ஆக வரவு வைக்கப்படும்; சென்ட் கணக்கில் USC இல் ×100 ஆகக் காட்டப்படும்.",
 
@@ -250,7 +250,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "ஸ்வாப்-இல்லாத (இஸ்லாமிய) கணக்கு",
   "wizard.swapFreeText": "இரவு ஸ்வாப்கள் இல்லை. சில கருவிகளில் 5 இரவுகளுக்குப் பிறகு நிலையான நிர்வாகக் கட்டணம் விதிக்கப்படலாம்.",
   "wizard.setPasswordTitle": "டிரேடிங் கடவுச்சொல்லை அமையுங்கள்",
-  "wizard.setPasswordSubtitle": "MT5 மற்றும் AetherisMarkets டெர்மினலுக்கான உங்கள் மாஸ்டர் கடவுச்சொல். இன்வெஸ்டர் (படிக்க-மட்டும்) கடவுச்சொல் உங்களுக்காக உருவாக்கப்படும்.",
+  "wizard.setPasswordSubtitle": "MT5 மற்றும் Aetheris Markets டெர்மினலுக்கான உங்கள் மாஸ்டர் கடவுச்சொல். இன்வெஸ்டர் (படிக்க-மட்டும்) கடவுச்சொல் உங்களுக்காக உருவாக்கப்படும்.",
   "wizard.agreeMock": "<client>கிளையன்ட் ஒப்பந்தம்</client> மற்றும் <risk>அபாய வெளிப்படுத்தல்</risk> ஆகியவற்றை ஏற்கிறேன்; CFD-களில் பணத்தை இழக்கும் அதிக அபாயம் உள்ளது என்பதைப் புரிந்துகொள்கிறேன்.",
   "wizard.clientAgreementOpened": "கிளையன்ட் ஒப்பந்தம் திறக்கப்பட்டது",
   "wizard.riskDisclosureOpened": "அபாய வெளிப்படுத்தல் திறக்கப்பட்டது",
@@ -283,10 +283,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "நிகழ்நேர விலைகளில் அபாயமின்றிப் பயிற்சி செய்யுங்கள்.",
   "kind.liveTextMock": "உண்மையான பணத்துடன் உண்மையான சந்தைகளில் டிரேட் செய்யுங்கள். உங்கள் USDT வாலட்டிலிருந்து உடனே நிதியளியுங்கள்.",
   "kind.demoTextMock": "நிகழ்நேர விலைகளில் மெய்நிகர் நிதியுடன் அபாயமின்றிப் பயிற்சி செய்யுங்கள்.",
-  "kind.live.point1": "AetherisMarkets-Live இல் உண்மையான எக்ஸிகியூஷன்",
+  "kind.live.point1": "Aetheris-Live இல் உண்மையான எக்ஸிகியூஷன்",
   "kind.live.point2": "பூஜ்ஜிய பேலன்ஸில் தொடங்கும்; உங்கள் வாலட்டிலிருந்து நிதியளிக்கப்படும்",
   "kind.live.point3": "லாகின் மற்றும் கடவுச்சொற்கள் உடனே வழங்கப்படும்",
-  "kind.live.mock1": "AetherisMarkets-Live சர்வர்களில் உண்மையான எக்ஸிகியூஷன்",
+  "kind.live.mock1": "Aetheris-Live சர்வர்களில் உண்மையான எக்ஸிகியூஷன்",
   "kind.live.mock2": "உடனடி USDT நிதியளிப்பு, USD க்கு 1:1",
   "kind.live.mock3": "எப்போது வேண்டுமானாலும் லாபத்தை எடுக்கலாம் (KYC க்குப் பிறகு)",
   "kind.demo.virtualFunds": "மெய்நிகர் நிதி (இயல்புநிலை {amount})",
@@ -302,12 +302,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Open account wizard: account created
   "created.title": "உங்கள் கணக்கு தயார்",
-  "created.liveText": "இது பூஜ்ஜிய பேலன்ஸில் தொடங்குகிறது. உங்கள் AetherisMarkets வாலட்டிலிருந்து நிதியளித்து, பின்னர் இந்த நற்சான்றுகளுடன் AetherisMarkets Trader இல் உள்நுழையுங்கள்.",
+  "created.liveText": "இது பூஜ்ஜிய பேலன்ஸில் தொடங்குகிறது. உங்கள் Aetheris Markets வாலட்டிலிருந்து நிதியளித்து, பின்னர் இந்த நற்சான்றுகளுடன் Aetheris Trader இல் உள்நுழையுங்கள்.",
   "created.demoText": "{amount} மெய்நிகர் நிதி நிரப்பப்பட்டுள்ளது.",
   "created.demoExpires": "டெர்மினல் லாகின் இல்லாமல் {days} நாட்களுக்குப் பிறகு காலாவதியாகும்.",
   "created.liveTextMock": "உங்கள் USDT வாலட்டிலிருந்து நிதியளித்து, சில வினாடிகளில் டிரேடிங்கைத் தொடங்குங்கள்.",
   "created.demoTextMock": "{amount} மெய்நிகர் நிதி நிரப்பப்பட்டுள்ளது. {days} நாட்களில் காலாவதியாகும்.",
-  "created.openInTrader": "AetherisMarkets Trader இல் திற",
+  "created.openInTrader": "Aetheris Trader இல் திற",
   "created.openTerminal": "டெர்மினலைத் திற",
   "created.viewAccount": "கணக்கைக் காண்க",
   "created.credentials": "லாகின் நற்சான்றுகள்",
@@ -328,7 +328,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "இந்த வகையின் அதிகபட்சக் கணக்குகளின் எண்ணிக்கையை அடைந்துவிட்டீர்கள்.",
   "error.invalid_leverage": "இந்தக் கணக்கின் குழுவிற்கு இந்த லீவரேஜ் கிடைக்காது.",
   "error.unavailable": "டிரேடிங் சேவை கிடைக்கவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்.",
-  "toast.openTraderFailed": "AetherisMarkets Trader ஐத் திறக்க முடியவில்லை",
+  "toast.openTraderFailed": "Aetheris Trader ஐத் திறக்க முடியவில்லை",
   "toast.exportStarted": "அறிக்கை ஏற்றுமதி தொடங்கியது",
   "toast.exportDesc": "#{login} · {kind} · CSV, நேரங்கள் UTC இல்",
   "export.trades": "டிரேடுகள்",
@@ -404,7 +404,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "மூடப்பட்ட கணக்கை உங்களால் மீட்டெடுக்க முடியாது. மீண்டும் தேவைப்படலாம் என்றால், அதற்குப் பதிலாக நீக்கவும் (காப்பகப்படுத்தவும்).",
   "close.blocked": "இந்தக் கணக்கை இப்போது மூட முடியாது",
   "close.finalTitle": "மூடுதல் இறுதியானது",
-  "close.final1": "டிரேடிங், பரிமாற்றங்கள் மற்றும் AetherisMarkets Trader உள்நுழைவு நிரந்தரமாக நின்றுவிடும்; லாகின் எண் மீண்டும் பயன்படுத்தப்படாது.",
+  "close.final1": "டிரேடிங், பரிமாற்றங்கள் மற்றும் Aetheris Trader உள்நுழைவு நிரந்தரமாக நின்றுவிடும்; லாகின் எண் மீண்டும் பயன்படுத்தப்படாது.",
   "close.final2": "அறிக்கைகளும் வரலாறும் கணக்குகள் › காப்பகப்படுத்தப்பட்டவை பகுதியில் தொடர்ந்து கிடைக்கும்.",
   "close.final3": "எங்கள் இணக்கக் குழு கோரிக்கையைப் பரிசீலித்து, மின்னஞ்சல் மற்றும் அறிவிப்புகள் வழியாகத் தெரிவிக்கும்.",
   "close.whyTitle": "இந்தக் கணக்கை ஏன் மூடுகிறீர்கள்?",
@@ -512,7 +512,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "செயலற்றது",
   "history.zip": "முழு வரலாற்றைப் பதிவிறக்கவும் (ZIP)",
 
-  // AetherisMarkets FX Options in trade history, positions, orders and exports
+  // Aetheris Markets FX Options in trade history, positions, orders and exports
   "opt.tag": "ஆப்ஷன்",
   "opt.call": "கால்",
   "opt.put": "புட்",
@@ -528,7 +528,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "ஆப்ஷன்கள்",
   "opt.emptyOptions": "இந்தக் காலகட்டத்தில் ஆப்ஷன் டிரேடுகள் இல்லை",
-  "opt.emptyOptionsText": "AetherisMarkets Trader இல் நீங்கள் வாங்கும் அல்லது விற்கும் ஆப்ஷன்கள், ஒவ்வொன்றும் எப்படி முடிந்தது என்பதுடன் இங்கே தோன்றும்: மூடப்பட்டது, காலாவதியானது அல்லது நாக்-அவுட் ஆனது.",
+  "opt.emptyOptionsText": "Aetheris Trader இல் நீங்கள் வாங்கும் அல்லது விற்கும் ஆப்ஷன்கள், ஒவ்வொன்றும் எப்படி முடிந்தது என்பதுடன் இங்கே தோன்றும்: மூடப்பட்டது, காலாவதியானது அல்லது நாக்-அவுட் ஆனது.",
   "opt.emptyCfd": "இந்தக் காலகட்டத்தில் CFD டிரேடுகள் இல்லை",
   "opt.truncated": "பொருந்தும் சமீபத்திய {count} டீல்கள் காட்டப்படுகின்றன. பழையவற்றைப் பார்க்க குறுகிய காலகட்டத்தைத் தேர்ந்தெடுக்கவும்.",
   // How a deal was closed
@@ -550,7 +550,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "ஆப்ஷன் செட்டில்மென்ட்",
   "ledgerKind.option_rebate": "மேக்கர் ரிபேட்",
 
-  // Products: an account trades CFDs or AetherisMarkets FX Options, never both
+  // Products: an account trades CFDs or Aetheris Markets FX Options, never both
   "label.product": "தயாரிப்பு",
   "product.cfd": "CFD",
   "product.options": "ஆப்ஷன்கள்",
@@ -563,7 +563,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "சார்ட்கள், ஒரே கிளிக் டிரேடிங் மற்றும் காப்பி டிரேடிங்",
   "product.optionsPoint1": "கால், புட், ஸ்ப்ரெட்கள் மற்றும் பேரியர் ஆப்ஷன்கள்",
   "product.optionsPoint2": "தினசரி, வாராந்திர மற்றும் மாதாந்திர காலாவதிகள்",
-  "product.optionsPoint3": "AetherisMarkets Trader நேரடியாக ஆப்ஷன் பயன்முறையில் திறக்கும்",
+  "product.optionsPoint3": "Aetheris Trader நேரடியாக ஆப்ஷன் பயன்முறையில் திறக்கும்",
   "product.cfdOnly": "இது CFD கணக்கு: ஆப்ஷன்கள் ஆப்ஷன் கணக்கில் டிரேட் செய்யப்படும்.",
   "product.optionsOnly": "இது ஆப்ஷன் கணக்கு: இதில் CFD டிரேடிங் கிடைக்காது.",
   "product.noOptionsAccount": "உங்களிடம் இன்னும் ஆப்ஷன் கணக்கு இல்லை. கிளையன்ட் ஏரியாவில் ஒன்றைத் திறக்கவும்.",

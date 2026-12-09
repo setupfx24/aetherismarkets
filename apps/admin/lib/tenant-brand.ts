@@ -11,7 +11,7 @@ const cache = new Map<string, { at: number; brand: TenantBrand | null }>();
 /** Refreshes in flight per host: metadata and the layout of one render share one gateway call. */
 const inflight = new Map<string, Promise<TenantBrand | null>>();
 
-/** Null when the gateway is unreachable: the app then shows the stock AetherisMarkets look. */
+/** Null when the gateway is unreachable: the app then shows the stock Aetheris Markets look. */
 export async function tenantBrand(host?: string): Promise<TenantBrand | null> {
   const key = host ?? (await requestHost()) ?? "";
   const hit = cache.get(key);

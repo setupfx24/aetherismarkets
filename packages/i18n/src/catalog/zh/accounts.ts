@@ -88,7 +88,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "开立您的第一个账户，开始交易。",
   "empty.noLive": "暂无真实账户",
   "empty.noDemo": "暂无模拟账户",
-  "empty.liveText": "立即开立真实账户，即时获取账号和密码。请通过您的 AetherisMarkets 钱包为其入金。",
+  "empty.liveText": "立即开立真实账户，即时获取账号和密码。请通过您的 Aetheris Markets 钱包为其入金。",
   "empty.demoText": "模拟账户提供虚拟资金并使用实时价格，让您无风险地练习。",
   "error.unavailableTitle": "交易账户不可用",
   "error.unavailableText": "无法连接到交易服务。您的账户和余额是安全的，请稍后重试。",
@@ -110,13 +110,13 @@ const accounts: NsMessages<"accounts"> = {
   // Platforms card (demo build)
   "platform.mt5Compatible": "兼容 MT5",
   "platform.title": "随时随地交易",
-  "platform.text": "AetherisMarkets WebTerminal、MetaTrader 5 桌面版和移动版——一个账号，同一套凭据。",
+  "platform.text": "Aetheris Markets WebTerminal、MetaTrader 5 桌面版和移动版——一个账号，同一套凭据。",
   "platform.downloading": "正在下载 MetaTrader 5",
   "platform.mt5Desktop": "MT5 桌面版",
 
   // Account types section
   "types.title": "账户类型",
-  "types.subtitle": "所有类型均提供相同的交易品种和 AetherisMarkets Trader。选择适合您的定价和持仓模式。",
+  "types.subtitle": "所有类型均提供相同的交易品种和 Aetheris Trader。选择适合您的定价和持仓模式。",
   "types.footer": "所有账户均享负余额保护 · 仅在无持仓时可更改杠杆 · 模拟账户余额每天可充值数次。",
   "compare.title": "比较账户类型",
   "compare.subtitle": "相同的交易品种、平台和保护——选择适合您交易风格的定价。",
@@ -152,7 +152,7 @@ const accounts: NsMessages<"accounts"> = {
   "mockFeature.pro.2": "优先支持",
   "mockFeature.ecn.0": "原始点差低至 0.0 点",
   "mockFeature.ecn.1": "市价执行，深度流动性",
-  "mockFeature.ecn.2": "最适合 EA 和剥头皮交易",
+  "mockFeature.ecn.2": "最适合 EA",
   "mockFeature.cent.0": "余额以 USC 计（×100）",
   "mockFeature.cent.1": "微小风险，真实成交",
   "mockFeature.cent.2": "仅限对冲",
@@ -160,7 +160,7 @@ const accounts: NsMessages<"accounts"> = {
   // Account row and its actions menu
   "row.trade": "交易",
   "row.refill": "充值",
-  "row.cantOpenTrader": "该账户无法在 AetherisMarkets Trader 中打开",
+  "row.cantOpenTrader": "该账户无法在 Aetheris Trader 中打开",
   "row.openPositions": { other: "{count} 个持仓" },
   "row.pendingOrders": { other: "{count} 个挂单" },
   "row.floating": "浮动盈亏",
@@ -194,7 +194,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "美分账户（USC）",
   "fund.depositUsdt": "入金 USDT",
   "fund.transferFromWallet": "从钱包转入",
-  "fund.fromWallet": "从您的 AetherisMarkets 钱包入金",
+  "fund.fromWallet": "从您的 Aetheris Markets 钱包入金",
   "fund.text": "通过 BNB Chain 或 TRON 将 USDT 存入您的钱包，然后即时转入此账户。USDT 按 1:1 以 USD 入账。",
   "fund.textCent": "通过 BNB Chain 或 TRON 将 USDT 存入您的钱包，然后即时转入此账户。USDT 按 1:1 以 USD 入账，在美分账户中以 USC ×100 显示。",
 
@@ -250,7 +250,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "免库存费（伊斯兰）账户",
   "wizard.swapFreeText": "无隔夜库存费。部分交易品种持仓超过 5 晚后可能收取固定管理费。",
   "wizard.setPasswordTitle": "设置交易密码",
-  "wizard.setPasswordSubtitle": "这是您用于 MT5 和 AetherisMarkets 终端的主密码。系统会为您生成投资者（只读）密码。",
+  "wizard.setPasswordSubtitle": "这是您用于 MT5 和 Aetheris Markets 终端的主密码。系统会为您生成投资者（只读）密码。",
   "wizard.agreeMock": "我同意<client>客户协议</client>和<risk>风险披露</risk>，并了解差价合约具有较高的亏损风险。",
   "wizard.clientAgreementOpened": "已打开客户协议",
   "wizard.riskDisclosureOpened": "已打开风险披露",
@@ -283,10 +283,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "基于实时价格无风险练习。",
   "kind.liveTextMock": "使用真实资金交易真实市场。从您的 USDT 钱包即时入金。",
   "kind.demoTextMock": "使用虚拟资金，基于实时价格无风险练习。",
-  "kind.live.point1": "在 AetherisMarkets-Live 上真实执行",
+  "kind.live.point1": "在 Aetheris-Live 上真实执行",
   "kind.live.point2": "初始余额为零；从您的钱包入金",
   "kind.live.point3": "账号和密码即时发放",
-  "kind.live.mock1": "在 AetherisMarkets-Live 服务器上真实执行",
+  "kind.live.mock1": "在 Aetheris-Live 服务器上真实执行",
   "kind.live.mock2": "USDT 即时入金，1:1 兑换 USD",
   "kind.live.mock3": "随时提取盈利（完成 KYC 后）",
   "kind.demo.virtualFunds": "虚拟资金（默认 {amount}）",
@@ -302,12 +302,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Open account wizard: account created
   "created.title": "您的账户已准备就绪",
-  "created.liveText": "账户初始余额为零。请通过您的 AetherisMarkets 钱包为其入金，然后使用这些凭据登录 AetherisMarkets Trader。",
+  "created.liveText": "账户初始余额为零。请通过您的 Aetheris Markets 钱包为其入金，然后使用这些凭据登录 Aetheris Trader。",
   "created.demoText": "已存入 {amount} 虚拟资金。",
   "created.demoExpires": "连续 {days} 天未登录终端将过期。",
   "created.liveTextMock": "从您的 USDT 钱包入金，几秒钟内即可开始交易。",
   "created.demoTextMock": "已存入 {amount} 虚拟资金。{days} 天后过期。",
-  "created.openInTrader": "在 AetherisMarkets Trader 中打开",
+  "created.openInTrader": "在 Aetheris Trader 中打开",
   "created.openTerminal": "打开终端",
   "created.viewAccount": "查看账户",
   "created.credentials": "登录凭据",
@@ -328,7 +328,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "您已达到此类账户的最大数量。",
   "error.invalid_leverage": "该杠杆不适用于此账户组。",
   "error.unavailable": "交易服务不可用。请稍后重试。",
-  "toast.openTraderFailed": "无法打开 AetherisMarkets Trader",
+  "toast.openTraderFailed": "无法打开 Aetheris Trader",
   "toast.exportStarted": "对账单导出已开始",
   "toast.exportDesc": "#{login} · {kind} · CSV，时间为 UTC",
   "export.trades": "交易",
@@ -404,7 +404,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "已关闭的账户您无法自行恢复。如果以后可能还需要，请改为删除（归档）。",
   "close.blocked": "此账户目前无法关闭",
   "close.finalTitle": "关闭后无法撤销",
-  "close.final1": "交易、转账和 AetherisMarkets Trader 登录将永久停止，登录号不会被再次使用。",
+  "close.final1": "交易、转账和 Aetheris Trader 登录将永久停止，登录号不会被再次使用。",
   "close.final2": "对账单和历史记录仍可在 账户 › 已归档 中查看。",
   "close.final3": "我们的合规团队会审核该申请，并通过电子邮件和站内通知告知您。",
   "close.whyTitle": "您为什么要关闭此账户？",
@@ -512,7 +512,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "不活跃",
   "history.zip": "下载完整历史记录（ZIP）",
 
-  // AetherisMarkets FX Options in trade history, positions, orders and exports
+  // Aetheris Markets FX Options in trade history, positions, orders and exports
   "opt.tag": "期权",
   "opt.call": "看涨",
   "opt.put": "看跌",
@@ -528,7 +528,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "期权",
   "opt.emptyOptions": "该期间内无期权交易",
-  "opt.emptyOptionsText": "您在 AetherisMarkets Trader 中买入或卖出的期权会显示在此处，并注明每笔的结束方式：已平仓、已到期或已敲出。",
+  "opt.emptyOptionsText": "您在 Aetheris Trader 中买入或卖出的期权会显示在此处，并注明每笔的结束方式：已平仓、已到期或已敲出。",
   "opt.emptyCfd": "该期间内无 CFD 交易",
   "opt.truncated": "显示最近 {count} 笔符合条件的成交。选择较短的期间以查看更早的成交。",
   // How a deal was closed
@@ -550,7 +550,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "期权结算",
   "ledgerKind.option_rebate": "做市商返佣",
 
-  // Products: an account trades CFDs or AetherisMarkets FX Options, never both
+  // Products: an account trades CFDs or Aetheris Markets FX Options, never both
   "label.product": "产品",
   "product.cfd": "CFD",
   "product.options": "期权",
@@ -563,7 +563,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "图表、一键交易和跟单交易",
   "product.optionsPoint1": "看涨、看跌、价差组合和障碍期权",
   "product.optionsPoint2": "每日、每周和每月到期",
-  "product.optionsPoint3": "直接以期权模式打开 AetherisMarkets Trader",
+  "product.optionsPoint3": "直接以期权模式打开 Aetheris Trader",
   "product.cfdOnly": "这是 CFD 账户：期权需在期权账户中交易。",
   "product.optionsOnly": "这是期权账户：无法在此账户交易 CFD。",
   "product.noOptionsAccount": "您还没有期权账户。请在客户专区开立一个。",

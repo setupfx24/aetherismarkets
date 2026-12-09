@@ -102,7 +102,7 @@ const accounts: NsMessages<"accounts"> = {
   "empty.openFirst": "افتح حسابك الأول لبدء التداول.",
   "empty.noLive": "لا توجد حسابات حقيقية بعد",
   "empty.noDemo": "لا توجد حسابات تجريبية بعد",
-  "empty.liveText": "افتح حسابًا حقيقيًا الآن واحصل على رقم الحساب وكلمات المرور فورًا. موّله من محفظة AetherisMarkets الخاصة بك.",
+  "empty.liveText": "افتح حسابًا حقيقيًا الآن واحصل على رقم الحساب وكلمات المرور فورًا. موّله من محفظة Aetheris Markets الخاصة بك.",
   "empty.demoText": "يأتي الحساب التجريبي بأموال افتراضية على الأسعار اللحظية، لتتدرّب دون مخاطرة.",
   "error.unavailableTitle": "حسابات التداول غير متاحة",
   "error.unavailableText": "تعذّر الوصول إلى خدمة التداول. حساباتك وأرصدتك في أمان؛ يرجى المحاولة مرة أخرى بعد قليل.",
@@ -124,13 +124,13 @@ const accounts: NsMessages<"accounts"> = {
   // Platforms card (demo build). WebTerminal is a product name.
   "platform.mt5Compatible": "متوافق مع MT5",
   "platform.title": "تداول من أي مكان",
-  "platform.text": "AetherisMarkets WebTerminal وMetaTrader 5 للكمبيوتر والجوال — رقم حساب واحد وبيانات الدخول نفسها.",
+  "platform.text": "Aetheris Markets WebTerminal وMetaTrader 5 للكمبيوتر والجوال — رقم حساب واحد وبيانات الدخول نفسها.",
   "platform.downloading": "جارٍ تنزيل MetaTrader 5",
   "platform.mt5Desktop": "MT5 للكمبيوتر",
 
   // Account types section on the accounts list
   "types.title": "أنواع الحسابات",
-  "types.subtitle": "الأدوات نفسها وAetherisMarkets Trader في كل الأنواع. اختر التسعير ونمط الصفقات الذي يناسبك.",
+  "types.subtitle": "الأدوات نفسها وAetheris Trader في كل الأنواع. اختر التسعير ونمط الصفقات الذي يناسبك.",
   "types.footer": "حماية من الرصيد السالب في كل حساب · يمكن تغيير الرافعة المالية فقط عند عدم وجود صفقات مفتوحة · يمكن إعادة تعبئة الأرصدة التجريبية بضع مرات يوميًا.",
   "compare.title": "مقارنة أنواع الحسابات",
   "compare.subtitle": "الأدوات والمنصات والحماية نفسها — اختر التسعير الذي يناسب أسلوبك.",
@@ -166,7 +166,7 @@ const accounts: NsMessages<"accounts"> = {
   "mockFeature.pro.2": "دعم ذو أولوية",
   "mockFeature.ecn.0": "سبريد خام من 0.0 نقطة",
   "mockFeature.ecn.1": "تنفيذ السوق، سيولة عميقة",
-  "mockFeature.ecn.2": "الأفضل للمستشارين الخبراء والسكالبينج",
+  "mockFeature.ecn.2": "الأفضل للمستشارين الخبراء",
   "mockFeature.cent.0": "الأرصدة بعملة USC (×100)",
   "mockFeature.cent.1": "مخاطر صغيرة، تنفيذ حقيقي",
   "mockFeature.cent.2": "التحوّط فقط",
@@ -174,7 +174,7 @@ const accounts: NsMessages<"accounts"> = {
   // Account row and its actions menu
   "row.trade": "تداول",
   "row.refill": "إعادة تعبئة",
-  "row.cantOpenTrader": "لا يمكن فتح هذا الحساب في AetherisMarkets Trader",
+  "row.cantOpenTrader": "لا يمكن فتح هذا الحساب في Aetheris Trader",
   "row.openPositions": {
     zero: "لا توجد صفقات مفتوحة",
     one: "صفقة مفتوحة واحدة",
@@ -230,7 +230,7 @@ const accounts: NsMessages<"accounts"> = {
   "fund.centAccount": "حساب سنت (USC)",
   "fund.depositUsdt": "إيداع USDT",
   "fund.transferFromWallet": "تحويل من المحفظة",
-  "fund.fromWallet": "يُموَّل من محفظة AetherisMarkets الخاصة بك",
+  "fund.fromWallet": "يُموَّل من محفظة Aetheris Markets الخاصة بك",
   "fund.text": "أودِع USDT عبر شبكة BNB Chain أو TRON في محفظتك، ثم حوّلها إلى هذا الحساب فورًا. تُضاف USDT بنسبة 1:1 بالدولار الأمريكي.",
   "fund.textCent": "أودِع USDT عبر شبكة BNB Chain أو TRON في محفظتك، ثم حوّلها إلى هذا الحساب فورًا. تُضاف USDT بنسبة 1:1 بالدولار الأمريكي، وتظهر ×100 بعملة USC في حساب السنت.",
 
@@ -300,7 +300,7 @@ const accounts: NsMessages<"accounts"> = {
   "wizard.swapFreeTitle": "حساب بدون سواب (إسلامي)",
   "wizard.swapFreeText": "بدون رسوم تبييت. قد تُطبّق رسوم إدارية ثابتة بعد 5 ليالٍ على بعض الأدوات.",
   "wizard.setPasswordTitle": "تعيين كلمة مرور التداول",
-  "wizard.setPasswordSubtitle": "كلمة المرور الرئيسية لمنصة MT5 ومنصة AetherisMarkets. يتم إنشاء كلمة مرور المستثمر (للقراءة فقط) لك.",
+  "wizard.setPasswordSubtitle": "كلمة المرور الرئيسية لمنصة MT5 ومنصة Aetheris Markets. يتم إنشاء كلمة مرور المستثمر (للقراءة فقط) لك.",
   "wizard.agreeMock": "أوافق على <client>اتفاقية العميل</client> و<risk>الإفصاح عن المخاطر</risk>، وأدرك أن عقود الفروقات تنطوي على مخاطر عالية لخسارة الأموال.",
   "wizard.clientAgreementOpened": "تم فتح اتفاقية العميل",
   "wizard.riskDisclosureOpened": "تم فتح الإفصاح عن المخاطر",
@@ -333,10 +333,10 @@ const accounts: NsMessages<"accounts"> = {
   "kind.demoText": "تدرّب دون مخاطرة على الأسعار اللحظية.",
   "kind.liveTextMock": "تداول في الأسواق الحقيقية بأموال حقيقية. موّل حسابك فورًا من محفظة USDT.",
   "kind.demoTextMock": "تدرّب دون مخاطرة بأموال افتراضية على الأسعار اللحظية.",
-  "kind.live.point1": "تنفيذ حقيقي على AetherisMarkets-Live",
+  "kind.live.point1": "تنفيذ حقيقي على Aetheris-Live",
   "kind.live.point2": "يبدأ برصيد صفري؛ ويُموَّل من محفظتك",
   "kind.live.point3": "إصدار رقم الحساب وكلمات المرور فورًا",
-  "kind.live.mock1": "تنفيذ حقيقي على خوادم AetherisMarkets-Live",
+  "kind.live.mock1": "تنفيذ حقيقي على خوادم Aetheris-Live",
   "kind.live.mock2": "تمويل فوري عبر USDT، بنسبة 1:1 مقابل USD",
   "kind.live.mock3": "اسحب أرباحك في أي وقت (بعد التحقق KYC)",
   "kind.demo.virtualFunds": "أموال افتراضية (افتراضيًا {amount})",
@@ -352,12 +352,12 @@ const accounts: NsMessages<"accounts"> = {
 
   // Open account wizard: account created
   "created.title": "حسابك جاهز",
-  "created.liveText": "يبدأ برصيد صفري. موّله من محفظة AetherisMarkets الخاصة بك، ثم سجّل الدخول إلى AetherisMarkets Trader باستخدام بيانات الدخول هذه.",
+  "created.liveText": "يبدأ برصيد صفري. موّله من محفظة Aetheris Markets الخاصة بك، ثم سجّل الدخول إلى Aetheris Trader باستخدام بيانات الدخول هذه.",
   "created.demoText": "مزوّد بمبلغ {amount} من الأموال الافتراضية.",
   "created.demoExpires": "ينتهي بعد {days} يومًا دون تسجيل دخول إلى المنصة.",
   "created.liveTextMock": "موّله من محفظة USDT وابدأ التداول خلال ثوانٍ.",
   "created.demoTextMock": "مزوّد بمبلغ {amount} من الأموال الافتراضية. ينتهي خلال {days} يومًا.",
-  "created.openInTrader": "فتح في AetherisMarkets Trader",
+  "created.openInTrader": "فتح في Aetheris Trader",
   "created.openTerminal": "فتح المنصة",
   "created.viewAccount": "عرض الحساب",
   "created.credentials": "بيانات الدخول",
@@ -378,7 +378,7 @@ const accounts: NsMessages<"accounts"> = {
   "error.account_limit": "لقد بلغت الحد الأقصى لعدد الحسابات من هذا النوع.",
   "error.invalid_leverage": "هذه الرافعة المالية غير متاحة لمجموعة الحساب.",
   "error.unavailable": "خدمة التداول غير متاحة. يرجى المحاولة مرة أخرى بعد قليل.",
-  "toast.openTraderFailed": "تعذّر فتح AetherisMarkets Trader",
+  "toast.openTraderFailed": "تعذّر فتح Aetheris Trader",
   "toast.exportStarted": "بدأ تصدير الكشف",
   "toast.exportDesc": "#{login} · {kind} · CSV، الأوقات بتوقيت UTC",
   "export.trades": "الصفقات",
@@ -461,7 +461,7 @@ const accounts: NsMessages<"accounts"> = {
   "close.subtitle": "لا يمكنك استعادة الحساب المغلق. إذا كنت قد تحتاج إليه مجددًا، فاحذفه (أرشفه) بدلًا من ذلك.",
   "close.blocked": "لا يمكن إغلاق هذا الحساب الآن",
   "close.finalTitle": "الإغلاق نهائي",
-  "close.final1": "يتوقف التداول والتحويلات وتسجيل الدخول إلى AetherisMarkets Trader بشكل دائم، ولا يُعاد استخدام رقم الحساب أبدًا.",
+  "close.final1": "يتوقف التداول والتحويلات وتسجيل الدخول إلى Aetheris Trader بشكل دائم، ولا يُعاد استخدام رقم الحساب أبدًا.",
   "close.final2": "تبقى كشوف الحساب والسجل متاحة ضمن الحسابات › المؤرشفة.",
   "close.final3": "يراجع فريق الامتثال لدينا الطلب ويُعلمك عبر البريد الإلكتروني وفي إشعاراتك.",
   "close.whyTitle": "لماذا تغلق هذا الحساب؟",
@@ -569,7 +569,7 @@ const accounts: NsMessages<"accounts"> = {
   "dormant.chip": "غير نشط",
   "history.zip": "تنزيل السجل الكامل (ZIP)",
 
-  // AetherisMarkets FX Options in trade history, positions, orders and exports
+  // Aetheris Markets FX Options in trade history, positions, orders and exports
   "opt.tag": "خيار",
   "opt.call": "خيار شراء",
   "opt.put": "خيار بيع",
@@ -585,7 +585,7 @@ const accounts: NsMessages<"accounts"> = {
   "opt.filter.cfd": "CFD",
   "opt.filter.options": "الخيارات",
   "opt.emptyOptions": "لا توجد صفقات خيارات في هذه الفترة",
-  "opt.emptyOptionsText": "تظهر هنا الخيارات التي تشتريها أو تبيعها في AetherisMarkets Trader، مع طريقة انتهاء كل منها: أُغلق أو انتهت صلاحيته أو أُلغي عند الحاجز.",
+  "opt.emptyOptionsText": "تظهر هنا الخيارات التي تشتريها أو تبيعها في Aetheris Trader، مع طريقة انتهاء كل منها: أُغلق أو انتهت صلاحيته أو أُلغي عند الحاجز.",
   "opt.emptyCfd": "لا توجد صفقات CFD في هذه الفترة",
   "opt.truncated": "يُعرض أحدث {count} عملية مطابقة. اختر فترة أقصر لرؤية العمليات الأقدم.",
   // How a deal was closed
@@ -607,7 +607,7 @@ const accounts: NsMessages<"accounts"> = {
   "ledgerKind.option_settlement": "تسوية خيار",
   "ledgerKind.option_rebate": "خصم صانع السوق",
 
-  // Products: an account trades CFDs or AetherisMarkets FX Options, never both
+  // Products: an account trades CFDs or Aetheris Markets FX Options, never both
   "label.product": "المنتج",
   "product.cfd": "CFD",
   "product.options": "الخيارات",
@@ -620,7 +620,7 @@ const accounts: NsMessages<"accounts"> = {
   "product.cfdPoint3": "رسوم بيانية وتداول بنقرة واحدة ونسخ التداول",
   "product.optionsPoint1": "خيارات الشراء والبيع (Calls وPuts) والسبريد وخيارات الحاجز",
   "product.optionsPoint2": "انتهاءات يومية وأسبوعية وشهرية",
-  "product.optionsPoint3": "يفتح AetherisMarkets Trader مباشرةً في وضع الخيارات",
+  "product.optionsPoint3": "يفتح Aetheris Trader مباشرةً في وضع الخيارات",
   "product.cfdOnly": "هذا حساب CFD: تُتداول الخيارات على حساب الخيارات.",
   "product.optionsOnly": "هذا حساب خيارات: تداول عقود الفروقات غير متاح عليه.",
   "product.noOptionsAccount": "ليس لديك حساب خيارات بعد. افتح حسابًا من منطقة العملاء.",

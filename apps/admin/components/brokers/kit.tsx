@@ -113,8 +113,8 @@ export function RangeSlider({ value, onChange, min = 0, max = 100, step = 5, cla
   return (
     <div className={cn("relative h-5 w-full", disabled && "opacity-40", className)}>
       <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-surface-3" />
-      <div className="absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#b8330f] via-ember to-ember-2 shadow-[0_0_12px_-2px_rgba(255,90,31,.7)]" style={{ width: `${pct}%` }} />
-      <div className="pointer-events-none absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-ember shadow-[0_0_0_4px_rgba(255,90,31,.18),0_2px_8px_rgba(0,0,0,.5)]" style={{ left: `${pct}%` }} />
+      <div className="absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[var(--k-ember)] via-ember to-ember-2 shadow-[0_0_12px_-2px_rgba(var(--k-ember-rgb),.7)]" style={{ width: `${pct}%` }} />
+      <div className="pointer-events-none absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-ember shadow-[0_0_0_4px_rgba(var(--k-ember-rgb),.18),0_2px_8px_rgba(0,0,0,.5)]" style={{ left: `${pct}%` }} />
       <input
         type="range"
         min={min}

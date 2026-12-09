@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
+// Aetheris Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
 const order: NsMessages<"order"> = {
   // Order types (ticket type switcher)
   "type.market": "Thị trường",
@@ -269,9 +269,9 @@ const order: NsMessages<"order"> = {
 
   // Specification / About dialogs
   "spec.title": "Thông số kỹ thuật · {symbol}",
-  "about.title": "Giới thiệu AetherisMarkets Trader",
+  "about.title": "Giới thiệu Aetheris Trader",
   "about.version": "Phiên bản {version} · bản dựng {build} · Web x64",
-  "about.text": "Phòng giao dịch đa tài sản của AetherisMarkets Global Markets. Báo giá được truyền từ cổng giá AetherisMarkets; giờ máy chủ là GMT+3.",
+  "about.text": "Phòng giao dịch đa tài sản của Aetheris Global Markets. Báo giá được truyền từ cổng giá Aetheris Markets; giờ máy chủ là GMT+3.",
 
   // Rejection reasons (MT5 journal wording)
   "reject.market_closed": "Thị trường đóng cửa",

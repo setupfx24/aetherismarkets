@@ -47,7 +47,7 @@ const fmtDay = (iso: string) => {
   const d = new Date(Date.parse(iso) + 3 * 3600000);
   return `${String(d.getUTCDate()).padStart(2, "0")} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 };
-const COLORS = ["var(--k-ember)", "var(--k-ember-2)", "#e9b949", "#22c55e", "#38bdf8", "#a1a1aa"];
+const COLORS = ["var(--k-ember)", "var(--k-ember-2)", "var(--k-gold)", "#22c55e", "#38bdf8", "#a1a1aa"];
 
 /* ------------------------------------------------------------------ */
 /* Copy subscriptions                                                  */

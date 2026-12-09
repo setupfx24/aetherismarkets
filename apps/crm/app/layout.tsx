@@ -10,14 +10,14 @@ import { getI18n } from "@aetherismarkets/i18n/server";
 import { tenantBrand } from "@/lib/tenant-config";
 import "./globals.css";
 
-// The broker brand of the visitor's host (gateway tenant_domains); AetherisMarkets keeps its stock look.
+// The broker brand of the visitor's host (gateway tenant_domains); Aetheris Markets keeps its stock look.
 export async function generateMetadata(): Promise<Metadata> {
   const b = await tenantBrand();
-  const name = isCustomBrand(b) ? b.name : "AetherisMarkets";
+  const name = isCustomBrand(b) ? b.name : "Aetheris Markets";
   return {
     title: { default: `${name} — Client Area`, template: `%s · ${name}` },
     description: `Trade Forex, Metals, Indices, Crypto and Stocks with ${name}.`,
-    icons: { icon: isCustomBrand(b) && b.logo_url ? b.logo_url : "/assets/brand/aetherismarkets-mark-192.png" },
+    icons: { icon: isCustomBrand(b) && b.logo_url ? b.logo_url : "/assets/brand/aetheris-mark-192.png" },
   };
 }
 

@@ -90,7 +90,7 @@ A **down-and-out call** works the other way round. With a barrier at 1.1600, the
 ## How Aetheris Markets watches the barrier
 
 - The barrier is monitored **continuously**, not only at the close or at the cut. One touch at any moment is enough.
-- It is checked against the underlying's **mid price**, halfway between bid and ask. Aetheris Markets Trader charts normally plot the bid, so the mid can touch an up-barrier while the bid line on your chart is still half a spread below it.
+- It is checked against the underlying's **mid price**, halfway between bid and ask. Aetheris Trader charts normally plot the bid, so the mid can touch an up-barrier while the bid line on your chart is still half a spread below it.
 - Monitoring runs from the moment you open the trade until the cut.
 - A knock-out is final. The position is closed at zero value immediately and cannot be revived.
 

@@ -56,7 +56,7 @@ Crude oil is the world's most important commodity. It fuels transport, feeds pla
 
 They usually move in the same direction. The **Brent-WTI spread**, typically a few dollars with Brent above WTI, widens or narrows with US production, pipeline and export capacity, and events in the Middle East or Europe. A supply shock in a shipping lane tends to affect Brent first; a problem at US storage hubs affects WTI first.
 
-> **Note:** Oil CFDs are commonly based on futures contracts, which expire monthly. Depending on how the symbol is built, your position may be subject to a roll adjustment or the symbol may track a specific contract month. Check the contract specification in Aetheris Markets Trader, including contract size, before trading.
+> **Note:** Oil CFDs are commonly based on futures contracts, which expire monthly. Depending on how the symbol is built, your position may be subject to a roll adjustment or the symbol may track a specific contract month. Check the contract specification in Aetheris Trader, including contract size, before trading.
 
 ## What drives the price
 

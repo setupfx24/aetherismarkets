@@ -73,7 +73,7 @@ Because prices come from different providers, EURUSD can differ by a fraction of
 
 ## The trading day in sessions
 
-FX follows the sun. As one financial centre closes, another opens. Aetheris Markets Trader shows time in **server time** (GMT+2 in winter, GMT+3 when the US is on daylight saving). This offset is chosen so that 00:00 server time always equals 17:00 in New York, the traditional end of the FX day. The market opens for the week at Monday 00:00 server time and closes on Friday at the New York close.
+FX follows the sun. As one financial centre closes, another opens. Aetheris Trader shows time in **server time** (GMT+2 in winter, GMT+3 when the US is on daylight saving). This offset is chosen so that 00:00 server time always equals 17:00 in New York, the traditional end of the FX day. The market opens for the week at Monday 00:00 server time and closes on Friday at the New York close.
 
 | Session | Approximate server time | Character |
 |---|---|---|
@@ -130,6 +130,6 @@ The session changes three practical things.
 
 - **Trading majors in dead hours by default.** Entering EURUSD at 01:00 server time means paying wider spreads for a market that often does little.
 - **Forgetting daylight-saving changes.** Session times in your local clock move twice a year. Server time is designed to stay aligned with New York, which is why it is the better reference.
-- **Treating all pairs the same.** AUDUSD and USDJPY can be more active in Asian hours than EURUSD; exotic pairs like USDINR may have restricted trading hours. Always check the symbol's trading hours in Aetheris Markets Trader.
+- **Treating all pairs the same.** AUDUSD and USDJPY can be more active in Asian hours than EURUSD; exotic pairs like USDINR may have restricted trading hours. Always check the symbol's trading hours in Aetheris Trader.
 
-Open a demo account in Aetheris Markets Trader and watch one major pair through a full day: note the spread and candle size in each session.
+Open a demo account in Aetheris Trader and watch one major pair through a full day: note the spread and candle size in each session.

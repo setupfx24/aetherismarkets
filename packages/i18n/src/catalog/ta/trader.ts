@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader (apps/terminal): MT5-style web terminal shell, login and mobile layout.
+// Aetheris Trader (apps/terminal): MT5-style web terminal shell, login and mobile layout.
 const trader: NsMessages<"trader"> = {
   // Shared shell words
   clientArea: "கிளையன்ட் ஏரியா",
@@ -129,7 +129,7 @@ const trader: NsMessages<"trader"> = {
   "menu.keyboardShortcuts": "விசைப்பலகைக் குறுக்குவழிகள்",
   "menu.helpTopics": "உதவித் தலைப்புகள்",
   "menu.contactSupport": "உதவிக் குழுவைத் தொடர்புகொள்",
-  "menu.about": "AetherisMarkets Trader பற்றி",
+  "menu.about": "Aetheris Trader பற்றி",
   "options.title": "விருப்பங்கள்",
   "options.trading": "வர்த்தகம்",
   "options.appearance": "தோற்றம்",
@@ -163,7 +163,7 @@ const trader: NsMessages<"trader"> = {
   "guest.noAccount": "டிரேடிங் கணக்கு இல்லை",
   "guest.liveData": "லைவ் சந்தைத் தரவு",
   "guest.cardHeader": "விருந்தினர் · சார்ட்கள் மற்றும் விலைகள்",
-  "guest.cardText": "சார்ட்கள், இண்டிகேட்டர்கள், வரைபடங்கள், அலர்ட்கள் மற்றும் சிம்பல் விவரங்கள் லைவ் AetherisMarkets சந்தைத் தரவில் இயங்குகின்றன. டிரேட் செய்ய உங்கள் டிரேடிங் கணக்குடன் உள்நுழையுங்கள், அல்லது கிளையன்ட் ஏரியாவில் ஒன்றைத் திறங்கள்.",
+  "guest.cardText": "சார்ட்கள், இண்டிகேட்டர்கள், வரைபடங்கள், அலர்ட்கள் மற்றும் சிம்பல் விவரங்கள் லைவ் Aetheris Markets சந்தைத் தரவில் இயங்குகின்றன. டிரேட் செய்ய உங்கள் டிரேடிங் கணக்குடன் உள்நுழையுங்கள், அல்லது கிளையன்ட் ஏரியாவில் ஒன்றைத் திறங்கள்.",
 
   // Notifications bell
   "notifications.title": "அறிவிப்புகள்",
@@ -271,7 +271,7 @@ const trader: NsMessages<"trader"> = {
   "login.serverTime": "சர்வர் நேரம் GMT+3",
   "login.notice.expired": "உங்கள் அமர்வு காலாவதியானது. மீண்டும் உள்நுழையுங்கள்.",
   "login.notice.expiredFor": "{login} க்கான உங்கள் அமர்வு காலாவதியானது. மீண்டும் உள்நுழையுங்கள்.",
-  "login.notice.ssoExpired": "அந்த உள்நுழைவு இணைப்பு காலாவதியானது அல்லது ஏற்கனவே பயன்படுத்தப்பட்டது. கிளையன்ட் ஏரியாவிலிருந்து AetherisMarkets Trader ஐ மீண்டும் திறங்கள், அல்லது கீழே உள்நுழையுங்கள்.",
+  "login.notice.ssoExpired": "அந்த உள்நுழைவு இணைப்பு காலாவதியானது அல்லது ஏற்கனவே பயன்படுத்தப்பட்டது. கிளையன்ட் ஏரியாவிலிருந்து Aetheris Trader ஐ மீண்டும் திறங்கள், அல்லது கீழே உள்நுழையுங்கள்.",
   "login.notice.ssoFailed": "கிளையன்ட் ஏரியாவிலிருந்து உள்நுழைவு தோல்வியடைந்தது. கீழே உள்நுழையுங்கள்.",
   "login.error.invalid": "தவறான கணக்கு அல்லது கடவுச்சொல்.",
   "login.error.locked": "அதிகமான தோல்வி முயற்சிகள். இந்த லாகின் 15 நிமிடங்களுக்குப் பூட்டப்பட்டுள்ளது.",
@@ -294,9 +294,9 @@ const trader: NsMessages<"trader"> = {
   "mobile.tab.history": "வரலாறு",
   "mobile.tab.account": "கணக்கு",
   "mobile.guestSubtitle": "லைவ் சந்தைத் தரவு · டிரேடிங் கணக்கு இல்லை",
-  "mobile.guestTrade": "AetherisMarkets கணக்கிலிருந்து டிரேட் செய்ததும் பொசிஷன்கள், ஆர்டர்கள், பேலன்ஸ் மற்றும் மார்ஜின் இங்கே தோன்றும். சார்ட்களும் விலைகளும் இப்போதே செயல்படும்.",
+  "mobile.guestTrade": "Aetheris Markets கணக்கிலிருந்து டிரேட் செய்ததும் பொசிஷன்கள், ஆர்டர்கள், பேலன்ஸ் மற்றும் மார்ஜின் இங்கே தோன்றும். சார்ட்களும் விலைகளும் இப்போதே செயல்படும்.",
   "mobile.guestHistory": "டிரேடிங் கணக்கில் உள்நுழைந்ததும் உங்கள் மூடிய டிரேடுகள் இங்கே பட்டியலிடப்படும்.",
-  "mobile.guestAccountText": "டிரேட் செய்ய டிரேடிங் கணக்கில் உள்நுழையுங்கள். சார்ட்கள், இண்டிகேட்டர்கள், வரைபடங்கள் மற்றும் அலர்ட்கள் இப்போதே லைவ் AetherisMarkets சந்தைத் தரவில் இயங்குகின்றன.",
+  "mobile.guestAccountText": "டிரேட் செய்ய டிரேடிங் கணக்கில் உள்நுழையுங்கள். சார்ட்கள், இண்டிகேட்டர்கள், வரைபடங்கள் மற்றும் அலர்ட்கள் இப்போதே லைவ் Aetheris Markets சந்தைத் தரவில் இயங்குகின்றன.",
   "mobile.watchSegment": "வாட்ச்லிஸ்ட் பிரிவு",
   "mobile.noFavourites": "இன்னும் பிடித்தவை இல்லை.",
   "mobile.noSymbols": "பொருந்தும் சிம்பல்கள் இல்லை.",
@@ -324,14 +324,14 @@ const trader: NsMessages<"trader"> = {
   "copyBanner.textNoName": "காப்பி கணக்கு — டிரேடுகளை நீங்கள் காப்பி செய்யும் மாஸ்டர் நிர்வகிக்கிறார்; P&L-ஐ இங்கே பார்க்கலாம்.",
   "copyBanner.manage": "Client Area-வில் காப்பியை நிர்வகிக்கவும்",
 
-  // ---- AetherisMarkets FX Options workspace (CFD | Options switch in AetherisMarkets Trader; components/options/*) ----
-  // Keep "AetherisMarkets FX Options", "Claude", tickers (EURUSD), "IV", "ATM", "OTM", "ITM", "P&L", "USD", "UTC", "GTC" and the
+  // ---- Aetheris Markets FX Options workspace (CFD | Options switch in Aetheris Trader; components/options/*) ----
+  // Keep "Aetheris Markets FX Options", "Claude", tickers (EURUSD), "IV", "ATM", "OTM", "ITM", "P&L", "USD", "UTC", "GTC" and the
   // Greek letters (Δ Γ Θ) as they are. Premiums are in USD per contract; "pips" are price points of the underlying.
   "opt.mode.label": "டிரேடிங் முறை",
   "opt.mode.cfd": "CFD",
   "opt.mode.options": "ஆப்ஷன்கள்",
   "opt.mode.cfdHint": "CFD டிரேடிங்: சார்ட்கள், மார்க்கெட் வாட்ச் மற்றும் ஆர்டர் பேனல்",
-  "opt.mode.optionsHint": "AetherisMarkets FX Options: ஆப்ஷன் செயின், உத்திகள் மற்றும் பேஆஃப்",
+  "opt.mode.optionsHint": "Aetheris Markets FX Options: ஆப்ஷன் செயின், உத்திகள் மற்றும் பேஆஃப்",
   "opt.call": "கால்",
   "opt.put": "புட்",
   "opt.calls": "கால்கள்",
@@ -500,7 +500,7 @@ const trader: NsMessages<"trader"> = {
 
   // Module not open yet / price server down
   "opt.soon.title": "ஆப்ஷன்கள் விரைவில் அறிமுகம்",
-  "opt.soon.text": "இந்தக் கணக்கில் AetherisMarkets FX Options இன்னும் திறக்கப்படவில்லை. திறந்தவுடன், ஆப்ஷன் செயின் இங்கே தோன்றும்.",
+  "opt.soon.text": "இந்தக் கணக்கில் Aetheris Markets FX Options இன்னும் திறக்கப்படவில்லை. திறந்தவுடன், ஆப்ஷன் செயின் இங்கே தோன்றும்.",
   "opt.soon.point1": "ஃபாரெக்ஸ், தங்கம், வெள்ளி மற்றும் எண்ணெய் மீது கால் மற்றும் புட்",
   "opt.soon.point2": "தினசரி, வாராந்திர மற்றும் மாதாந்திரக் காலாவதிகள், USD இல் ரொக்கமாக செட்டில்மென்ட்",
   "opt.soon.point3": "வாங்குபவராக, நீங்கள் செலுத்தும் பிரீமியத்தை விட அதிகமாக ஒருபோதும் இழக்க முடியாது",
@@ -645,14 +645,14 @@ const trader: NsMessages<"trader"> = {
 
   // Public option chain page (/options/chain/EURUSD)
   "opt.public.brand": "ஆப்ஷன் செயின்",
-  "opt.public.kicker": "AetherisMarkets FX Options",
+  "opt.public.kicker": "Aetheris Markets FX Options",
   "opt.public.title": "{name} ஆப்ஷன் செயின்",
   "opt.public.subtitle": "தினசரி, வாராந்திர மற்றும் மாதாந்திரக் காலாவதிகளுக்கான லைவ் கால்களும் புட்களும்: ஒரு ஒப்பந்தத்துக்கு USD இல் Bid மற்றும் Ask, இம்ப்ளைடு வோலட்டிலிட்டி, டெல்டா, இன் தி மணி வாய்ப்பு மற்றும் பிரேக்ஈவன். ஐரோப்பிய ஆப்ஷன்கள், USD இல் ரொக்கமாக செட்டில் செய்யப்படும்.",
   "opt.public.trade": "{u} ஆப்ஷன்களை டிரேட் செய்",
   "opt.public.atmStraddle": "ATM ஸ்ட்ராடில்",
-  "opt.public.soonText": "பொது ஆப்ஷன் செயின் AetherisMarkets FX Options உடன் திறக்கப்படும். முதல் நாளிலிருந்தே தயாராக இருக்க ஒரு கணக்கைத் திறங்கள்.",
+  "opt.public.soonText": "பொது ஆப்ஷன் செயின் Aetheris Markets FX Options உடன் திறக்கப்படும். முதல் நாளிலிருந்தே தயாராக இருக்க ஒரு கணக்கைத் திறங்கள்.",
   "opt.public.ctaTitle": "இந்த செயினை டிரேட் செய்யுங்கள்.",
-  "opt.public.ctaText": "இங்குள்ள எந்த ஆப்ஷனையும் வாங்க அல்லது விற்க, உத்திகளை உருவாக்க மற்றும் உங்கள் பேஆஃப்பைப் பார்க்க AetherisMarkets Trader இல் உள்நுழையுங்கள்.",
+  "opt.public.ctaText": "இங்குள்ள எந்த ஆப்ஷனையும் வாங்க அல்லது விற்க, உத்திகளை உருவாக்க மற்றும் உங்கள் பேஆஃப்பைப் பார்க்க Aetheris Trader இல் உள்நுழையுங்கள்.",
   "opt.public.howTitle": "செயினை எப்படிப் படிப்பது",
   "opt.public.how1": "விலை ஸ்ட்ரைக்குக்கு மேல் முடிந்தால் கால்கள் பணம் செலுத்தும், கீழே முடிந்தால் புட்கள்.",
   "opt.public.how2": "Bid என்பது நீங்கள் விற்கும்போது பெறுவது, Ask என்பது நீங்கள் வாங்கும்போது செலுத்துவது; இரண்டும் ஒரு ஒப்பந்தத்துக்கு USD இல்.",
@@ -684,11 +684,11 @@ const trader: NsMessages<"trader"> = {
   "opt.m.chain": "செயின்",
   "opt.m.positions": "பொசிஷன்கள்",
 
-  // ---- Options ORDER BOOK (docs/OPTIONS-EXCHANGE.md): clients trade with each other and with the AetherisMarkets market maker (MM)
-  // on a price-time order book. Keep GTC, IOC, FOK, GTD, RFQ and MM as they are; "AetherisMarkets" is a brand name.
+  // ---- Options ORDER BOOK (docs/OPTIONS-EXCHANGE.md): clients trade with each other and with the Aetheris Markets market maker (MM)
+  // on a price-time order book. Keep GTC, IOC, FOK, GTD, RFQ and MM as they are; "Aetheris Markets" is a brand name.
   "opt.book.tab": "புக்",
   "opt.book.badge": "புக்",
-  "opt.book.badgeHint": "விலைகள் ஆர்டர் புக்கிலிருந்து வருகின்றன: பிற கிளையன்ட்களின் மற்றும் AetherisMarkets மார்க்கெட் மேக்கரின் ஆர்டர்கள், அனைவருக்கும் ஒரே விதிகளின் கீழ்.",
+  "opt.book.badgeHint": "விலைகள் ஆர்டர் புக்கிலிருந்து வருகின்றன: பிற கிளையன்ட்களின் மற்றும் Aetheris Markets மார்க்கெட் மேக்கரின் ஆர்டர்கள், அனைவருக்கும் ஒரே விதிகளின் கீழ்.",
   "opt.book.size": { one: "{count} ஒப்பந்தம்", other: "{count} ஒப்பந்தங்கள்" },
   "opt.book.noOffers": "ஆஃபர்கள் இல்லை",
   "opt.book.noBids": "Bid-கள் இல்லை",
@@ -757,7 +757,7 @@ const trader: NsMessages<"trader"> = {
   "opt.bt.needPrice": "லிமிட் விலையை உள்ளிடவும்.",
   "opt.bt.needGtd": "ஆர்டர் எதுவரை புக்கில் இருக்க வேண்டும் என்பதைத் தேர்வுசெய்யவும்.",
   "opt.bt.needTrigger": "டிரிகர் விலையை உள்ளிடவும்.",
-  "opt.bt.bookOff": "ஆர்டர் புக் இப்போது கிடைக்கவில்லை: விலைகளும் ஆர்டர்களும் மீண்டும் AetherisMarkets விலைகளுக்குத் திரும்பியுள்ளன.",
+  "opt.bt.bookOff": "ஆர்டர் புக் இப்போது கிடைக்கவில்லை: விலைகளும் ஆர்டர்களும் மீண்டும் Aetheris Markets விலைகளுக்குத் திரும்பியுள்ளன.",
   "opt.bt.pv.fillsNow": "இப்போது நிரப்பப்படும்",
   "opt.bt.pv.fillsAt": "{total} இல் {n}, சராசரி {price}",
   "opt.bt.pv.none": "இந்த விலையில் எதுவும் இல்லை",
@@ -846,7 +846,7 @@ const trader: NsMessages<"trader"> = {
   "opt.rfq.title": "கோட் கோரிக்கை",
   "opt.rfq.request": "கோட் கோரு",
   "opt.rfq.again": "புதிய கோட் கோரு",
-  "opt.rfq.note": "முழு உத்தியும் ஒன்றாக டிரேட் ஆகும்: AetherisMarkets மார்க்கெட் மேக்கர் ஒரு நிகர விலையை கோட் செய்யும், அனைத்து லெக்குகளும் ஒன்றாக நிரப்பப்படும் அல்லது எதுவும் நிரப்பப்படாது.",
+  "opt.rfq.note": "முழு உத்தியும் ஒன்றாக டிரேட் ஆகும்: Aetheris Markets மார்க்கெட் மேக்கர் ஒரு நிகர விலையை கோட் செய்யும், அனைத்து லெக்குகளும் ஒன்றாக நிரப்பப்படும் அல்லது எதுவும் நிரப்பப்படாது.",
   "opt.rfq.builderNote": "உத்திகள் கோட் கோரிக்கை (RFQ) மூலம் டிரேட் ஆகும்: ஒரே நிகர விலை, அனைத்து லெக்குகளும் ஒன்றாக.",
   "opt.rfq.size": "அளவு: {n} × உத்தி",
   "opt.rfq.waiting": "கோட்டுக்காகக் காத்திருக்கிறது…",
@@ -857,17 +857,17 @@ const trader: NsMessages<"trader"> = {
   "opt.rfq.validFor": "{s} வினாடி செல்லுபடி",
   "opt.rfq.refreshing": "புதிய கோட்…",
   "opt.rfq.from": "{who} வழங்கிய கோட்",
-  "opt.rfq.aetherismarketsMm": "AetherisMarkets மார்க்கெட் மேக்கர்",
+  "opt.rfq.aetherismarketsMm": "Aetheris Markets மார்க்கெட் மேக்கர்",
   "opt.rfq.openFor": "கோரிக்கை {s} வினாடி திறந்திருக்கும்",
   "opt.rfq.expired": "கோரிக்கை காலாவதியானது.",
   "opt.rfq.toast.filled": "உத்தி நிரப்பப்பட்டது",
   "opt.rfq.toast.desc": { one: "{count} லெக் நிரப்பப்பட்டது · நிகரம் {price} USD", other: "{count} லெக்குகள் ஒன்றாக நிரப்பப்பட்டன · நிகரம் {price} USD" },
-  "opt.rfq.aetherismarketsQuoted": "AetherisMarkets கோட் செய்தது (ஆர்டர் புக் அல்ல)",
-  "opt.rfq.aetherismarketsQuotedHint": "பேரியர் ஆப்ஷன்கள் ஆர்டர் புக்கில் பட்டியலிடப்படவில்லை: AetherisMarkets அவற்றை மாடல் விலையுடன் ஒரு ஸ்ப்ரெட் சேர்த்து கோட் செய்கிறது.",
+  "opt.rfq.aetherismarketsQuoted": "Aetheris Markets கோட் செய்தது (ஆர்டர் புக் அல்ல)",
+  "opt.rfq.aetherismarketsQuotedHint": "பேரியர் ஆப்ஷன்கள் ஆர்டர் புக்கில் பட்டியலிடப்படவில்லை: Aetheris Markets அவற்றை மாடல் விலையுடன் ஒரு ஸ்ப்ரெட் சேர்த்து கோட் செய்கிறது.",
   // Market-maker rules (public disclosure)
   "opt.mm.link": "மார்க்கெட் மேக்கர் விதிகள்",
   "opt.mm.title": "மார்க்கெட் மேக்கர் விதிகள்",
-  "opt.mm.intro": "AetherisMarkets ஒரு மார்க்கெட் மேக்கரை இயக்குகிறது; அது ஒவ்வொரு ஆப்ஷனிலும் வாங்கும் மற்றும் விற்கும் விலையை கோட் செய்கிறது, எனவே டிரேட் செய்ய எப்போதும் ஒருவர் இருப்பார். அது உங்களைப் போலவே அதே ஆர்டர் புக்கில், அதே விதிகளின் கீழ் டிரேட் செய்கிறது.",
+  "opt.mm.intro": "Aetheris Markets ஒரு மார்க்கெட் மேக்கரை இயக்குகிறது; அது ஒவ்வொரு ஆப்ஷனிலும் வாங்கும் மற்றும் விற்கும் விலையை கோட் செய்கிறது, எனவே டிரேட் செய்ய எப்போதும் ஒருவர் இருப்பார். அது உங்களைப் போலவே அதே ஆர்டர் புக்கில், அதே விதிகளின் கீழ் டிரேட் செய்கிறது.",
   "opt.mm.sameTitle": "ஒவ்வொரு கிளையன்ட்டுக்கும் உள்ள அதே விதிகள்",
   "opt.mm.rule1": "கிளையன்ட்கள் பயன்படுத்தும் அதே ஆர்டர் நுழைவு வழியாக, அதே சரிபார்ப்புகளுடன் அது தன் கோட்களை அனுப்புகிறது.",
   "opt.mm.rule2": "முன்னுரிமை இல்லை: ஆர்டர்கள் முதலில் விலைப்படி, பிறகு நேரப்படி நிரப்பப்படும். ஒரே விலையில் யாரும் தாங்கள் யார் என்பதற்காக உங்களுக்கு முன்னால் இருப்பதில்லை.",
@@ -967,7 +967,7 @@ const trader: NsMessages<"trader"> = {
   "opt.an.oi.emptyOi": "இந்தக் காலாவதியில் இன்னும் ஓப்பன் இன்டரெஸ்ட் இல்லை.",
   "opt.an.oi.emptyVolume": "இந்தக் காலாவதியில் இன்று இன்னும் எதுவும் டிரேட் ஆகவில்லை.",
   "opt.an.oi.none": "{u} ஆப்ஷன்கள் ஆர்டர் புக்கில் டிரேட் ஆனதும் ஓப்பன் இன்டரெஸ்ட் மற்றும் புட் / கால் விகிதம் இங்கே காட்டப்படும்.",
-  "opt.an.oi.noneSub": "தற்போது இந்த ஆப்ஷன்களை AetherisMarkets கோட் செய்கிறது, எனவே காட்ட இன்னும் ஓப்பன் இன்டரெஸ்ட் அல்லது வால்யூம் இல்லை. மேலே உள்ள ஸ்மைல் மற்றும் டெர்ம் ஸ்ட்ரக்சர் லைவ் தரவு.",
+  "opt.an.oi.noneSub": "தற்போது இந்த ஆப்ஷன்களை Aetheris Markets கோட் செய்கிறது, எனவே காட்ட இன்னும் ஓப்பன் இன்டரெஸ்ட் அல்லது வால்யூம் இல்லை. மேலே உள்ள ஸ்மைல் மற்றும் டெர்ம் ஸ்ட்ரக்சர் லைவ் தரவு.",
   "opt.an.oi.aria": "ஸ்ட்ரைக் வாரியான ஓப்பன் இன்டரெஸ்ட்: கால்கள் மேலே, புட்கள் கீழே",
   "opt.an.pcr.title": "புட் / கால் விகிதம்",
   "opt.an.pcr.hint": "இந்தக் காலாவதியில் புட்களை கால்களால் வகுத்தது. 1-க்கு மேல்: கால்களை விட புட்கள் அதிகம்.",
@@ -1025,7 +1025,7 @@ const trader: NsMessages<"trader"> = {
   "opt.share.copy": "இணைப்பை நகலெடு",
   "opt.share.copied": "இணைப்பு நகலெடுக்கப்பட்டது",
   "opt.share.shareTo": "பகிர வேண்டிய இடம்",
-  "opt.share.text": "AetherisMarkets இல் என் {contract} ஆப்ஷன் டிரேட்",
+  "opt.share.text": "Aetheris Markets இல் என் {contract} ஆப்ஷன் டிரேட்",
   "opt.share.error": "பகிர்வு அட்டையை உருவாக்க முடியவில்லை",
   "opt.share.readOnly": "இன்வெஸ்டர் (படிக்க மட்டும்) உள்நுழைவுகளால் பகிர்வு அட்டைகளை உருவாக்க முடியாது.",
   "opt.share.preview": "பகிர்வு அட்டை முன்னோட்டம்",
@@ -1186,7 +1186,7 @@ const trader: NsMessages<"trader"> = {
   "opt.pos.d.nowEach": "தற்போதைய மதிப்பு, ஒரு ஒப்பந்தத்துக்கு",
   "opt.pos.d.where": "டிரேட் ஆன இடம்",
   "opt.pos.d.book": "ஆர்டர் புக்",
-  "opt.pos.d.house": "AetherisMarkets விலைகள்",
+  "opt.pos.d.house": "Aetheris Markets விலைகள்",
   "opt.pos.comboPaid": "இந்த உத்திக்கு நீங்கள் {amount} செலுத்தினீர்கள்.",
   "opt.pos.comboReceived": "இந்த உத்திக்கு நீங்கள் {amount} பெற்றீர்கள்.",
   "opt.pos.emptyTitle": "இன்னும் திறந்த ஆப்ஷன்கள் இல்லை",
@@ -1212,8 +1212,8 @@ const trader: NsMessages<"trader"> = {
   "opt.err.series_cancel_only": "இந்த ஆப்ஷன்களில் ஒன்றில் தற்போது டிரேடிங் இடைநிறுத்தப்பட்டுள்ளது (ரத்துசெய்ய மட்டும்). பின்னர் மீண்டும் முயலவும்.",
   "opt.err.series_closed": "இந்த ஆப்ஷன்களில் ஒன்றில் டிரேடிங் நிறுத்தப்பட்டது: அதன் காலாவதி மிக அருகில் உள்ளது.",
   "opt.err.rfq_underlyings": "ஒரு உத்தியின் அனைத்து லெக்குகளும் ஒரே சந்தையில் இருக்க வேண்டும், உதாரணமாக அனைத்தும் EURUSD.",
-  "opt.err.aetherismarkets_quoted": "இந்த உத்தியில் ஒரு பேரியர் லெக் உள்ளது. பேரியர் ஆப்ஷன்களுக்கு விலை வழங்குவது AetherisMarkets, ஆர்டர் புக் அல்ல, எனவே இது AetherisMarkets விலைகளில் ஒரே ஆர்டராக இடப்படுகிறது.",
-  "opt.err.mixed_venue": "இந்த உத்தியில் ஆர்டர் புக்கில் உள்ள லெக்குகளும் AetherisMarkets விலை வழங்கும் லெக்குகளும் உள்ளன, எனவே இதை ஒரே முறையில் மூட முடியாது. லெக்குகளை ஒவ்வொன்றாக மூடவும்.",
+  "opt.err.aetherismarkets_quoted": "இந்த உத்தியில் ஒரு பேரியர் லெக் உள்ளது. பேரியர் ஆப்ஷன்களுக்கு விலை வழங்குவது Aetheris Markets, ஆர்டர் புக் அல்ல, எனவே இது Aetheris Markets விலைகளில் ஒரே ஆர்டராக இடப்படுகிறது.",
+  "opt.err.mixed_venue": "இந்த உத்தியில் ஆர்டர் புக்கில் உள்ள லெக்குகளும் Aetheris Markets விலை வழங்கும் லெக்குகளும் உள்ளன, எனவே இதை ஒரே முறையில் மூட முடியாது. லெக்குகளை ஒவ்வொன்றாக மூடவும்.",
   "opt.err.book_venue": "இந்த ஆப்ஷன்கள் ஆர்டர் புக்கில் டிரேட் ஆகின்றன. ஒரு உத்தியில் ஆர்டர் புக் லெக்குகளையும் பேரியர் லெக்குகளையும் கலக்க முடியாது: அவற்றைத் தனித்தனியாக இடவும்.",
   "opt.rfq.err.quote_expired": "அந்த விலை இனி செல்லுபடியாகாது (கோட்கள் சில வினாடிகளே நீடிக்கும்). புதிய விலையைப் பெற்று அதை ஏற்கவும்.",
   "opt.rfq.err.price_moved": "உங்கள் ஆர்டர் வந்து சேர்வதற்குள் விலை மாறிவிட்டது, எனவே எதுவும் டிரேட் ஆகவில்லை. புதிய விலையைப் பெற்று மீண்டும் முயலவும்.",
@@ -1224,7 +1224,7 @@ const trader: NsMessages<"trader"> = {
   "opt.rfq.err.no_liquidity": "தற்போது மார்க்கெட் மேக்கரால் இந்த உத்திக்கு விலை வழங்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும், அல்லது லெக்குகளை ஒவ்வொன்றாக மூடவும்.",
   "opt.rfq.err.rejected": "உத்தி நிரப்பப்படவில்லை, எதுவும் டிரேட் ஆகவில்லை. மீண்டும் முயலவும்.",
   "opt.rfq.newPrice": "புதிய விலையைப் பெறு",
-  "opt.rfq.houseNote": "பேரியர் ஆப்ஷன்களுக்கு விலை வழங்குவது AetherisMarkets, ஆர்டர் புக் அல்ல: இந்த உத்தி AetherisMarkets விலைகளில் ஒரே ஆர்டராக இடப்படுகிறது, அனைத்து லெக்குகளும் ஒன்றாக அல்லது எதுவும் இல்லை.",
+  "opt.rfq.houseNote": "பேரியர் ஆப்ஷன்களுக்கு விலை வழங்குவது Aetheris Markets, ஆர்டர் புக் அல்ல: இந்த உத்தி Aetheris Markets விலைகளில் ஒரே ஆர்டராக இடப்படுகிறது, அனைத்து லெக்குகளும் ஒன்றாக அல்லது எதுவும் இல்லை.",
   "opt.toast.settling": "இறுதி எண்கள் சிறிது நேரத்தில்",
   "opt.toast.tryAgain": "மீண்டும் முயல்க",
   "opt.toast.strategyClosedBook": "உத்தி ஆர்டர் புக் வழியாக மூடப்பட்டது",
@@ -1232,10 +1232,10 @@ const trader: NsMessages<"trader"> = {
   "opt.pos.closedNetGot": "அனைத்து லெக்குகளும் ஒன்றாக மூடப்பட்டன: நீங்கள் {amount} பெற்றீர்கள் · P&L {pnl}",
   "opt.hist.reason.bust": "ரத்துசெய்யப்பட்டது",
   "opt.hist.why.risk": "ரிஸ்க் கட்டுப்பாட்டால் மூடப்பட்டது (மார்ஜின் மிகக் குறைவு)",
-  "opt.hist.why.backstop": "ரிஸ்க் கட்டுப்பாட்டால் மூடப்பட்டது (மார்ஜின் மிகக் குறைவு): AetherisMarkets மார்க்கெட் மேக்கர் பொசிஷனை ஏற்றுக்கொண்டது",
+  "opt.hist.why.backstop": "ரிஸ்க் கட்டுப்பாட்டால் மூடப்பட்டது (மார்ஜின் மிகக் குறைவு): Aetheris Markets மார்க்கெட் மேக்கர் பொசிஷனை ஏற்றுக்கொண்டது",
   "opt.hist.why.bust": "டீலிங் டெஸ்க் டிரேடை ரத்துசெய்தது; திருப்பப்பட்டது",
   "opt.hist.closedRisk": "ரிஸ்க் கட்டுப்பாட்டால் {close} இல் மூடப்பட்டது (மார்ஜின் மிகக் குறைவு), ஒரு ஒப்பந்தத்துக்கு",
-  "opt.hist.closedBackstop": "ரிஸ்க் கட்டுப்பாட்டால் மூடப்பட்டது (மார்ஜின் மிகக் குறைவு): AetherisMarkets மார்க்கெட் மேக்கர் அதை {close} இல் ஏற்றுக்கொண்டது, ஒரு ஒப்பந்தத்துக்கு",
+  "opt.hist.closedBackstop": "ரிஸ்க் கட்டுப்பாட்டால் மூடப்பட்டது (மார்ஜின் மிகக் குறைவு): Aetheris Markets மார்க்கெட் மேக்கர் அதை {close} இல் ஏற்றுக்கொண்டது, ஒரு ஒப்பந்தத்துக்கு",
   "opt.hist.closedBust": "டீலிங் டெஸ்க் டிரேடை ரத்துசெய்து {close} இல் திருப்பியது, ஒரு ஒப்பந்தத்துக்கு",
   "opt.bust.title": "டீலிங் டெஸ்க் டிரேடை ரத்துசெய்தது",
   "opt.bust.text": "{what} × {n}: டிரேட் திருப்பப்பட்டது, வசூலிக்கப்பட்ட கட்டணம் ஏதேனும் இருந்தால் அது திருப்பித் தரப்பட்டது.",

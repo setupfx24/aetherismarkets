@@ -1,6 +1,6 @@
 "use client";
 
-// Top bar of AetherisMarkets Trader on desktop (docs/TERMINAL-DESIGN.md §2.2): ☰ · brand · the open charts as tabs ·
+// Top bar of Aetheris Trader on desktop (docs/TERMINAL-DESIGN.md §2.2): ☰ · brand · the open charts as tabs ·
 // search (⌘K) · account switcher with equity · hide balances (eye) · Deposit / Top up demo · notifications
 // · profile. The tabs live here rather than in the chart card so the candles start one row higher; the card
 // renders them itself in Full chart, where this bar is hidden. The ☰ menu (MT5 web style)
@@ -8,7 +8,7 @@
 // command is also in ⌘K. CFD or Options is the account's product (its badge here), not a switch: an Options account
 // opens the options workspace.
 import * as React from "react";
-import { ArrowUpRight, ChevronDown, LogIn, LogOut, Menu, RefreshCw, Search, UserPlus, UserRound, Wallet } from "lucide-react";
+import { ArrowUpRight, ChevronDown, LogIn, Menu, RefreshCw, Search, UserPlus, UserRound, Wallet } from "lucide-react";
 import { ME } from "@aetherismarkets/mock";
 import { Avatar, LogoMark, cn } from "@aetherismarkets/ui";
 import { useT } from "@aetherismarkets/i18n/react";
@@ -19,7 +19,7 @@ import { DropMenu } from "@/components/ui/menu";
 import { Badge, LiveMoney } from "@/components/ui/primitives";
 import { Button, IconButton, Tip } from "@/components/ui/kit";
 import { AccountMoney, HideBalancesButton } from "@/components/ui/balances";
-import { CLIENT_AREA, LOGIN_URL, REGISTER_URL } from "@/lib/guest";
+import { CLIENT_AREA, LAUNCH_URL, REGISTER_URL } from "@/lib/guest";
 import { useModule } from "@/lib/features";
 import { GuestUserMenu } from "./guest";
 import { NotificationBell } from "./notifications";
@@ -162,19 +162,9 @@ function AccountSwitcher() {
             <Button variant="secondary" onClick={() => (window.open(`${CLIENT_AREA}/accounts`, "_blank"), close())} className="justify-start">
               <UserPlus /> {t("desk.acc.openNew")}
             </Button>
-            {T.engine && (
-              <Button variant="ghost" onClick={() => (T.openLogin(), close())} className="justify-start">
-                <LogIn /> {t("desk.acc.logInAnother")}
-              </Button>
-            )}
             <Button variant="ghost" onClick={() => (window.open(`${CLIENT_AREA}/accounts`, "_blank"), close())} className="justify-start">
               {t("desk.acc.manage")} <ArrowUpRight />
             </Button>
-            {T.engine && (
-              <Button variant="danger" onClick={() => (T.logout(), close())} className="col-span-2 justify-start border-transparent">
-                <LogOut /> {t("desk.acc.logOut", { login: a.login })}
-              </Button>
-            )}
           </div>
         </div>
       )}
@@ -215,8 +205,8 @@ function GuestActionsBar() {
       <a href={REGISTER_URL} target="_blank" rel="noreferrer" className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] border border-line px-3 text-[13px] font-medium text-fg-2 hover:bg-surface-3 hover:text-fg [&_svg]:size-4">
         <UserPlus /> {t("desk.top.openAccount")}
       </a>
-      <a href={LOGIN_URL} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] bg-accent-strong px-3 text-[13px] font-semibold text-white hover:brightness-110 [&_svg]:size-4">
-        <LogIn /> {t("desk.top.logIn")}
+      <a href={LAUNCH_URL} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] bg-accent-strong px-3 text-[13px] font-semibold text-white hover:brightness-110 [&_svg]:size-4">
+        <LogIn /> {t("trader.guest.logIn")}
       </a>
     </>
   );
@@ -252,8 +242,6 @@ function ProfileMenu() {
         { label: t("trader.account.connectedTo", { server: a.server }), icon: <UserRound />, disabled: true },
         { label: t("trader.dashboard"), icon: <ArrowUpRight />, onSelect: () => window.open(CLIENT_AREA, "_blank") },
         { label: t("trader.account.profileSecurity"), icon: <ArrowUpRight />, onSelect: () => window.open(`${CLIENT_AREA}/profile`, "_blank") },
-        "sep",
-        { label: t("trader.menu.logOut"), icon: <LogOut />, danger: true, onSelect: () => T.logout() },
       ]}
       trigger={({ toggle }) => (
         <Tip content={t("desk.top.profile")} side="bottom">

@@ -5,9 +5,9 @@ const dashboard = {
   "greeting.afternoon": "Good afternoon, {name}",
   "greeting.evening": "Good evening, {name}",
   "greeting.welcome": "Welcome, {name}",
-  "subtitle.live": "Welcome to AetherisMarkets. Here's your account and today's markets.",
+  "subtitle.live": "Welcome to Aetheris Markets. Here's your account and today's markets.",
   "subtitle.demo": "Here's how your accounts are performing today.",
-  launchTrader: "Launch AetherisMarkets Trader",
+  launchTrader: "Launch Aetheris Trader",
   openTerminal: "Open trading terminal",
 
   // Getting started checklist
@@ -62,7 +62,7 @@ const dashboard = {
   "account.memberSince": "Member since",
   "account.profile": "Profile",
 
-  // AetherisMarkets Trader banner
+  // Aetheris Trader banner
   "trader.chip": "Live prices",
   "trader.text": "Real-time quotes and charts for {count} instruments across forex, metals, indices, energies, crypto and stocks. Runs in your browser, nothing to install.",
 
@@ -234,7 +234,7 @@ const dashboard = {
   // {seconds} = refresh interval in seconds, e.g. "Updates every 60s"
   "home.updatesEvery": "Updates every {seconds}s",
   "home.referTitle": "Refer a Friend",
-  "home.referText": "Invite a friend to AetherisMarkets and you both get rewarded.",
+  "home.referText": "Invite a friend to Aetheris Markets and you both get rewarded.",
   "home.rewardsTitle": "My Rewards",
   "home.rewardsReferrals": { one: "{count} rewarded referral so far", other: "{count} rewarded referrals so far" },
   "home.rewardsText": "Points, cashback and prizes for your trading.",
@@ -251,7 +251,7 @@ const dashboard = {
   "home.readMore": "Read more",
   "home.readLess": "Show less",
 
-  // Ask AetherisMarkets AI on the Overview (the support bot). {name} = the assistant's name, e.g. "AetherisMarkets AI"
+  // Ask Aetheris Markets AI on the Overview (the support bot). {name} = the assistant's name, e.g. "Aetheris Markets AI"
   "ai.title": "Ask {name}",
   "ai.subtitle": "Instant answers about your account, deposits and trading.",
   "ai.placeholder": "Ask anything about your account or trading…",

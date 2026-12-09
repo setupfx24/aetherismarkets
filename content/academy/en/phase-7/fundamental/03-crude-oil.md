@@ -75,7 +75,7 @@ Gasoline and distillate stocks and refinery utilisation are also watched. Spread
 
 ```text
 Example contract: 1,000 barrels per lot (check the contract specification
-in Aetheris Markets Trader for USOIL and UKOIL)
+in Aetheris Trader for USOIL and UKOIL)
 
 Buy 0.20 lot USOIL at 78.40 before the inventory report
 Surprise build, price drops to 76.90
@@ -115,7 +115,7 @@ Oil is traded mainly through futures with monthly expiries. The prices of succes
 
 In **contango**, later contracts are more expensive than the front month. This usually happens when supply is plentiful and holders must pay for storage. In **backwardation**, the front month is more expensive, a sign of a tight market where buyers pay up for immediate barrels.
 
-Oil CFDs that follow futures must roll from one contract to the next before expiry. Because the two contracts trade at different prices, the rollover is usually handled with a price or balance adjustment so that your profit or loss is not distorted by the jump itself. Holding oil for many weeks in steep contango can still be costly through financing and roll effects, so check the contract specification and swap rates in Aetheris Markets Trader before holding oil positions for long periods.
+Oil CFDs that follow futures must roll from one contract to the next before expiry. Because the two contracts trade at different prices, the rollover is usually handled with a price or balance adjustment so that your profit or loss is not distorted by the jump itself. Holding oil for many weeks in steep contango can still be costly through financing and roll effects, so check the contract specification and swap rates in Aetheris Trader before holding oil positions for long periods.
 
 ## Common mistakes
 

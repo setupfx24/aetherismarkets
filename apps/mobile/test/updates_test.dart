@@ -82,7 +82,7 @@ void main() {
       await tester.scrollUntilVisible(find.byKey(const ValueKey('updates-section')), 300, scrollable: page);
       await settle(tester, frames: 4);
       expect(find.text('Events & updates'), findsOneWidget);
-      expect(find.text('AetherisMarkets Traders Summit · Dubai'), findsWidgets);
+      expect(find.text('Aetheris Markets Traders Summit · Dubai'), findsWidgets);
       await unmount(tester);
     });
 
@@ -105,7 +105,7 @@ void main() {
       await tester.tap(find.text('Announcements'));
       await settle(tester, frames: 6);
       expect(find.text('Webinar: Trading the NFP release'), findsNothing);
-      expect(find.text('New: AetherisMarkets Trader for Android'), findsOneWidget);
+      expect(find.text('New: Aetheris Trader for Android'), findsOneWidget);
       c.read(routerProvider).go('/updates/9102');
       await settle(tester, frames: 6);
       expect(find.byType(UpdateDetailScreen), findsOneWidget);

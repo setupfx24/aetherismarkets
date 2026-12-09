@@ -46,7 +46,7 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="aetherismarkets"/>
             </intent-filter>
-            <!-- Web links of the Client Area and Aetheris Markets Trader. Verified App Links (autoVerify): both hosts serve
+            <!-- Web links of the Client Area and Aetheris Trader. Verified App Links (autoVerify): both hosts serve
                  /.well-known/assetlinks.json (apps/crm/public and apps/terminal/public, the same file twice) with the
                  fingerprint of every key a build of this app is signed with - the website's APK key, and Play's
                  app-signing key for the Play release. A key missing there and Android 12+ opens the link in the

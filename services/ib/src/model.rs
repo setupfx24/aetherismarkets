@@ -213,7 +213,7 @@ pub struct Level {
     pub perks: Vec<String>,
     #[serde(default = "default_icon")]
     pub icon: String,
-    /// AetherisMarkets FX Options (O34): USD per option **contract** (round turn, paid on the closing deal), separate from
+    /// Aetheris Markets FX Options (O34): USD per option **contract** (round turn, paid on the closing deal), separate from
     /// the CFD per-lot `rates`. 0 until the broker sets it. `None` in a PUT = keep the level's current rate (a
     /// Back Office build that does not know the field yet can never reset it).
     #[serde(default, skip_serializing_if = "Option::is_none")]

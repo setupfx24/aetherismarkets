@@ -35,7 +35,7 @@ function DayBar({ trade, quote, nowHour }: { trade: [number, number][]; quote?: 
       ))}
       {trade.map(([a, b], i) => (
         <Tooltip key={i} content={`Trade ${fmtH(a)}–${fmtH(b)}`}>
-          <span className="absolute inset-y-1 rounded-[4px] bg-gradient-to-r from-ember/70 to-ember shadow-[0_0_10px_-2px_rgba(255,90,31,0.6)]" style={{ left: `${(a / 24) * 100}%`, width: `${((b - a) / 24) * 100}%` }} />
+          <span className="absolute inset-y-1 rounded-[4px] bg-gradient-to-r from-ember/70 to-ember shadow-[0_0_10px_-2px_rgba(var(--k-ember-rgb),0.6)]" style={{ left: `${(a / 24) * 100}%`, width: `${((b - a) / 24) * 100}%` }} />
         </Tooltip>
       ))}
       {nowHour !== undefined && <span className="absolute inset-y-0 z-10 w-0.5 bg-fg shadow-[0_0_6px_rgba(255,255,255,0.8)]" style={{ left: `${(nowHour / 24) * 100}%` }} />}

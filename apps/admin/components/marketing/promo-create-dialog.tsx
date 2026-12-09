@@ -127,7 +127,7 @@ export function PromoCreateDialog({ open, onOpenChange, onCreate }: { open: bool
                     onClick={() => pickType(t)}
                     className={cn(
                       "flex items-center gap-2.5 rounded-[14px] border px-3 py-2.5 text-left transition-all",
-                      on ? "border-ember/40 bg-ember-soft shadow-[0_0_24px_-12px_rgba(255,90,31,0.9)]" : "border-line bg-surface-2 hover:bg-surface-3",
+                      on ? "border-ember/40 bg-ember-soft shadow-[0_0_24px_-12px_rgba(var(--k-ember-rgb),0.9)]" : "border-line bg-surface-2 hover:bg-surface-3",
                     )}
                   >
                     <Icon3D name={m.icon} size={30} />
@@ -194,7 +194,7 @@ export function PromoCreateDialog({ open, onOpenChange, onCreate }: { open: bool
         {/* Live ticket preview */}
         <div className="md:sticky md:top-0 md:self-start">
           <SectionLabel>Client preview</SectionLabel>
-          <div className="relative overflow-hidden rounded-[18px] border border-ember/30 bg-[radial-gradient(120%_90%_at_100%_0%,rgba(255,90,31,0.35),transparent_60%),linear-gradient(180deg,#1b1310,#0d0b0a)] p-4">
+          <div className="relative overflow-hidden rounded-[18px] border border-ember/30 bg-[radial-gradient(120%_90%_at_100%_0%,rgba(var(--k-ember-rgb),0.35),transparent_60%),linear-gradient(180deg,#1b1310,#0d0b0a)] p-4">
             <div className="flex items-center justify-between">
               <span className="text-[10.5px] font-medium uppercase tracking-[0.1em] text-white/60">Promo code</span>
               <Icon3D name={PROMO_TYPE_META[type].icon} size={34} />

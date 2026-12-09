@@ -110,7 +110,7 @@ class _RailDrawerState extends ConsumerState<RailDrawer> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // the brand: the mark, and the broker's name beside it (AetherisMarkets: its wordmark)
+                      // the brand: the mark, and the broker's name beside it (Aetheris Markets: its wordmark)
                       KPressable(
                         onTap: () => _go('/'),
                         semanticLabel: t('shell.nav.dashboard'),

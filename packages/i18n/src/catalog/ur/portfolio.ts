@@ -72,7 +72,7 @@ const portfolio: NsMessages<"portfolio"> = {
   "kpi.demo": "{count} ڈیمو",
   "alloc.title": "ایکویٹی کی تقسیم",
   "alloc.subtitle": "لائیو اکاؤنٹس، USD کے برابر",
-  "alloc.noEquity": "آپ کے لائیو اکاؤنٹس میں ابھی ایکویٹی نہیں ہے۔ اپنے AetherisMarkets والیٹ سے انہیں فنڈ کریں۔",
+  "alloc.noEquity": "آپ کے لائیو اکاؤنٹس میں ابھی ایکویٹی نہیں ہے۔ اپنے Aetheris Markets والیٹ سے انہیں فنڈ کریں۔",
   "alloc.noLive": "اپنی ایکویٹی کی تقسیم یہاں دیکھنے کے لیے لائیو اکاؤنٹ کھولیں۔",
   "accounts.subtitle": "ہر اکاؤنٹ کی ایکویٹی اور مارجن",
   "accounts.manage": "مینیج کریں",

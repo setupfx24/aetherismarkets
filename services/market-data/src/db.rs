@@ -115,6 +115,19 @@ pub async fn upsert_bars(pool: &PgPool, rows: &[(String, i32, Bar)], source: Sou
     if rows.is_empty() {
         return Ok(());
     }
+    // One statement may not touch the same (symbol, tf, t) twice ("ON CONFLICT DO UPDATE command cannot affect
+    // row a second time"): provider pages overlap, so keep only the last copy of each bar, in original order.
+    let mut last: std::collections::HashMap<(&str, i32, DateTime<Utc>), usize> = std::collections::HashMap::with_capacity(rows.len());
+    for (i, (s, f, b)) in rows.iter().enumerate() {
+        last.insert((s.as_str(), *f, b.t), i);
+    }
+    let deduped: Vec<(String, i32, Bar)>;
+    let rows: &[(String, i32, Bar)] = if last.len() == rows.len() {
+        rows
+    } else {
+        deduped = rows.iter().enumerate().filter(|(i, (s, f, b))| last.get(&(s.as_str(), *f, b.t)) == Some(i)).map(|(_, r)| r.clone()).collect();
+        &deduped
+    };
     for chunk in rows.chunks(5000) {
         let mut sym = Vec::with_capacity(chunk.len());
         let mut tf = Vec::with_capacity(chunk.len());

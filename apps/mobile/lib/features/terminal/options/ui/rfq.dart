@@ -1,5 +1,5 @@
 // Strategies on the order book trade by request for quote (web: components/options/rfq.tsx): the legs (sides and
-// whole ratios) and a size go out as one RFQ (`POST trade/options/rfq`, open 30 s); the AetherisMarkets market maker answers with
+// whole ratios) and a size go out as one RFQ (`POST trade/options/rfq`, open 30 s); the Aetheris Markets market maker answers with
 // a firm net bid / ask per strategy unit (valid a few seconds, refreshed after that); accepting
 // (`POST …/rfq/{id}/accept {quoteId, side, limitNet}`) fills every leg at once, or nothing. "Buy" trades the strategy
 // as built at the ask, "Sell" the reverse at the bid. A barrier leg answers 422 `aetherismarkets_quoted`: the house ticket

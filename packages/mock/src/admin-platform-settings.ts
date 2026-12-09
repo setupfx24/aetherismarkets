@@ -11,8 +11,8 @@ import { seeded } from "./rng";
 /* ------------------------------------------------------------------ */
 
 export const SET_GENERAL = {
-  brandName: "AetherisMarkets",
-  legalName: "AetherisMarkets Ltd",
+  brandName: "Aetheris Markets",
+  legalName: "Aetheris Markets Ltd",
   regNumber: "HY00724-KM",
   regulator: "FSA Seychelles · SD118",
   address: "Suite 305, Griffith Corporate Centre, Kingstown, St. Vincent & the Grenadines",
@@ -186,7 +186,7 @@ export const SET_INTEGRATIONS: SetIntegration[] = [
     icon: "bank",
     status: "disabled",
     need: "post-launch",
-    description: "A-book routing to an external LP over FIX. Disabled — AetherisMarkets runs B-book at launch; routing rules live in Trading → Book & routing.",
+    description: "A-book routing to an external LP over FIX. Disabled — Aetheris Markets runs B-book at launch; routing rules live in Trading → Book & routing.",
     docsUrl: "https://www.fixtrading.org/standards/fix-4-4/",
     whereToGet: "From your LP / prime-of-prime onboarding pack (session sheet).",
     note: "B-book at launch",
@@ -224,7 +224,7 @@ export const SET_INTEGRATIONS: SetIntegration[] = [
       { key: "tls", label: "STARTTLS", type: "toggle", value: "on", when: "SMTP" },
       { key: "provider", label: "API provider", type: "select", value: "Amazon SES", options: ["Amazon SES", "SendGrid", "Postmark"], when: "API" },
       { key: "apiKey", label: "API key", type: "secret", placeholder: "Paste provider API key", required: true, when: "API" },
-      { key: "fromName", label: "From name", type: "text", value: "AetherisMarkets", required: true },
+      { key: "fromName", label: "From name", type: "text", value: "Aetheris Markets", required: true },
       { key: "fromEmail", label: "From email", type: "text", value: "no-reply@aetherismarkets.com", required: true },
     ],
   },

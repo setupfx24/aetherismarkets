@@ -200,8 +200,6 @@ function Overview({ c }: { c: MyChallenge }) {
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <CredentialField label="Login" value={c.login} />
             <CredentialField label="MT5 server" value={c.server} mono={false} />
-            <CredentialField label="Investor password" value={c.investorPassword} secret />
-            <CredentialField label="Master password" value={c.masterPassword} secret />
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link target="_blank" rel="noopener" href={`${TERMINAL_URL}/?login=${c.login}`}>

@@ -451,7 +451,7 @@ master account shard ── commit (events) ──► event tap (only logins wit
 ### PAMM (D65–D67, D74)
 
 - **Fund.**
-  - A fund is a live account in group `pamm` owned by the master, who trades it in Aetheris Markets Trader with the credentials returned at creation. Orders on it are tagged source `pamm`.
+  - A fund is a live account in group `pamm` owned by the master, who trades it in Aetheris Trader with the credentials returned at creation. Orders on it are tagged source `pamm`.
   - Wallet ↔ account transfers on a fund login are refused (`422 pamm_account`): money moves only through invest/redeem.
   - `NAV = fund equity ÷ total units`. The first NAV is 1.00: the master's seed capital buys the first units.
 - **Requests.**
@@ -591,7 +591,7 @@ Errors use the standard shape. Social codes: `not_master`, `master_status`, `req
 
 A MAM manager is an approved social master (same application, KYC and review as copy / PAMM) who runs a **MAM programme**: one dedicated **MAM master account** and any number of **linked client accounts**. Code: `src/social/mam.rs` (lifecycle, allocation, fees, guard, views), `src/social/allocation.rs` (pure maths), `src/api/mam.rs` (routes), `migrations/20260929190000_mam.sql`.
 
-- **Master account.** Opening a programme opens a live account for the manager in the system group `mam` (hedging, not offered in the open-account wizard), optionally funded from the manager's wallet. The manager trades it in Aetheris Markets Trader like any account. Every **opening** trade on it is a **block**: a market fill, a pending order, or volume added. The master account needs its own margin for the block (decision: it is a real, funded account, so the manager has capital at risk and the whole existing execution path is reused; a virtual block account would need a second execution model).
+- **Master account.** Opening a programme opens a live account for the manager in the system group `mam` (hedging, not offered in the open-account wizard), optionally funded from the manager's wallet. The manager trades it in Aetheris Trader like any account. Every **opening** trade on it is a **block**: a market fill, a pending order, or volume added. The master account needs its own margin for the block (decision: it is a real, funded account, so the manager has capital at risk and the whole existing execution path is reused; a virtual block account would need a second execution model).
 - **Linking (consent).** A client links one of their **own live hedging accounts** in the Client Area. They must send the SHA-256 `termsHash` of the programme's current terms and `accept: true`; the engine refuses a stale hash (`terms_changed`). The link stores the full consent text (terms + account + user + time), the hash, IP and user agent, and the fee terms the client accepted (later programme changes apply to new links only). Netting accounts, demo accounts, system accounts (`copy`, `copy-netting`, `pamm`, `mam`), copy-trading master accounts and accounts already managed cannot be linked. The programme's `minEquity` applies. A manager cannot link to their own programme.
 - **Authority.** The manager has trading authority only. No MAM route moves money, and the engine's free-margin rule keeps every withdrawal above the margin of open positions. The client keeps trading their own positions next to the MAM trades.
 - **Allocation.** The copier taps the master account's committed events (the same tap as copy trading). For each block it reads every active link's equity and balance, computes the split with `allocation::allocate`, then mirrors the whole master transaction into each linked account's shard (`mirror::mirror` with `MirrorCfg::mam`: key prefixes `mp`/`mo`/`mx`, source `mam`, platform `MAM`). The methods are:
@@ -655,7 +655,7 @@ The Back Office sets per-client restrictions in the gateway (`services/gateway/s
 - **`close_only`**: new exposure is refused with `close_only` ("Your account is in close-only mode: you can close positions but not open new ones."); closes, reductions and SL/TP changes pass.
 - **`login`**: terminal sign-in, SSO (the Client Area's Trade button) and every request of an existing session answer 403 `account_suspended`; the client's terminal sessions are revoked when the block arrives and open streams close with `{"type":"ended","reason":"suspended"}`.
 - **`social`**: new copy subscriptions, PAMM investments and funds, master applications, MAM links and programmes answer 422 `restricted`.
-- **Presence.** Every Aetheris Markets Trader stream of the client's own session is reported to the gateway (`POST /v1/internal/presence/trader`, every 15 s and ~1 s after a change). Staff sessions are never reported.
+- **Presence.** Every Aetheris Trader stream of the client's own session is reported to the gateway (`POST /v1/internal/presence/trader`, every 15 s and ~1 s after a change). Staff sessions are never reported.
 - **Staff sessions ("log in as client").** `POST /v1/admin/accounts/{login}/staff-sso {userId, readOnly, minutes}` (staff headers; the BFF checked `clients.impersonate` / `clients.impersonate_full` with the gateway and audited it) returns a one-time SSO token. The session it opens is read-only unless full access was granted, lasts `minutes` (30), carries `staff` in `/v1/terminal/state` and `GET /v1/terminal/controls`, and full-access trades are recorded with the actor `staff:<id>`.
 
 ## Aetheris Markets FX Options
@@ -693,7 +693,7 @@ Every group has a `product`: `cfd` (every group before migration `20261022120000
 
 ### Options API
 
-Terminal (Aetheris Markets Trader session):
+Terminal (Aetheris Trader session):
 
 | Route | Body → answer |
 |---|---|
@@ -747,7 +747,7 @@ The exchange of docs/OPTIONS-EXCHANGE.md (decision O49): clients trade options *
 
 ### Order book API
 
-Terminal (Aetheris Markets Trader session; add these to the terminal BFF allow-list). Errors as everywhere: 422 with an engine code — `book_disabled`, `settling`, `price_out_of_band`, `invalid_price` (tick), `invalid_volume`, `reduce_only`, `too_many_orders`, `insufficient_cash`, `insufficient_margin`, `not_eligible`, `cutoff`, `close_only`, `series_halted`, `market_closed`, `stale_prices`, `no_price`, `amend_pending`, `no_liquidity`; 429 `rate_limited` (20 orders / s per login); 503 `book_unavailable`.
+Terminal (Aetheris Trader session; add these to the terminal BFF allow-list). Errors as everywhere: 422 with an engine code — `book_disabled`, `settling`, `price_out_of_band`, `invalid_price` (tick), `invalid_volume`, `reduce_only`, `too_many_orders`, `insufficient_cash`, `insufficient_margin`, `not_eligible`, `cutoff`, `close_only`, `series_halted`, `market_closed`, `stale_prices`, `no_price`, `amend_pending`, `no_liquidity`; 429 `rate_limited` (20 orders / s per login); 503 `book_unavailable`.
 
 | Route | Body → answer |
 |---|---|
@@ -869,7 +869,7 @@ The dealing stream sends `snapshot` (`positions` as DeskPosition[], `orders` as 
 
 | App | Integration |
 |---|---|
-| **Aetheris Markets Trader (terminal)** | `/login` posts `{login, password}` through its BFF to `POST /v1/terminal/login` and keeps the token in an HttpOnly cookie. The `sso?token=` route calls `POST /v1/terminal/sso`. It loads `GET /v1/terminal/state`, then opens the stream with a ticket. Trading actions map 1:1 to `/v1/terminal/*`. When `readOnly` is set, the UI hides trade actions; the server rejects them anyway. Prices for charts still come from market-data with the account's `groupName`/spread group. |
+| **Aetheris Trader (terminal)** | `/login` posts `{login, password}` through its BFF to `POST /v1/terminal/login` and keeps the token in an HttpOnly cookie. The `sso?token=` route calls `POST /v1/terminal/sso`. It loads `GET /v1/terminal/state`, then opens the stream with a ticket. Trading actions map 1:1 to `/v1/terminal/*`. When `readOnly` is set, the UI hides trade actions; the server rejects them anyway. Prices for charts still come from market-data with the account's `groupName`/spread group. |
 | **Client Area (CRM)** | Open account wizard: `GET /v1/groups`, `POST /v1/accounts`. Accounts page: `GET /v1/accounts?user_id=`. Portfolio pages: `/history`, `/ledger`. Demo refill, password change (after email OTP), leverage. The Trade button calls `POST /v1/accounts/{login}/sso` and redirects to `trade.<domain>/sso?token=`. Always send the signed-in gateway user id. |
 | **Back Office** | A `RestTradingDesk` implementing `TradingDeskApi` maps each method to the dealing routes above, forwarding the staff headers from the gateway session. Hydrate with `GET /v1/dealing/state` + the dealing stream. The audit page uses `GET /v1/dealing/audit`. Accounts pages use `/v1/admin/accounts*`. The group builder uses `/v1/admin/groups`. Spread markups stay in market-data (`/v1/admin/spreads`); a group's `spreadGroup` is the market-data group code. |
 | **Wallet service (future)** | `POST /v1/ledger/transfers` with its own idempotency keys (for example the wallet ledger entry id). Treat `409 idempotency_conflict` as a bug and `422 insufficient_funds` as a user error. Look up `GET /v1/ledger/transfers/{key}` when the outcome is unknown after a timeout. |

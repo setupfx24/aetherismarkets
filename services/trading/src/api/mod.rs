@@ -60,7 +60,7 @@ pub struct AppState {
     pub open_lock: Arc<tokio::sync::Mutex<()>>,
     /// Copy trading and PAMM (src/social).
     pub social: Arc<crate::social::Social>,
-    /// AetherisMarkets Trader connections reported to the gateway (client presence, controls.rs).
+    /// Aetheris Trader connections reported to the gateway (client presence, controls.rs).
     pub presence: Arc<crate::controls::Presence>,
     /// The gateway's internal API (client restrictions, controls.rs).
     pub gateway: Arc<crate::controls::Gateway>,
@@ -82,12 +82,12 @@ pub fn router(st: AppState) -> Router {
         .route("/v1/terminal/bulk-close", post(terminal::bulk_close))
         .route("/v1/terminal/stream-ticket", post(terminal::stream_ticket))
         .route("/v1/terminal/mam", get(mam::terminal))
-        // AetherisMarkets FX Options (api/options.rs; closing one position: /v1/terminal/positions/{ticket}/close)
+        // Aetheris Markets FX Options (api/options.rs; closing one position: /v1/terminal/positions/{ticket}/close)
         .route("/v1/terminal/options/preview", post(options::preview))
         .route("/v1/terminal/options/orders", post(options::place))
         .route("/v1/terminal/options/combos/{combo}/close", post(options::close_combo))
         .route("/v1/terminal/options/settlements", get(options::settlements))
-        // AetherisMarkets FX Options order book (api/options_book.rs, api/book_feed.rs; docs/OPTIONS-EXCHANGE.md)
+        // Aetheris Markets FX Options order book (api/options_book.rs, api/book_feed.rs; docs/OPTIONS-EXCHANGE.md)
         .route("/v1/terminal/options/book/orders", post(options_book::place).get(options_book::orders).delete(options_book::cancel_many))
         .route("/v1/terminal/options/book/orders/{id}", patch(options_book::amend).delete(options_book::cancel))
         .route("/v1/terminal/options/book/fills", get(options_book::fills))
@@ -120,7 +120,7 @@ pub fn router(st: AppState) -> Router {
         .route("/v1/admin/options/settlements/{expiry}/rerun", post(options::rerun))
         .route("/v1/admin/options/trades/{ticket}/void", post(options::void))
         .route("/v1/terminal/controls", get(controls::terminal_controls))
-        // client controls: staff sessions in AetherisMarkets Trader, restriction refresh (Back Office BFF)
+        // client controls: staff sessions in Aetheris Trader, restriction refresh (Back Office BFF)
         .route("/v1/admin/accounts/{login}/staff-sso", post(controls::staff_sso))
         .route("/v1/internal/restrictions/refresh", post(controls::refresh))
         .route("/v1/internal/funding", get(accounts::funding))

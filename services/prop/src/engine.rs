@@ -64,7 +64,7 @@ pub struct Pos {
     pub volume: D,
     pub open_time: DateTime<Utc>,
     pub profit: D,
-    /// AetherisMarkets FX Options position (volume = contracts). The engine refuses options on prop groups; this is a
+    /// Aetheris Markets FX Options position (volume = contracts). The engine refuses options on prop groups; this is a
     /// defensive flag so contracts can never be counted as lots.
     pub option: bool,
 }
@@ -83,7 +83,7 @@ pub struct Deal {
     pub close_price: D,
     /// Net: price P&L + swap − commission.
     pub profit: D,
-    /// AetherisMarkets FX Options deal (volume = contracts, never lots). Prop groups cannot trade options (engine gate).
+    /// Aetheris Markets FX Options deal (volume = contracts, never lots). Prop groups cannot trade options (engine gate).
     pub option: bool,
 }
 
@@ -99,7 +99,7 @@ pub fn is_option_series(symbol: &str) -> bool {
         && matches!(p[3], "C" | "P" | "c" | "p")
 }
 
-/// Whether an engine position / deal JSON is a AetherisMarkets FX Options one (`option` object, `instrument`, or the
+/// Whether an engine position / deal JSON is a Aetheris Markets FX Options one (`option` object, `instrument`, or the
 /// series code).
 pub fn is_option(v: &Value) -> bool {
     v["option"].is_object() || v["instrument"].as_str() == Some("option") || v["symbol"].as_str().is_some_and(is_option_series)

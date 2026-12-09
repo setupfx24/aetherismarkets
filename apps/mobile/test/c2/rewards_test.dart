@@ -89,7 +89,7 @@ void main() {
     expect(find.text('Your contest account'), findsOneWidget);
     expect(find.text('20031188'), findsOneWidget);
     expect(find.text('Kx7!pR2m'), findsOneWidget);
-    expect(find.text('Open in AetherisMarkets Trader'), findsOneWidget);
+    expect(find.text('Open in Aetheris Trader'), findsOneWidget);
     await tester.tap(find.text('Done'));
     await settle(tester);
     expect(find.text('Your contest account'), findsNothing);

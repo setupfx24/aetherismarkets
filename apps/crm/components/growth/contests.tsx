@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowUpRight, CalendarDays, Check, ChevronRight, Gift, Loader2, Medal, ShieldAlert, Timer, Trophy, Users } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, ChevronRight, Gift, Loader2, Medal, ShieldAlert, Timer, Trophy, Users } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar, Button, Card, CardHeader, Chip, CopyButton, DataTable, Dialog, DialogClose, Flag, Icon3D, Illustration, KeyValue, KpiCard, Money, PageHeader, Reveal, cn, type Column } from "@/components/kit";
 import { TERMINAL_URL } from "@/lib/live";
@@ -101,17 +101,11 @@ function Credentials({ c, creds }: { c: Contest; creds: NonNullable<JoinResult["
   const t = useT();
   return (
     <div className="space-y-3" data-testid="contest-credentials">
-      <div className="flex items-start gap-3 rounded-[14px] border border-warn/25 bg-warn-soft px-4 py-3 text-[12.5px] text-warn">
-        <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-        <span>{t("rewards.join.saveNow")}</span>
-      </div>
       <div className="divide-y divide-line rounded-[14px] border border-line bg-surface-2">
         {(
           [
             ["Login", t("rewards.join.login"), String(creds.login)],
-            ["Password", t("rewards.join.password"), creds.password],
-            ["Investor password", t("rewards.join.investorPassword"), creds.investorPassword],
-            ["Server", t("rewards.join.server"), "AetherisMarkets-Demo"],
+            ["Server", t("rewards.join.server"), "Aetheris-Demo"],
           ] as const
         ).map(([k, label, v]) => (
           <div key={k} className="flex items-center gap-3 px-4 py-2.5">
@@ -433,7 +427,7 @@ export function PrizeCard({ c }: { c: Contest }) {
             <span className="k-num w-14 shrink-0 text-[12px] font-medium text-fg-2">{bandLabel(p)}</span>
             <div className="relative h-7 flex-1 overflow-hidden rounded-full bg-surface-2">
               <div className={cn("absolute inset-y-0 start-0 rounded-full", i === 0 ? "bg-gold" : i < 3 ? "bg-gold/35" : "bg-surface-3")} style={{ width: `${Math.max(14, (p.amount / max) * 100)}%` }} />
-              <span className={cn("k-num relative flex h-full items-center px-3 text-[12px] font-semibold", i === 0 ? "text-[#1a1204]" : "text-fg")}>
+              <span className={cn("k-num relative flex h-full items-center px-3 text-[12px] font-semibold", i === 0 ? "text-white" : "text-fg")}>
                 {fmtUsd(p.amount, 0)}
                 {p.rankTo > p.rankFrom ? ` ${t("rewards.value.each")}` : ""}
               </span>

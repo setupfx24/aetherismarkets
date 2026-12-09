@@ -541,7 +541,7 @@ export function CreateKeyDialog({ open, onOpenChange, onCreated }: { open: boole
               <ShieldAlert className="mt-0.5 size-5 shrink-0 text-warn" />
               <div>
                 <div className="text-[14px] font-medium text-warn">You won&apos;t see this again</div>
-                <div className="mt-0.5 text-[12.5px] text-fg-2">AetherisMarkets stores only a hash of the secret. If you lose it, rotate the key to issue a new one.</div>
+                <div className="mt-0.5 text-[12.5px] text-fg-2">Aetheris Markets stores only a hash of the secret. If you lose it, rotate the key to issue a new one.</div>
               </div>
             </div>
             <div className="space-y-2">
@@ -858,9 +858,9 @@ async for tick in client.stream(["XAUUSD", "EURUSD"]):
     install: "npm install @aetherismarkets/sdk",
     lang: "js",
     file: "bot.ts",
-    code: `import { AetherisMarkets } from "@aetherismarkets/sdk";
+    code: `import { Aetheris Markets } from "@aetherismarkets/sdk";
 
-const aetherismarkets = new AetherisMarkets({ key: "kk_live_EXAMPLE1", secret: process.env.AETHERIS_SECRET });
+const aetherismarkets = new Aetheris Markets({ key: "kk_live_EXAMPLE1", secret: process.env.AETHERIS_SECRET });
 
 // Market order on NAS100 — tagged source=api
 const order = await aetherismarkets.orders.create({

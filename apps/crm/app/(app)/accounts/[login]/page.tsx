@@ -12,14 +12,14 @@ import { accountPositions, accountTrades, findAccount, isArchived } from "@aethe
 import { AccountBadge, AccountMenu, accountTitle, traderHref } from "@/components/account-row";
 import { OverviewTab, PortfolioTab, curOf, multOf } from "@/components/accounts/detail-overview";
 import { ChargesTab, HistoryTab, LedgerTab, PositionsTab } from "@/components/accounts/detail-activity";
-import { CredentialsTab, SettingsTab } from "@/components/accounts/detail-manage";
+import { SettingsTab } from "@/components/accounts/detail-manage";
 import { IS_DEMO as DEMO_BUILD } from "@aetherismarkets/mock/mode";
 import { LiveAccountDetail } from "@/components/trading/account-detail";
 import { productOf } from "@/components/trading/api";
 import { ProductBadge } from "@/components/trading/ui";
 import { useT } from "@aetherismarkets/i18n/react";
 
-const TAB_KEYS = ["overview", "portfolio", "positions", "history", "charges", "ledger", "credentials", "settings"] as const;
+const TAB_KEYS = ["overview", "portfolio", "positions", "history", "charges", "ledger", "settings"] as const;
 type TabKey = (typeof TAB_KEYS)[number];
 
 function Detail() {
@@ -179,7 +179,6 @@ function Detail() {
             { value: "history", label: t("accountDetail.tab.history"), count: trades.length },
             { value: "charges", label: t("accountDetail.tab.charges") },
             { value: "ledger", label: t("accountDetail.tab.ledger") },
-            { value: "credentials", label: t("accountDetail.tab.credentials") },
             { value: "settings", label: t("accountDetail.tab.settings") },
           ]}
         />
@@ -194,7 +193,6 @@ function Detail() {
             {tab === "history" && <HistoryTab a={a} trades={trades} />}
             {tab === "charges" && <ChargesTab a={a} trades={trades} />}
             {tab === "ledger" && <LedgerTab a={a} />}
-            {tab === "credentials" && <CredentialsTab a={a} />}
             {tab === "settings" && <SettingsTab a={a} openPositions={positions.length} onRename={(n) => setNickname(n || undefined)} />}
           </motion.div>
         </AnimatePresence>

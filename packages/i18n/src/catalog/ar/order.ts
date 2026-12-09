@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
+// Aetheris Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
 const order: NsMessages<"order"> = {
   // Order types (ticket type switcher)
   "type.market": "سوق",
@@ -269,9 +269,9 @@ const order: NsMessages<"order"> = {
 
   // Specification / About dialogs
   "spec.title": "المواصفات · {symbol}",
-  "about.title": "حول AetherisMarkets Trader",
+  "about.title": "حول Aetheris Trader",
   "about.version": "الإصدار {version} · البناء {build} · Web x64",
-  "about.text": "غرفة تداول متعددة الأصول لـ AetherisMarkets Global Markets. تُبث الأسعار من بوابة أسعار AetherisMarkets؛ وتوقيت الخادم GMT+3.",
+  "about.text": "غرفة تداول متعددة الأصول لـ Aetheris Global Markets. تُبث الأسعار من بوابة أسعار Aetheris Markets؛ وتوقيت الخادم GMT+3.",
 
   // Rejection reasons (MT5 journal wording)
   "reject.market_closed": "السوق مغلق",

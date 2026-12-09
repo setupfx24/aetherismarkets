@@ -1,4 +1,4 @@
-// AetherisMarkets FX Options in AetherisMarkets Trader: shapes of the options service (chain, expiries, underlyings; the wire types
+// Aetheris Markets FX Options in Aetheris Trader: shapes of the options service (chain, expiries, underlyings; the wire types
 // live next to the demo pricer in @aetherismarkets/mock/options) and of the trading engine's options API (positions,
 // preview, orders, settlements: services/trading, "Terminal API · options").
 
@@ -62,7 +62,7 @@ export interface OptPosition {
   comboId?: string;
   sl?: number;
   tp?: number;
-  /** where the position lives: `book` (the order book, closes through it), `house` (AetherisMarkets-quoted: barriers, legacy) */
+  /** where the position lives: `book` (the order book, closes through it), `house` (Aetheris Markets-quoted: barriers, legacy) */
   venue?: "book" | "house" | string;
   option: OptionInfo;
 }
@@ -82,7 +82,7 @@ export interface OptOrder {
   option: OptionInfo;
 }
 
-/** Knock-in / knock-out terms of a barrier leg (AetherisMarkets-quoted, never on the order book). */
+/** Knock-in / knock-out terms of a barrier leg (Aetheris Markets-quoted, never on the order book). */
 export interface BarrierSpec {
   kind: "UO" | "DO" | "UI" | "DI";
   /** barrier level, a price of the underlying */
@@ -95,7 +95,7 @@ export interface LegInput {
   series: string;
   side: Side;
   contracts: number;
-  /** a barrier leg: the strategy is placed at AetherisMarkets prices (house ticket), never as an RFQ */
+  /** a barrier leg: the strategy is placed at Aetheris Markets prices (house ticket), never as an RFQ */
   barrier?: BarrierSpec;
 }
 

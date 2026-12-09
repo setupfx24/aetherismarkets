@@ -56,8 +56,8 @@ export interface NewTenant {
 }
 
 const STEPS = ["Company", "Domains", "Branding", "Modules", "Limits & billing", "Review"];
-const PRIMARY_SWATCHES = ["#ff5a1f", "#e9b949", "#22c55e", "#38bdf8", "#14b8a6", "#f04438", "#fb7185", "#a3e635", "#f5f5f7"];
-const ACCENT_SWATCHES = ["#e9b949", "#ff8a3d", "#22c55e", "#38bdf8", "#f5f5f7", "#94a3b8"];
+const PRIMARY_SWATCHES = ["var(--k-ember)", "var(--k-gold)", "#22c55e", "#38bdf8", "#14b8a6", "#f04438", "#fb7185", "#a3e635", "#f5f5f7"];
+const ACCENT_SWATCHES = ["var(--k-gold)", "var(--k-ember-2)", "#22c55e", "#38bdf8", "#f5f5f7", "#94a3b8"];
 
 const SUBS: { key: keyof NewTenant["subs"]; label: string; purpose: string }[] = [
   { key: "app", label: "app", purpose: "Client Area" },
@@ -93,7 +93,7 @@ const INITIAL: NewTenant = {
   domain: "orionbay.com",
   subs: { app: true, admin: true, trade: true, api: false },
   primary: "#14b8a6",
-  accent: "#e9b949",
+  accent: "var(--k-gold)",
   billingEmail: "finance@orionbay.com",
   terms: "Net 15",
   autoSuspend: true,
@@ -138,7 +138,7 @@ export function CreateTenantWizard({ open, onOpenChange, onCreate }: { open: boo
           New tenant{t.brand ? <span className="text-fg-3">· {t.brand}</span> : null}
         </span>
       }
-      description="Provision a white-label broker on the AetherisMarkets platform. Nothing goes live until DNS is verified and the setup invoice is paid."
+      description="Provision a white-label broker on the Aetheris Markets platform. Nothing goes live until DNS is verified and the setup invoice is paid."
       footer={
         <div className="flex w-full items-center justify-between gap-3">
           <span className="k-num hidden text-[12.5px] text-fg-3 sm:block">
@@ -433,8 +433,8 @@ function ColorPicker({ label, value, onChange, swatches }: { label: string; valu
 
 function BrandingStep({ t, set }: { t: NewTenant; set: Setter }) {
   const fileRef = React.useRef<HTMLInputElement>(null);
-  const primary = /^#[0-9a-f]{6}$/i.test(t.primary) ? t.primary : "#ff5a1f";
-  const accent = /^#[0-9a-f]{6}$/i.test(t.accent) ? t.accent : "#e9b949";
+  const primary = /^#[0-9a-f]{6}$/i.test(t.primary) ? t.primary : "var(--k-ember)";
+  const accent = /^#[0-9a-f]{6}$/i.test(t.accent) ? t.accent : "var(--k-gold)";
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px]">
       <div className="space-y-6">
@@ -567,7 +567,7 @@ function ModulesStep({ t, setT }: { t: NewTenant; setT: React.Dispatch<React.Set
           const Icon = MODULE_ICON[m.key];
           const included = m.plans[t.plan];
           return (
-            <div key={m.key} className={cn("k-row flex items-start gap-3 p-4 transition-all", on && "border-ember/30 bg-[linear-gradient(180deg,rgba(255,90,31,.06),transparent)]")}>
+            <div key={m.key} className={cn("k-row flex items-start gap-3 p-4 transition-all", on && "border-ember/30 bg-[linear-gradient(180deg,rgba(var(--k-ember-rgb),.06),transparent)]")}>
               <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl border", on ? "border-ember/30 bg-ember-soft text-ember" : "border-line bg-surface-3 text-fg-3")}>
                 <Icon className="size-4" />
               </span>

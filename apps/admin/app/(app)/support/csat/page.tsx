@@ -205,7 +205,7 @@ function DemoCsatPage() {
             <div className="mt-5 flex-1 border-t border-line px-6 pb-6 pt-4">
               <div className="k-label mb-3 !text-fg-3">AI vs human</div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-[14px] border border-gold/25 bg-[linear-gradient(135deg,rgba(255,90,31,0.10),rgba(233,185,73,0.05))] px-4 py-3">
+                <div className="rounded-[14px] border border-gold/25 bg-[linear-gradient(135deg,rgba(var(--k-ember-rgb),0.10),rgba(var(--k-gold-rgb),0.05))] px-4 py-3">
                   <div className="flex items-center gap-1.5 text-[11.5px] text-gold"><AiSpark size={14} /> Claude only</div>
                   <div className="k-num mt-1 text-[22px] font-semibold">93.8%</div>
                   <div className="text-[11px] text-fg-3">12,604 chats · 2s first reply</div>

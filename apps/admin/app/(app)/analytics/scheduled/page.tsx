@@ -335,7 +335,7 @@ function DemoScheduledReportsPage() {
               <div className="space-y-4">
                 {upcoming.map((s, i) => (
                   <div key={s.id} className="relative flex gap-4">
-                    <span className={cn("relative z-10 mt-1 size-[18px] shrink-0 rounded-full border-2", i === 0 ? "border-ember bg-ember-soft shadow-[0_0_14px_rgba(255,90,31,0.6)]" : "border-line bg-surface-2")} />
+                    <span className={cn("relative z-10 mt-1 size-[18px] shrink-0 rounded-full border-2", i === 0 ? "border-ember bg-ember-soft shadow-[0_0_14px_rgba(var(--k-ember-rgb),0.6)]" : "border-line bg-surface-2")} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="truncate text-[13px] font-medium">{s.name}</span>

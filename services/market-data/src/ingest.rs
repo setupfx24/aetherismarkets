@@ -495,7 +495,7 @@ fn handle(business: &str, text: &str, market: &Arc<Market>) -> bool {
     false
 }
 
-/// Relay mode: mirror quotes from another AetherisMarkets market-data stream (`{"type":"quote","s","b","a","l","t"}`).
+/// Relay mode: mirror quotes from another Aetheris Markets market-data stream (`{"type":"quote","s","b","a","l","t"}`).
 /// Every catalogue symbol is subscribed passively (whatever the upstream streams arrives here); the symbols wanted
 /// locally (this service's own plan) are subscribed actively, so the upstream streams them too.
 async fn relay(url: String, market: Arc<Market>, mut plans: Vec<watch::Receiver<Arc<BTreeSet<String>>>>, mut stop: Stop) {

@@ -40,7 +40,7 @@ export function useRailExpanded(): [boolean, (v: boolean) => void] {
   return [open, set];
 }
 
-/** The broker's mark on a brand-coloured disc (AetherisMarkets: the K glyph; a broker: its logo on white, or its initial). */
+/** The broker's mark on a brand-coloured disc (Aetheris Markets: the K glyph; a broker: its logo on white, or its initial). */
 export function BrandAvatar({ size = 46 }: { size?: number }) {
   const brand = useBrand();
   if (brand?.logo_url)

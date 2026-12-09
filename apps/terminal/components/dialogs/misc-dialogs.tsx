@@ -494,11 +494,11 @@ export function AboutDialog() {
           <LogoMark size={26} className="text-fg" />
         </div>
         <div>
-          <div className="text-[17px] font-semibold">AetherisMarkets Trader</div>
+          <div className="text-[17px] font-semibold">Aetheris Trader</div>
           <div className="font-mono text-[12px] text-fg-3">{t("order.about.version", { version: "5.1", build: 5200 })}</div>
         </div>
         <p className="text-[13px] leading-relaxed text-fg-2">{t("order.about.text")}</p>
-        <div className="font-mono text-[11.5px] text-fg-3">© 2026 AetherisMarkets Global Markets Ltd</div>
+        <div className="font-mono text-[11.5px] text-fg-3">© 2026 Aetheris Global Markets Ltd</div>
       </div>
     </TDialog>
   );

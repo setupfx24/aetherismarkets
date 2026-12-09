@@ -41,12 +41,12 @@ export function MrrChart({ data, height = 260 }: { data: { month: string; licenc
               )}
               <div className="flex w-full max-w-11 flex-1 flex-col justify-end pb-6">
                 <motion.div
-                  className={cn("flex w-full flex-col overflow-hidden rounded-[10px] border transition-shadow", on ? "border-ember/40 shadow-[0_0_30px_-6px_rgba(255,90,31,.6)]" : "border-line opacity-80")}
+                  className={cn("flex w-full flex-col overflow-hidden rounded-[10px] border transition-shadow", on ? "border-ember/40 shadow-[0_0_30px_-6px_rgba(var(--k-ember-rgb),.6)]" : "border-line opacity-80")}
                   initial={{ height: 0 }}
                   animate={{ height: `${(total / max) * 100}%` }}
                   transition={{ duration: 0.8, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <div className={cn("w-full flex-1", on ? "bg-gradient-to-b from-ember-2 to-[#b8330f]" : "bg-gradient-to-b from-surface-3 to-surface-2")} />
+                  <div className={cn("w-full flex-1", on ? "bg-gradient-to-b from-ember-2 to-[var(--k-ember)]" : "bg-gradient-to-b from-surface-3 to-surface-2")} />
                   <div className={cn("w-full", on ? "bg-gold" : "bg-gold/40")} style={{ height: `${Math.max(6, (d.licence / total) * 100)}%` }} />
                 </motion.div>
               </div>

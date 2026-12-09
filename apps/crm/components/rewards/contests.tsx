@@ -112,7 +112,7 @@ export function ContestHero() {
                 shimmer
                 onClick={() => {
                   setJoined(true);
-                  toast.success("You're in! Contest account #70220418 created", { description: "$1,000 starting balance · AetherisMarkets-Contest01" });
+                  toast.success("You're in! Contest account #70220418 created", { description: "$1,000 starting balance · Aetheris Markets-Contest01" });
                 }}
               >
                 Join contest <ArrowUpRight />
@@ -234,7 +234,7 @@ function LeaderRowView({ r, i }: { r: LeaderRow; i: number }) {
     <div
       className={cn(
         "k-row grid grid-cols-[34px_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 transition-colors hover:bg-surface-3/60 sm:grid-cols-[40px_minmax(0,1.6fr)_90px_110px_90px_90px] sm:px-4",
-        top && "border-gold/20 bg-[linear-gradient(90deg,rgba(233,185,73,0.10),transparent_60%)]",
+        top && "border-gold/20 bg-[linear-gradient(90deg,rgba(var(--k-gold-rgb),0.10),transparent_60%)]",
         r.isMe && "border-ember/40 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--k-ember)_16%,transparent),transparent_70%)] shadow-[0_0_30px_-12px_color-mix(in_oklab,var(--k-ember)_60%,transparent)]",
       )}
       style={{ animationDelay: `${i * 30}ms` }}
@@ -313,7 +313,7 @@ export function Leaderboard() {
               key={r.rank}
               className={cn(
                 "relative flex flex-col items-center rounded-[18px] border px-2 pb-4 text-center",
-                first ? "border-gold/30 bg-[linear-gradient(180deg,rgba(233,185,73,0.16),rgba(233,185,73,0.02))] pt-5" : "border-line bg-surface-2 pt-4",
+                first ? "border-gold/30 bg-[linear-gradient(180deg,rgba(var(--k-gold-rgb),0.16),rgba(var(--k-gold-rgb),0.02))] pt-5" : "border-line bg-surface-2 pt-4",
               )}
             >
               {first && <Icon3D name="trophy" size={40} className="absolute -top-5 right-2 hidden sm:block" />}
@@ -378,10 +378,10 @@ export function PrizeCard() {
             </div>
             <div className="relative h-7 flex-1 overflow-hidden rounded-full bg-surface-2">
               <div
-                className={cn("absolute inset-y-0 left-0 rounded-full", i === 0 ? "bg-gradient-to-r from-[#c9971f] to-[#f3cf6b]" : i < 3 ? "bg-gold/35" : "bg-surface-3")}
+                className={cn("absolute inset-y-0 left-0 rounded-full", i === 0 ? "bg-gradient-to-r from-[var(--k-gold)] to-[var(--k-gold)]" : i < 3 ? "bg-gold/35" : "bg-surface-3")}
                 style={{ width: `${Math.max(12, (p / max) * 100)}%` }}
               />
-              <span className={cn("k-num relative flex h-full items-center px-3 text-[12px] font-semibold", i === 0 ? "text-[#1a1204]" : "text-fg")}>${p.toLocaleString()}</span>
+              <span className={cn("k-num relative flex h-full items-center px-3 text-[12px] font-semibold", i === 0 ? "text-white" : "text-fg")}>${p.toLocaleString()}</span>
             </div>
           </div>
         ))}

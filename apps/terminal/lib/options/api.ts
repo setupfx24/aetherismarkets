@@ -1,6 +1,6 @@
 "use client";
 
-// Browser side of AetherisMarkets FX Options. Live builds: chain data from /api/options/* (options service) and trading from
+// Browser side of Aetheris Markets FX Options. Live builds: chain data from /api/options/* (options service) and trading from
 // /api/engine/options/* (trading engine), every call naming the acting login. Demo builds (NEXT_PUBLIC_AETHERIS_MODE=
 // demo): the same calls answered in the browser by ./mock-engine (the GK / BS / Black-76 pricer in
 // @aetherismarkets/mock/options), so the workspace works without any service. Errors come back as values, never thrown.

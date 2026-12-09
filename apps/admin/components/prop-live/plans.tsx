@@ -440,7 +440,7 @@ function NewPlanDialog({ open, onOpenChange, taken, onCreate }: { open: boolean;
     >
       <div className="space-y-4">
         <MiniField label="Plan name">
-          <TextInput value={name} onChange={setName} placeholder="AetherisMarkets Rapid 1-Step" />
+          <TextInput value={name} onChange={setName} placeholder="Aetheris Markets Rapid 1-Step" />
         </MiniField>
         <MiniField label="Plan id" hint={bad ? <span className="text-down">{bad}</span> : "Used in links and reports"}>
           <TextInput

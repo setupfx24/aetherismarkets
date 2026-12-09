@@ -193,7 +193,7 @@ async fn order_book_settings_and_snapshot() {
     // the client underlying list carries the order book parameters and the barrier label
     let ul = t.get("/v1/options/underlyings", &[LIVE]).await;
     let eur = ul["underlyings"].as_array().unwrap().iter().find(|u| u["symbol"] == "EURUSD").unwrap().clone();
-    assert_eq!((eur["premiumTick"].as_f64(), eur["orderBook"].as_bool(), eur["barrierVenue"].as_str(), eur["barrierLabel"].as_str()), (Some(0.00001), Some(false), Some("rfq"), Some("AetherisMarkets-quoted (RFQ only)")));
+    assert_eq!((eur["premiumTick"].as_f64(), eur["orderBook"].as_bool(), eur["barrierVenue"].as_str(), eur["barrierLabel"].as_str()), (Some(0.00001), Some(false), Some("rfq"), Some("Aetheris Markets-quoted (RFQ only)")));
 
     // ---------------- underlying order-book fields: validation, platform only, audited, in the snapshot
     let v0 = snap["version"].as_i64().unwrap();
@@ -495,7 +495,7 @@ async fn book_feed_merges_into_chain_stream_and_public_routes() {
     let house = t.get("/v1/options/chain?u=EURUSD", &[LIVE]).await;
     assert_eq!(house["book"]["active"], false, "{}", house["book"]);
     assert_eq!((house["book"]["premiumTick"].as_f64(), house["book"]["bands"]["minTicks"].as_i64()), (Some(0.00001), Some(5)));
-    assert_eq!(house["barriers"]["label"], "AetherisMarkets-quoted (RFQ only)");
+    assert_eq!(house["barriers"]["label"], "Aetheris Markets-quoted (RFQ only)");
     assert!(house["pcr"].is_null());
     let expiry = house["expiry"].as_str().unwrap().to_string();
     let spot = house["spot"]["mid"].as_f64().unwrap();
@@ -562,11 +562,11 @@ async fn book_feed_merges_into_chain_stream_and_public_routes() {
     assert!((dc["mark"].as_f64().unwrap() - c["theo"].as_f64().unwrap()).abs() < tick, "theo = the house model mid");
     assert!((dc["delta"].as_f64().unwrap() - c["delta"].as_f64().unwrap()).abs() < 0.005, "same Greeks as the house quote");
 
-    // series metadata: the vanilla trades on the book; a barrier code is AetherisMarkets-quoted, RFQ only
+    // series metadata: the vanilla trades on the book; a barrier code is Aetheris Markets-quoted, RFQ only
     let sv = t.get(&format!("/v1/options/series/{call}"), &[LIVE]).await;
     assert_eq!((sv["venue"].as_str(), sv["quote"]["bidQty"].as_f64()), (Some("book"), Some(4.0)));
     let bar = t.get(&format!("/v1/options/series/{call}-UO1.5000"), &[LIVE]).await;
-    assert_eq!((bar["venue"].as_str(), bar["aetherismarketsQuoted"].as_bool(), bar["label"].as_str(), bar["barrier"]["kind"].as_str()), (Some("rfq"), Some(true), Some("AetherisMarkets-quoted (RFQ only)"), Some("UO")));
+    assert_eq!((bar["venue"].as_str(), bar["aetherismarketsQuoted"].as_bool(), bar["label"].as_str(), bar["barrier"]["kind"].as_str()), (Some("rfq"), Some(true), Some("Aetheris Markets-quoted (RFQ only)"), Some("UO")));
     assert!(bar["quote"].is_null() && bar["series"]["code"] == call.as_str());
     let ul = t.get("/v1/options/underlyings", &[LIVE]).await;
     assert_eq!(ul["underlyings"].as_array().unwrap().iter().find(|u| u["symbol"] == "EURUSD").unwrap()["orderBook"], true);

@@ -1,4 +1,4 @@
-// AetherisMarkets Trader on its own, for design previews and screenshots while other parts of the app are being built:
+// Aetheris Trader on its own, for design previews and screenshots while other parts of the app are being built:
 //   flutter build web -t lib/features/terminal/preview/terminal_preview_main.dart --dart-define=AETHERIS_PREVIEW=true \
 //     --no-web-resources-cdn --output build/web-d
 // then open `?signedIn=1#/trader?login=10042817` (also `&lang=ar`). The same screen, providers and sample data as the
@@ -62,7 +62,7 @@ class _TerminalPreviewApp extends ConsumerWidget {
     final brand = ref.watch(configProvider.select((c) => c.brand));
     final banners = ref.watch(bannerProvider);
     return MaterialApp.router(
-      title: 'AetherisMarkets Trader',
+      title: 'Aetheris Trader',
       debugShowCheckedModeBanner: false,
       routerConfig: _router,
       theme: KTheme.client(Brightness.light, brand: brand),

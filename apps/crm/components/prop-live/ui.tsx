@@ -200,7 +200,7 @@ export function CredentialField({ label, value, secret, mono = true }: { label: 
 }
 
 /* ------------------------------------------------------------------ */
-/* Trade button (one-time SSO into AetherisMarkets Trader)                       */
+/* Trade button (one-time SSO into Aetheris Trader)                       */
 /* ------------------------------------------------------------------ */
 
 export function PropTradeButton({ login, disabled, reason, size = "sm", label, ...rest }: { login: number | null; disabled?: boolean; reason?: string; label?: string } & Omit<ButtonProps, "onClick" | "disabled">) {

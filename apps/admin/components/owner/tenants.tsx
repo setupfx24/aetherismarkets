@@ -54,7 +54,7 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 function blank(): Draft {
   const p = PLANS[1];
   return {
-    name: "", slug: "", legal_name: "", country: "", contact_email: "", domains: "", primary: "#22c55e", accent: "#e9b949", logo_url: "", plan: p.key, modules: {},
+    name: "", slug: "", legal_name: "", country: "", contact_email: "", domains: "", primary: "#22c55e", accent: "#9C4F9C", logo_url: "", plan: p.key, modules: {},
     max_clients: String(p.clients), max_staff: String(p.staff), setup_fee: String(p.setup), monthly_licence: String(p.licence), revenue_share_pct: String(p.share),
     billing_email: "", admin_email: "", admin_name: "",
   };

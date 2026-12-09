@@ -10,13 +10,13 @@ import { NotificationRecorder } from "@/components/notifications";
 import { tenantBrand } from "@/lib/tenant-brand";
 import "./globals.css";
 
-// The broker brand of the host (gateway tenant_domains); AetherisMarkets keeps its stock look.
+// The broker brand of the host (gateway tenant_domains); Aetheris Markets keeps its stock look.
 export async function generateMetadata(): Promise<Metadata> {
   const b = await tenantBrand();
-  const name = isCustomBrand(b) ? b.name : "AetherisMarkets";
+  const name = isCustomBrand(b) ? b.name : "Aetheris Markets";
   return {
     title: { default: `${name} — Back Office`, template: `%s · ${name} Back Office` },
-    icons: { icon: isCustomBrand(b) && b.logo_url ? b.logo_url : "/assets/brand/aetherismarkets-mark-192.png" },
+    icons: { icon: isCustomBrand(b) && b.logo_url ? b.logo_url : "/assets/brand/aetheris-mark-192.png" },
     robots: { index: false, follow: false },
   };
 }

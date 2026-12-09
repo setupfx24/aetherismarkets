@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader desktop shell (see ../en/desk.ts).
+// Aetheris Trader desktop shell (see ../en/desk.ts).
 const desk: NsMessages<"desk"> = {
   // Barra superior
   "top.search": "Pesquisar mercados e comandos",
@@ -58,7 +58,7 @@ const desk: NsMessages<"desk"> = {
   "help.tour": "Fazer o tour",
   "help.topics": "Central de ajuda",
   "help.support": "Falar com o suporte",
-  "help.about": "Sobre o AetherisMarkets Trader",
+  "help.about": "Sobre o Aetheris Trader",
   "help.glossary": "Termos de negociação explicados",
   "help.whatIs": "O que é {term}?",
   "help.explain": "Explicar",

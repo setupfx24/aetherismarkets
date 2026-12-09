@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import type { T } from "@aetherismarkets/i18n";
 import { useT } from "@aetherismarkets/i18n/react";
 import { Button, Card, CardHeader, Chip, DataTable, KpiCard, Money, PageHeader, Reveal,  cn, type Column } from "@/components/kit";
-// engine symbols include AetherisMarkets FX Options series codes, which @aetherismarkets/ui SymbolAvatar / SymbolCell (static list) throw on
+// engine symbols include Aetheris Markets FX Options series codes, which @aetherismarkets/ui SymbolAvatar / SymbolCell (static list) throw on
 import { TradeSymbolCell as SymbolCell } from "@/components/trading/instrument";
 import { BannerSlot } from "./banner-slot";
 import { errorToast, fmtDate, fmtDateTime, fmtDay, fmtLots, fmtUsd, growthApi, titleCase, useGrowth, type CashbackAccrual, type CashbackMe, type CashbackPayout, type CashbackProgramme } from "./api";

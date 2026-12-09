@@ -165,7 +165,7 @@ void main() {
       'auth.apiError.rateLimited': 'Too many requests. Try again in {seconds} s.',
       'auth.apiError.locked': {'one': 'Locked for {count} minute.', 'other': 'Locked for {count} minutes.'},
       'auth.apiError.emailInvalid': 'Enter a valid email address (translated).',
-      'auth.apiError.network': "Can't reach AetherisMarkets.",
+      'auth.apiError.network': "Can't reach Aetheris Markets.",
       'accounts.error.positions_open': 'Close the positions first.',
       'common.unavailable': 'Temporarily unavailable.',
     });
@@ -181,8 +181,8 @@ void main() {
       expect(localizeError(e('validation', 'Enter a valid email address.'), t), 'Enter a valid email address (translated).');
       expect(localizeError(e('positions_open', 'x'), t), 'Close the positions first.');
       expect(localizeError(e('unavailable', 'x'), t), 'Temporarily unavailable.');
-      expect(localizeError(ApiException.network, t), "Can't reach AetherisMarkets.");
-      expect(localizeError(e('wrong_server', 'This login is on AetherisMarkets-Demo.'), t), 'This login is on AetherisMarkets-Demo.');
+      expect(localizeError(ApiException.network, t), "Can't reach Aetheris Markets.");
+      expect(localizeError(e('wrong_server', 'This login is on Aetheris-Demo.'), t), 'This login is on Aetheris-Demo.');
     });
   });
 }

@@ -6,7 +6,7 @@ import { Mic, Sparkles, ArrowUp, X } from "lucide-react";
 import { cn } from "../lib/cn";
 
 /**
- * Docked "Ask AetherisMarkets AI" prompt bar with suggestion chips and an ember glow border.
+ * Docked "Ask Aetheris Markets AI" prompt bar with suggestion chips and an ember glow border.
  * Answers are mocked until the Claude API integration is wired.
  */
 export function AiPromptBar({ suggestions, answer }: { suggestions: string[]; answer: (q: string) => string }) {
@@ -48,7 +48,7 @@ export function AiPromptBar({ suggestions, answer }: { suggestions: string[]; an
             </motion.div>
           )}
         </AnimatePresence>
-        <div className="relative rounded-[24px] p-px [background:linear-gradient(135deg,rgba(255,138,61,0.9),rgba(255,90,31,0.25)_40%,rgba(255,255,255,0.06)_70%,rgba(255,90,31,0.6))] shadow-[0_20px_60px_-20px_rgba(255,90,31,0.55)]">
+        <div className="relative rounded-[24px] p-px [background:linear-gradient(135deg,rgba(255,138,61,0.9),rgba(var(--k-ember-rgb),0.25)_40%,rgba(255,255,255,0.06)_70%,rgba(var(--k-ember-rgb),0.6))] shadow-[0_20px_60px_-20px_rgba(var(--k-ember-rgb),0.55)]">
           <div className="rounded-[23px] bg-surface/95 p-1.5 backdrop-blur-xl">
             <div className={cn("flex gap-2 overflow-x-auto px-1 [scrollbar-width:none] transition-all duration-300", open ? "max-h-12 pb-2 pt-1 opacity-100" : "max-h-0 opacity-0")}>
               {suggestions.map((s) => (
@@ -64,10 +64,10 @@ export function AiPromptBar({ suggestions, answer }: { suggestions: string[]; an
               }}
               className="flex items-center gap-2 rounded-[18px] border border-line bg-surface-2 p-1.5"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#ff9a57,#e8431a)] text-white shadow-[0_0_24px_-4px_rgba(255,90,31,0.8)]">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#ff9a57,var(--k-ember))] text-white shadow-[0_0_24px_-4px_rgba(var(--k-ember-rgb),0.8)]">
                 <Sparkles className="size-[18px]" />
               </span>
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask AetherisMarkets AI anything about markets or your accounts…" className="h-10 min-w-0 flex-1 bg-transparent px-1 text-[14px] outline-none placeholder:text-fg-3" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask Aetheris Markets AI anything about markets or your accounts…" className="h-10 min-w-0 flex-1 bg-transparent px-1 text-[14px] outline-none placeholder:text-fg-3" />
               <button type="submit" className={cn("grid size-10 shrink-0 place-items-center rounded-full border border-line transition-colors", q ? "bg-fg text-bg" : "bg-surface-3 text-fg-2")} aria-label={q ? "Send" : "Voice"}>
                 {q ? <ArrowUp className="size-4" /> : <Mic className="size-4" />}
               </button>

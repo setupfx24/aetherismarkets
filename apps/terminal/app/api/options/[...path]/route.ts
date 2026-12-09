@@ -3,7 +3,7 @@ import { csrf, error, reply, soft } from "@/lib/engine/server";
 import { actingAccount, options, optionsStreamUrl, publicBook, publicChain, tenantOf } from "@/lib/options/server";
 import { moduleOn } from "@/lib/tenant-brand";
 
-// AetherisMarkets FX Options BFF (read side). Browser -> /api/options/<route> (same origin; `X-AetherisMarkets-Login` names the acting
+// Aetheris Markets FX Options BFF (read side). Browser -> /api/options/<route> (same origin; `X-AetherisMarkets-Login` names the acting
 // account, whose engine session is in the HttpOnly cookie) -> services/options /v1/options/… with the internal
 // token, the broker (X-AetherisMarkets-Tenant) and the account's kind (X-AetherisMarkets-Account-Kind) + group (pricing). Trading
 // (preview, orders, closes, settlements) goes through the engine BFF: /api/engine/options/*.

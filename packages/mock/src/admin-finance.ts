@@ -345,7 +345,7 @@ export const FIN_HD = {
   nextIndex: 18_443,
   hsm: "Thales Luna 7 · FIPS 140-3 L3",
   keyCeremony: "12 Mar 2026",
-  tenant: "AetherisMarkets",
+  tenant: "Aetheris Markets",
   tenantId: "tn_aetherismarkets_01",
 };
 

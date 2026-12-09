@@ -1,4 +1,4 @@
-// AetherisMarkets Trader streams, for the terminal screens (docs/MOBILE-API.md §6–7; web: apps/terminal/lib/engine/stream.ts and
+// Aetheris Trader streams, for the terminal screens (docs/MOBILE-API.md §6–7; web: apps/terminal/lib/engine/stream.ts and
 // lib/options/stream.ts).
 //
 // EngineStream: one per open trading account. `POST trade/stream-ticket` (with X-AetherisMarkets-Trade) -> {ticket, url};

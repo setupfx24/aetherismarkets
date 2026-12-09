@@ -112,7 +112,7 @@ function Cell({ q, col, right, digits, itm, mark, title, theoLabel, simple, comp
               className={cn(
                 "inline-flex min-w-[78px] items-center justify-center rounded-[8px] border px-2.5 font-semibold outline-none transition-[background-color,border-color,box-shadow] focus-visible:ring-2 focus-visible:ring-ember/50",
                 compact ? "h-[32px] text-[13.5px]" : "h-[26px] text-[12.5px]",
-                mark.sel ? "border-ember bg-ember text-white shadow-[0_6px_18px_-8px_rgba(255,90,31,0.8)]" : "border-line bg-surface-2 text-fg hover:border-fg-3/50 hover:bg-surface-3",
+                mark.sel ? "border-ember bg-ember text-white shadow-[0_6px_18px_-8px_rgba(var(--k-ember-rgb),0.8)]" : "border-line bg-surface-2 text-fg hover:border-fg-3/50 hover:bg-surface-3",
                 dim,
                 inner && (right === "call" ? "me-0" : "ms-0"),
               )}

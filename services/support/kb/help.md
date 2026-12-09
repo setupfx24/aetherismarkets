@@ -22,9 +22,9 @@ Every trading account belongs to an account type (group) that sets its trading c
 tags: leverage, margin, change leverage
 You can change the leverage of an account from its page under **Accounts**, choosing from the values its account type allows. Leverage can only be changed by you while the account has no open positions, and the change is confirmed with a code we email you. Higher leverage lowers the margin needed per position but increases risk.
 
-## trading-passwords | Accounts | Trading and investor passwords, signing in to Aetheris Markets Trader
+## trading-passwords | Accounts | Trading and investor passwords, signing in to Aetheris Trader
 tags: password, investor password, trading password, login, terminal, aetherismarkets trader, mt5
-Each trading account has a **trading password** (full access) and an **investor password** (read-only). Use them to sign in to Aetheris Markets Trader at the terminal login, or open the terminal directly from any **Trade** button in the Client Area, which signs you in without a password.
+Each trading account has a **trading password** (full access) and an **investor password** (read-only). Use them to sign in to Aetheris Trader at the terminal login, or open the terminal directly from any **Trade** button in the Client Area, which signs you in without a password.
 
 To change either password, open the account under **Accounts** and choose **Change password**. We email you a confirmation code first. After too many wrong passwords the login is locked for 15 minutes.
 
@@ -124,9 +124,9 @@ Corporate clients verify the company and the people behind it: certificate of in
 tags: change name, change email, change phone, change address, personal details, date of birth
 You can change your email and phone from your Profile after confirming with an emailed code. Your name and date of birth are locked once your identity is verified; to correct them, ask a human agent here and be ready to provide a document. Changing your address requires a new proof of address.
 
-## trading-basics | Trading | Placing orders in Aetheris Markets Trader
+## trading-basics | Trading | Placing orders in Aetheris Trader
 tags: order, market order, limit, stop, buy, sell, stop loss, take profit, trade
-Aetheris Markets Trader (the trading terminal) supports market orders and pending orders (limit, stop and stop-limit), with optional stop loss and take profit on every order. Positions can be closed fully or partially, and hedging accounts can use Close By. Pending orders can have an expiry.
+Aetheris Trader (the trading terminal) supports market orders and pending orders (limit, stop and stop-limit), with optional stop loss and take profit on every order. Positions can be closed fully or partially, and hedging accounts can use Close By. Pending orders can have an expiry.
 
 Prices, charts and your positions update live. All times use server time (GMT+3, New York close rollover).
 
@@ -141,7 +141,7 @@ You can see the margin call and stop-out levels of your account type on the acco
 
 ## swaps | Fees | Swaps (overnight financing)
 tags: swap, overnight, rollover, financing, swap free, islamic, triple swap
-Positions held open over the daily rollover (server midnight, GMT+3) are charged or credited a swap, set per symbol for long and short positions. On Wednesdays most forex and metals symbols charge a triple swap to cover the weekend. Swap-free account types, where offered, don't charge swaps. Swap values are listed in the symbol specification in Aetheris Markets Trader.
+Positions held open over the daily rollover (server midnight, GMT+3) are charged or credited a swap, set per symbol for long and short positions. On Wednesdays most forex and metals symbols charge a triple swap to cover the weekend. Swap-free account types, where offered, don't charge swaps. Swap values are listed in the symbol specification in Aetheris Trader.
 
 ## fees | Fees | Spreads, commissions and wallet fees
 tags: fees, spread, commission, charges, cost, withdrawal fee, deposit fee
@@ -185,13 +185,13 @@ Rule breaches end the challenge automatically; the account's rule dashboard show
 tags: prop payout, profit split, failed challenge, breach, violation, reset
 Funded accounts can request payouts of your profit share from **Prop -> Payouts**; payouts are reviewed and paid into your Aetheris Markets wallet. If a challenge failed and you think a rule was applied incorrectly, ask for a human agent with the account number. The bot can't reverse a breach.
 
-## academy | Platform | Aetheris Markets Academy
+## academy | Platform | Aetheris Academy
 tags: academy, learn, course, education, glossary, exam, certificate
-Aetheris Markets Academy has lessons from basics to advanced fundamental and technical analysis in 8 phases, with quizzes, a final exam per phase and certificates. Open it from **Academy** in the Client Area. The glossary explains trading terms.
+Aetheris Academy has lessons from basics to advanced fundamental and technical analysis in 8 phases, with quizzes, a final exam per phase and certificates. Open it from **Academy** in the Client Area. The glossary explains trading terms.
 
 ## server-time | Platform | Server time and trading hours
 tags: server time, timezone, market hours, weekend, session, closed market
-Aetheris Markets uses server time GMT+3 with the daily rollover at the New York close. Forex and metals trade from Monday to Friday; crypto trades every day; stocks follow their exchange session. Closed symbols show as closed in Aetheris Markets Trader and pending orders wait for the market to open.
+Aetheris Markets uses server time GMT+3 with the daily rollover at the New York close. Forex and metals trade from Monday to Friday; crypto trades every day; stocks follow their exchange session. Closed symbols show as closed in Aetheris Trader and pending orders wait for the market to open.
 
 ## account-closure | Accounts | Closing your account and your data
 tags: close account, delete account, data export, gdpr

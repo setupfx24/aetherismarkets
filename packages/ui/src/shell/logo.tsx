@@ -4,24 +4,28 @@ import { cn } from "../lib/cn";
 import { useBrand } from "./brand";
 
 /**
- * AetherisMarkets artwork.
+ * Aetheris Markets artwork (built from brand/*.png by scripts/brand-assets.mjs).
  *
- * INTERIM (no real Aetheris logo art yet): the default brand renders the name in
- * type instead of a wordmark image, and the mark renders as an "A" tile. The old
- * image files under /assets/brand were only renamed from the previous brand, so
- * they still show the wrong wordmark — until real artwork is supplied they are not
- * used. When the real files land (same names + dimensions), restore the <img>
- * wordmark/mark below. A white-label broker (BrandProvider) is unchanged: its own
- * logo image, or its name in type when it has none.
+ * The wordmark (symbol + AETHERISMARKETS) ships in two inks and the theme picks one: `on-light` is slate #2B2D42
+ * for light surfaces, `on-dark` is white for dark ones. Both files are the same 1600 x 223 box, so the logo never
+ * changes size between themes.
+ *
+ * The mark tile is the white symbol on a vantablack squircle (favicons, app icons, QR centres); `glyph` is the
+ * symbol alone in alpha, used as a CSS mask so it takes `currentColor`.
  */
-const DEFAULT_BRAND_NAME = "Aetheris Markets";
+const WORDMARK_ON_LIGHT = "/assets/brand/aetheris-logo-on-light.png";
+const WORDMARK_ON_DARK = "/assets/brand/aetheris-logo-on-dark.png";
+/** Intrinsic size of both wordmark files — width is always derived from it, so the logo is never stretched. */
+const WORDMARK_RATIO = 1600 / 223;
+const MARK_SRC = "/assets/brand/aetheris-mark-tile.png";
+const MARK_RATIO = 1;
 /**
  * The glyph knocked out of the mark (alpha only), for surfaces that are already
- * the brand colour — an ember disc, a live-account card. Used as a CSS mask, so it
- * takes `currentColor` (brand-neutral shape, no wordmark).
+ * the brand colour — an ember disc, a live-account card — where the full red tile
+ * would sit on red. Used as a CSS mask, so it still takes `currentColor`.
  */
-const GLYPH_SRC = "/assets/brand/aetherismarkets-glyph.png";
-const GLYPH_RATIO = 836 / 659;
+const GLYPH_SRC = "/assets/brand/aetheris-glyph.png";
+const GLYPH_RATIO = 800 / 680;
 
 /**
  * Which surface the logo sits on. "auto" follows the theme and is right almost
@@ -31,7 +35,7 @@ const GLYPH_RATIO = 836 / 659;
 export type LogoTone = "auto" | "dark" | "light";
 
 /**
- * The wordmark. AetherisMarkets: the brand name in type (interim, until real art).
+ * The wordmark. Aetheris Markets: the mark + wordmark artwork, in the ink the surface calls for.
  * A white-label broker (BrandProvider): its logo image, or its name set in type when it has no logo.
  */
 export function Logo({ className, height = 22, tone = "auto" }: { className?: string; height?: number; tone?: LogoTone }) {
@@ -52,23 +56,22 @@ export function Logo({ className, height = 22, tone = "auto" }: { className?: st
       </span>
     );
   }
-  const toneClass = tone === "dark" ? "text-white" : tone === "light" ? "text-[#0b0b0f]" : "text-fg";
+  const width = Math.round(height * WORDMARK_RATIO);
+  const img = "absolute inset-0 block h-full w-full object-contain object-left";
   return (
-    <span
-      role="img"
-      aria-label={DEFAULT_BRAND_NAME}
-      className={cn("inline-flex shrink-0 items-center whitespace-nowrap font-semibold leading-none tracking-[-0.02em]", toneClass, className)}
-      style={{ fontSize: Math.round(height * 0.82), lineHeight: `${height}px`, height }}
-    >
-      {DEFAULT_BRAND_NAME}
+    <span role="img" aria-label="Aetheris Markets" className={cn("relative inline-block shrink-0 align-middle", className)} style={{ height, width }}>
+      {/* eslint-disable @next/next/no-img-element */}
+      {tone !== "dark" && <img src={WORDMARK_ON_LIGHT} alt="" className={cn(img, tone === "auto" && "dark:hidden")} />}
+      {tone !== "light" && <img src={WORDMARK_ON_DARK} alt="" className={cn(img, tone === "auto" && "hidden dark:block")} />}
+      {/* eslint-enable @next/next/no-img-element */}
     </span>
   );
 }
 
 /**
- * The mark alone (icon rail, compact headers): AetherisMarkets's "A" tile (interim), a broker's logo,
- * or its initial on its colour. `variant="glyph"` draws the knocked-out glyph in `currentColor` for a
- * surface that is already carrying the brand colour.
+ * The mark alone (icon rail, compact headers): Aetheris Markets's tile, a broker's logo, or its initial on its colour.
+ * `variant="glyph"` draws the knocked-out glyph in `currentColor` instead of the red tile — for a surface that is
+ * already carrying the brand colour.
  */
 export function LogoMark({ className, size = 22, variant = "tile" }: { className?: string; size?: number; variant?: "tile" | "glyph" }) {
   const brand = useBrand();
@@ -94,7 +97,7 @@ export function LogoMark({ className, size = 22, variant = "tile" }: { className
     return (
       <span
         role="img"
-        aria-label={DEFAULT_BRAND_NAME}
+        aria-label="Aetheris Markets"
         className={cn("inline-block shrink-0 bg-current", className)}
         style={{
           height: size,
@@ -106,13 +109,14 @@ export function LogoMark({ className, size = 22, variant = "tile" }: { className
     );
   }
   return (
-    <span
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={MARK_SRC}
+      alt=""
       role="img"
-      aria-label={DEFAULT_BRAND_NAME}
-      className={cn("inline-grid shrink-0 place-items-center rounded-[5px] bg-ember font-semibold leading-none text-white", className)}
-      style={{ height: size, width: size, fontSize: Math.round(size * 0.58) }}
-    >
-      A
-    </span>
+      aria-label="Aetheris Markets"
+      className={cn("inline-block shrink-0 object-contain", className)}
+      style={{ height: size, width: Math.round(size * MARK_RATIO) }}
+    />
   );
 }

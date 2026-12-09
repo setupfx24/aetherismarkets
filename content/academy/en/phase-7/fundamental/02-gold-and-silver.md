@@ -84,7 +84,7 @@ Gold's daily range is frequently 20 to 40 USD and can exceed that on major news,
 
 Silver (XAGUSD) follows gold much of the time but typically moves further in percentage terms. There are two reasons. The silver market is far smaller than gold, so the same flow of money moves the price more. And roughly half of silver demand is industrial, from electronics, solar panels and other uses, so silver also responds to the manufacturing cycle and growth expectations.
 
-The practical result is that silver tends to outperform gold in strong precious-metals rallies and underperform in sell-offs or when growth fears dominate. Silver contract sizes differ between brokers (5,000 oz per lot is common), so check the contract specification in Aetheris Markets Trader before trading it; the same lot size can carry very different risk from gold.
+The practical result is that silver tends to outperform gold in strong precious-metals rallies and underperform in sell-offs or when growth fears dominate. Silver contract sizes differ between brokers (5,000 oz per lot is common), so check the contract specification in Aetheris Trader before trading it; the same lot size can carry very different risk from gold.
 
 ## The gold/silver ratio
 

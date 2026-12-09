@@ -1,7 +1,7 @@
 // The one HTTP client of the app (docs/MOBILE-API.md). Every call goes to <base>/api/mobile/... with:
 //   Authorization: Bearer <gateway session>   (signed-in calls; never with cookies — Dio keeps no cookie jar)
 //   X-AetherisMarkets-Device, X-AetherisMarkets-Platform: android, X-AetherisMarkets-App-Version, X-AetherisMarkets-Locale, User-Agent
-//   X-AetherisMarkets-Trade (AetherisMarkets Trader account calls), X-AetherisMarkets-Stepup (step-up protected writes, or `stepup_token` in the body)
+//   X-AetherisMarkets-Trade (Aetheris Trader account calls), X-AetherisMarkets-Stepup (step-up protected writes, or `stepup_token` in the body)
 // Errors become ApiException (api_error.dart). A dead session (401 unauthorized) and maintenance (503) are reported
 // to the app once, so it can show sign-in or the maintenance screen; a switched-off module (403 module_disabled) too,
 // so it can read the config again and hide that module.

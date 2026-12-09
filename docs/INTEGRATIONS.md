@@ -37,7 +37,7 @@ It mirrors **Back Office → Settings → Integrations** (`/settings/integration
 
 **At launch: 9 of 13 configured, all 6 required integrations ready.**
 
-Charts: the Client Area, the Back Office and the options charts use Aetheris Markets' own in-house chart, fed by the Aetheris Markets market-data service (`services/market-data`). The Aetheris Markets Trader terminal draws its CFD charts (desktop and phone browser) with **TradingView Advanced Charts v31** when the library is installed, still fed by the same service (see below); without it, it keeps the in-house chart.
+Charts: the Client Area, the Back Office and the options charts use Aetheris Markets' own in-house chart, fed by the Aetheris Markets market-data service (`services/market-data`). The Aetheris Trader terminal draws its CFD charts (desktop and phone browser) with **TradingView Advanced Charts v31** when the library is installed, still fed by the same service (see below); without it, it keeps the in-house chart.
 
 ### TradingView Advanced Charts (licensed library)
 - **Licence:** the library is licensed to the owner and **must never be committed**: the GitHub repository is public. `.gitignore` excludes `/charting_library-master/` and `apps/terminal/public/charting_library/`. Before every commit that touches the chart, check `git status` shows neither.

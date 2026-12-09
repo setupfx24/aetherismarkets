@@ -138,7 +138,7 @@ class SessionStore {
     await _s.write(_kDevice, id);
   }
 
-  /// AetherisMarkets Trader tokens per login (X-AetherisMarkets-Trade), from trade/sessions or trade/login.
+  /// Aetheris Trader tokens per login (X-AetherisMarkets-Trade), from trade/sessions or trade/login.
   Future<Map<String, String>> tradeTokens() async {
     final raw = await _s.read(_kTrade);
     if (raw == null) return {};

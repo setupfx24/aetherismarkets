@@ -11,7 +11,7 @@ takeaways:
   - "Every quote has a bid (where you can sell) and an ask (where you can buy); the gap between them, the spread, is a cost you pay on every trade."
   - "Liquidity determines how easily you can trade without moving the price, and it changes by instrument and by time of day."
 practice:
-  label: "Open the Market Watch in Aetheris Markets Trader on your demo account and compare the bid-ask spread of EURUSD, XAUUSD and BTCUSD."
+  label: "Open the Market Watch in Aetheris Trader on your demo account and compare the bid-ask spread of EURUSD, XAUUSD and BTCUSD."
   symbol: "EURUSD"
 quiz:
   - question: "You want to buy EURUSD and the quote shows 1.0850 / 1.0851. At which price will a market buy order normally be filled?"
@@ -114,4 +114,4 @@ Liquidity is not fixed. EURUSD is extremely liquid during the London and New Yor
 - **Ignoring spread changes.** A strategy that works with a 1-pip spread can fail if you trade at times when the spread is three or four times wider.
 - **Assuming someone is "controlling" the price.** In deep markets like major FX pairs and gold, prices reflect the combined actions of thousands of participants. Moves that look deliberate are usually large flows or news.
 
-Practise on a free demo account in Aetheris Markets Trader: watch how the bid and ask of a few symbols move through the day, and note when spreads are tightest.
+Practise on a free demo account in Aetheris Trader: watch how the bid and ask of a few symbols move through the day, and note when spreads are tightest.

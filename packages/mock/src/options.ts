@@ -1,4 +1,4 @@
-// AetherisMarkets FX Options: client-side pricer and the options-service wire shapes.
+// Aetheris Markets FX Options: client-side pricer and the options-service wire shapes.
 //
 // A TypeScript port of crates/optmath (generalized Black-Scholes-Merton with cost of carry, Haug ch. 1) and of
 // the chain conventions of services/options/src/pricing.rs (smile from ATM + 25-delta RR/BF, vol spread, minimum

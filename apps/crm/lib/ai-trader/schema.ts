@@ -1,5 +1,5 @@
 /**
- * AI Trader strategy schema: a server-side copy of AetherisMarkets Trader's apps/terminal/lib/ai-trader/schema.ts for the
+ * AI Trader strategy schema: a server-side copy of Aetheris Trader's apps/terminal/lib/ai-trader/schema.ts for the
  * mobile app's AI Trader route (app/api/mobile/trade/ai-trader). Keep the two in step: the app shows and runs the
  * same StrategySpec as the web terminal. Only the contract lookups differ (lot limits from @aetherismarkets/mock directly).
  *
@@ -14,7 +14,7 @@ import { INSTRUMENTS, getInstrument, instrumentSpec } from "@aetherismarkets/moc
 export const TIMEFRAMES = ["M1", "M5", "M15", "M30", "H1", "H4", "D1", "W1", "MN"] as const;
 export type Timeframe = (typeof TIMEFRAMES)[number];
 
-/** Volume limits of a symbol (AetherisMarkets Trader's contractSpec: config/trading-specs.json, then the instrument). */
+/** Volume limits of a symbol (Aetheris Trader's contractSpec: config/trading-specs.json, then the instrument). */
 function contractSpec(symbol: string): { minVolume: number; maxVolume: number } {
   const inst = getInstrument(symbol);
   const spec = instrumentSpec(symbol);

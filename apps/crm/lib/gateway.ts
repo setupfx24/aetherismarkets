@@ -1,4 +1,4 @@
-// Server-only helpers for talking to the AetherisMarkets gateway (services/gateway).
+// Server-only helpers for talking to the Aetheris Markets gateway (services/gateway).
 // The browser never sees the gateway or the raw session token: route handlers under /api/auth
 // keep the token in an HttpOnly first-party cookie and forward it here as a bearer token.
 

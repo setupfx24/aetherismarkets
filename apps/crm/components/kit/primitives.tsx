@@ -26,7 +26,7 @@ const BTN_VARIANT = {
   sell: "bg-down text-white shadow-[0_10px_24px_-14px_var(--k-down)] hover:brightness-105",
   "up-outline": "border border-up/35 bg-up-soft text-up hover:bg-up/15",
   "down-outline": "border border-down/35 bg-down-soft text-down hover:bg-down/15",
-  gold: "bg-gradient-to-br from-[color-mix(in_oklab,var(--k-gold)_70%,#fff)] to-gold text-[#1a1204] hover:brightness-105",
+  gold: "bg-gradient-to-br from-[color-mix(in_oklab,var(--k-gold)_70%,#fff)] to-gold text-white hover:brightness-105",
 } as const;
 
 // one compact scale (the founder's rule: no oversized buttons); phones still get a 44px touch target (.k-hit)

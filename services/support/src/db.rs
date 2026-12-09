@@ -47,8 +47,8 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             autopilot: true,
-            bot_name: "AetherisMarkets AI".into(),
-            greeting: "Hi, I'm AetherisMarkets AI. Ask me anything about your account, deposits, verification or trading. I can connect you with our support team at any time.".into(),
+            bot_name: "Aetheris Markets AI".into(),
+            greeting: "Hi, I'm Aetheris Markets AI. Ask me anything about your account, deposits, verification or trading. I can connect you with our support team at any time.".into(),
             sla_first_secs: 300,
             sla_reply_secs: 600,
             bot_per_hour: 40,

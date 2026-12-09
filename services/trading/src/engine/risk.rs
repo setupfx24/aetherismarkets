@@ -93,6 +93,15 @@ pub fn on_tick(tx: &mut Tx, env: &Env, symbol: &str) {
 fn trigger_fill(tx: &mut Tx, env: &Env, ticket: i64, q: &Quote) {
     let Some(o) = tx.st.orders.get(&ticket).cloned() else { return };
     let price = q.open_price(o.side);
+    // anti-scalping: an order that would reduce a position younger than the minimum hold waits (stays pending)
+    if tx.st.account.mode == crate::model::Mode::Netting
+        && let Some(p) = tx.st.position_for(&o.symbol)
+        && p.side != o.side
+        && super::trade::min_hold_applies(DealReason::PendingFill, o.source)
+        && super::trade::hold_left(p, env.now) > 0
+    {
+        return;
+    }
     // halted symbol, disabled / close-only account: the order stays pending until trading is allowed again
     if gate(env, &tx.st, &o.symbol, super::trade::is_opening(&tx.st, &o.symbol, o.side, o.volume), o.volume, None).is_err() {
         return;

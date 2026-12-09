@@ -38,7 +38,7 @@ function DemoChallengesPage() {
       header: "Plan",
       cell: (c) => (
         <div className="flex flex-col gap-1">
-          <span className="text-[13px]">{c.planName.replace("AetherisMarkets ", "")}</span>
+          <span className="text-[13px]">{c.planName.replace("Aetheris Markets ", "")}</span>
           <span className="flex items-center gap-1.5">
             <PlanTypeChip type={c.planType} />
             <span className="text-[11.5px] text-fg-3">{c.phase}</span>
@@ -73,7 +73,7 @@ function DemoChallengesPage() {
     <div className="pb-24">
       <PageHeader
         title="Challenges"
-        subtitle="Every evaluation account with live rule status from the rule engine (tick-level, AetherisMarkets-Prop01/02)."
+        subtitle="Every evaluation account with live rule status from the rule engine (tick-level, Aetheris Markets-Prop01/02)."
         actions={
           <>
             <Button size="sm" variant="surface" onClick={() => toast.success("Rule engine re-synced", { description: "2,132 accounts evaluated in 842 ms" })}>

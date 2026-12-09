@@ -456,7 +456,7 @@ function SnippetCard({
   const html =
     style === "link"
       ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(label)}</a>`
-      : `<a href="${esc(link)}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#ff5a1f;color:#ffffff;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none">${esc(label)}</a>`;
+      : `<a href="${esc(link)}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;border-radius:999px;background:var(--k-ember);color:#ffffff;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none">${esc(label)}</a>`;
   return (
     <Card className="flex h-full flex-col">
       <CardHeader

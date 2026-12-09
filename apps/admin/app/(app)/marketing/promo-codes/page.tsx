@@ -34,7 +34,7 @@ import { StackedBars } from "@/components/marketing/stacked-bars";
 import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { LivePromoCodes } from "@/components/marketing/live/promos";
 
-const TYPE_COLOR: Record<PromoType, string> = { "deposit-bonus": "#ff5a1f", "fee-waiver": "#e9b949", "prop-retry": "#22c55e" };
+const TYPE_COLOR: Record<PromoType, string> = { "deposit-bonus": "var(--k-ember)", "fee-waiver": "var(--k-gold)", "prop-retry": "#22c55e" };
 const STATUS_META: Record<PromoStatus, { tone: ChipTone; label: string }> = {
   active: { tone: "up", label: "Active" },
   paused: { tone: "neutral", label: "Paused" },

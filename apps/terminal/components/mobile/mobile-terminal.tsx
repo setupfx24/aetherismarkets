@@ -4,7 +4,7 @@ import * as React from "react";
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import { toast } from "@/lib/notify";
-import { ArrowUpRight, BarChart2, CandlestickChart, ChevronDown, ChevronRight, EyeOff, History, Languages, List, LogOut, Moon, RefreshCw, Search, Sun, UserRound, Wallet, X, Zap } from "lucide-react";
+import { ArrowUpRight, BarChart2, CandlestickChart, ChevronDown, ChevronRight, EyeOff, History, Languages, List, Moon, RefreshCw, Search, Sun, UserRound, Wallet, X, Zap } from "lucide-react";
 import { INSTRUMENTS, getInstrument } from "@aetherismarkets/mock";
 import { useMarketScope } from "@/lib/scope";
 import { LogoMark, PriceText, SymbolAvatar, cn, useQuote } from "@aetherismarkets/ui";
@@ -77,7 +77,7 @@ export function MobileTerminal() {
           <>
             <div className="min-w-0 leading-tight">
               <div className="flex items-center gap-1.5 text-[12.5px] font-semibold">
-                AetherisMarkets Trader <Badge>{t("trader.guest.badge")}</Badge>
+                Aetheris Trader <Badge>{t("trader.guest.badge")}</Badge>
               </div>
               <div className="truncate text-[10.5px] text-fg-3">{t("trader.mobile.guestSubtitle")}</div>
             </div>
@@ -482,9 +482,6 @@ function MAccount() {
       <a href={CLIENT_AREA} target="_blank" rel="noreferrer" className="flex h-10 items-center justify-center gap-1.5 rounded-[8px] border border-line bg-panel text-[13px]">
         <Wallet className="size-4" /> {t("trader.clientArea")} <ArrowUpRight className="size-3.5" />
       </a>
-      <button onClick={() => (toast(t("trader.toast.loggedOut")), T.logout())} className="flex h-10 w-full items-center justify-center gap-1.5 rounded-[8px] border border-down/30 bg-down-soft text-[13px] text-down">
-        <LogOut className="size-4" /> {t("trader.menu.logOut")}
-      </button>
     </div>
   );
 }

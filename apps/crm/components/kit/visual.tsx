@@ -1,7 +1,7 @@
 "use client";
 
 // Avatar (pastel initials tile from the name) and the margin gauge, with colours from the design tokens so a broker's
-// brand colour drives them (the @aetherismarkets/ui gauge carries fixed AetherisMarkets ember stops).
+// brand colour drives them (the @aetherismarkets/ui gauge carries fixed Aetheris Markets ember stops).
 
 import * as React from "react";
 import { motion } from "motion/react";
@@ -91,7 +91,7 @@ export function Gauge({ value, max = 100, label, sublabel, display, size = 240, 
   );
 }
 
-/** Big number with softly dimmed decimals (less dim than the AetherisMarkets default, as in the pastel dashboard). */
+/** Big number with softly dimmed decimals (less dim than the Aetheris Markets default, as in the pastel dashboard). */
 export function Money(props: React.ComponentProps<typeof UiMoney>) {
   return <UiMoney {...props} decClassName={cn("opacity-60", props.decClassName)} />;
 }

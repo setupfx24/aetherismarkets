@@ -211,7 +211,7 @@ async function exportCsv(req: NextRequest) {
     const text = (await res.text()).replace(/^﻿/, "");
     const table = parseCsv(text);
     const head = table.shift() ?? [];
-    const { bytes } = buildTablePdf(head, table, { title: "Manual deposits", subtitle: `${table.length} requests · times in UTC`, footer: "AetherisMarkets Back Office" });
+    const { bytes } = buildTablePdf(head, table, { title: "Manual deposits", subtitle: `${table.length} requests · times in UTC`, footer: "Aetheris Markets Back Office" });
     h.set("content-type", "application/pdf");
     h.set("content-disposition", (res.headers.get("content-disposition") ?? 'attachment; filename="manual-deposits.csv"').replace(/\.csv"/, '.pdf"'));
     return new NextResponse(bytes, { status: 200, headers: h });

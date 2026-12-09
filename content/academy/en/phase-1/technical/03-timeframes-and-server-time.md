@@ -22,7 +22,7 @@ quiz:
       - "O 1.0866, H 1.0877, L 1.0846, C 1.0850"
     answer: 0
     explanation: "The H4 open is the first H1 open, the close is the last H1 close, the high is the highest high and the low is the lowest low."
-  - question: "What time is it in New York when a new daily candle begins on Aetheris Markets Trader?"
+  - question: "What time is it in New York when a new daily candle begins on Aetheris Trader?"
     options:
       - "00:00 midnight"
       - "09:30 at the stock market open"
@@ -52,7 +52,7 @@ When you open a chart, one of the first choices you make is the timeframe. The s
 
 ## What a timeframe is
 
-A timeframe is the amount of time each candle or bar represents. Aetheris Markets Trader offers:
+A timeframe is the amount of time each candle or bar represents. Aetheris Trader offers:
 
 | Code | One candle equals | Typical use |
 |---|---|---|
@@ -89,7 +89,7 @@ Notice what the H4 candle hides: that the rally happened mostly in the 10:00 hou
 
 ## Server time and the New York close
 
-Aetheris Markets Trader displays all chart times in **server time**: GMT+2 in winter and GMT+3 while the US is on daylight saving time. This is not arbitrary. With that offset, **00:00 server time always equals 17:00 in New York**, the traditional end of the global FX trading day, known as the New York close.
+Aetheris Trader displays all chart times in **server time**: GMT+2 in winter and GMT+3 while the US is on daylight saving time. This is not arbitrary. With that offset, **00:00 server time always equals 17:00 in New York**, the traditional end of the global FX trading day, known as the New York close.
 
 Three practical consequences follow:
 
@@ -123,4 +123,4 @@ A common starting combination is D1 for direction, H4 for structure and H1 for t
 - **Mixing time zones.** Marking an event at the wrong hour because the calendar showed local time and the chart shows server time.
 - **Trading very low timeframes first.** M1 charts are noisy and costs are proportionally high, which makes them a hard place to learn.
 
-Open the same symbol on several timeframes in Aetheris Markets Trader on a free demo account and trace one day's move from D1 down to H1.
+Open the same symbol on several timeframes in Aetheris Trader on a free demo account and trace one day's move from D1 down to H1.

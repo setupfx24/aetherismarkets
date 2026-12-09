@@ -1,5 +1,5 @@
 {
-  "_comment": "App-only texts (namespace `app`): only what the web has no key for (biometric unlock, app update, the Aetheris Markets Trader placeholder). Everything else uses the web's own keys from packages/i18n. Merged into assets/i18n/<locale>.json by tool/export_i18n.mjs. {placeholders} are filled in by the app.",
+  "_comment": "App-only texts (namespace `app`): only what the web has no key for (biometric unlock, app update, the Aetheris Trader placeholder). Everything else uses the web's own keys from packages/i18n. Merged into assets/i18n/<locale>.json by tool/export_i18n.mjs. {placeholders} are filled in by the app.",
   "en": {
     "unlock.title": "Aetheris Markets is locked",
     "unlock.text": "Use your fingerprint, face or screen lock to continue.",

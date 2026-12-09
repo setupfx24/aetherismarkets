@@ -4,7 +4,7 @@ const profile: NsMessages<"profile"> = {
   // Profile page (shared)
   title: "پروفایل",
   subtitle: "مشخصات شخصی و تنظیمات حساب شما.",
-  liveSubtitle: "مشخصات شخصی شما همان‌طور که در AetherisMarkets ثبت شده است.",
+  liveSubtitle: "مشخصات شخصی شما همان‌طور که در Aetheris Markets ثبت شده است.",
   memberSince: "عضو از {date}",
   notVerified: "تأیید نشده",
   "photo.upload": "بارگذاری عکس جدید",
@@ -59,7 +59,7 @@ const profile: NsMessages<"profile"> = {
   "data.exportRequested": "درخواست خروجی داده ثبت شد",
   "data.exportRequestedHint": "لینک دانلود ظرف 72 ساعت به ایمیل شما ارسال می‌شود.",
   "data.export": "دریافت خروجی داده‌های من",
-  "closure.title": "بستن حساب AetherisMarkets",
+  "closure.title": "بستن حساب Aetheris Markets",
   "closure.description": "همه حساب‌های معاملاتی باید موجودی صفر داشته باشند و پوزیشن بازی نداشته باشند.",
   "closure.request": "درخواست بستن حساب",
   "closure.submitted": "درخواست بستن حساب ثبت شد",

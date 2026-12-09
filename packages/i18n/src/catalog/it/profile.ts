@@ -4,7 +4,7 @@ const profile: NsMessages<"profile"> = {
   // Pagina profilo (condivisa)
   title: "Profilo",
   subtitle: "I tuoi dati personali e le preferenze dell'account.",
-  liveSubtitle: "I tuoi dati personali registrati presso AetherisMarkets.",
+  liveSubtitle: "I tuoi dati personali registrati presso Aetheris Markets.",
   memberSince: "Cliente dal {date}",
   notVerified: "Non verificato",
   "photo.upload": "Carica una nuova foto",
@@ -59,7 +59,7 @@ const profile: NsMessages<"profile"> = {
   "data.exportRequested": "Esportazione dati richiesta",
   "data.exportRequestedHint": "Riceverai un link per il download via email entro 72 ore.",
   "data.export": "Esporta i miei dati",
-  "closure.title": "Chiudi il tuo account AetherisMarkets",
+  "closure.title": "Chiudi il tuo account Aetheris Markets",
   "closure.description": "Tutti i conti di trading devono avere saldo zero e nessuna posizione aperta.",
   "closure.request": "Richiedi la chiusura dell'account",
   "closure.submitted": "Richiesta di chiusura inviata",

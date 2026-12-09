@@ -49,11 +49,14 @@ fn public_questions_never_carry_answers() {
 fn disclosure_v2_is_short_up_front_and_the_demo_copy_matches() {
     let sql = include_str!("../../migrations/20261002190000_options_onboarding_light.sql");
     let demo = include_str!("../../../../apps/crm/components/options/demo.ts");
-    let body = sql.split("$md$").nth(1).expect("v2 body between $md$ markers").trim_matches(|c| c == ' ' || c == '\n');
-    assert!(demo.contains(body), "demo.ts: the disclosure differs from migration 20261002190000");
+    // the seeded v2 says "AetherisMarkets"; migration 20261204130000 republishes it with the Aetheris Markets name, which is the
+    // text the demo build shows
+    let body = sql.split("$md$").nth(1).expect("v2 body between $md$ markers").trim_matches(|c| c == ' ' || c == '\n').replace("AetherisMarkets", "Aetheris Markets");
+    let body = body.as_str();
+    assert!(demo.contains(body), "demo.ts: the disclosure differs from migration 20261002190000 (rebranded)");
     let (key_points, full) = body.split_once("\n\n## Full terms\n").expect("a key-points paragraph, then ## Full terms");
     assert!(!key_points.contains('\n') && key_points.len() < 600, "the key points stay one short paragraph");
-    for must in ["the most you can lose is what you pay", "you can lose more than you receive", "uses margin", "AetherisMarkets order book", "settle in cash at expiry"] {
+    for must in ["the most you can lose is what you pay", "you can lose more than you receive", "uses margin", "Aetheris Markets order book", "settle in cash at expiry"] {
         assert!(key_points.contains(must), "key points must say: {must}");
     }
     for calm in ["high level of risk", "complex instruments", "WARNING"] {
@@ -198,15 +201,15 @@ async fn onboarding_flow_needs_only_the_disclosure() {
     assert_eq!(v["product"], "options");
     assert_eq!(v["kycVerified"], false);
     assert_eq!(v["kycStatus"], "unverified");
-    assert_eq!(v["disclosure"]["version"], 2);
-    assert_eq!(v["disclosure"]["title"], "AetherisMarkets FX Options: key points and terms");
+    assert_eq!(v["disclosure"]["version"], 3);
+    assert_eq!(v["disclosure"]["title"], "Aetheris Markets FX Options: key points and terms");
     let body = v["disclosure"]["bodyMd"].as_str().unwrap();
-    for must in ["the most you can lose is what you pay", "## Full terms", "lose the whole premium", "knock-out option is cancelled", "30 minutes before the cut", "AetherisMarkets order book"] {
+    for must in ["the most you can lose is what you pay", "## Full terms", "lose the whole premium", "knock-out option is cancelled", "30 minutes before the cut", "Aetheris Markets order book"] {
         assert!(body.contains(must), "disclosure must say: {must}");
     }
     assert!(!body.starts_with('\n') && !body.ends_with('\n'));
     // v1 stays on record
-    assert_eq!(db.count("SELECT count(*) FROM disclosures WHERE tenant_id = $1 AND product = 'options'", 1).await, 2);
+    assert_eq!(db.count("SELECT count(*) FROM disclosures WHERE tenant_id = $1 AND product = 'options'", 1).await, 3);
     assert_eq!(v["disclosureAccepted"], false);
     assert_eq!(v["quizPassed"], false);
     assert_eq!(v["eligible"], false);
@@ -221,21 +224,21 @@ async fn onboarding_flow_needs_only_the_disclosure() {
 
     // only the current version can be accepted
     assert_eq!(code(&accept_v(&db, &tok, Some(1)).await.unwrap_err()), "disclosure_outdated");
-    assert_eq!(code(&accept_v(&db, &tok, Some(3)).await.unwrap_err()), "disclosure_outdated");
+    assert_eq!(code(&accept_v(&db, &tok, Some(4)).await.unwrap_err()), "disclosure_outdated");
     assert_eq!(code(&accept_v(&db, &tok, None).await.unwrap_err()), "field:version");
     assert_eq!(code(&accept_v(&db, &tok, Some(0)).await.unwrap_err()), "field:version");
 
     // accepting is all it takes: identity unverified and no quiz, yet eligible
-    let v = accept_v(&db, &tok, Some(2)).await.unwrap();
+    let v = accept_v(&db, &tok, Some(3)).await.unwrap();
     assert_eq!(v["disclosureAccepted"], true);
-    assert_eq!(v["acceptedVersion"], 2);
+    assert_eq!(v["acceptedVersion"], 3);
     assert_eq!((v["eligible"].as_bool(), v["kycVerified"].as_bool(), v["quizPassed"].as_bool()), (Some(true), Some(false), Some(false)));
     assert_eq!(v["missing"], json!([]));
     let (ip, ua, at1): (String, String, DateTime<Utc>) = sqlx::query_as("SELECT ip, user_agent, accepted_at FROM suitability WHERE user_id = $1").bind(uid).fetch_one(&db.st.pool).await.unwrap();
     assert_eq!(ip, "203.0.113.40");
     assert!(ua.contains("Chrome"));
     // accepting again changes nothing (first acceptance kept, one audit row)
-    accept_v(&db, &tok, Some(2)).await.unwrap();
+    accept_v(&db, &tok, Some(3)).await.unwrap();
     let at2: DateTime<Utc> = sqlx::query_scalar("SELECT accepted_at FROM suitability WHERE user_id = $1").bind(uid).fetch_one(&db.st.pool).await.unwrap();
     assert_eq!(at1, at2);
     assert_eq!(db.count("SELECT count(*) FROM audit_log WHERE actor_id = $1 AND action = 'suitability.disclosure_accepted'", uid).await, 1);
@@ -247,7 +250,7 @@ async fn onboarding_flow_needs_only_the_disclosure() {
         (Some(true), Some(false), Some(true), Some(false))
     );
     assert_eq!(c["missing"], json!([]));
-    assert_eq!((c["disclosureVersion"].as_i64(), c["acceptedVersion"].as_i64()), (Some(2), Some(2)));
+    assert_eq!((c["disclosureVersion"].as_i64(), c["acceptedVersion"].as_i64()), (Some(3), Some(3)));
 
     // the quiz is an optional self-test: graded and audited, never needed
     let r = take_quiz(&db, &tok, answers(7)).await.unwrap();
@@ -267,27 +270,27 @@ async fn onboarding_flow_needs_only_the_disclosure() {
     assert_eq!(db.count("SELECT count(*) FROM audit_log WHERE actor_id = $1 AND action LIKE 'suitability.quiz_%'", uid).await, 3);
 
     // a new disclosure version doesn't undo the acceptance; accepting it records the newer version
-    sqlx::query("INSERT INTO disclosures (tenant_id, product, version, title, body_md) VALUES (1, 'options', 3, 'AetherisMarkets FX Options: key points and terms (v3)', $1)")
+    sqlx::query("INSERT INTO disclosures (tenant_id, product, version, title, body_md) VALUES (1, 'options', 4, 'Aetheris Markets FX Options: key points and terms (v4)', $1)")
         .bind("Updated text. ".repeat(10))
         .execute(&db.st.pool)
         .await
         .unwrap();
     let v = get_state(&db, &tok).await;
-    assert_eq!((v["disclosure"]["version"].as_i64(), v["acceptedVersion"].as_i64()), (Some(3), Some(2)));
+    assert_eq!((v["disclosure"]["version"].as_i64(), v["acceptedVersion"].as_i64()), (Some(4), Some(3)));
     assert_eq!((v["disclosureAccepted"].as_bool(), v["eligible"].as_bool()), (Some(true), Some(true)));
     let c = check(&db, uid, &[], None).await.unwrap();
-    assert_eq!((c["eligible"].as_bool(), c["disclosureVersion"].as_i64(), c["acceptedVersion"].as_i64()), (Some(true), Some(3), Some(2)));
-    assert_eq!(code(&accept_v(&db, &tok, Some(2)).await.unwrap_err()), "disclosure_outdated");
-    assert_eq!(accept_v(&db, &tok, Some(3)).await.unwrap()["acceptedVersion"], 3);
+    assert_eq!((c["eligible"].as_bool(), c["disclosureVersion"].as_i64(), c["acceptedVersion"].as_i64()), (Some(true), Some(4), Some(3)));
+    assert_eq!(code(&accept_v(&db, &tok, Some(3)).await.unwrap_err()), "disclosure_outdated");
+    assert_eq!(accept_v(&db, &tok, Some(4)).await.unwrap()["acceptedVersion"], 4);
     assert_eq!(db.count("SELECT count(*) FROM audit_log WHERE actor_id = $1 AND action = 'suitability.disclosure_accepted'", uid).await, 2);
 
     // a version scheduled for later isn't current yet
-    sqlx::query("INSERT INTO disclosures (tenant_id, product, version, title, body_md, published_at) VALUES (1, 'options', 4, 'Next', $1, now() + interval '1 day')")
+    sqlx::query("INSERT INTO disclosures (tenant_id, product, version, title, body_md, published_at) VALUES (1, 'options', 5, 'Next', $1, now() + interval '1 day')")
         .bind("Future text. ".repeat(10))
         .execute(&db.st.pool)
         .await
         .unwrap();
-    assert_eq!(get_state(&db, &tok).await["disclosure"]["version"], 3);
+    assert_eq!(get_state(&db, &tok).await["disclosure"]["version"], 4);
 
     // a client who accepted v1 before v2 was published stays eligible
     let early = user(&db, 1, "early@aetherismarkets.test").await;
@@ -306,7 +309,7 @@ async fn onboarding_flow_needs_only_the_disclosure() {
     assert_eq!((r["passed"].as_bool(), r["quizPassed"].as_bool(), r["eligible"].as_bool()), (Some(true), Some(true), Some(false)));
     assert_eq!(r["missing"], json!(["disclosure"]));
     assert_eq!(check(&db, quizzer, &[], None).await.unwrap()["eligible"], false);
-    assert_eq!(accept_v(&db, &qtok, Some(3)).await.unwrap()["eligible"], true);
+    assert_eq!(accept_v(&db, &qtok, Some(4)).await.unwrap()["eligible"], true);
 
     // unknown products, users and sessions
     assert_eq!(code(&get(State(db.st.clone()), ctx(Some(&tok)), Path("futures".into())).await.unwrap_err()), "not_found");
@@ -327,7 +330,7 @@ async fn view_only_logins_can_read_but_not_attest() {
         .await
         .unwrap();
     let vtok = identity::create_session_as(&db.st, &ctx(None), Kind::User, 1, uid, Some(vid)).await.unwrap().token;
-    assert_eq!(get_state(&db, &vtok).await["disclosure"]["version"], 2);
+    assert_eq!(get_state(&db, &vtok).await["disclosure"]["version"], 3);
     assert_eq!(code(&accept_v(&db, &vtok, Some(2)).await.unwrap_err()), "viewer_read_only");
     assert_eq!(code(&take_quiz(&db, &vtok, answers(10)).await.unwrap_err()), "viewer_read_only");
     assert_eq!(db.count("SELECT count(*) FROM suitability WHERE user_id = $1", uid).await, 0);
@@ -346,13 +349,13 @@ async fn brokers_are_isolated_and_disclosures_append_only() {
     // a broker created after the seed gets a copy of the platform's current disclosure on first use
     assert_eq!(db.count("SELECT count(*) FROM disclosures WHERE tenant_id = $1", t2).await, 0);
     let v = get_state(&db, &tok2).await;
-    assert_eq!(v["disclosure"]["version"], 2);
-    assert_eq!(v["disclosure"]["title"], "AetherisMarkets FX Options: key points and terms");
+    assert_eq!(v["disclosure"]["version"], 3);
+    assert_eq!(v["disclosure"]["title"], "Aetheris Markets FX Options: key points and terms");
     assert_eq!(db.count("SELECT count(*) FROM disclosures WHERE tenant_id = $1", t2).await, 1);
     get_state(&db, &tok2).await;
     assert_eq!(db.count("SELECT count(*) FROM disclosures WHERE tenant_id = $1", t2).await, 1);
-    accept_v(&db, &tok1, Some(2)).await.unwrap();
-    accept_v(&db, &tok2, Some(2)).await.unwrap();
+    accept_v(&db, &tok1, Some(3)).await.unwrap();
+    accept_v(&db, &tok2, Some(3)).await.unwrap();
 
     // row-level security: a broker's scope sees only its own disclosures and records
     let mut tx = domains::tenant_tx(&db.st.pool, t2).await.unwrap();

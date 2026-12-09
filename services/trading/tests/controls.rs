@@ -1,8 +1,8 @@
 //! Client controls through the real API handlers and shards (PostgreSQL, like tests/replay.rs): restrictions
 //! the Back Office sets in the gateway (served here by a mock gateway) are enforced by the engine — close-only,
-//! trading disabled, sign-in blocked (AetherisMarkets Trader sessions end, sign-in and SSO refused), copy / PAMM / MAM
+//! trading disabled, sign-in blocked (Aetheris Trader sessions end, sign-in and SSO refused), copy / PAMM / MAM
 //! participation — and a staff session opened as the client from the Back Office is read-only and ends after
-//! its time. AetherisMarkets Trader connections are reported to the gateway for presence.
+//! its time. Aetheris Trader connections are reported to the gateway for presence.
 //!
 //! Skipped with a message when PostgreSQL is not reachable (TRADING_TEST_DATABASE_URL, default :5433).
 
@@ -162,7 +162,7 @@ async fn restrictions_and_staff_sessions_through_the_api() {
     let restrict = |kinds: Value| *gw.restrictions.lock().unwrap() = json!({"items": [{"user_id": USER, "tenant_id": 1, "kinds": kinds}]});
     let refresh = || api::controls::refresh(State(st.clone()), body(json!({"userId": USER})));
 
-    // a normal AetherisMarkets Trader session
+    // a normal Aetheris Trader session
     let Json(s) = api::terminal::login(State(st.clone()), ctx(None), body(json!({"login": LOGIN, "password": "Trade2026x"}))).await.unwrap();
     let tok = s["token"].as_str().unwrap().to_string();
     let order = |v: &str| json!({"symbol": "BTCUSD", "side": "buy", "type": "market", "volume": v});
@@ -241,7 +241,7 @@ async fn restrictions_and_staff_sessions_through_the_api() {
     let actor: String = sqlx::query_scalar("SELECT actor FROM events WHERE login = $1 ORDER BY version DESC LIMIT 1").bind(LOGIN).fetch_one(&pool).await.unwrap();
     assert_eq!(actor, "staff:12");
 
-    // presence: AetherisMarkets Trader connections are reported to the gateway (staff sessions never are)
+    // presence: Aetheris Trader connections are reported to the gateway (staff sessions never are)
     trading::controls::spawn(hub.clone(), pool.clone(), st.gateway.clone(), st.presence.clone());
     let guard = st.presence.register(trading::controls::Conn { user_id: USER, login: LOGIN, ip: Some("198.51.100.9".into()), country: Some("in".into()), user_agent: None, since: Utc::now() });
     let seen = |pred: &dyn Fn(&Value) -> bool| gw.reports.lock().unwrap().iter().any(pred);

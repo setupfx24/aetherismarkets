@@ -68,8 +68,8 @@ class EngineAccount {
   /// Prop challenge accounts (group "prop…").
   bool get prop => group.toLowerCase().startsWith('prop');
 
-  /// "AetherisMarkets-Live" / "AetherisMarkets-Demo".
-  String get server => live ? 'AetherisMarkets-Live' : 'AetherisMarkets-Demo';
+  /// "Aetheris-Live" / "Aetheris-Demo".
+  String get server => live ? 'Aetheris-Live' : 'Aetheris-Demo';
 
   /// "$", "USC ", "EUR " (web curOf).
   String get currencyPrefix => Fmt.accountPrefix(currency: currency, cent: cent);

@@ -6,7 +6,7 @@ export interface EngAccount {
   group: string;
   groupName: string;
   spreadGroup?: string;
-  /** what the account trades (its group decides): CFDs or AetherisMarkets FX Options, never both. Older servers: absent = cfd */
+  /** what the account trades (its group decides): CFDs or Aetheris Markets FX Options, never both. Older servers: absent = cfd */
   product?: "cfd" | "options";
   mode: "hedging" | "netting";
   cent: boolean;

@@ -1,5 +1,5 @@
 /**
- * POST /api/engine/staff-end {login}: ends a staff session in AetherisMarkets Trader (banner "End"). The engine signs the
+ * POST /api/engine/staff-end {login}: ends a staff session in Aetheris Trader (banner "End"). The engine signs the
  * session out; the gateway audits the end with the staff id. Only staff sessions can be ended here.
  */
 import type { NextRequest } from "next/server";

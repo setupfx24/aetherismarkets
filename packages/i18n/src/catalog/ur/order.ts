@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
+// Aetheris Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
 const order: NsMessages<"order"> = {
   // Order types (ticket type switcher)
   "type.market": "مارکیٹ",
@@ -269,9 +269,9 @@ const order: NsMessages<"order"> = {
 
   // Specification / About dialogs
   "spec.title": "تفصیلات · {symbol}",
-  "about.title": "AetherisMarkets Trader کے بارے میں",
+  "about.title": "Aetheris Trader کے بارے میں",
   "about.version": "ورژن {version} · بلڈ {build} · Web x64",
-  "about.text": "AetherisMarkets Global Markets کے لیے ملٹی ایسٹ ٹریڈنگ روم۔ کوٹس AetherisMarkets پرائس گیٹ وے سے آتے ہیں؛ سرور ٹائم GMT+3 ہے۔",
+  "about.text": "Aetheris Global Markets کے لیے ملٹی ایسٹ ٹریڈنگ روم۔ کوٹس Aetheris Markets پرائس گیٹ وے سے آتے ہیں؛ سرور ٹائم GMT+3 ہے۔",
 
   // Rejection reasons
   "reject.market_closed": "مارکیٹ بند ہے",

@@ -59,7 +59,7 @@ A fixing is a reference price calculated at a set time each day and used to sett
 
 The WM/Reuters 4pm rate is the dominant FX benchmark. Index providers use it to value global stock and bond indices, so any fund tracking those indices has an incentive to execute currency trades at exactly that rate. The rate is calculated from trades over a short window around 16:00 London time. Large orders concentrate into those minutes, and if they are unbalanced in one direction, price can jump and then drift back once the window closes.
 
-> **In Aetheris Markets Trader:** Aetheris Markets server time is GMT+2 in winter and GMT+3 during US daylight saving, while London is GMT in winter and GMT+1 in summer. For most of the year, 16:00 London is therefore 18:00 server time. In the few weeks when the US and UK change clocks on different dates, the gap shifts by an hour, so check the conversion then.
+> **In Aetheris Trader:** Aetheris Markets server time is GMT+2 in winter and GMT+3 during US daylight saving, while London is GMT in winter and GMT+1 in summer. For most of the year, 16:00 London is therefore 18:00 server time. In the few weeks when the US and UK change clocks on different dates, the gap shifts by an hour, so check the conversion then.
 
 ```svg
 <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">

@@ -21,7 +21,7 @@ const shell: NsMessages<"shell"> = {
   security: "Seguridad",
   verification: "Verificación",
   preferences: "Preferencias",
-  aetherismarketsTrader: "AetherisMarkets Trader",
+  aetherismarketsTrader: "Aetheris Trader",
   deposit: "Depositar",
   // Navegación del Área de clientes
   "nav.dashboard": "Panel",
@@ -92,7 +92,7 @@ const shell: NsMessages<"shell"> = {
   "gate.title": "Aún no está habilitado para su cuenta",
   "gate.text": "Esta sección aún no está habilitada para su cuenta. Escriba a {email} si necesita acceso.",
   "gate.backToDashboard": "Volver al panel",
-  "gate.launchTrader": "Abrir AetherisMarkets Trader",
+  "gate.launchTrader": "Abrir Aetheris Trader",
   // market sessions clock
   "sessions.title": "Sesiones de mercado",
   "sessions.openLeft": "Abierta · quedan {h} h {m} min",

@@ -1,6 +1,6 @@
 import type { NsMessages } from "../../core";
 
-// AetherisMarkets Trader bottom panel ("Toolbox", MT5 style).
+// Aetheris Trader bottom panel ("Toolbox", MT5 style).
 const toolbox: NsMessages<"toolbox"> = {
   // Panel header
   title: "টুলবক্স",

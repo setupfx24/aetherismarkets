@@ -26,7 +26,7 @@ export type PhaseT = {
   title: string;
   level: Level;
   summary: string;
-  /** Product (elective) phase, e.g. phase 9 "AetherisMarkets FX Options": a single section on a product track, studied at
+  /** Product (elective) phase, e.g. phase 9 "Aetheris Markets FX Options": a single section on a product track, studied at
    *  any time. Optional: older Academy builds don't send it. */
   elective?: boolean;
   minutes: number;
@@ -191,7 +191,7 @@ export const isElective = (p: { elective?: boolean }) => p.elective === true;
 /** Translated level label (levels are English enums from the service). */
 export const levelLabel = (l: Level) => (typeof l === "string" && l ? tr.dyn(`academy.level.${l.toLowerCase()}`, l) : "");
 
-/** Cover photo per phase (by order); phase 9 (AetherisMarkets FX Options) gets a live price screen. */
+/** Cover photo per phase (by order); phase 9 (Aetheris Markets FX Options) gets a live price screen. */
 export const PHASE_COVER = [
   "/assets/photos/finance.jpg",
   "/assets/photos/trading-screen.jpg",

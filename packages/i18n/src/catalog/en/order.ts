@@ -1,5 +1,5 @@
 // Keys for this namespace. English is the source; translations live in ../<lang>/order.ts.
-// AetherisMarkets Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
+// Aetheris Trader order ticket, New Order window, DOM ladder, position/pending dialogs and trade toasts.
 // TRANSLATORS: trading terms (Stop Loss, Take Profit, Buy Limit, Sell Stop, Volume, lots, pips, points,
 // Market execution, Pending order, Deviation, Expiration, Good till cancelled, Margin, Free margin, Swap,
 // Close By, Trailing stop, Margin call, Stop out, Requote) must follow the standard MetaTrader 5 localisation
@@ -116,7 +116,7 @@ const order = {
   "guest.spread": "spread {pts}",
   "guest.sellAria": "Sell {symbol} (needs a trading account)",
   "guest.buyAria": "Buy {symbol} (needs a trading account)",
-  "guest.text": "Market, limit and stop orders, SL/TP, trailing stops and one-click trading work here once you log in to a trading account.",
+  "guest.text": "Market, limit and stop orders, SL/TP, trailing stops and one-click trading work here once you open a trading account in the Client Area.",
   // Fragments shown as "<what> needs a trading account." in the guest notice
   "guest.buying": "Buying {symbol}",
   "guest.selling": "Selling {symbol}",
@@ -273,9 +273,9 @@ const order = {
 
   // Specification / About dialogs
   "spec.title": "Specification · {symbol}",
-  "about.title": "About AetherisMarkets Trader",
+  "about.title": "About Aetheris Trader",
   "about.version": "Version {version} · build {build} · Web x64",
-  "about.text": "Multi-asset trading room for AetherisMarkets Global Markets. Quotes stream from the AetherisMarkets price gateway; server time is GMT+3.",
+  "about.text": "Multi-asset trading room for Aetheris Global Markets. Quotes stream from the Aetheris Markets price gateway; server time is GMT+3.",
 
   // Rejection reasons (MT5 journal wording; engine codes mapped on the client)
   "reject.market_closed": "Market closed",
@@ -326,7 +326,7 @@ const order = {
   "toast.volumeSetDesc": "Risking {amount} {ccy} over {pips} pips · TP at 1:2",
   "toast.marketIsClosed": "Market is closed",
   "toast.tradingDisabled": "Trading is disabled",
-  "toast.investorPassword": "You are connected with the investor (read-only) password.",
+  "toast.investorPassword": "This is a view-only session: trading is disabled.",
   "toast.readOnly": "Read-only session",
   "toast.readOnlyDesc": "Log in with the master password to trade.",
   "toast.buyFilled": "Buy {volume} {symbol} filled",

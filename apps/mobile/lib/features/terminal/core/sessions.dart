@@ -1,4 +1,4 @@
-// AetherisMarkets Trader sessions (docs/MOBILE-API.md §6 "Trade tokens"): one engine session per trading account, held as a
+// Aetheris Trader sessions (docs/MOBILE-API.md §6 "Trade tokens"): one engine session per trading account, held as a
 // trade token (X-AetherisMarkets-Trade) in the Keystore next to the gateway session.
 // - An own account opens with `POST trade/sessions {login}` (the Client Area Trade button's SSO);
 // - any account can be added MT5-style with `POST trade/login {login, password, server}` (investor password =

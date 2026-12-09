@@ -181,7 +181,7 @@ function TenantsPage() {
     <div className="pb-16">
       <PageHeader
         title="Tenants"
-        subtitle="White-label brokers running on the AetherisMarkets platform · platform owner view"
+        subtitle="White-label brokers running on the Aetheris Markets platform · platform owner view"
         actions={
           <>
             <Button variant="surface" onClick={() => toast.success("tenants.csv exported", { description: `${tenants.length} tenants` })}>

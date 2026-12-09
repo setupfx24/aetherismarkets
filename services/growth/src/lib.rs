@@ -1,4 +1,4 @@
-//! AetherisMarkets growth: rewards (loyalty points, tiers, catalogue, cashback, contests) and marketing (bonus
+//! Aetheris Markets growth: rewards (loyalty points, tiers, catalogue, cashback, contests) and marketing (bonus
 //! campaigns with per-lot release, promo codes, targeted banners, brand events and posts with uploaded images, share
 //! P&L cards). D29, D121, D135, D136, D144.
 //! Reads closed deals from the trading engine, posts bonus / credit through the engine's admin account API and

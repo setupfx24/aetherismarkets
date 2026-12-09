@@ -173,7 +173,7 @@ mod tests {
     #[tokio::test]
     async fn looks_up_a_broker_by_slug() {
         let Some(db) = TestDb::new("internal tenant").await else { return };
-        let v = super::tenant(State(db.st.clone()), Path("AetherisMarkets".into())).await.unwrap().0;
+        let v = super::tenant(State(db.st.clone()), Path("aetherismarkets".into())).await.unwrap().0;
         assert_eq!((v["slug"].as_str(), v["status"].as_str()), (Some("aetherismarkets"), Some("active")));
         assert!(v["id"].as_i64().is_some_and(|id| id > 0));
         assert!(matches!(super::tenant(State(db.st.clone()), Path("no-such-broker".into())).await, Err(ApiError::NotFound)));

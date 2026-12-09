@@ -92,7 +92,7 @@ function PhaseTrack({ p }: { p: Plan }) {
         <React.Fragment key={s.name}>
           <div className={cn("k-row flex-1 px-3.5 py-3", s.funded && "border-gold/30 bg-gold-soft")}>
             <div className="flex items-center gap-2 text-[11px] text-fg-3">
-              <span className={cn("grid size-5 place-items-center rounded-full text-[10px] font-semibold", s.funded ? "bg-gold text-[#1a1204]" : "bg-surface-3 text-fg-2")}>{i + 1}</span>
+              <span className={cn("grid size-5 place-items-center rounded-full text-[10px] font-semibold", s.funded ? "bg-gold text-white" : "bg-surface-3 text-fg-2")}>{i + 1}</span>
               {s.name}
             </div>
             <div className="k-num mt-1.5 text-[15px] font-semibold">{s.title}</div>
@@ -428,12 +428,10 @@ export function CheckoutDialog({ plan, size, open, onOpenChange, onBought }: { p
             <>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <CredentialField label={t("prop.cred.login")} value={String(creds.login)} />
-                <CredentialField label={t("prop.cred.server")} value="AetherisMarkets-Live" mono={false} />
-                <CredentialField label={t("prop.cred.password")} value={creds.password} secret />
-                <CredentialField label={t("prop.cred.investorPassword")} value={creds.investorPassword} secret />
+                <CredentialField label={t("prop.cred.server")} value="Aetheris-Live" mono={false} />
               </div>
               <p className="text-[12.5px] text-fg-3">
-                {t("prop.checkout.savePasswords")}
+                {t.dyn("prop.checkout.noPassword", "No password needed: open the account from Trade and you go straight in.")}
               </p>
             </>
           ) : (

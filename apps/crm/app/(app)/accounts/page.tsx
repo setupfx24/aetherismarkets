@@ -14,7 +14,6 @@ import { IS_DEMO as DEMO_BUILD } from "@aetherismarkets/mock/mode";
 import { LiveAccountsPage } from "@/components/trading/accounts-page";
 import { productOf } from "@/components/trading/api";
 import { ProductBadge } from "@/components/trading/ui";
-import { useFeatures } from "@/components/tenant-config";
 import { TERMINAL_URL } from "@/lib/live";
 
 const live = ACCOUNTS.filter((a) => a.type === "live");
@@ -63,7 +62,7 @@ function ArchivedRow({ a }: { a: TradingAccount }) {
 
 function AllocationCard() {
   const t = useT();
-  const data = live.map((a, i) => ({ label: `#${a.login}`, value: accountUsd(a, "equity"), color: ["var(--k-ember)", "#e9b949", "#22c55e"][i] }));
+  const data = live.map((a, i) => ({ label: `#${a.login}`, value: accountUsd(a, "equity"), color: ["var(--k-ember)", "var(--k-gold)", "#22c55e"][i] }));
   const total = data.reduce((s, d) => s + d.value, 0);
   return (
     <Card className="h-full">
@@ -131,7 +130,7 @@ function DemoAccountsPage() {
   const t = useT();
   const [tab, setTab] = React.useState<"live" | "demo" | "archived">("live");
   // Options account types are offered only while the broker has the Options module on
-  const optionsOn = useFeatures()?.modules.options !== false;
+  const optionsOn = false; // CFD-only platform: options account types are removed
   const types = ACCOUNT_GROUPS.filter((g) => optionsOn || productOf(g) !== "options");
   const totalEquity = live.reduce((s, a) => s + accountUsd(a, "equity"), 0);
   const totalFree = live.reduce((s, a) => s + usd(a, freeMargin(a)), 0);

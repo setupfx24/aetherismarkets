@@ -159,7 +159,7 @@ const GROWTH_MODS: BrkModuleKey[] = ["trading", "wallet", "ib", "copy", "contest
 const STARTER_MODS: BrkModuleKey[] = ["trading", "wallet", "academy", "kyc_auto"];
 
 const SEEDS: Seed[] = [
-  ["AetherisMarkets", "AetherisMarkets Ltd", "SC-8421096", "K", "#ff5a1f", "#e9b949", "aetherismarkets.com", "sc", "Seychelles", "FSA Seychelles SD142", "owner", "active", 48210, 184, 1240, 18_420_000_000, 3_842_000, "2024-02-01T09:00:00Z", 4, ALL_MODS],
+  ["Aetheris Markets", "Aetheris Markets Ltd", "SC-8421096", "K", "#ff5a1f", "#e9b949", "aetherismarkets.com", "sc", "Seychelles", "FSA Seychelles SD142", "owner", "active", 48210, 184, 1240, 18_420_000_000, 3_842_000, "2024-02-01T09:00:00Z", 4, ALL_MODS],
   ["Aurum FX", "Aurum Financial Services LLC", "DIFC-CL4471", "A", "#e9b949", "#ff8a3d", "aurumfx.com", "ae", "United Arab Emirates", "DFSA Cat. 3A", "enterprise", "active", 12480, 62, 860, 4_210_000_000, 1_064_000, "2024-09-14T08:00:00Z", 1, ["trading", "wallet", "ib", "copy", "pamm", "prop", "contests", "academy", "ai_coach", "api", "stocks", "mobile", "kyc_auto"]],
   ["NovaTrade Asia", "NovaTrade Asia Pte. Ltd.", "UEN 202318842K", "N", "#38bdf8", "#22c55e", "novatrade.asia", "sg", "Singapore", "MAS CMS100942", "growth", "active", 8960, 38, 380, 2_730_000_000, 612_000, "2025-01-20T08:00:00Z", 8, GROWTH_MODS],
   ["Dunes Capital", "Dunes Capital Markets LLC", "CN-3902215", "D", "#22c55e", "#e9b949", "dunescapital.ae", "ae", "United Arab Emirates", "SCA 20200000154", "growth", "active", 5340, 24, 310, 1_620_000_000, 388_000, "2025-03-02T08:00:00Z", 5, ["trading", "wallet", "ib", "copy", "academy", "stocks", "kyc_auto"]],

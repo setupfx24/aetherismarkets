@@ -10,7 +10,7 @@ takeaways:
   - "For XAUUSD with a 100 oz contract, a $1.00 move is worth $100 per lot, so a $8.00 stop on a $100 risk allows 0.12 lots."
   - "Always round the result down to the nearest lot step, and skip the trade if the correct size is below the minimum lot."
 practice:
-  label: "On your demo account, calculate the lot size for a 1% risk XAUUSD trade with a $10.00 stop, then check the contract specification in Aetheris Markets Trader to confirm the contract size you used."
+  label: "On your demo account, calculate the lot size for a 1% risk XAUUSD trade with a $10.00 stop, then check the contract specification in Aetheris Trader to confirm the contract size you used."
   symbol: "XAUUSD"
 quiz:
   - question: "Account equity $10,000, risk 1%, EURUSD stop 25 pips. What is the correct position size?"
@@ -108,7 +108,7 @@ Size = $100 / $800 = 0.125 -> round down to 0.12 lots
 Actual risk: 0.12 x 100 x 8.00 = $96.00
 ```
 
-Silver has a different contract size. Check the contract specification in Aetheris Markets Trader for XAGUSD before sizing.
+Silver has a different contract size. Check the contract specification in Aetheris Trader for XAGUSD before sizing.
 
 ## Indices, energies, crypto and stocks
 
@@ -124,7 +124,7 @@ Contract sizes for these vary by broker and symbol, so always check the specific
 
 The GER40 line shows the currency step that is easy to forget: an index priced in euros generates euro profits and losses, which must be converted into dollars for a USD account.
 
-> **In Aetheris Markets Trader:** The contract specification for each symbol shows the contract size, lot step, minimum lot and the currency in which profit is calculated. Open it before trading any symbol for the first time.
+> **In Aetheris Trader:** The contract specification for each symbol shows the contract size, lot step, minimum lot and the currency in which profit is calculated. Open it before trading any symbol for the first time.
 
 ## When the size is too small
 

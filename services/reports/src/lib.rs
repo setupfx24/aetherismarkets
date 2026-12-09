@@ -1,4 +1,4 @@
-//! AetherisMarkets reports service (:8102): statements (D48, D50), client analytics (D91), broker reports (D120) and
+//! Aetheris Markets reports service (:8102): statements (D48, D50), client analytics (D91), broker reports (D120) and
 //! cohorts / LTV / funnel / scheduled reports (D145), trader analytics and broker risk / scenarios. See
 //! services/reports/README.md.
 

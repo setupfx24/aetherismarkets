@@ -1,4 +1,4 @@
-// Server-only client for the AetherisMarkets wallet service (services/wallet, 127.0.0.1:8095).
+// Server-only client for the Aetheris Markets wallet service (services/wallet, 127.0.0.1:8095).
 // The browser never sees the service or WALLET_INTERNAL_TOKEN: route handlers under /api/wallet resolve the
 // signed-in client from the gateway session cookie and pass that user id. Contract: services/wallet/README.md.
 

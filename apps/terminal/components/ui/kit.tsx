@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * AetherisMarkets Trader design-system pieces (docs/TERMINAL-DESIGN.md §2.4). Desktop and phone layouts share them: sizes are
+ * Aetheris Trader design-system pieces (docs/TERMINAL-DESIGN.md §2.4). Desktop and phone layouts share them: sizes are
  * props, never breakpoints. Older dense primitives (TButton, TIcon, Stepper…) stay in primitives.tsx.
  */
 import * as React from "react";

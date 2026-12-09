@@ -80,7 +80,7 @@ export function TargetProgress({ profitPct, targetPct, className }: { profitPct:
       </div>
       <div className="relative mt-1 h-1.5 overflow-hidden rounded-full bg-surface-3">
         {profitPct >= 0 ? (
-          <div className={cn("h-full rounded-full", pos >= 100 ? "bg-up" : "bg-gradient-to-r from-[#b8330f] to-ember")} style={{ width: `${pos}%` }} />
+          <div className={cn("h-full rounded-full", pos >= 100 ? "bg-up" : "bg-gradient-to-r from-[var(--k-ember)] to-ember")} style={{ width: `${pos}%` }} />
         ) : (
           <div className="h-full rounded-full bg-down/70" style={{ width: `${neg}%` }} />
         )}

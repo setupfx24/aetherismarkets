@@ -369,7 +369,7 @@ pub fn enter_with(tx: &mut Tx, env: &Env, req: BookReq, agg: &mut reserve::Agg, 
     // fees stamped now (maker < 0 = rebate)
     let gs = snap.group(&env.tenant.slug, &env.group.code, &u.symbol);
     let (maker, taker) = gs.book_fees();
-    // the market-maker programme tier (docs §4, §7): liquidity providers' quotes trade at 0 / 0 (for the AetherisMarkets MM
+    // the market-maker programme tier (docs §4, §7): liquidity providers' quotes trade at 0 / 0 (for the Aetheris Markets MM
     // a house-to-house wash)
     let (fee_maker, fee_taker) = if req.lp && req.ephemeral { (ZERO, ZERO) } else { (dec(maker), dec(taker)) };
     let fee_wc = fee_maker.max(fee_taker).max(ZERO);
@@ -1286,11 +1286,12 @@ pub fn book_sltp(tx: &mut Tx, env: &Env, underlying: &str) {
 }
 
 /// Closing a book position = a reduce-only market IOC (`POST /v1/terminal/positions/{ticket}/close`).
-pub fn close_request(st: &crate::state::AccountState, ticket: i64, volume: Option<D>) -> Result<BookReq, Reject> {
+pub fn close_request(st: &crate::state::AccountState, ticket: i64, volume: Option<D>, now: DateTime<Utc>) -> Result<BookReq, Reject> {
     let p = st.positions.get(&ticket).ok_or_else(|| rej("not_found", format!("Position #{ticket} not found")))?;
     if !p.on_book() {
         return Err(rej("not_book", format!("#{ticket} is not an order-book position")));
     }
+    super::trade::min_hold_gate(p, now)?;
     let v = volume.unwrap_or(p.volume);
     if v <= ZERO || v > p.volume {
         return Err(rej("invalid_volume", format!("Contracts must be between 0 and {}", p.volume.normalize())));

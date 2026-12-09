@@ -165,7 +165,7 @@ export function DeployCard({ rules, initialRunning, initialLogin }: { rules: Str
                   </span>
                 </span>
               ),
-              hint: a.login === login ? <Check className="size-3.5 text-ember" /> : a.server.replace("AetherisMarkets-", ""),
+              hint: a.login === login ? <Check className="size-3.5 text-ember" /> : a.server.replace("Aetheris Markets-", ""),
               onSelect: () => {
                 setLogin(a.login);
                 if (running) toast(`Strategy moved to #${a.login}`, { description: `${a.server} · restarts on next bar` });

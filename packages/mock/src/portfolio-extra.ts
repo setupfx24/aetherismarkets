@@ -362,7 +362,7 @@ export const MONTHLY_STATEMENTS: MonthlyStatement[] = (() => {
 })();
 
 export const BROKER_INFO = {
-  legal: "AetherisMarkets Ltd",
+  legal: "Aetheris Markets Ltd",
   address: "Suite 305, Griffith Corporate Centre, Kingstown, St. Vincent and the Grenadines",
   licence: "Registration No. 27114 BC 2023",
   support: "support@aetherismarkets.com",

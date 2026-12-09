@@ -6,9 +6,9 @@ const dashboard: NsMessages<"dashboard"> = {
   "greeting.afternoon": "مساء الخير، {name}",
   "greeting.evening": "مساء الخير، {name}",
   "greeting.welcome": "مرحبًا، {name}",
-  "subtitle.live": "مرحبًا بك في AetherisMarkets. إليك حسابك وأسواق اليوم.",
+  "subtitle.live": "مرحبًا بك في Aetheris Markets. إليك حسابك وأسواق اليوم.",
   "subtitle.demo": "إليك أداء حساباتك اليوم.",
-  launchTrader: "تشغيل AetherisMarkets Trader",
+  launchTrader: "تشغيل Aetheris Trader",
   openTerminal: "فتح منصة التداول",
 
   // Getting started checklist
@@ -73,7 +73,7 @@ const dashboard: NsMessages<"dashboard"> = {
   "account.memberSince": "عضو منذ",
   "account.profile": "الملف الشخصي",
 
-  // AetherisMarkets Trader banner
+  // Aetheris Trader banner
   "trader.chip": "أسعار مباشرة",
   "trader.text": "أسعار ورسوم بيانية لحظية لـ {count} أداة في الفوركس والمعادن والمؤشرات والطاقة والعملات المشفرة والأسهم. تعمل في متصفحك دون الحاجة إلى تثبيت.",
 
@@ -241,7 +241,7 @@ const dashboard: NsMessages<"dashboard"> = {
   "home.marketsTitle": "الأسواق",
   "home.moreTitle": "المزيد لك",
 
-  // Ask AetherisMarkets AI on the Overview
+  // Ask Aetheris Markets AI on the Overview
   "ai.title": "اسأل {name}",
   "ai.subtitle": "إجابات فورية عن حسابك والإيداعات والتداول.",
   "ai.placeholder": "اسأل أي شيء عن حسابك أو التداول…",
