@@ -68,7 +68,7 @@ export default function AcademyPdfsPage() {
                 borderRadius: 'var(--mk-radius-pill)',
                 fontSize: 'var(--mk-text-sm)',
                 background: tab === t ? 'var(--mk-accent)' : 'transparent',
-                color: tab === t ? '#fff' : 'var(--mk-text-muted)',
+                color: tab === t ? 'var(--mk-on-accent)' : 'var(--mk-text-muted)',
                 transition: 'background-color var(--mk-transition), color var(--mk-transition)',
               }}
             >

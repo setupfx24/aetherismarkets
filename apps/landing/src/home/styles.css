@@ -1,47 +1,41 @@
 /* ─────────────────────────────────────────────────────────────────────
-   Brand marketing home — theme tokens, fonts, glass, marquee, fades.
-   Scoped to .brand-home so it does NOT leak into the trader dashboard
-   (which keeps its own dark theme).
+   Brand marketing home — theme tokens, lighting, 3D objects, motion.
+   Scoped to .brand-home so it does NOT leak into the apps.
+
+   2026-12-21 redesign: dark canvas, electric-green accent. The HSL
+   triplets below feed the `.brand-home .bg-*` / `.text-*` mappings, so
+   every component that still uses those utility names follows the skin.
    ───────────────────────────────────────────────────────────────────── */
 
-/* Inter via Google Fonts (was @fontsource/inter, which isn't a dep here). */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 .brand-home {
-  /* Belt-and-braces: never let any descendant cause horizontal page scroll on mobile. */
-  overflow-x: hidden;
+  overflow-x: clip;
 
-  /* ── Raw palette (HSL triplets, no hsl() so Tailwind alpha works) ──
-     2026-09-01 redesign: inverted from the dark/coral skin to the light
-     institutional palette. These triplets feed the `.brand-home .bg-*`
-     / `.text-*` mappings below, so flipping them here re-skins every
-     home + landing component at once without editing their markup. */
-  --ink:           0 0% 4%;         /* #0b0b0c — near-black ink */
-  --paper:         0 0% 100%;       /* #ffffff — page canvas */
-  --brand-red:     2 80% 49%;       /* #e32219 — single action colour */
-  --brand-blue:   226 78% 49%;      /* #1b4ae0 — editorial accent */
+  --ink:           0 0% 0%;
+  --paper:         0 0% 100%;
+  --brand-green:   104 86% 59%;     /* #5ef03c */
+  --brand-mint:    163 100% 50%;    /* #00ffb2 */
 
-  --background:               var(--paper);
-  --foreground:               var(--ink);
-  --card:                     0 0% 95%;
-  --card-foreground:          var(--ink);
-  --primary:                  var(--brand-red);
-  --primary-foreground:       0 0% 100%;
-  --secondary:                var(--brand-blue);
-  --secondary-foreground:     0 0% 100%;
-  --muted:                    220 14% 96%;
-  --muted-foreground:         220 8% 39%;
-  --accent:                   var(--brand-red);
-  --accent-foreground:        0 0% 100%;
-  --destructive:              var(--brand-red);
+  --background:               var(--ink);
+  --foreground:               var(--paper);
+  --card:                     0 0% 7%;
+  --card-foreground:          var(--paper);
+  --primary:                  var(--brand-green);
+  --primary-foreground:       0 0% 0%;
+  --secondary:                var(--brand-mint);
+  --secondary-foreground:     0 0% 0%;
+  --muted:                    0 0% 12%;
+  --muted-foreground:         0 0% 64%;
+  --accent:                   var(--brand-green);
+  --accent-foreground:        0 0% 0%;
+  --destructive:              355 100% 65%;
   --destructive-foreground:   0 0% 100%;
-  --border:                   0 0% 6%;
-  --input:                    0 0% 6%;
-  --ring:                     var(--brand-red);
-  --radius:                   0.625rem;
+  --border:                   0 0% 100%;
+  --input:                    0 0% 100%;
+  --ring:                     var(--brand-green);
+  --radius:                   0.875rem;
 
-  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-onest), 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-body:    var(--font-onest), 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 
   --gutter: clamp(16px, 4.2vw, 56px);
   --max:    1440px;
@@ -49,9 +43,6 @@
   background: hsl(var(--background));
   color: hsl(var(--foreground));
   font-family: var(--font-body);
-  /* The old skin padded word-spacing to 0.14em to make thin Montserrat
-     breathe on black. Inter on white needs no such help, and the extra
-     gap reads as broken justification at the reference's type sizes. */
   word-spacing: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -60,23 +51,13 @@
 
 .brand-home .font-display { font-family: var(--font-display); }
 .brand-home .font-body    { font-family: var(--font-body); }
-
-/* The old skin set every display heading in ALL CAPS with wide tracking —
-   a display-type mannerism that fights the reference's institutional
-   sentence-case headlines and badly hurts scan-ability at h2 size. Undone
-   here in one rule rather than across the 21 `font-display uppercase`
-   call sites, so no page markup or copy changes. Small all-caps labels
-   (kickers, eyebrows, badges) don't use .font-display and are untouched. */
 .brand-home .font-display.uppercase {
   text-transform: none;
-  font-weight: 800;
-  letter-spacing: -0.024em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
-/* Tailwind utilities used by the home (mapped to CSS vars so we don't
-   need to rebuild the trader's tailwind config). The pages still use
-   classes like `bg-background`, `text-foreground`, but we resolve them
-   here via direct CSS so they work on the existing Tailwind v3 setup. */
+/* Utility names used across the home + landing pages, resolved to the skin. */
 .brand-home .bg-background          { background-color: hsl(var(--background)); }
 .brand-home .bg-background\/30      { background-color: hsl(var(--background) / 0.3); }
 .brand-home .bg-background\/40      { background-color: hsl(var(--background) / 0.4); }
@@ -97,102 +78,366 @@
 .brand-home .bg-primary\/60         { background-color: hsl(var(--primary) / 0.6); }
 .brand-home .text-primary           { color: hsl(var(--primary)); }
 .brand-home .text-primary\/70       { color: hsl(var(--primary) / 0.7); }
-/* The Button `hero` and `default` variants both set text-primary-foreground.
-   That utility is in neither this block nor tailwind.config, so it was
-   inert — every red CTA inherited the page's near-black --foreground and
-   rendered dark-on-red. Mapping it here turns the label white wherever a
-   filled CTA appears inside .brand-home. */
 .brand-home .text-primary-foreground { color: hsl(var(--primary-foreground)); }
 .brand-home .from-primary           { --tw-gradient-from: hsl(var(--primary)); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, hsl(var(--primary)/0)); }
-.brand-home .border-border          { border-color: hsl(var(--border) / 0.18); }
-.brand-home .bg-border              { background-color: hsl(var(--border) / 0.18); }
+.brand-home .border-border          { border-color: hsl(var(--border) / 0.1); }
+.brand-home .bg-border              { background-color: hsl(var(--border) / 0.1); }
 .brand-home .ring-ring              { --tw-ring-color: hsl(var(--ring)); }
 .brand-home .ring-offset-background { --tw-ring-offset-color: hsl(var(--background)); }
 .brand-home .from-secondary\/60     { --tw-gradient-from: hsl(var(--secondary) / 0.6); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, hsl(var(--secondary)/0)); }
 .brand-home .bg-foreground\/90      { background-color: hsl(var(--foreground) / 0.9); }
 
-/* ── Marquee animations (used by Testimonials + LiveTickerBar) ── */
-.brand-home {
-  --animate-marquee:     marquee 28s linear infinite;
-  --animate-marquee-rev: marquee-rev 32s linear infinite;
-}
-
-@keyframes brand-marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-@keyframes brand-marquee-rev {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
-}
-@keyframes brand-accordion-down {
-  from { height: 0; }
-  to   { height: var(--radix-accordion-content-height); }
-}
-@keyframes brand-accordion-up {
-  from { height: var(--radix-accordion-content-height); }
-  to   { height: 0; }
-}
+/* ── Keyframes ──────────────────────────────────────────────────────── */
+@keyframes brand-marquee     { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes brand-marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes brand-accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes brand-accordion-up   { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+@keyframes ae-float   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes ae-spin    { to { transform: rotate(360deg); } }
+@keyframes ae-pulse   { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes ae-sweep   { from { transform: translateX(-120%) skewX(-18deg); } to { transform: translateX(220%) skewX(-18deg); } }
+@keyframes ae-grow    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .brand-home {
-  --animate-marquee:        brand-marquee 28s linear infinite;
-  --animate-marquee-rev:    brand-marquee-rev 32s linear infinite;
+  --animate-marquee:     brand-marquee 28s linear infinite;
+  --animate-marquee-rev: brand-marquee-rev 32s linear infinite;
 }
-
 .brand-home .marquee-mask {
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
           mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
-/* ── Card surfaces ────────────────────────────────────────────────────
-   Formerly "liquid glass": translucent panels with a neon coral→red
-   gradient border, which only worked against a black canvas. On the
-   light redesign they became invisible fills with a garish edge, so
-   both now resolve to the reference's flat tile — a light grey fill,
-   a hairline, and depth only on hover. Class names are kept so the
-   ~40 call sites across the home + landing pages need no edits. */
+/* ── Card surfaces (legacy class names, ~40 call sites) ─────────────── */
 .brand-home .liquid-glass,
 .brand-home .liquid-glass-strong {
   position: relative;
   overflow: hidden;
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border) / 0.10);
-  box-shadow: none;
+  background: linear-gradient(180deg, #171717 0%, #0f0f0f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-/* The ::before ring drew the neon gradient edge — neutralised rather
-   than deleted so any rule that positions against it still resolves. */
 .brand-home .liquid-glass::before,
-.brand-home .liquid-glass-strong::before {
-  content: none;
-}
-
-/* A tile sitting directly on the white canvas needs the grey fill; one
-   on a grey band needs white. Sections opt in with .on-band. */
+.brand-home .liquid-glass-strong::before { content: none; }
 .brand-home .on-band .liquid-glass,
-.brand-home .on-band .liquid-glass-strong {
-  background: #ffffff;
-}
-
+.brand-home .on-band .liquid-glass-strong { background: linear-gradient(180deg, #171717 0%, #0f0f0f 100%); }
 .brand-home a:hover > .liquid-glass,
 .brand-home .liquid-glass-hover:hover,
 .brand-home .liquid-glass-strong:hover {
-  border-color: hsl(var(--border) / 0.18);
-  box-shadow: 0 14px 38px rgba(11, 11, 12, 0.10);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 80px -20px rgba(0, 0, 0, 0.9);
 }
+.brand-home .gradient-fade-t { background: linear-gradient(to top, transparent 0%, hsl(var(--background)) 100%); }
+.brand-home .gradient-fade-b { background: linear-gradient(to bottom, transparent 0%, hsl(var(--background)) 100%); }
 
-.brand-home .gradient-fade-t {
-  background: linear-gradient(to top, transparent 0%, hsl(var(--background)) 100%);
-}
-.brand-home .gradient-fade-b {
-  background: linear-gradient(to bottom, transparent 0%, hsl(var(--background)) 100%);
-}
-
-/* Radix accordion height transitions */
 .brand-home [data-state='open'].brand-accordion-content { animation: brand-accordion-down 0.2s ease-out; }
 .brand-home [data-state='closed'].brand-accordion-content { animation: brand-accordion-up 0.2s ease-out; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   AETHERIS DARK — home building blocks (prefix `ae-`)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Section title block, centred like the reference. */
+.ae-title {
+  font-size: var(--mk-text-h2);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.ae-title-xl {
+  font-size: clamp(2.4rem, 1.4rem + 4vw, 4.75rem);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.ae-sub { color: var(--mk-text-muted); font-size: var(--mk-text-lead); line-height: 1.55; }
+
+/* The standard dark card: lit from above, big radius. */
+.ae-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: clamp(22px, 2.4vw, 34px);
+  background: linear-gradient(180deg, #161616 0%, #0d0d0d 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.ae-card--hover { transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+.ae-card--hover:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 40px 80px -30px rgba(0, 0, 0, 1);
+}
+/* Green "lamp" glowing up from the bottom edge of a card. */
+.ae-card--lamp::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -40%;
+  width: 90%;
+  height: 80%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(46, 255, 110, 0.22), rgba(46, 255, 110, 0) 100%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.ae-card--green {
+  background: linear-gradient(135deg, #3fd62e 0%, #2fb52a 100%);
+  color: #041a00;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 30px 80px -30px rgba(61, 255, 0, 0.45);
+}
+
+/* Glass panel floating on a photo (order-ticket style widgets). */
+.ae-glass {
+  background: linear-gradient(180deg, rgba(60, 60, 60, 0.55) 0%, rgba(24, 24, 24, 0.72) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  border-radius: 22px;
+}
+.ae-glass-row {
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Pills: dark capsule, white text. Used for store buttons, chips, stats. */
+.ae-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  background: #1f1f1f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 200ms ease;
+}
+a.ae-pill:hover { background: #2a2a2a; }
+
+/* ── Lighting ───────────────────────────────────────────────────────── */
+/* A cone of green light from above (hero, numerals). */
+.ae-spot {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(46, 255, 110, 0.55), rgba(46, 255, 110, 0.12) 55%, rgba(46, 255, 110, 0) 100%);
+  filter: blur(40px);
+}
+.ae-beam {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: -10%;
+  width: min(900px, 120vw);
+  height: 120%;
+  transform: translateX(-50%);
+  background: conic-gradient(from 180deg at 50% 0%, transparent 157deg, rgba(120, 255, 150, 0.16) 172deg, rgba(200, 255, 210, 0.28) 180deg, rgba(120, 255, 150, 0.16) 188deg, transparent 203deg);
+  filter: blur(18px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+/* Faint perspective grid on the floor of a section. */
+.ae-floor {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(600px) rotateX(62deg);
+  transform-origin: bottom;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 100%, #000 10%, transparent 70%);
+          mask-image: radial-gradient(ellipse at 50% 100%, #000 10%, transparent 70%);
+}
+
+/* ── 3D: product frame tilted back in space ─────────────────────────── */
+.ae-stage { perspective: 1600px; perspective-origin: 50% 0%; }
+.ae-screen {
+  position: relative;
+  border-radius: clamp(14px, 1.6vw, 26px);
+  padding: clamp(6px, 0.6vw, 10px);
+  background: linear-gradient(180deg, #2a2a2a 0%, #0f0f0f 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 60px 120px -30px rgba(0, 0, 0, 1),
+    0 0 120px -40px rgba(46, 255, 110, 0.35);
+  transform-style: preserve-3d;
+}
+.ae-screen > .ae-screen-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(clamp(14px, 1.6vw, 26px) - 6px);
+  background: #000;
+}
+.ae-screen-inner::after {
+  /* glass reflection */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 32%);
+}
+
+/* ── 3D: phone ──────────────────────────────────────────────────────── */
+.ae-phone {
+  position: relative;
+  aspect-ratio: 390 / 844;
+  border-radius: 14% / 6.5%;
+  padding: 3.2%;
+  background: linear-gradient(145deg, #3a3a3a 0%, #121212 45%, #2b2b2b 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+    inset 0 2px 1px rgba(255, 255, 255, 0.25),
+    0 50px 90px -30px rgba(0, 0, 0, 1),
+    0 0 80px -30px rgba(46, 255, 110, 0.4);
+}
+.ae-phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 11.5% / 5.4%;
+  background: #000;
+}
+.ae-phone-screen::before {
+  /* dynamic island */
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 1.4%;
+  left: 50%;
+  width: 30%;
+  height: 3.4%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+}
+
+/* ── 3D: extruded chrome numerals ("2010") ──────────────────────────── */
+.ae-chrome {
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+  background: linear-gradient(180deg, #ffffff 0%, #e9f0ea 22%, #9aa39c 48%, #f4f7f4 62%, #6f7771 82%, #c8d0ca 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 #8a918b) drop-shadow(0 2px 0 #7a817b) drop-shadow(0 3px 0 #6a716b)
+          drop-shadow(0 4px 0 #5a615b) drop-shadow(0 6px 0 #3f4540) drop-shadow(0 22px 30px rgba(0, 0, 0, 0.9));
+}
+.ae-chrome--lit { filter: drop-shadow(0 1px 0 #8a918b) drop-shadow(0 2px 0 #7a817b) drop-shadow(0 3px 0 #6a716b)
+          drop-shadow(0 4px 0 #5a615b) drop-shadow(0 6px 0 #3f4540) drop-shadow(0 -10px 40px rgba(80, 255, 120, 0.35)) drop-shadow(0 30px 40px rgba(0, 0, 0, 0.9)); }
+
+/* ── 3D: metallic ring lying in space (the reference's coin rim) ────── */
+.ae-ring {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 210deg, #1c1c1c, #8d8d8d 12%, #f2f2f2 18%, #4a4a4a 30%, #151515 45%, #707070 62%, #e6e6e6 70%, #2b2b2b 82%, #1c1c1c);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
+  transform: rotateX(68deg) rotateZ(-18deg);
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.9));
+}
+
+/* Zero-specificity so Tailwind `absolute` on a gem or chrome reflection wins. */
+:where(.ae-gem, .ae-chrome) { position: relative; }
+
+/* ── 3D: glossy icon "gems" (stand-ins for rendered 3D objects) ─────── */
+.ae-gem {
+  display: grid;
+  place-items: center;
+  width: var(--gem-size, 64px);
+  aspect-ratio: 1;
+  border-radius: 28%;
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 30% 15%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(160deg, var(--gem-a, #6dff5a) 0%, var(--gem-b, #13a83a) 100%);
+  box-shadow:
+    inset 0 -6px 12px rgba(0, 0, 0, 0.35),
+    inset 0 2px 2px rgba(255, 255, 255, 0.55),
+    0 14px 24px -8px var(--gem-glow, rgba(46, 255, 110, 0.55)),
+    0 30px 40px -20px rgba(0, 0, 0, 0.9);
+  transform: perspective(400px) rotateX(14deg) rotateY(-12deg);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ae-gem svg { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
+.ae-card:hover .ae-gem { transform: perspective(400px) rotateX(4deg) rotateY(6deg) translateY(-4px); }
+.ae-gem--graphite { --gem-a: #4a4a4a; --gem-b: #121212; --gem-glow: rgba(255, 255, 255, 0.12); }
+.ae-gem--blue     { --gem-a: #6aa8ff; --gem-b: #1f4fd6; --gem-glow: rgba(79, 139, 255, 0.55); }
+.ae-gem--violet   { --gem-a: #b48cff; --gem-b: #6a2fe0; --gem-glow: rgba(150, 100, 255, 0.5); }
+.ae-gem--gold     { --gem-a: #ffe082; --gem-b: #c98a12; --gem-glow: rgba(255, 196, 60, 0.5); }
+.ae-gem--mint     { --gem-a: #7dffe0; --gem-b: #00b98a; --gem-glow: rgba(0, 255, 178, 0.5); }
+
+/* ── 3D: rising bar columns behind a device (reference "Discover") ──── */
+.ae-bars { position: absolute; inset: 0; pointer-events: none; }
+.ae-bars > span {
+  position: absolute;
+  bottom: 0;
+  width: clamp(28px, 4vw, 64px);
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, #2a2a2a 0%, #121212 60%, rgba(0, 0, 0, 0) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 1px 0 0 rgba(255, 255, 255, 0.05);
+  transform: skewY(-8deg);
+}
+
+/* ── Sticky stacking cards ──────────────────────────────────────────── */
+.ae-stack { position: relative; }
+.ae-stack-item {
+  position: sticky;
+  top: calc(96px + var(--i, 0) * 22px);
+}
+
+/* Progress bar used inside bento cards. */
+.ae-progress {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.ae-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mk-grad);
+  transform-origin: left;
+  box-shadow: 0 0 18px rgba(46, 255, 110, 0.6);
+}
+
+/* Shine sweep on hover for the giant CTA. */
+.ae-shine { position: relative; overflow: hidden; isolation: isolate; }
+.ae-shine::after {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 30%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-120%) skewX(-18deg);
+}
+.ae-shine:hover::after { animation: ae-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+.ae-float { animation: ae-float 6s ease-in-out infinite; }
+.ae-float-slow { animation: ae-float 9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-float, .ae-float-slow { animation: none; }
+  .ae-stack-item { position: relative; top: auto; }
+}

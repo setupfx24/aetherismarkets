@@ -39,12 +39,10 @@ export function LiveTickerBar() {
         { proName: 'BINANCE:SOLUSDT',   title: 'SOL/USD' },
       ],
       showSymbolLogo: true,
-      /* Transparent so the strip inherits the band colour set below —
-         otherwise TradingView paints its own opaque canvas and the widget
-         stays a dark slab in the middle of the light page. */
+      /* Transparent so the strip inherits the band colour set below. */
       isTransparent: true,
       displayMode: 'adaptive',
-      colorTheme: 'light',
+      colorTheme: 'dark',
       locale: 'en',
       backgroundColor: 'rgba(255, 255, 255, 0)',
     });
@@ -58,12 +56,19 @@ export function LiveTickerBar() {
   return (
     <div
       style={{
-        background: 'var(--mk-bg-raised)',
+        background: 'linear-gradient(180deg, #0b0b0b 0%, #050505 100%)',
         borderTop: '1px solid var(--mk-line)',
         borderBottom: '1px solid var(--mk-line)',
       }}
     >
-      <div ref={containerRef} className="tradingview-widget-container w-full" />
+      {/* color-scheme must match the widget document (which declares none),
+          otherwise Chrome paints the transparent iframe with an opaque white
+          backdrop on our dark page. */}
+      <div
+        ref={containerRef}
+        className="tradingview-widget-container w-full"
+        style={{ colorScheme: 'normal' }}
+      />
     </div>
   );
 }

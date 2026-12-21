@@ -196,7 +196,7 @@ export default function PortfolioManagementPage() {
                     className="px-5 py-4 text-center font-bold"
                     style={{
                       background: 'var(--mk-accent)',
-                      color: '#fff',
+                      color: 'var(--mk-on-accent)',
                       fontSize: 'var(--mk-text-sm)',
                       letterSpacing: 'var(--mk-tracking-label)',
                       textTransform: 'uppercase',

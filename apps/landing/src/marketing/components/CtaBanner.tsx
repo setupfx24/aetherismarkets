@@ -1,14 +1,13 @@
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 
 /**
  * Closing conversion band. Sits above the footer on every marketing page
  * so each one ends with the same next step.
  *
- * 2026-09-01 redesign: rendered as a full-bleed black band rather than a
- * bordered card with an accent bloom. The reference uses one dark band per
- * page as its strongest emphasis, and putting it here means every
- * marketing page resolves to the same closing beat before the footer —
- * which is also black, so the two now meet without a seam.
+ * 2026-12-21 redesign: the home page's closing beat — a centred headline
+ * in a pool of green light, then the CTA as a full-width gradient pill,
+ * with the secondary action as a green text link beneath it.
  */
 export function CtaBanner({
   title, lead, primary, secondary,
@@ -19,21 +18,24 @@ export function CtaBanner({
   secondary?: { label: string; href: string };
 }) {
   return (
-    <section className="mk-section mk-section--ink">
-      <div className="mk-container">
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
-          <h2 className="mk-h2">{title}</h2>
-          {lead && <p className="mk-lead">{lead}</p>}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
-            <Link href={primary.href} className="mk-btn mk-btn--primary mk-btn--lg">
-              {primary.label}
+    <section className="mk-section relative overflow-hidden">
+      <div aria-hidden className="ae-spot" style={{ top: '40%', width: 'min(1000px, 120vw)', height: '360px', opacity: 0.2 }} />
+      <div className="mk-container relative">
+        <div className="mx-auto flex max-w-[920px] flex-col items-center gap-4 text-center">
+          <h2 className="mk-h2 max-w-[20ch]">{title}</h2>
+          {lead && <p className="mk-lead max-w-[56ch]">{lead}</p>}
+          <Link
+            href={primary.href}
+            className="ae-shine mt-6 flex h-[clamp(72px,4.5rem+2.5vw,120px)] w-full items-center justify-center rounded-[clamp(24px,2.6vw,40px)] text-[clamp(1.3rem,1rem+1.4vw,2.2rem)] font-medium tracking-[-0.03em] text-black transition-transform duration-500 hover:-translate-y-1"
+            style={{ background: 'var(--mk-grad)', boxShadow: '0 30px 80px -30px rgba(46,255,110,0.7), inset 0 1px 0 rgba(255,255,255,0.6)' }}
+          >
+            <span className="relative z-[2]">{primary.label}</span>
+          </Link>
+          {secondary && (
+            <Link href={secondary.href} className="mk-link mt-2" style={{ fontSize: 'var(--mk-text-body)' }}>
+              {secondary.label} <ChevronRight size={17} />
             </Link>
-            {secondary && (
-              <Link href={secondary.href} className="mk-btn mk-btn--ghost mk-btn--lg">
-                {secondary.label}
-              </Link>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </section>

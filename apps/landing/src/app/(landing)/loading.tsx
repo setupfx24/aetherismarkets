@@ -14,7 +14,7 @@ export default function LandingLoading() {
       aria-busy="true"
       aria-live="polite"
       className="fixed inset-0 z-[9990] flex items-center justify-center"
-      style={{ background: '#ffffff' }}
+      style={{ background: '#000000' }}
     >
       <div className="flex flex-col items-center gap-5">
         <div className="relative size-16">
@@ -25,20 +25,20 @@ export default function LandingLoading() {
           <span
             className="absolute inset-0 rounded-full border-2 border-transparent animate-spin"
             style={{
-              borderTopColor: '#e32219',
-              borderRightColor: 'rgba(227, 34, 25, 0.35)',
+              borderTopColor: '#5ef03c',
+              borderRightColor: 'rgba(94, 240, 60, 0.3)',
               animationDuration: '1.05s',
             }}
             aria-hidden="true"
           />
           <span
-            className="absolute inset-0 grid place-items-center font-display text-[#e32219] font-bold text-xl"
+            className="absolute inset-0 grid place-items-center font-display text-[#5ef03c] font-bold text-xl"
             aria-hidden="true"
           >
             {BRAND_NAME.charAt(0)}
           </span>
         </div>
-        <div className="font-display uppercase tracking-[0.25em] text-xs text-black/55">
+        <div className="font-display uppercase tracking-[0.25em] text-xs text-white/55">
           {BRAND_NAME}
         </div>
       </div>

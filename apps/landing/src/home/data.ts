@@ -201,7 +201,7 @@ export const TRADER_PATHS = [
  */
 export const WHY_US = [
   { icon: 'Zap',          title: 'Delivered fast',             body: 'A working, branded platform is typically live within weeks of kickoff — not quarters.' },
-  { icon: 'BadgeCheck',   title: 'Your brand, our engine',     body: 'Everything ships under your identity, on your domain, in your colours. Nobody sees SetupFX.' },
+  { icon: 'BadgeCheck',   title: 'Your brand, our engine',     body: `Everything ships under your identity, on your domain, in your colours. Nobody sees ${BRAND_NAME}.` },
   { icon: 'Cpu',          title: 'Built in-house',             body: 'We write the engine we sell, so a change you ask for is a change we can actually make.' },
   { icon: 'MonitorSmartphone', title: 'Every surface, one login', body: 'Web, mobile and desktop terminals plus a full admin back office, all on one account model.' },
   { icon: 'ShieldCheck',  title: 'Risk engine included',       body: 'Server-side margin, stop-out and SL/TP handling that keeps working when the browser is closed.' },
@@ -235,7 +235,7 @@ export const STATS = [
 
 export const FAQ = [
   {
-    q: 'Is SetupFX a broker?',
+    q: `Is ${BRAND_NAME} a broker?`,
     a: `No. ${BRAND_NAME} is a software development company. We build and license trading technology — platforms, back offices, risk engines and integrations — to licensed brokers, proprietary trading firms and other operators. Any platform in production is operated by that client, under their own brand and their own regulatory obligations.`,
   },
   {

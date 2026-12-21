@@ -227,7 +227,7 @@ export default function ReferralPage() {
                         className="px-5 py-4 text-center font-bold"
                         style={{
                           background: top ? 'var(--mk-accent)' : 'var(--mk-surface-2)',
-                          color: top ? '#fff' : 'var(--mk-text)',
+                          color: top ? 'var(--mk-on-accent)' : 'var(--mk-text)',
                           borderRight: i < tiers.length - 1 ? '1px solid var(--mk-line)' : undefined,
                           fontSize: 'var(--mk-text-sm)',
                           letterSpacing: 'var(--mk-tracking-label)',

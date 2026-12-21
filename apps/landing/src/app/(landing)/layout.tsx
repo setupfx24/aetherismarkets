@@ -22,21 +22,19 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
   const pathname = usePathname()
   const isHome = pathname === '/'
 
-  /* Override trader-app theme for landing pages.
-     The marketing site is light-only after the 2026-09-01 redesign — it
-     no longer flips the document to dark on entry. We still pin the
-     attribute (rather than inheriting) so a visitor who left the trader
-     app in dark mode doesn't land on a half-dark marketing page, and we
-     restore whatever the app had on the way out. */
+  /* Pin the theme for landing pages. The marketing site is dark-only
+     since the 2026-12-21 redesign. We pin the attribute (rather than
+     inheriting) so a visitor who left an app in light mode doesn't land
+     on a half-light page, and restore whatever was there on the way out. */
   useEffect(() => {
     const html = document.documentElement
     const prevTheme = html.getAttribute('data-theme')
     const prevBg = html.style.backgroundColor
     const prevColor = html.style.color
 
-    html.setAttribute('data-theme', 'light')
-    html.style.backgroundColor = '#ffffff'
-    html.style.color = '#0b0b0c'
+    html.setAttribute('data-theme', 'dark')
+    html.style.backgroundColor = '#000000'
+    html.style.color = '#ffffff'
 
     return () => {
       if (prevTheme) html.setAttribute('data-theme', prevTheme)

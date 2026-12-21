@@ -28,19 +28,20 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               type="button"
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors"
+              className="flex w-full items-center justify-between gap-4 py-6 text-left transition-colors"
             >
               <span
-                className="text-[15px] font-semibold"
+                className="text-[17px] font-medium tracking-[-0.01em]"
                 style={{ color: isOpen ? 'var(--mk-accent)' : 'var(--mk-text)' }}
               >
                 {item.q}
               </span>
-              <Plus
-                size={18}
-                className={clsx('shrink-0 transition-transform duration-200', isOpen && 'rotate-45')}
-                style={{ color: isOpen ? 'var(--mk-accent)' : 'var(--mk-text-faint)' }}
-              />
+              <span
+                className={clsx('grid size-8 shrink-0 place-items-center rounded-full transition-all duration-300', isOpen && 'rotate-45')}
+                style={isOpen ? { background: 'var(--mk-accent)', color: '#000' } : { background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.7)' }}
+              >
+                <Plus size={17} />
+              </span>
             </button>
             {isOpen && (
               <div className="-mt-1 pb-6 pr-10">

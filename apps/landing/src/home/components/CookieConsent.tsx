@@ -178,8 +178,9 @@ export function CookieConsent() {
             <div
               className="w-full px-4 sm:px-8 lg:px-12 py-5 sm:py-6 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6"
               style={{
-                background: '#ffffff',
-                borderTop: '1px solid rgba(232, 93, 61,0.45)',
+                background: 'linear-gradient(180deg, rgba(24,24,24,0.96) 0%, rgba(8,8,8,0.98) 100%)',
+                backdropFilter: 'blur(16px)',
+                borderTop: '1px solid rgba(94, 240, 60,0.35)',
                 boxShadow: '0 -10px 40px rgba(0,0,0,0.55)',
               }}
             >
@@ -187,7 +188,7 @@ export function CookieConsent() {
                 className="size-14 shrink-0 rounded-xl flex items-center justify-center"
                 style={{
                   background: 'var(--mk-accent-soft)',
-                  border: '1px solid rgba(232, 93, 61,0.4)',
+                  border: '1px solid rgba(94, 240, 60,0.4)',
                 }}
               >
                 <Cookie className="size-6" style={{ color: 'var(--mk-accent)' }} />
@@ -232,7 +233,7 @@ export function CookieConsent() {
                   type="button"
                   onClick={acceptAll}
                   className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
-                  style={{ background: 'var(--mk-accent)', color: '#ffffff' }}
+                  style={{ background: 'var(--mk-grad)', color: 'var(--mk-on-accent)' }}
                 >
                   Accept All <Check className="size-4" />
                 </button>
@@ -264,8 +265,8 @@ export function CookieConsent() {
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="w-full max-w-2xl max-h-[80vh] rounded-3xl flex flex-col overflow-hidden"
               style={{
-                background: '#ffffff',
-                border: '1px solid rgba(232, 93, 61,0.35)',
+                background: 'linear-gradient(180deg, #171717 0%, #0b0b0b 100%)',
+                border: '1px solid rgba(255, 255, 255,0.1)',
                 boxShadow: '0 30px 80px rgba(0,0,0,0.7)',
               }}
             >
@@ -279,7 +280,7 @@ export function CookieConsent() {
                     className="size-10 rounded-xl flex items-center justify-center"
                     style={{
                       background: 'var(--mk-accent-soft)',
-                      border: '1px solid rgba(232, 93, 61,0.4)',
+                      border: '1px solid rgba(94, 240, 60,0.4)',
                     }}
                   >
                     <Cookie className="size-5" style={{ color: 'var(--mk-accent)' }} />
@@ -366,7 +367,7 @@ export function CookieConsent() {
                   type="button"
                   onClick={acceptAll}
                   className="inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity"
-                  style={{ background: 'var(--mk-accent)', color: '#ffffff' }}
+                  style={{ background: 'var(--mk-grad)', color: 'var(--mk-on-accent)' }}
                 >
                   Enable All Cookies and Close <Check className="size-3.5" />
                 </button>
@@ -559,7 +560,7 @@ function CookieRow({
               style={{
                 color: 'var(--mk-accent)',
                 background: 'var(--mk-accent-soft)',
-                border: '1px solid rgba(232, 93, 61,0.4)',
+                border: '1px solid rgba(94, 240, 60,0.4)',
               }}
             >
               Required

@@ -93,7 +93,7 @@ export default function BlogPage() {
                 className="mk-btn"
                 style={
                   active
-                    ? { background: 'var(--mk-accent)', color: '#fff' }
+                    ? { background: 'var(--mk-accent)', color: 'var(--mk-on-accent)' }
                     : { border: '1px solid var(--mk-line-strong)', color: 'var(--mk-text-muted)' }
                 }
               >

@@ -1,132 +1,93 @@
 'use client';
 
-import { motion, useInView, animate, useMotionValue, useTransform } from 'framer-motion';
-import { useEffect, useRef } from 'react';
-import { Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { SOCIAL_PROOF, STATS } from '../data';
 
 /**
- * Social-proof strip — star rating + the headline counters.
+ * The reference's "12 years of excellence": a giant extruded chrome
+ * numeral standing in a cone of green light, with a row of pills beneath
+ * it that highlight one after another.
  *
- * COMPLIANCE NOTE: every figure rendered here comes from `STATS` in
- * data.ts, which is the site's existing set of claims. The star rating is
- * deliberately QUALITATIVE (no "4.9 from 2,412 reviews") because no
- * audited review score exists to cite. Do not add a new number to this
- * section without a verifiable source — a broker publishing invented
- * trader counts or volumes is a regulatory problem, not a design choice.
+ * COMPLIANCE NOTE: every figure here comes from `STATS` in data.ts — the
+ * site's existing company facts. The reference fills its pill row with
+ * awards; we have none to cite, so the row carries those facts instead.
+ * Do not add a number or an award without a verifiable source.
  */
+const YEAR = (STATS.find((s) => /since/i.test(s.value))?.value.match(/\d{4}/)?.[0]) ?? '2010';
 
-function parseStat(raw: string): { num: number | null; suffix: string; prefix: string } {
-  // Handles "90%", "50,000+", "Upto 7%", "24/7".
-  const match = raw.match(/^([A-Za-z ]*?)\s*([0-9][0-9,.]*)(.*)$/);
-  if (!match) return { num: null, suffix: raw, prefix: '' };
-  const num = parseFloat((match[2] ?? '').replace(/,/g, ''));
-  if (Number.isNaN(num)) return { num: null, suffix: raw, prefix: '' };
-  // A slash means it's a composite label like "24/7" — never count it up.
-  if ((match[3] ?? '').startsWith('/')) return { num: null, suffix: raw, prefix: '' };
-  return { num, suffix: match[3] ?? '', prefix: match[1] ? `${match[1]} ` : '' };
-}
+export function Stats() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.4 });
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
 
-const numberStyle: React.CSSProperties = {
-  fontSize: 'clamp(1.9rem, 1.3rem + 2.2vw, 3rem)',
-  lineHeight: 1,
-  fontWeight: 800,
-  letterSpacing: '-0.03em',
-  color: 'var(--mk-text)',
-  whiteSpace: 'nowrap',
-};
-
-function AnimatedValue({ value }: { value: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const motionVal = useMotionValue(0);
-  const { num, suffix, prefix } = parseStat(value);
-  const display = useTransform(motionVal, (v) => {
-    if (num == null) return value;
-    const isInt = Number.isInteger(num);
-    const formatted = isInt
-      ? Math.round(v).toLocaleString('en-US')
-      : v.toFixed(1);
-    return `${prefix}${formatted}${suffix}`;
-  });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const numY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [50, -50]);
+  const light = useTransform(scrollYProgress, [0.15, 0.45], [0, 1]);
 
   useEffect(() => {
-    if (!inView || num == null) return;
-    const controls = animate(motionVal, num, { duration: 1.6, ease: [0.22, 1, 0.36, 1] });
-    return () => controls.stop();
-  }, [inView, num, motionVal]);
+    if (!inView || reduce) return;
+    const t = setInterval(() => setActive((a) => (a + 1) % STATS.length), 2400);
+    return () => clearInterval(t);
+  }, [inView, reduce]);
 
-  if (num == null) {
-    return (
-      <span ref={ref} style={numberStyle} className="tabular-nums">
-        {value}
-      </span>
-    );
-  }
-
-  return <motion.span ref={ref} style={numberStyle} className="tabular-nums">{display}</motion.span>;
-}
-
-/**
- * Rendered as the reference's tinted, rounded "trust" panel: a centred
- * heading over a single row of figures, inset from the page rather than
- * running full-bleed.
- *
- * The reference heads this panel with a client count ("Join 400,000+
- * traders"). We have no audited figure to put there, so the heading is
- * qualitative and the numbers below stay platform facts.
- */
-export function Stats() {
   return (
-    <section className="mk-section">
-      <div className="mk-container">
-        <div
-          style={{
-            background: 'var(--mk-surface)',
-            borderRadius: 'var(--mk-radius-lg)',
-            padding: 'clamp(2rem, 1.25rem + 3vw, 3.5rem) clamp(1.25rem, 0.75rem + 2vw, 3rem)',
-          }}
-        >
-          <div className="flex flex-col items-center text-center" style={{ gap: 'var(--mk-space-3)' }}>
-            <span className="flex" style={{ gap: 2, color: 'var(--mk-accent)' }} aria-hidden>
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} size={15} className="fill-current" />
-              ))}
-            </span>
-            <h2 className="mk-h2">A platform traders rely on</h2>
-            <p className="mk-body" style={{ maxWidth: '46ch' }}>
-              {SOCIAL_PROOF.ratingLabel} {SOCIAL_PROOF.ratingSub}.
-            </p>
-          </div>
+    <section ref={ref} className="relative overflow-hidden" style={{ paddingBlock: 'var(--mk-section-y)' }}>
+      {/* the light */}
+      <motion.div aria-hidden className="ae-beam" style={{ opacity: light }} />
+      <motion.div aria-hidden className="ae-spot" style={{ top: '38%', width: 'min(900px, 110vw)', height: '420px', opacity: light }} />
+      <div aria-hidden className="ae-floor" />
 
-          <div
-            className="grid grid-cols-2 lg:grid-cols-4"
-            style={{ gap: 'var(--mk-space-6) var(--mk-space-5)', marginTop: 'var(--mk-space-7)' }}
+      <div className="mk-container relative flex flex-col items-center text-center">
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="ae-title"
+        >
+          A platform traders <span className="mk-accent-text">rely on</span>
+        </motion.h2>
+        <p className="ae-sub mt-4 max-w-[46ch]">{SOCIAL_PROOF.ratingLabel} — {SOCIAL_PROOF.ratingSub}.</p>
+
+        <motion.div style={{ y: numY }} className="relative mt-[clamp(2rem,1rem+4vw,4.5rem)] select-none" aria-hidden>
+          <span className="ae-chrome ae-chrome--lit text-[clamp(7rem,3rem+20vw,19rem)]">{YEAR}</span>
+          {/* reflection on the floor */}
+          <span
+            className="ae-chrome pointer-events-none absolute left-0 right-0 top-full text-[clamp(7rem,3rem+20vw,19rem)] opacity-[0.12]"
+            style={{ transform: 'scaleY(-0.55)', transformOrigin: 'top', filter: 'blur(3px)', WebkitMaskImage: 'linear-gradient(180deg, #000 0%, transparent 70%)', maskImage: 'linear-gradient(180deg, #000 0%, transparent 70%)' }}
           >
-            {STATS.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.5 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.07 * i }}
-                className="flex flex-col items-center text-center"
-                style={{ gap: 'var(--mk-space-2)' }}
+            {YEAR}
+          </span>
+        </motion.div>
+        <span className="sr-only">Building trading technology since {YEAR}.</span>
+
+        <div className="relative z-10 mt-20 grid md:mt-[clamp(2rem,1rem+3vw,4rem)] w-full max-w-[980px] grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
+          {STATS.map((s, i) => {
+            const on = i === active;
+            return (
+              <button
+                key={s.label}
+                type="button"
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className="flex flex-col items-center gap-3 outline-none"
               >
-                <AnimatedValue value={stat.value} />
                 <span
-                  className="uppercase font-semibold"
-                  style={{
-                    fontSize: 'var(--mk-text-label)',
-                    letterSpacing: 'var(--mk-tracking-label)',
-                    color: 'var(--mk-text-faint)',
-                  }}
+                  className="rounded-full px-5 py-2 text-[clamp(1.1rem,0.9rem+0.8vw,1.6rem)] font-semibold tracking-[-0.03em] transition-all duration-500"
+                  style={on
+                    ? { background: '#fff', color: '#000', boxShadow: '0 0 30px rgba(255,255,255,0.35)' }
+                    : { background: 'rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.55)' }}
                 >
-                  {stat.label}
+                  {s.value}
                 </span>
-              </motion.div>
-            ))}
-          </div>
+                <span className={`max-w-[18ch] text-[14px] leading-snug transition-colors duration-500 ${on ? 'text-white' : 'text-white/40'}`}>
+                  {s.label}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

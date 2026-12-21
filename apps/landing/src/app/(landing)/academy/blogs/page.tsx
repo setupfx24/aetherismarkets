@@ -160,7 +160,7 @@ export default function AcademyBlogsPage() {
                     className={clsx('h-10 w-10 rounded-full font-bold')}
                     style={
                       n === safePage
-                        ? { background: 'var(--mk-accent)', color: '#fff', fontSize: 'var(--mk-text-sm)' }
+                        ? { background: 'var(--mk-accent)', color: 'var(--mk-on-accent)', fontSize: 'var(--mk-text-sm)' }
                         : { border: '1px solid var(--mk-line-strong)', color: 'var(--mk-text-muted)', fontSize: 'var(--mk-text-sm)' }
                     }
                   >
@@ -237,7 +237,7 @@ export default function AcademyBlogsPage() {
                         border: `1px solid ${on ? 'var(--mk-accent)' : 'var(--mk-line)'}`,
                         background: on ? 'var(--mk-accent)' : 'var(--mk-surface-2)',
                         fontSize: 'var(--mk-text-xs)',
-                        color: on ? '#ffffff' : 'var(--mk-text-muted)',
+                        color: on ? 'var(--mk-on-accent)' : 'var(--mk-text-muted)',
                       }}
                     >
                       {c}
