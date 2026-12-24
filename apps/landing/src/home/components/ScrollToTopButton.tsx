@@ -39,7 +39,7 @@ export function ScrollToTopButton() {
         height: '2.75rem',
         borderRadius: '9999px',
         background: 'linear-gradient(180deg, #2a2a2a 0%, #141414 100%)',
-        color: '#5ef03c',
+        color: '#34b2b0',
         border: '1px solid rgba(255, 255, 255, 0.12)',
         boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12), 0 12px 30px rgba(0,0,0,0.6)',
         display: 'flex',

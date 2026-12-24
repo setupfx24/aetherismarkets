@@ -4,8 +4,9 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronRight, Copy, PieChart, Waypoints } from 'lucide-react';
 import { INSTRUMENTS } from '../data';
+import { PanelHead } from '../ui/PanelHead';
 
 /**
  * "Everything a trading business runs on" — the reference's stacked
@@ -13,116 +14,148 @@ import { INSTRUMENTS } from '../data';
  * pins under the header while the next one slides over it; the card
  * underneath recedes slightly, so the stack reads as physical layers.
  *
- * The photography is the interim set from assets/photos, toned into the
- * dark palette (.mk-photo-tone). The floating panels are drawn in code so
- * they stay crisp and on-brand at any size.
+ * The backgrounds are teal-lit renders made for these cards (div_img1-3),
+ * shown in full colour. The floating panels are drawn in code so they stay
+ * crisp and on-brand at any size.
  */
 
 const PHOTOS = [
-  '/images/aetheris/photo-stock-market.webp',
-  '/images/aetheris/photo-dashboard.webp',
-  '/images/aetheris/photo-trading-screen.webp',
+  '/images/aetheris/div_img1.png',
+  '/images/aetheris/div_img2.png',
+  '/images/aetheris/div_img3.png',
 ];
 
 function Toggle({ on = true }: { on?: boolean }) {
   return (
-    <span className={`relative inline-flex h-5 w-9 items-center rounded-full ${on ? 'bg-[#3dff00]' : 'bg-white/15'}`}>
-      <span className={`absolute size-4 rounded-full bg-white shadow ${on ? 'left-[18px]' : 'left-0.5'}`} />
+    <span aria-hidden className={`relative inline-flex h-[18px] w-8 flex-none items-center rounded-full ${on ? 'bg-[#0b8283]' : 'bg-white/15'}`}>
+      <span className={`absolute size-3.5 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.4)] ${on ? 'left-[16px]' : 'left-0.5'}`} />
     </span>
   );
 }
 
-/** Liquidity routing: per-order A-book / B-book decision. */
+/** Liquidity routing: hybrid mode, decided per order. */
 function RoutingPanel() {
   const rows = [
-    { s: 'EURUSD', v: '1.00', b: 'A-book' },
-    { s: 'XAUUSD', v: '0.50', b: 'B-book' },
-    { s: 'BTCUSD', v: '0.10', b: 'A-book' },
+    { s: 'EURUSD', side: 'Buy', v: '1.00', b: 'A-book' },
+    { s: 'XAUUSD', side: 'Sell', v: '0.50', b: 'B-book' },
+    { s: 'BTCUSD', side: 'Buy', v: '0.10', b: 'A-book' },
   ];
+  const cols = 'grid grid-cols-[1fr_40px_40px_60px] items-center gap-2';
   return (
-    <div className="ae-glass w-full max-w-[290px] p-3.5">
-      <div className="flex items-center justify-between px-1 pb-3 pt-1">
-        <span className="text-[13px] font-medium text-white">Order routing</span>
-        <Toggle />
+    <div className="ae-ui ae-ui--float w-full">
+      <PanelHead icon={Waypoints} title="Order routing" meta="Rules per client group">
+        <span className="ae-ui-status">Live</span>
+      </PanelHead>
+      <div className="px-3.5 pt-3">
+        <div className="grid grid-cols-3 rounded-[10px] border border-white/10 bg-black/30 p-0.5 text-center text-[11.5px]">
+          <span className="py-1.5 text-white/45">A-book</span>
+          <span className="rounded-lg bg-white/10 py-1.5 font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">Hybrid</span>
+          <span className="py-1.5 text-white/45">B-book</span>
+        </div>
       </div>
-      <div className="mb-2 grid grid-cols-2 gap-1 rounded-xl bg-black/40 p-1 text-center text-[12px] font-medium">
-        <span className="rounded-lg bg-white/15 py-1.5 text-white">A-book</span>
-        <span className="py-1.5 text-white/55">B-book</span>
-      </div>
-      <div className="flex flex-col gap-1.5">
+      <div className="mt-2">
+        <div className={`${cols} px-3.5 py-2`}>
+          <span className="ae-ui-label">Symbol</span>
+          <span className="ae-ui-label">Side</span>
+          <span className="ae-ui-label text-right">Lots</span>
+          <span className="ae-ui-label text-right">Route</span>
+        </div>
         {rows.map((r) => (
-          <div key={r.s} className="ae-glass-row flex items-center justify-between px-3 py-2.5 text-[12px]">
+          <div key={r.s} className={`${cols} border-t border-white/[0.06] px-3.5 py-2.5 text-[12.5px]`}>
             <span className="font-medium text-white">{r.s}</span>
-            <span className="text-white/50">{r.v} lot</span>
-            <span className={r.b === 'A-book' ? 'text-[#5ef03c]' : 'text-white/70'}>{r.b}</span>
+            <span className={r.side === 'Buy' ? 'text-[var(--mk-up)]' : 'text-[var(--mk-down)]'}>{r.side}</span>
+            <span className="ae-ui-num text-right text-white/60">{r.v}</span>
+            <span className="text-right">
+              <span className={`ae-ui-tag ${r.b === 'A-book' ? 'ae-ui-tag--accent' : ''}`}>{r.b}</span>
+            </span>
           </div>
         ))}
       </div>
-      <div className="mt-2.5 rounded-xl py-2.5 text-center text-[13px] font-semibold text-black" style={{ background: 'var(--mk-grad)' }}>
-        Route to LP
+      <div className="border-t border-white/[0.06] p-3.5">
+        <span className="ae-ui-btn ae-ui-btn--primary w-full">
+          Route to LP <ArrowRight size={14} aria-hidden />
+        </span>
       </div>
     </div>
   );
 }
 
-/** Managed accounts: allocation across investors. */
+/** Managed accounts: allocation across investors, as one split bar. */
 function AllocationPanel() {
   const rows = [
-    { n: 'Investor 80412337', p: 46 },
-    { n: 'Investor 80412902', p: 32 },
-    { n: 'Investor 80413118', p: 22 },
+    { n: '80412337', p: 46, c: 'var(--mk-accent)' },
+    { n: '80412902', p: 32, c: 'rgba(52, 178, 176, 0.5)' },
+    { n: '80413118', p: 22, c: 'rgba(255, 255, 255, 0.28)' },
   ];
   return (
-    <div className="ae-glass w-full max-w-[290px] p-3.5">
-      <div className="flex items-center justify-between px-1 pb-3 pt-1">
-        <span className="text-[13px] font-medium text-white">PAMM allocation</span>
-        <span className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] text-white/70">Equity</span>
+    <div className="ae-ui ae-ui--float w-full">
+      <PanelHead icon={PieChart} title="PAMM allocation" meta={`Master account · ${rows.length} investors`}>
+        <span className="ae-ui-chip">By equity</span>
+      </PanelHead>
+      <div className="px-3.5 pb-2 pt-4">
+        <div className="flex h-2 gap-[3px] overflow-hidden rounded-full">
+          {rows.map((r) => <span key={r.n} className="h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${r.p}%`, background: r.c }} />)}
+        </div>
       </div>
-      <div className="flex flex-col gap-1.5">
-        {rows.map((r) => (
-          <div key={r.n} className="ae-glass-row px-3 py-2.5">
-            <div className="flex items-center justify-between text-[12px]">
-              <span className="font-mono text-white/85">{r.n}</span>
-              <span className="font-medium text-white">{r.p}%</span>
-            </div>
-            <div className="ae-progress mt-2" style={{ height: 5 }}>
-              <span style={{ width: `${r.p * 2}%` }} />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="ae-glass-row mt-1.5 flex items-center justify-between px-3 py-2.5 text-[12px]">
-        <span className="text-white/55">Performance fee</span>
-        <span className="font-medium text-white">High-water mark</span>
+      {rows.map((r) => (
+        <div key={r.n} className="ae-ui-row">
+          <span className="flex min-w-0 items-center gap-2.5">
+            <span className="ae-ui-dot" style={{ background: r.c }} />
+            <span className="text-white/55">Investor</span>
+            <span className="ae-ui-mono truncate text-white/85">{r.n}</span>
+          </span>
+          <span className="ae-ui-num font-medium text-white">{r.p}%</span>
+        </div>
+      ))}
+      <div className="ae-ui-row border-t border-white/[0.07]">
+        <span className="ae-ui-key">Performance fee</span>
+        <span className="ae-ui-tag ae-ui-tag--accent">High-water mark</span>
       </div>
     </div>
   );
 }
 
-/** Copy trading: master → followers. */
+/** Copy trading: a master account and the followers mirroring it. */
 function CopyPanel() {
+  const followers = [
+    { n: 'Follower A', i: 'FA', r: '1.0×' },
+    { n: 'Follower B', i: 'FB', r: '0.5×' },
+  ];
   return (
-    <div className="ae-glass w-full max-w-[290px] p-3.5">
-      <div className="ae-glass-row flex items-center gap-3 px-3 py-3">
-        <span className="grid size-9 place-items-center rounded-xl text-[13px] font-bold text-black" style={{ background: 'var(--mk-grad)' }}>M</span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[13px] font-medium text-white">Master account</span>
-          <span className="block text-[11px] text-white/50">Hedging · USD</span>
+    <div className="ae-ui ae-ui--float w-full">
+      <div className="ae-ui-head">
+        <span className="ae-ui-headline">
+          <span className="ae-ui-avatar size-8 rounded-lg text-[12px]" style={{ background: 'rgba(52,178,176,0.14)', borderColor: 'rgba(52,178,176,0.3)', color: '#7fdcd8' }}>M</span>
+          <span className="min-w-0">
+            <span className="ae-ui-title">Master account</span>
+            <span className="ae-ui-meta">Hedging · USD</span>
+          </span>
         </span>
         <Toggle />
       </div>
-      <div className="mx-auto my-1.5 h-4 w-px bg-gradient-to-b from-white/30 to-transparent" />
-      <div className="flex flex-col gap-1.5">
-        {['Follower A', 'Follower B'].map((f, i) => (
-          <div key={f} className="ae-glass-row flex items-center justify-between px-3 py-2.5 text-[12px]">
-            <span className="text-white/85">{f}</span>
-            <span className="text-white/50">Ratio {i === 0 ? '1.0×' : '0.5×'}</span>
+      <div className="flex items-center justify-between px-3.5 pb-1 pt-3">
+        <span className="ae-ui-label">Followers</span>
+        <span className="ae-ui-label">Ratio</span>
+      </div>
+      <div className="px-3.5 pb-2">
+        {followers.map((f, idx) => (
+          <div key={f.n} className="relative flex items-center justify-between py-2 pl-7">
+            {/* tree connector from the master down to each follower */}
+            {idx < followers.length - 1 && <span aria-hidden className="absolute bottom-0 left-[12px] top-0 border-l border-white/15" />}
+            <span aria-hidden className="absolute left-[12px] top-0 h-1/2 w-[10px] rounded-bl-[6px] border-b border-l border-white/15" />
+            <span className="flex items-center gap-2.5">
+              <span className="ae-ui-avatar">{f.i}</span>
+              <span className="text-[12.5px] text-white/85">{f.n}</span>
+            </span>
+            <span className="ae-ui-tag ae-ui-num">{f.r}</span>
           </div>
         ))}
       </div>
-      <div className="mt-2.5 grid grid-cols-2 gap-1.5 text-center text-[13px] font-semibold">
-        <span className="rounded-xl py-2.5 text-black" style={{ background: 'var(--mk-grad)' }}>Copy</span>
-        <span className="rounded-xl bg-white/10 py-2.5 text-white">Details</span>
+      <div className="grid grid-cols-2 gap-2 border-t border-white/[0.06] p-3.5">
+        <span className="ae-ui-btn ae-ui-btn--primary">
+          <Copy size={13} aria-hidden /> Copy
+        </span>
+        <span className="ae-ui-btn ae-ui-btn--ghost">Details</span>
       </div>
     </div>
   );
@@ -147,12 +180,12 @@ function StackCard({
   return (
     <div
       className="md:sticky md:top-0 md:flex md:h-[100svh] md:items-start md:justify-center md:pt-[var(--stack-pt)]"
-      style={{ ['--stack-pt' as string]: `calc(clamp(96px, 14svh, 140px) + ${index * 26}px)` }}
+      style={{ ['--stack-pt' as string]: `calc(var(--stack-top) + ${index} * var(--stack-step))` }}
     >
       <motion.div style={{ scale, transformOrigin: '50% 0%' }} className="w-full">
         <Link
           href={item.href}
-          className="ae-card group relative block w-full md:h-[min(560px,70svh)]"
+          className="ae-card group relative block w-full md:h-[var(--stack-card)]"
         >
           {/* Photo */}
           <div className="mk-photo-tint absolute inset-0 hidden md:block">
@@ -162,15 +195,15 @@ function StackCard({
               aria-hidden
               fill
               sizes="(max-width: 1180px) 100vw, 1180px"
-              className="mk-photo-tone object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+              className="object-cover opacity-80 transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
             />
           </div>
           <div className="relative h-56 md:hidden">
             <div className="mk-photo-tint absolute inset-0">
-              <Image src={PHOTOS[index] ?? PHOTOS[0]!} alt="" aria-hidden fill sizes="100vw" className="mk-photo-tone object-cover" />
+              <Image src={PHOTOS[index] ?? PHOTOS[0]!} alt="" aria-hidden fill sizes="100vw" className="object-cover opacity-80" />
             </div>
           </div>
-          <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 30%), linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.25) 100%)' }} />
+          <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 26%), linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.15) 42%, rgba(0,0,0,0) 70%)' }} />
           <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: dim }} />
 
           <div className="relative grid h-full grid-cols-1 gap-6 p-6 md:grid-cols-[1fr_auto] md:p-10">
@@ -192,11 +225,11 @@ function StackCard({
             </div>
             <div className="flex items-center justify-center md:justify-end">
               <motion.div
-                initial={{ opacity: 0, y: 30, rotate: 2 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-                className="w-full md:w-[290px]"
+                className="w-full max-w-[340px] md:w-[320px]"
               >
                 <Panel />
               </motion.div>
@@ -234,7 +267,18 @@ export function MarketsGrid() {
           </Link>
         </motion.div>
 
-        <div ref={stackRef} className="relative mt-10 flex flex-col gap-6 md:mt-0 md:block md:gap-0">
+        {/* Card geometry lives here so .ae-stack-trim can remove exactly the
+            empty space the last card's 100svh track leaves under it. */}
+        <div
+          ref={stackRef}
+          className="ae-stack-trim relative mt-10 flex flex-col gap-6 md:mt-0 md:block md:gap-0"
+          style={{
+            ['--stack-top' as string]: 'clamp(96px, 14svh, 140px)',
+            ['--stack-step' as string]: '26px',
+            ['--stack-card' as string]: 'min(560px, 70svh)',
+            ['--stack-n' as string]: INSTRUMENTS.length,
+          }}
+        >
           {INSTRUMENTS.map((item, i) => (
             <StackCard key={item.title} item={item} index={i} total={INSTRUMENTS.length} progress={scrollYProgress} />
           ))}

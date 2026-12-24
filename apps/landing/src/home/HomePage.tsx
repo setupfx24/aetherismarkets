@@ -27,7 +27,7 @@ import Footer from '@/landing/components/Footer';
  *   4. Pourquoi          benefits bento incl. the white-label offer
  *                        ("why traders prefer")
  *   5. TraderPaths       brokers / prop firms audience cards
- *   6. Stats             giant chrome "2010" in a green spotlight with the
+ *   6. Stats             giant chrome "2010" in a teal spotlight with the
  *                        company facts as pills ("years of excellence")
  *   7. JoinPanel         the three delivery steps as stacked cards
  *                        ("knowledge base")
@@ -37,7 +37,7 @@ import Footer from '@/landing/components/Footer';
  */
 export default function BrandHomePage() {
   return (
-    <div className="brand-home">
+    <div className="brand-home ae-canvas">
       <Navbar />
       <main>
         <Hero />

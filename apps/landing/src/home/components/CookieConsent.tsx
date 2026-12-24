@@ -180,7 +180,7 @@ export function CookieConsent() {
               style={{
                 background: 'linear-gradient(180deg, rgba(24,24,24,0.96) 0%, rgba(8,8,8,0.98) 100%)',
                 backdropFilter: 'blur(16px)',
-                borderTop: '1px solid rgba(94, 240, 60,0.35)',
+                borderTop: '1px solid rgba(52, 178, 176,0.35)',
                 boxShadow: '0 -10px 40px rgba(0,0,0,0.55)',
               }}
             >
@@ -188,7 +188,7 @@ export function CookieConsent() {
                 className="size-14 shrink-0 rounded-xl flex items-center justify-center"
                 style={{
                   background: 'var(--mk-accent-soft)',
-                  border: '1px solid rgba(94, 240, 60,0.4)',
+                  border: '1px solid rgba(52, 178, 176,0.4)',
                 }}
               >
                 <Cookie className="size-6" style={{ color: 'var(--mk-accent)' }} />
@@ -280,7 +280,7 @@ export function CookieConsent() {
                     className="size-10 rounded-xl flex items-center justify-center"
                     style={{
                       background: 'var(--mk-accent-soft)',
-                      border: '1px solid rgba(94, 240, 60,0.4)',
+                      border: '1px solid rgba(52, 178, 176,0.4)',
                     }}
                   >
                     <Cookie className="size-5" style={{ color: 'var(--mk-accent)' }} />
@@ -560,7 +560,7 @@ function CookieRow({
               style={{
                 color: 'var(--mk-accent)',
                 background: 'var(--mk-accent-soft)',
-                border: '1px solid rgba(94, 240, 60,0.4)',
+                border: '1px solid rgba(52, 178, 176,0.4)',
               }}
             >
               Required

@@ -38,7 +38,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               </span>
               <span
                 className={clsx('grid size-8 shrink-0 place-items-center rounded-full transition-all duration-300', isOpen && 'rotate-45')}
-                style={isOpen ? { background: 'var(--mk-accent)', color: '#000' } : { background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.7)' }}
+                style={isOpen ? { background: 'var(--mk-grad)', color: '#fff' } : { background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.7)' }}
               >
                 <Plus size={17} />
               </span>

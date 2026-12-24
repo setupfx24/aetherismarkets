@@ -43,8 +43,8 @@ export function StartCta() {
         >
           <Link
             href={CTA.href}
-            className="ae-shine group flex h-[clamp(84px,6rem+3vw,152px)] w-full items-center justify-center rounded-[clamp(28px,3vw,48px)] text-[clamp(1.5rem,1rem+2vw,2.6rem)] font-medium tracking-[-0.035em] text-black transition-[transform,box-shadow] duration-500 hover:-translate-y-1"
-            style={{ background: 'var(--mk-grad)', boxShadow: '0 30px 80px -30px rgba(46,255,110,0.7), inset 0 1px 0 rgba(255,255,255,0.6)' }}
+            className="ae-shine group flex h-[clamp(84px,6rem+3vw,152px)] w-full items-center justify-center rounded-[clamp(28px,3vw,48px)] text-[clamp(1.5rem,1rem+2vw,2.6rem)] font-medium tracking-[-0.035em] text-white transition-[transform,box-shadow] duration-500 hover:-translate-y-1"
+            style={{ background: 'var(--mk-grad)', boxShadow: 'var(--mk-btn-edge), 0 0 0 1px rgba(110,235,222,0.35), 0 30px 90px -25px rgba(24,190,182,0.9), 0 0 120px -30px rgba(45,214,204,0.75)' }}
           >
             <span className="relative z-[2]">{CTA.primary}</span>
           </Link>

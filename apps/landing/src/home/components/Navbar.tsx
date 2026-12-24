@@ -95,7 +95,7 @@ function DesktopNavLink({ item, pathname }: { item: NavItem; pathname: string })
     return (
       <Link href={item.href} className={`${base} ${tone}`}>
         {item.label}
-        {active && <span aria-hidden className="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_8px_#5ef03c]" />}
+        {active && <span aria-hidden className="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_8px_#34b2b0]" />}
       </Link>
     );
   }
@@ -116,7 +116,7 @@ function DesktopNavLink({ item, pathname }: { item: NavItem; pathname: string })
       >
         {item.label}
         <ChevronDown className={`size-3.5 opacity-70 transition-transform ${open ? 'rotate-180' : ''}`} />
-        {active && <span aria-hidden className="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_8px_#5ef03c]" />}
+        {active && <span aria-hidden className="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_8px_#34b2b0]" />}
       </button>
 
       {mounted &&
@@ -170,7 +170,7 @@ function DesktopNavLink({ item, pathname }: { item: NavItem; pathname: string })
                     href={feature.href}
                     onClick={() => setOpen(false)}
                     className="group relative flex w-[280px] flex-col justify-between overflow-hidden rounded-2xl p-5"
-                    style={{ background: 'radial-gradient(120% 90% at 80% 100%, rgba(46,255,110,0.35) 0%, rgba(46,255,110,0) 60%), #0b0b0b', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}
+                    style={{ background: 'radial-gradient(120% 90% at 80% 100%, rgba(32,201,192,0.35) 0%, rgba(32,201,192,0) 60%), #0b0b0b', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}
                   >
                     <div className="relative z-10">
                       <div className="text-[22px] font-medium leading-[1.1] tracking-[-0.02em] text-white">{feature.title}</div>

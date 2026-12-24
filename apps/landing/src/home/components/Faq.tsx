@@ -39,7 +39,7 @@ export function Faq() {
                   <span className={`text-[clamp(1.05rem,0.95rem+0.4vw,1.3rem)] font-medium tracking-[-0.015em] transition-colors ${isOpen ? 'text-primary' : 'text-white group-hover:text-white/80'}`}>
                     {item.q}
                   </span>
-                  <span className={`grid size-9 shrink-0 place-items-center rounded-full transition-all duration-300 ${isOpen ? 'rotate-45 bg-primary text-black' : 'bg-white/[0.07] text-white/70'}`}>
+                  <span className={`grid size-9 shrink-0 place-items-center rounded-full transition-all duration-300 ${isOpen ? 'rotate-45 bg-primary text-white' : 'bg-white/[0.07] text-white/70'}`}>
                     <Plus size={18} />
                   </span>
                 </button>

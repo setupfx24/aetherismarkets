@@ -1,89 +1,128 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from 'framer-motion';
-import { ChevronRight, MessageSquareText, Palette, Rocket } from 'lucide-react';
+import { Check, ChevronRight, FileText, Rocket, SlidersHorizontal } from 'lucide-react';
 import { HOW_IT_WORKS, SIGNUP_HREF } from '../data';
+import { PanelHead } from '../ui/PanelHead';
 import { BRAND_NAME } from '@/lib/brand';
 
 /**
- * "Join" — the three delivery steps as the reference's stacked
- * "knowledge base" cards: copy on the left, a lit 3D object on the right,
- * each card pinning while the next slides over it.
+ * "Join" — the three delivery steps as stacked cards: copy on the left,
+ * the document that step produces on the right (brief → configuration →
+ * release), each card pinning while the next slides over it. The panels
+ * are .ae-ui surfaces with real fields and states, set on a faint dot grid.
  *
  * Steps come from HOW_IT_WORKS so the homepage and /how-it-works cannot
  * drift apart.
  */
 
-/** Step 1 — the first call: stacked speech bubbles. */
-function CallVisual() {
+const STEP_LABELS = ['Discovery', 'Build', 'Launch'];
+
+/** Background art for the copy side of each step card, in step order. */
+const STEP_IMAGES = [
+  '/images/aetheris/card_img1.png',
+  '/images/aetheris/card_img2.png',
+  '/images/aetheris/card_img3.png',
+];
+
+/** Darkens the top (step label) and bottom (title and copy) over the art. */
+const STEP_SHADE =
+  'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.6) 68%, rgba(0,0,0,0.9) 100%)';
+
+/** Client brand colour in the configuration mock — deliberately not ours. */
+const CLIENT_COLOUR = '#4c63d2';
+
+/** Step 1 — the brief that comes out of the first call. */
+function BriefPanel() {
+  const rows = [
+    { k: 'Markets', v: 'FX, metals, indices' },
+    { k: 'Instruments', v: 'CFDs, crypto' },
+    { k: 'Order flow', v: 'A-book / B-book' },
+    { k: 'Integrations', v: 'PSP, KYC, CRM' },
+  ];
   return (
-    <div className="relative h-full w-full">
-      <div className="absolute left-[10%] top-[18%] w-[62%] rounded-[22px] rounded-bl-md p-4 ae-glass ae-float">
-        <div className="h-2.5 w-3/4 rounded-full bg-white/30" />
-        <div className="mt-2 h-2 w-1/2 rounded-full bg-white/15" />
-      </div>
-      <div className="absolute bottom-[18%] right-[8%] w-[58%] rounded-[22px] rounded-br-md p-4 text-black ae-float-slow" style={{ background: 'var(--mk-grad)', boxShadow: '0 20px 50px -10px rgba(46,255,110,0.5)' }}>
-        <div className="h-2.5 w-2/3 rounded-full bg-black/35" />
-        <div className="mt-2 h-2 w-1/3 rounded-full bg-black/20" />
-      </div>
-      <span className="ae-gem absolute bottom-[8%] left-[14%]" style={{ ['--gem-size' as string]: '86px' }}>
-        <MessageSquareText size={38} strokeWidth={2} />
-      </span>
+    <div className="ae-ui w-full">
+      <PanelHead icon={FileText} title="Project brief" meta="From your discovery call">
+        <span className="ae-ui-status ae-ui-status--muted">Draft</span>
+      </PanelHead>
+      {rows.map((r) => (
+        <div key={r.k} className="ae-ui-row">
+          <span className="ae-ui-key">{r.k}</span>
+          <span className="text-right text-white/85">{r.v}</span>
+        </div>
+      ))}
     </div>
   );
 }
 
-/** Step 2 — build and brand: palette gem over colour chips. */
-function BrandVisual() {
-  const chips = ['#5ef03c', '#4f8bff', '#b48cff', '#ffcf4d'];
+/** Step 2 — the brand configuration being built. */
+function BuildPanel() {
   return (
-    <div className="relative h-full w-full">
-      <div className="absolute inset-x-[12%] top-[20%] grid grid-cols-4 gap-3" style={{ transform: 'perspective(700px) rotateX(38deg) rotateZ(-6deg)' }}>
-        {chips.map((c) => (
-          <span key={c} className="aspect-square rounded-2xl" style={{ background: `linear-gradient(160deg, ${c}, rgba(0,0,0,0.6))`, boxShadow: `0 18px 30px -12px ${c}` }} />
-        ))}
+    <div className="ae-ui w-full">
+      <PanelHead icon={SlidersHorizontal} title="Brand configuration" meta="Applied to every surface">
+        <span className="ae-ui-status ae-ui-status--amber">In progress</span>
+      </PanelHead>
+      <div className="ae-ui-row">
+        <span className="ae-ui-key">Domain</span>
+        <span className="ae-ui-mono truncate text-white/85">trade.yourbrand.com</span>
       </div>
-      <span className="ae-gem ae-gem--violet ae-float absolute bottom-[10%] left-1/2 -ml-[52px]" style={{ ['--gem-size' as string]: '104px' }}>
-        <Palette size={46} strokeWidth={2} />
-      </span>
+      <div className="ae-ui-row">
+        <span className="ae-ui-key">Primary colour</span>
+        <span className="ae-ui-mono flex items-center gap-2 text-white/85">
+          <span className="size-3 rounded-[3px]" style={{ background: CLIENT_COLOUR }} aria-hidden />
+          {CLIENT_COLOUR}
+        </span>
+      </div>
+      <div className="ae-ui-row">
+        <span className="ae-ui-key">Logo</span>
+        <span className="ae-ui-mono text-white/85">yourbrand.svg</span>
+      </div>
+      <div className="ae-ui-row">
+        <span className="ae-ui-key">Integrations</span>
+        <span className="flex gap-1.5">
+          {['PSP', 'KYC', 'CRM'].map((t) => <span key={t} className="ae-ui-tag">{t}</span>)}
+        </span>
+      </div>
     </div>
   );
 }
 
-/** Step 3 — go live: an uptime ring, as the reference's analytics ring. */
-function LiveVisual() {
+/** Step 3 — the release checklist, and what keeps running after it. */
+function LaunchPanel() {
+  const rows = [
+    { k: 'Deployment', done: true },
+    { k: 'Handover', done: true },
+    { k: 'Monitoring', done: false },
+    { k: 'Enhancements', done: false },
+  ];
   return (
-    <div className="relative grid h-full w-full place-items-center">
-      <svg viewBox="0 0 200 200" className="w-[min(240px,70%)]" aria-hidden>
-        <defs>
-          <linearGradient id="ae-live" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#00ffb2" />
-            <stop offset="1" stopColor="#3dff00" />
-          </linearGradient>
-        </defs>
-        <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="22" />
-        <motion.circle
-          cx="100" cy="100" r="78" fill="none" stroke="url(#ae-live)" strokeWidth="22" strokeLinecap="round"
-          strokeDasharray={2 * Math.PI * 78}
-          initial={{ strokeDashoffset: 2 * Math.PI * 78 }}
-          whileInView={{ strokeDashoffset: 2 * Math.PI * 78 * 0.06 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
-          transform="rotate(-90 100 100)"
-          style={{ filter: 'drop-shadow(0 0 10px rgba(46,255,110,0.6))' }}
-        />
-        <circle cx="100" cy="100" r="50" fill="none" stroke="rgba(150,110,255,0.6)" strokeWidth="10" strokeDasharray="220 400" transform="rotate(120 100 100)" />
-      </svg>
-      <span className="ae-gem ae-gem--mint absolute" style={{ ['--gem-size' as string]: '70px' }}>
-        <Rocket size={32} strokeWidth={2} />
-      </span>
+    <div className="ae-ui w-full">
+      <PanelHead icon={Rocket} title="Release" meta="Production">
+        <span className="ae-ui-status">Live</span>
+      </PanelHead>
+      {rows.map((r) => (
+        <div key={r.k} className="ae-ui-row">
+          <span className="flex items-center gap-2.5 text-white/85">
+            {r.done ? (
+              <span className="grid size-[18px] place-items-center rounded-full bg-[rgba(52,178,176,0.14)] text-[#7fdcd8]" aria-hidden>
+                <Check size={11} strokeWidth={2.75} />
+              </span>
+            ) : (
+              <span className="size-[18px] rounded-full border border-dashed border-white/25" aria-hidden />
+            )}
+            {r.k}
+          </span>
+          <span className="text-white/50">{r.done ? 'Complete' : 'Ongoing'}</span>
+        </div>
+      ))}
     </div>
   );
 }
 
-const VISUALS = [CallVisual, BrandVisual, LiveVisual];
+const PANELS = [BriefPanel, BuildPanel, LaunchPanel];
 
 function StepCard({ step, index, total, progress }: {
   step: (typeof HOW_IT_WORKS)[number];
@@ -94,7 +133,8 @@ function StepCard({ step, index, total, progress }: {
   const reduce = useReducedMotion();
   const target = 1 - (total - index - 1) * 0.04;
   const scale = useTransform(progress, [index / total, 1], [1, reduce ? 1 : target]);
-  const Visual = VISUALS[index] ?? CallVisual;
+  const Panel = PANELS[index] ?? BriefPanel;
+  const image = STEP_IMAGES[index];
 
   return (
     <div
@@ -102,21 +142,40 @@ function StepCard({ step, index, total, progress }: {
       style={{ ['--stack-pt' as string]: `calc(clamp(96px, 16svh, 150px) + ${index * 24}px)` }}
     >
       <motion.div style={{ scale, transformOrigin: '50% 0%' }} className="w-full">
-        <div className="ae-card ae-card--lamp grid grid-cols-1 overflow-hidden md:h-[min(440px,62svh)] md:grid-cols-[1.05fr_1fr]">
-          <div className="flex flex-col justify-between gap-8 p-7 md:p-10">
+        <div className="ae-card grid grid-cols-1 overflow-hidden md:h-[min(420px,60svh)] md:grid-cols-[1.1fr_1fr]">
+          <div className="relative isolate flex min-h-[320px] flex-col justify-between gap-10 p-7 md:min-h-0 md:p-10">
+            {image && (
+              <>
+                <Image
+                  src={image}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="(min-width: 1180px) 600px, (min-width: 768px) 55vw, 100vw"
+                  className="pointer-events-none -z-10 object-cover"
+                />
+                <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{ background: STEP_SHADE }} />
+              </>
+            )}
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-full text-[15px] font-semibold text-black" style={{ background: 'var(--mk-grad)', boxShadow: '0 0 20px rgba(46,255,110,0.5)' }}>
-                {step.n}
+              <span className="flex gap-1" aria-hidden>
+                {Array.from({ length: total }, (_, i) => (
+                  <span key={i} className={`h-[3px] w-6 rounded-full ${i <= index ? 'bg-[var(--mk-accent)]' : 'bg-white/15'}`} />
+                ))}
               </span>
-              <span className="text-[13px] text-white/45">Step {step.n} of {total}</span>
+              <span className="text-[13px] text-white/45">
+                <span className="ae-ui-num text-white/75">0{step.n}</span> · {STEP_LABELS[index] ?? `Step ${step.n}`}
+              </span>
             </div>
             <div>
               <h3 className="text-[clamp(1.7rem,1.2rem+1.6vw,2.5rem)] font-medium leading-[1.06] tracking-[-0.035em] text-white">{step.title}</h3>
-              <p className="mt-3 max-w-[42ch] text-[16px] leading-relaxed text-white/60">{step.body}</p>
+              <p className="mt-3 max-w-[42ch] text-[16px] leading-relaxed text-white/55">{step.body}</p>
             </div>
           </div>
-          <div className="relative h-[260px] md:h-auto">
-            <Visual />
+          <div className="ae-dots flex items-center justify-center border-t border-white/[0.06] bg-black/30 p-6 md:border-l md:border-t-0 md:p-10">
+            <div className="w-full max-w-[380px]">
+              <Panel />
+            </div>
           </div>
         </div>
       </motion.div>

@@ -10,8 +10,9 @@
 
    ── 2026-12-21 redesign ──────────────────────────────────────────────
    Dark "night trading floor" skin: a pure-black canvas, charcoal cards
-   lit softly from above, one electric-green action colour (a mint→lime
-   gradient on buttons, a solid green for links and highlights), large
+   lit softly from above, one deep-teal action colour (a #097475→#006467
+   gradient on buttons with white text, a lighter teal for links and
+   highlighted words so they stay legible on black), large
    medium-weight headlines and generous radii. Class names are unchanged,
    so all inner pages inherit the new look without touching their markup.
    ───────────────────────────────────────────────────────────────────── */
@@ -37,17 +38,26 @@
   --mk-text-invert:   #ffffff;
   --mk-text-invert-muted: rgba(255, 255, 255, 0.66);
 
-  /* One action colour. Solid green for text (links, highlighted words),
-     a mint→lime gradient for filled CTAs, and black ink on top of both. */
-  --mk-accent:        #5ef03c;
-  --mk-accent-hover:  #8bff6b;
-  --mk-accent-2:      #00ffb2;   /* mint end of the gradient */
-  --mk-accent-3:      #3dff00;   /* lime end of the gradient */
-  --mk-grad:          linear-gradient(90deg, #00ffb2 0%, #22ff66 52%, #3dff00 100%);
-  --mk-on-accent:     #000000;
-  --mk-accent-soft:   rgba(94, 240, 60, 0.10);
-  --mk-accent-line:   rgba(94, 240, 60, 0.35);
-  --mk-accent-glow:   rgba(46, 255, 110, 0.45);
+  /* One action colour: teal. The button gradient is sampled from the
+     brand's reference button (top #097475 → bottom #006467) and carries white
+     text. Text accents use a lighter tint of the same hue (#34b2b0, 8:1 on
+     black) because the button teal itself is too dark to read as text. */
+  --mk-accent:        #34b2b0;
+  --mk-accent-hover:  #5ccfcb;
+  --mk-accent-2:      #097475;   /* top of the button gradient */
+  --mk-accent-3:      #006467;   /* bottom of the button gradient */
+  /* Glowing teal: a lit cap of light over the reference teal, falling to a
+     deep base, plus a soft teal halo (--mk-glow) around the shape. */
+  --mk-grad:          radial-gradient(120% 130% at 50% -30%, rgba(140, 245, 232, 0.55) 0%, rgba(140, 245, 232, 0) 58%),
+                      linear-gradient(180deg, #11999a 0%, #097475 52%, #005a5d 100%);
+  --mk-grad-text:     linear-gradient(90deg, #9cf6ec 0%, #3fd0c8 50%, #16a6a2 100%);
+  --mk-btn-edge:      inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --mk-glow:          0 0 0 1px rgba(110, 235, 222, 0.28), 0 10px 30px -8px rgba(24, 190, 182, 0.75), 0 0 46px -10px rgba(45, 214, 204, 0.6);
+  --mk-glow-strong:   0 0 0 1px rgba(110, 235, 222, 0.45), 0 14px 40px -8px rgba(24, 190, 182, 0.9), 0 0 72px -8px rgba(45, 214, 204, 0.8);
+  --mk-on-accent:     #ffffff;
+  --mk-accent-soft:   rgba(52, 178, 176, 0.10);
+  --mk-accent-line:   rgba(52, 178, 176, 0.35);
+  --mk-accent-glow:   rgba(32, 201, 192, 0.45);
 
   --mk-info:          #4f8bff;
   --mk-info-soft:     rgba(79, 139, 255, 0.12);
@@ -100,7 +110,7 @@
   --mk-card-bg:     linear-gradient(180deg, #171717 0%, #0f0f0f 100%);
   --mk-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --mk-shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 80px -20px rgba(0, 0, 0, 0.9);
-  --mk-shadow-glow: 0 0 0 1px rgba(94, 240, 60, 0.25), 0 10px 40px -6px rgba(46, 255, 110, 0.55);
+  --mk-shadow-glow: var(--mk-glow-strong);
 
   --mk-transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -112,7 +122,7 @@
   color-scheme: dark;
 }
 
-.mk ::selection { background: rgba(94, 240, 60, 0.35); color: #fff; }
+.mk ::selection { background: rgba(52, 178, 176, 0.35); color: #fff; }
 
 /* ── Primitives ───────────────────────────────────────────────────── */
 
@@ -130,7 +140,7 @@
 .mk-section--tight { padding-block: calc(var(--mk-section-y) * 0.6); }
 .mk-section--tight-top { padding-block-start: calc(var(--mk-section-y) * 0.5); }
 
-/* Eyebrow above a section title: a quiet pill with a live green dot. */
+/* Eyebrow above a section title: a quiet pill with a live teal dot. */
 .mk-kicker {
   display: inline-flex;
   align-items: center;
@@ -168,9 +178,19 @@
 .mk-meta { font-size: var(--mk-text-sm); line-height: 1.5; color: var(--mk-text-faint); }
 
 /* Highlighted words inside a headline. */
-.mk-accent-text { color: var(--mk-accent); }
+/* Highlighted words: the glowing teal gradient, clipped to the letters. */
+.mk-accent-text {
+  color: var(--mk-accent);
+  background: var(--mk-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  filter: drop-shadow(0 0 22px rgba(45, 214, 204, 0.38));
+}
 .mk-grad-text {
-  background: var(--mk-grad);
+  background: var(--mk-grad-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -216,7 +236,7 @@
 .mk-section--ink .mk-card--outline { background: transparent; border-color: var(--mk-line); }
 .mk-section--ink .mk-badge { background: rgba(255, 255, 255, 0.08); color: var(--mk-text-invert-muted); }
 
-/* A soft green light that falls from the top edge of a card or band. */
+/* A soft teal light that falls from the top edge of a card or band. */
 .mk-glow-top { position: relative; isolation: isolate; }
 .mk-glow-top::before {
   content: '';
@@ -225,11 +245,11 @@
   z-index: -1;
   pointer-events: none;
   border-radius: inherit;
-  background: radial-gradient(60% 55% at 50% 0%, rgba(46, 255, 110, 0.16) 0%, rgba(46, 255, 110, 0) 70%);
+  background: radial-gradient(60% 55% at 50% 0%, rgba(32, 201, 192, 0.16) 0%, rgba(32, 201, 192, 0) 70%);
 }
 
-/* ── Accent (green) surfaces ──────────────────────────────────────
-   Conversion panels. Black ink on the green gradient. */
+/* ── Accent (teal) surfaces ───────────────────────────────────────
+   Conversion panels. White ink on the teal gradient. */
 .mk-surface--accent {
   background: var(--mk-grad);
   color: var(--mk-on-accent);
@@ -238,20 +258,20 @@
 .mk-surface--accent .mk-h2,
 .mk-surface--accent .mk-h3 { color: var(--mk-on-accent); }
 .mk-surface--accent .mk-lead,
-.mk-surface--accent .mk-body { color: rgba(0, 0, 0, 0.72); }
+.mk-surface--accent .mk-body { color: rgba(255, 255, 255, 0.78); }
 .mk-surface--accent .mk-meta,
-.mk-surface--accent .mk-kicker { color: rgba(0, 0, 0, 0.7); background: rgba(0, 0, 0, 0.08); box-shadow: none; }
-.mk-surface--accent .mk-kicker::before { background: #000; box-shadow: none; }
-.mk-surface--accent .mk-rule { background: rgba(0, 0, 0, 0.2); }
-.mk-surface--accent .mk-btn--primary { background: #000; color: #fff; }
-.mk-surface--accent .mk-btn--primary:hover { background: #1a1a1a; box-shadow: none; }
+.mk-surface--accent .mk-kicker { color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.12); box-shadow: none; }
+.mk-surface--accent .mk-kicker::before { background: #fff; box-shadow: none; }
+.mk-surface--accent .mk-rule { background: rgba(255, 255, 255, 0.24); }
+.mk-surface--accent .mk-btn--primary { background: #fff; color: #006467; }
+.mk-surface--accent .mk-btn--primary:hover { background: #e9f6f6; box-shadow: none; }
 .mk-surface--accent .mk-btn--ghost {
   background: transparent;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
   color: #000;
 }
-.mk-surface--accent .mk-btn--ghost:hover { background: rgba(0, 0, 0, 0.08); }
-.mk-surface--accent .mk-link { color: #000; }
+.mk-surface--accent .mk-btn--ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.mk-surface--accent .mk-link { color: #fff; }
 
 /* ── Media placeholders ───────────────────────────────────────────── */
 .mk-media {
@@ -285,7 +305,7 @@
 }
 
 /* Photography sits in the dark palette: desaturated, slightly crushed,
-   with a whisper of green in the shadows. Remove the class once art
+   with a whisper of teal in the shadows. Remove the class once art
    made for the dark theme lands. */
 .mk-photo-tone { filter: grayscale(1) contrast(1.08) brightness(0.78); }
 .mk-photo-tint { position: relative; }
@@ -296,7 +316,7 @@
   pointer-events: none;
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.75) 100%),
-    linear-gradient(135deg, rgba(46, 255, 110, 0.10), rgba(0, 0, 0, 0) 60%);
+    linear-gradient(135deg, rgba(32, 201, 192, 0.10), rgba(0, 0, 0, 0) 60%);
   mix-blend-mode: normal;
 }
 
@@ -320,8 +340,8 @@
 .mk-btn:active { transform: scale(0.98); }
 .mk-btn:focus-visible { outline: 2px solid var(--mk-accent); outline-offset: 3px; }
 
-.mk-btn--primary { background: var(--mk-grad); color: var(--mk-on-accent); }
-.mk-btn--primary:hover { box-shadow: var(--mk-shadow-glow); filter: brightness(1.06); }
+.mk-btn--primary { background: var(--mk-grad); color: var(--mk-on-accent); box-shadow: var(--mk-btn-edge), var(--mk-glow); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25); }
+.mk-btn--primary:hover { box-shadow: var(--mk-btn-edge), var(--mk-glow-strong); filter: brightness(1.08); }
 
 /* Secondary: a dark graphite pill, as the reference's "Sign in". */
 .mk-btn--ghost {
@@ -339,7 +359,7 @@
 .mk-btn--lg { padding: 1.05rem 2rem; font-size: var(--mk-text-body); border-radius: 14px; }
 .mk-btn--sm { padding: 0.62rem 1.05rem; font-size: var(--mk-text-xs); border-radius: 10px; }
 
-/* Text link that behaves like a CTA — green, with a chevron that slides. */
+/* Text link that behaves like a CTA — teal, with a chevron that slides. */
 .mk-link {
   display: inline-flex;
   align-items: center;

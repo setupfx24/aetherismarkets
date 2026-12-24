@@ -5,7 +5,7 @@
 /* ============================================================
    Landing Design System
    Dark skin (2026-12-21): black canvas, white ink, a single
-   electric-green action colour.
+   deep-teal action colour.
    Tokens are scoped under .landing-root so they never leak
    into the trader app shell.
 
@@ -23,10 +23,10 @@
   --fx-line:         rgba(255, 255, 255, 0.08);
   --fx-line-strong:  rgba(255, 255, 255, 0.16);
 
-  --fx-gold:         #5ef03c;   /* primary action colour (green since 2026-12-21) */
-  --fx-gold-light:   #8bff6b;   /* highlight */
+  --fx-gold:         #34b2b0;   /* primary action colour (teal since 2026-12-21) */
+  --fx-gold-light:   #5ccfcb;   /* highlight */
   --fx-gold-dark:    #3dd61f;   /* pressed / deep */
-  --fx-gold-soft:    rgba(94, 240, 60, 0.10);
+  --fx-gold-soft:    rgba(52, 178, 176, 0.10);
 
   --fx-text:         #ffffff;
   --fx-text-2:       rgba(255, 255, 255, 0.66);
@@ -81,7 +81,7 @@
 
   .fx-card-gold {
     background: var(--fx-gold-soft);
-    border: 1px solid rgba(94, 240, 60, 0.18);
+    border: 1px solid rgba(52, 178, 176, 0.18);
     border-radius: 1rem;
   }
 
@@ -91,8 +91,8 @@
      3D consumer button against white. */
   .fx-btn-primary {
     display: inline-flex; align-items: center; gap: .5rem;
-    background: linear-gradient(90deg, #00ffb2 0%, #22ff66 52%, #3dff00 100%);
-    color: #000000;
+    background: radial-gradient(120% 130% at 50% -30%, rgba(140, 245, 232, 0.55) 0%, rgba(140, 245, 232, 0) 58%), linear-gradient(180deg, #11999a 0%, #097475 52%, #005a5d 100%);
+    color: #ffffff;
     font-weight: 600;
     padding: .8rem 1.6rem;
     border-radius: 9999px;
@@ -101,7 +101,7 @@
   }
   .fx-btn-primary:hover {
     background: var(--fx-gold-dark);
-    box-shadow: 0 8px 22px rgba(94, 240, 60, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 0 0 1px rgba(110, 235, 222, 0.3), 0 10px 30px -8px rgba(24, 190, 182, 0.75), 0 0 46px -10px rgba(45, 214, 204, 0.6);
   }
   .fx-btn-primary:active { transform: scale(.985); }
 
@@ -194,7 +194,7 @@
     inset: 0;
     pointer-events: none;
     background:
-      radial-gradient(60% 50% at 80% 30%, rgba(94, 240, 60, 0.035) 0%, rgba(94, 240, 60, 0) 60%),
+      radial-gradient(60% 50% at 80% 30%, rgba(52, 178, 176, 0.035) 0%, rgba(52, 178, 176, 0) 60%),
       radial-gradient(40% 40% at 20% 90%, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 60%);
   }
 
@@ -234,8 +234,8 @@
     transition: border-color .25s ease, transform .25s ease, background .25s ease;
   }
   .glass-card:hover {
-    border-color: rgba(94, 240, 60, 0.32);
-    background: linear-gradient(180deg, rgba(94, 240, 60, 0.04), rgba(94, 240, 60, 0)) , var(--fx-bg-elev);
+    border-color: rgba(52, 178, 176, 0.32);
+    background: linear-gradient(180deg, rgba(52, 178, 176, 0.04), rgba(52, 178, 176, 0)) , var(--fx-bg-elev);
   }
 
   .feature-icon {
@@ -246,7 +246,7 @@
     justify-content: center;
     background: var(--fx-gold-soft);
     color: var(--fx-gold-light);
-    border: 1px solid rgba(94, 240, 60, 0.22);
+    border: 1px solid rgba(52, 178, 176, 0.22);
   }
 
   .badge {
@@ -256,13 +256,13 @@
     font-weight: 500;
     background: var(--fx-gold-soft);
     color: var(--fx-gold-light);
-    border: 1px solid rgba(94, 240, 60, 0.22);
+    border: 1px solid rgba(52, 178, 176, 0.22);
   }
 
   .btn-primary {
     display: inline-flex; align-items: center; gap: .5rem;
-    background: linear-gradient(90deg, #00ffb2 0%, #22ff66 52%, #3dff00 100%);
-    color: #000000;
+    background: radial-gradient(120% 130% at 50% -30%, rgba(140, 245, 232, 0.55) 0%, rgba(140, 245, 232, 0) 58%), linear-gradient(180deg, #11999a 0%, #097475 52%, #005a5d 100%);
+    color: #ffffff;
     font-weight: 600;
     padding: .7rem 1.4rem;
     border-radius: 9999px;
@@ -272,7 +272,7 @@
   }
   .btn-primary:hover {
     background: var(--fx-gold-dark);
-    box-shadow: 0 8px 22px rgba(94, 240, 60, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 0 0 1px rgba(110, 235, 222, 0.3), 0 10px 30px -8px rgba(24, 190, 182, 0.75), 0 0 46px -10px rgba(45, 214, 204, 0.6);
   }
   .btn-primary:active { transform: scale(.985); }
 

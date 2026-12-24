@@ -55,7 +55,7 @@ export function FeatureGrid({
                   color: 'var(--mk-accent)',
                 }}
               >
-                <Icon size={21} style={{ filter: 'drop-shadow(0 0 6px rgba(94,240,60,0.55))' }} />
+                <Icon size={21} style={{ filter: 'drop-shadow(0 0 6px rgba(52,178,176,0.55))' }} />
               </span>
             )
           )}

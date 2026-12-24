@@ -6,7 +6,7 @@ import { SOCIAL_PROOF, STATS } from '../data';
 
 /**
  * The reference's "12 years of excellence": a giant extruded chrome
- * numeral standing in a cone of green light, with a row of pills beneath
+ * numeral standing in a cone of teal light, with a row of pills beneath
  * it that highlight one after another.
  *
  * COMPLIANCE NOTE: every figure here comes from `STATS` in data.ts — the

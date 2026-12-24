@@ -25,14 +25,14 @@ export default function LandingLoading() {
           <span
             className="absolute inset-0 rounded-full border-2 border-transparent animate-spin"
             style={{
-              borderTopColor: '#5ef03c',
-              borderRightColor: 'rgba(94, 240, 60, 0.3)',
+              borderTopColor: '#34b2b0',
+              borderRightColor: 'rgba(52, 178, 176, 0.3)',
               animationDuration: '1.05s',
             }}
             aria-hidden="true"
           />
           <span
-            className="absolute inset-0 grid place-items-center font-display text-[#5ef03c] font-bold text-xl"
+            className="absolute inset-0 grid place-items-center font-display text-[#34b2b0] font-bold text-xl"
             aria-hidden="true"
           >
             {BRAND_NAME.charAt(0)}

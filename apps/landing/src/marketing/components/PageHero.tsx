@@ -8,8 +8,8 @@ import { ChevronRight } from 'lucide-react';
  * company, legal). The homepage keeps its own bespoke hero; every other
  * page uses this so inner pages open consistently.
  *
- * 2026-12-21 redesign: black canvas under a soft cone of green light,
- * a centred medium-weight headline, the gradient CTA with a green text
+ * 2026-12-21 redesign: black canvas under a soft cone of teal light,
+ * a centred medium-weight headline, the gradient CTA with a teal text
  * link beneath it, and — when the page has artwork — the image framed as
  * a device screen tipped back in space, as on the home page.
  */

@@ -55,7 +55,7 @@ export default function Footer() {
   return (
     <footer
       className="mk relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #000000 0%, #0b0b0b 30%, #161616 100%)', color: '#ffffff' }}
+      style={{ background: 'var(--ae-footer, linear-gradient(180deg, #000000 0%, #0b0b0b 30%, #161616 100%))', color: '#ffffff' }}
     >
       <div className="mk-container relative" style={{ paddingTop: 'clamp(3.5rem, 2.5rem + 3vw, 6rem)', paddingBottom: '2.5rem' }}>
         {/* Top: socials + app card */}
@@ -78,7 +78,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="grid size-10 place-items-center rounded-xl bg-white/[0.07] text-white/75 ring-1 ring-white/[0.08] transition-colors hover:bg-white/[0.12] hover:text-[#5ef03c]"
+                    className="grid size-10 place-items-center rounded-xl bg-white/[0.07] text-white/75 ring-1 ring-white/[0.08] transition-colors hover:bg-white/[0.12] hover:text-[#34b2b0]"
                   >
                     <Icon size={17} />
                   </a>
@@ -91,14 +91,14 @@ export default function Footer() {
             href={APK_HREF}
             download
             className="group flex w-full max-w-[400px] items-center gap-4 rounded-[22px] p-3 pr-5 ring-1 ring-white/[0.08] transition-colors hover:bg-white/[0.04]"
-            style={{ background: 'radial-gradient(90% 120% at 0% 50%, rgba(46,255,110,0.18) 0%, rgba(46,255,110,0) 60%), #0e0e0e' }}
+            style={{ background: 'radial-gradient(90% 120% at 0% 50%, rgba(32,201,192,0.18) 0%, rgba(32,201,192,0) 60%), #0e0e0e' }}
           >
             <span className="grid size-[76px] shrink-0 place-items-center rounded-2xl bg-black ring-1 ring-white/10">
               <img src="/images/aetheris/aetheris-symbol-on-dark.png" alt="" aria-hidden className="h-9 w-auto" />
             </span>
             <span className="min-w-0">
               <span className="block text-[17px] font-medium leading-snug text-white">{BRAND_TAGLINE}</span>
-              <span className="mt-1 inline-flex items-center gap-1 text-[14px] font-medium text-[#5ef03c]">
+              <span className="mt-1 inline-flex items-center gap-1 text-[14px] font-medium text-[#34b2b0]">
                 <Download size={14} /> Download App <ChevronRight size={14} className="transition-transform group-hover:translate-x-0.5" />
               </span>
             </span>
