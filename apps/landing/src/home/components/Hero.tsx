@@ -97,11 +97,6 @@ export function Hero() {
           gap: 'var(--mk-space-5)',
         }}
       >
-        <motion.span {...rise(0.05)} className="mk-kicker">
-          {HERO.pill}
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-white/70">{HERO.pillBadge}</span>
-        </motion.span>
-
         {/* Two lines from sm up: "Trading platforms built for" / "brokers and prop firms".
             On phones the break is dropped and the headline wraps naturally. */}
         <motion.h1 {...rise(0.12)} className="mk-display">
@@ -137,7 +132,7 @@ export function Hero() {
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
         className="ae-stage relative mx-auto w-full"
-        style={{ maxWidth: '1240px', paddingInline: 'var(--mk-gutter)', marginTop: 'clamp(2rem, 1rem + 2vw, 3rem)' }}
+        style={{ maxWidth: '1240px', paddingInline: 'var(--mk-gutter)', marginTop: 'clamp(0.75rem, 0.25rem + 1vw, 1.25rem)' }}
       >
         <motion.div aria-hidden className="ae-spot" style={{ top: '-12%', width: '70%', height: '70%', opacity: glow }} />
         <motion.div
