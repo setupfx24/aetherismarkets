@@ -207,7 +207,7 @@ function Slide({ b, active, label, onDismiss, onRatio }: { b: BannerView; active
   const copy = poster ? (
     <span className="block h-full" />
   ) : (
-    <div className="flex h-full max-w-[min(640px,90%)] flex-col justify-end gap-2 px-5 pb-11 pt-6 text-white *:shrink-0 sm:max-w-[60%] sm:justify-center sm:px-9 sm:pb-8">
+    <div className="flex h-full max-w-[min(640px,90%)] flex-col justify-end gap-2 px-5 pb-11 pt-6 text-white *:shrink-0 sm:max-w-[60%] sm:justify-center sm:px-16 sm:pb-8">
       {event && (
         <span className="flex min-w-0 items-center gap-x-3 text-[11.5px] font-medium text-white/80">
           <span className="inline-flex min-w-0 items-center gap-1.5">
@@ -222,7 +222,7 @@ function Slide({ b, active, label, onDismiss, onRatio }: { b: BannerView; active
           )}
         </span>
       )}
-      <h2 className="k-display line-clamp-2 text-[22px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[28px] xl:text-[32px]">{b.title}</h2>
+      <h2 className="k-display line-clamp-2 text-[22px] font-medium leading-[1.15] tracking-[-0.03em] sm:text-[28px] xl:text-[32px]">{b.title}</h2>
       {b.body && <p className="line-clamp-2 max-w-[520px] text-[13px] leading-snug text-white/80 sm:text-[14.5px]">{b.body}</p>}
       {button && <div className="mt-1.5">{button}</div>}
     </div>

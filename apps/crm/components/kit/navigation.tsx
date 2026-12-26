@@ -23,9 +23,9 @@ export function Segmented<T extends string>({
   className?: string;
 }) {
   const id = React.useId();
-  const h = size === "xs" ? "h-7 text-[11.5px] px-2.5 rounded-[9px]" : size === "md" ? "h-10 text-[13.5px] px-4 rounded-[12px]" : "h-8 text-[12.5px] px-3 rounded-[10px]";
+  const h = size === "xs" ? "h-7 text-[11.5px] px-3 rounded-full" : size === "md" ? "h-10 text-[13.5px] px-[18px] rounded-full" : "h-8 text-[12.5px] px-3.5 rounded-full";
   return (
-    <div role="tablist" className={cn("k-seg inline-flex max-w-full items-center gap-0.5 overflow-x-auto p-1 [scrollbar-width:none]", size === "md" ? "rounded-[15px]" : "rounded-[13px]", className)}>
+    <div role="tablist" className={cn("k-seg inline-flex max-w-full items-center gap-0.5 overflow-x-auto p-1 [scrollbar-width:none]", "rounded-full", className)}>
       {options.map((o) => {
         const v = typeof o === "string" ? o : o.value;
         const label = typeof o === "string" ? o : o.label;

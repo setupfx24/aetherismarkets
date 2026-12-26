@@ -53,7 +53,7 @@ export function StatisticCard({
   return (
     <Card className={className}>
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
-        <h3 className="k-display text-[20px] font-semibold tracking-[-0.015em] sm:text-[22px]">{t("dashboard.home.statistics")}</h3>
+        <h3 className="k-display text-[22px] font-normal tracking-[-0.03em] sm:text-[26px]">{t("dashboard.home.statistics")}</h3>
         <Segmented
           size="md"
           value={mode}

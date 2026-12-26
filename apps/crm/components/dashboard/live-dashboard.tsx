@@ -258,7 +258,7 @@ function TraderBanner() {
           <Chip tone="ember" className="mb-3">
             <CandlestickChart className="size-3.5" /> {t("dashboard.trader.chip")}
           </Chip>
-          <h3 className="k-display text-[22px] font-bold tracking-[-0.02em] sm:text-2xl">Aetheris Trader</h3>
+          <h3 className="k-display text-[24px] font-normal tracking-[-0.03em] sm:text-[28px]">Aetheris Trader</h3>
           <p className="mt-2 text-sm text-fg-2">{t("dashboard.trader.text", { count: INSTRUMENTS.length })}</p>
         </div>
         <a href={TERMINAL_URL} target="_blank" rel="noopener" className="shrink-0 self-start">

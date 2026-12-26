@@ -1,7 +1,7 @@
 "use client";
 
-// Page header and KPI card of the Client Area: a big friendly display title with a grey line under it, and KPI
-// cards with a thin coloured accent bar, a large bold value and a small change chip (the pastel dashboard look).
+// Page header and KPI card of the Client Area: a big display title with a grey line under it, and KPI cards lit by
+// a soft glow of their colour in the top corner, a large value in medium weight and a small change chip.
 // Same props as the @aetherismarkets/ui versions.
 
 import * as React from "react";
@@ -15,7 +15,7 @@ export function PageHeader({ title, subtitle, actions, className }: { title: Rea
   return (
     <div style={{ "--k-reveal-y": "10px", "--k-reveal-ms": "500ms" } as React.CSSProperties} className={cn("k-reveal mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div className="min-w-0">
-        <h1 className="k-display text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-fg sm:text-[32px]">{title}</h1>
+        <h1 className="k-display text-[32px] font-normal leading-[1.08] tracking-[-0.04em] text-fg sm:text-[44px]">{title}</h1>
         {subtitle && <div className="mt-1.5 text-[14.5px] leading-relaxed text-fg-2">{subtitle}</div>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -77,18 +77,18 @@ export function KpiCard({
   footer?: React.ReactNode;
   className?: string;
   delay?: number;
-  /** Colour of the accent bar (defaults from the chip tone; the brand colour otherwise). */
+  /** Colour of the corner glow (defaults from the chip tone; the brand colour otherwise). */
   accent?: string;
 }) {
   const bar = accent ?? (hot ? "var(--k-ember)" : BAR[chipTone] ?? "var(--k-ember)");
   return (
     <div className={cn("k-reveal min-w-0", className)} style={{ "--k-reveal-y": "14px", "--k-reveal-ms": "500ms", ...(delay ? { "--k-reveal-delay": `${delay}s` } : {}) } as React.CSSProperties}>
-      <div className={cn("k-card relative flex h-full flex-col overflow-hidden px-5 pb-5 pt-5 sm:px-6", hot && "k-card-hot")}>
-        <span aria-hidden className="absolute start-0 top-5 h-9 w-1 rounded-e-full" style={{ background: bar }} />
+      <div className={cn("k-card relative isolate flex h-full flex-col overflow-hidden px-5 pb-5 pt-5 sm:px-6", hot && "k-card-hot")}>
+        <span aria-hidden className="k-kpi-glow" style={{ "--glow": bar } as React.CSSProperties} />
         <div className="flex min-h-8 items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
             {icon && <span className={cn("k-tile size-8 shrink-0 rounded-[10px] [&_svg]:size-4", `k-tile-${hot ? "accent" : TILE[chipTone] ?? "accent"}`)}>{icon}</span>}
-            <span className="truncate text-[14px] font-medium text-fg-2">{label}</span>
+            <span className="truncate text-[14px] font-normal tracking-[-0.01em] text-fg">{label}</span>
           </div>
           {href && (
             <Link href={href} className="-me-1.5 grid size-8 shrink-0 place-items-center rounded-full text-fg-3 transition-colors hover:bg-surface-3 hover:text-fg" aria-label={label}>
@@ -96,7 +96,7 @@ export function KpiCard({
             </Link>
           )}
         </div>
-        <div className="k-display mt-4 min-w-0 truncate text-[26px] font-bold leading-none tracking-[-0.02em] text-fg sm:text-[28px]">{value}</div>
+        <div className="k-display mt-5 min-w-0 truncate text-[32px] font-normal leading-none tracking-[-0.045em] text-fg sm:text-[36px]">{value}</div>
         {(footer || chip) && <div className="mt-4 flex min-w-0 flex-wrap items-center gap-2">{footer ?? <ChangeChip tone={chipTone}>{chip}</ChangeChip>}</div>}
       </div>
     </div>

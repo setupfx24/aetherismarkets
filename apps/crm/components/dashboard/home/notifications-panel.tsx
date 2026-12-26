@@ -45,7 +45,7 @@ export function NotificationsPanel({ prompts = [] }: { prompts?: Prompt[]; limit
   return (
     <section>
       <div className="flex items-center justify-between gap-3">
-        <h3 className="k-display text-[17px] font-semibold tracking-[-0.01em]">{t("dashboard.home.setUpTitle")}</h3>
+        <h3 className="k-display text-[19px] font-normal tracking-[-0.02em]">{t("dashboard.home.setUpTitle")}</h3>
       </div>
       <div className="mt-2 divide-y divide-line">
         {shown.map((p) => (

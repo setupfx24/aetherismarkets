@@ -96,7 +96,7 @@ export function ReadMore({ open, onToggle, labelMore, labelLess }: { open: boole
 export function SectionTitle({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="mb-4 mt-10 flex items-center justify-between gap-3">
-      <h2 className="k-display text-[20px] font-semibold tracking-[-0.015em] sm:text-[22px]">{children}</h2>
+      <h2 className="k-display text-[26px] font-normal tracking-[-0.035em] sm:text-[30px]">{children}</h2>
       {action}
     </div>
   );

@@ -43,7 +43,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const css = brandCss(brand);
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body className="overflow-hidden">
+      {/* browser extensions add attributes to <body> before React hydrates; ignore those attribute differences only */}
+      <body className="overflow-hidden" suppressHydrationWarning>
         {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
         <BrandProvider brand={brand}>
           <FeaturesProvider value={features}>

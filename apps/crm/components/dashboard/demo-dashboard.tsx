@@ -364,7 +364,7 @@ function ProfitLossCard() {
         <div className="flex items-start justify-between">
           <div>
             <div className="k-label">{t("dashboard.pnl.title")}</div>
-            <Money value={DASHBOARD.monthPnl} signed className="k-display mt-2 block text-[28px] font-bold text-up" />
+            <Money value={DASHBOARD.monthPnl} signed className="k-display mt-2 block text-[34px] font-normal tracking-[-0.045em] text-up" />
           </div>
           <Chip tone="up" dot>
             {t("dashboard.pnl.lowRisk")}
@@ -577,7 +577,7 @@ function PartnerBanner() {
           <Chip tone="gold" className="mb-3">
             <BadgeCheck className="size-3.5" /> {t("dashboard.partner.chip")}
           </Chip>
-          <h3 className="k-display text-[22px] font-bold tracking-[-0.02em] sm:text-2xl">{t("dashboard.partner.title")}</h3>
+          <h3 className="k-display text-[24px] font-normal tracking-[-0.03em] sm:text-[28px]">{t("dashboard.partner.title")}</h3>
           <p className="mt-2 text-sm text-fg-2">
             <Trans k="dashboard.partner.text" vars={{ url: `aetherismarkets.com/r/${me.referral_code}` }} tags={{ link: (c) => <span className="font-mono text-fg" dir="ltr">{c}</span> }} />
           </p>

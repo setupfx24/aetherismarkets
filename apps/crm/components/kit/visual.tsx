@@ -81,7 +81,7 @@ export function Gauge({ value, max = 100, label, sublabel, display, size = 240, 
       </svg>
       <div className="absolute rounded-full bg-surface shadow-[var(--k-shadow-card)]" style={{ inset: stroke + 18 }} />
       <div className="relative flex flex-col items-center text-center">
-        <div className="k-num k-display font-bold leading-none tracking-tight text-fg" style={{ fontSize: size * 0.17 }}>
+        <div className="k-num k-display font-medium leading-none tracking-[-0.035em] text-fg" style={{ fontSize: size * 0.17 }}>
           {display ?? Math.round(value)}
         </div>
         {label && <div className="mt-2 text-sm text-fg-2">{label}</div>}

@@ -77,7 +77,7 @@ export function ChecklistCard({ title, subtitle, rows, done, total, action, clas
     <Card className={cn("px-5 pb-3 pt-5 sm:px-6 sm:pt-6", className)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="k-display text-[18px] font-semibold tracking-[-0.015em]">{title}</h3>
+          <h3 className="k-display text-[21px] font-normal tracking-[-0.025em]">{title}</h3>
           {subtitle && <p className="mt-0.5 text-[13px] text-fg-3">{subtitle}</p>}
         </div>
         {action ?? (

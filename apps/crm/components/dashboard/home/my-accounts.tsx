@@ -132,7 +132,7 @@ export function AccountHero({ a, accounts, onSelect, canOpen = true }: { a: Hero
         <div className="mt-auto pt-5">
           <div className="text-[12px] font-medium text-fg-3">{t("common.balance")}</div>
           <div className="mt-1 flex flex-wrap items-end gap-x-2.5 gap-y-1">
-            <span dir="ltr" className="k-display k-num text-[32px] font-bold leading-none tracking-[-0.02em] text-fg sm:text-[38px]">
+            <span dir="ltr" className="k-display k-num text-[36px] font-normal leading-none tracking-[-0.045em] text-fg sm:text-[44px]">
               {hidden ? MASK : num(a.balance)}
             </span>
             <span className="text-[15px] font-medium text-fg-2">{a.code}</span>
@@ -278,7 +278,7 @@ export type PositionRow = {
 export function SectionBar({ title, note, action }: { title: string; note?: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-      <h2 className="k-display text-[20px] font-semibold tracking-[-0.015em]">{title}</h2>
+      <h2 className="k-display text-[22px] font-normal tracking-[-0.03em]">{title}</h2>
       {note && <span className="text-[12px] text-fg-3">{note}</span>}
       {action}
     </div>
@@ -389,7 +389,7 @@ export function AccountDetailsPanel({ figures, loading, failed, onRetry, menu }:
   return (
     <section className="min-w-0">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="k-display text-[18px] font-semibold tracking-[-0.015em] text-ember">{t("accountDetail.details.title")}</h2>
+        <h2 className="k-display text-[20px] font-normal tracking-[-0.025em] text-ember">{t("accountDetail.details.title")}</h2>
         {menu}
       </div>
       {!f && failed ? (

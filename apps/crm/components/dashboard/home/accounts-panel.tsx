@@ -141,8 +141,10 @@ export function AccountsPanel({
 
   return (
     <section className="min-w-0">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="k-display text-[20px] font-semibold tracking-[-0.015em] sm:text-[22px]">{t("dashboard.home.yourAccounts")}</h2>
+      {/* header band shared with the page title and the balance (md+): a 48px title line plus a 29px caption line,
+          so the card below starts level with the first block of the other columns */}
+      <div className="flex items-center justify-between gap-3 md:h-[77px] md:items-start md:pt-[7px]">
+        <h2 className="k-display whitespace-nowrap text-[22px] font-normal tracking-[-0.03em]">{t("dashboard.home.yourAccounts")}</h2>
         <Link href="/accounts/new">
           <Button size="sm" variant="surface">
             {t("dashboard.accounts.open")} <Plus />
@@ -150,7 +152,7 @@ export function AccountsPanel({
         </Link>
       </div>
 
-      <div className="group/acct relative mt-5 px-1">
+      <div className="group/acct relative mt-5 px-1 md:mt-6">
         {loading && !accounts ? (
           <Skeleton className="aspect-[1.6/1] w-full rounded-[24px]" />
         ) : failed && !accounts ? (
@@ -244,7 +246,7 @@ export function AccountsPanel({
       {a && (
         <>
           <div className="mt-7 flex items-center justify-between gap-3">
-            <h3 className="k-display text-[17px] font-semibold tracking-[-0.01em]">{t("dashboard.home.accountInfo")}</h3>
+            <h3 className="k-display text-[19px] font-normal tracking-[-0.02em]">{t("dashboard.home.accountInfo")}</h3>
             <button type="button" onClick={() => setBalancesHidden(!hidden)} aria-pressed={hidden} aria-label={hidden ? t("dashboard.home.showBalances") : t("dashboard.home.hideBalances")} className="grid size-10 place-items-center rounded-full text-fg-3 hover:bg-surface-3 hover:text-fg">
               {hidden ? <Eye className="size-[18px]" /> : <EyeOff className="size-[18px]" />}
             </button>

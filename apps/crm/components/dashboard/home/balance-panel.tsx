@@ -1,7 +1,7 @@
 "use client";
 
-// Right column of the dashboard: total balance in large type with a change chip, the two main money actions
-// (Deposit / Withdraw, near-black) with Transfer next to them, and the quick actions row. Actions whose module the broker
+// Right column of the dashboard: total balance in large type over its caption, a change chip, the two main money actions
+// (Deposit / Withdraw, glossy pills) with Transfer under them, and the quick actions row. Actions whose module the broker
 // switched off (wallet, copy trading, support…) aren't offered.
 
 import * as React from "react";
@@ -17,13 +17,15 @@ export function BalancePanel({ total, chip, chipTone = "up", sub, loading, readO
   const wallet = useModule("wallet");
   const hidden = useBalancesHidden();
   return (
-    <section className="text-center">
-      <div className="text-[15px] font-medium text-fg-2">{t("dashboard.home.totalBalance")}</div>
-      <div className="k-display mt-3 text-[36px] font-bold leading-none tracking-[-0.03em] text-fg sm:text-[40px]">
-        {total === null ? loading ? <Skeleton className="mx-auto h-10 w-56 rounded-xl" /> : "—" : hidden ? MASK : <Money value={total} />}
+    // Laid out like the page title: the figure on the title line, its caption under it (shown first, read second),
+    // so the header band lines up with "Overview" and "Your accounts" and the chip starts level with their cards.
+    <section className="flex flex-col">
+      <div className="mt-1.5 text-[14.5px] leading-relaxed text-fg-2">{t("dashboard.home.totalBalance")}</div>
+      <div className="k-display order-first text-[38px] font-light leading-[1.08] tracking-[-0.05em] text-fg sm:text-[44px]">
+        {total === null ? loading ? <Skeleton className="h-10 w-56 rounded-xl" /> : "—" : hidden ? MASK : <Money value={total} />}
       </div>
       {chip && !hidden && (
-        <div className="mt-4 flex justify-center">
+        <div className="mt-4 flex md:mt-6">
           <ChangeChip tone={chipTone}>{chip}</ChangeChip>
         </div>
       )}
@@ -62,7 +64,7 @@ export function QuickActions({ items, title }: { items: QuickAction[]; title: st
   const shown = items.filter((q) => q.external || pageOn(q.href)).slice(0, 4);
   return (
     <section>
-      <h3 className="k-display text-[17px] font-semibold tracking-[-0.01em]">{title}</h3>
+      <h3 className="k-display text-[19px] font-normal tracking-[-0.02em]">{title}</h3>
       {/* one column per shortcut plus "Open account" (five at most), so a hidden one leaves no hole */}
       <div className="mt-4 grid gap-2" style={{ gridTemplateColumns: `repeat(${shown.length + 1}, minmax(0, 1fr))` }}>
         {shown.map((q) => {

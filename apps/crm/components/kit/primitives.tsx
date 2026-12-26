@@ -31,11 +31,11 @@ const BTN_VARIANT = {
 
 // one compact scale (the founder's rule: no oversized buttons); phones still get a 44px touch target (.k-hit)
 const BTN_SIZE = {
-  xs: "h-7 rounded-[10px] px-2.5 text-xs",
-  sm: "h-[34px] rounded-[11px] px-3.5 text-[13px]",
-  md: "h-[38px] rounded-[12px] px-4 text-[13.5px]",
-  lg: "h-[42px] rounded-[13px] px-5 text-sm",
-  xl: "h-11 rounded-[14px] px-6 text-[14.5px]",
+  xs: "h-7 rounded-full px-3 text-xs",
+  sm: "h-[34px] rounded-full px-4 text-[13px]",
+  md: "h-[38px] rounded-full px-[18px] text-[13.5px]",
+  lg: "h-[42px] rounded-full px-[22px] text-sm",
+  xl: "h-11 rounded-full px-6 text-[14.5px]",
 } as const;
 
 export type ButtonVariant = keyof typeof BTN_VARIANT;
@@ -163,7 +163,7 @@ export function CardHeader({ title, subtitle, icon, action, className }: { title
       <div className="flex min-w-0 items-center gap-3">
         {icon && <span className="k-tile k-tile-accent size-10 shrink-0 rounded-[13px] [&_svg]:size-[18px]">{icon}</span>}
         <div className="min-w-0">
-          <h3 className="k-display truncate text-[18px] font-semibold tracking-[-0.015em] text-fg">{title}</h3>
+          <h3 className="k-display truncate text-[21px] font-normal tracking-[-0.025em] text-fg">{title}</h3>
           {subtitle && <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-fg-3">{subtitle}</p>}
         </div>
       </div>

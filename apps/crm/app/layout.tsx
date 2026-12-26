@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0b0a0f" },
-    { media: "(prefers-color-scheme: light)", color: "#f9f6f5" },
+    { media: "(prefers-color-scheme: light)", color: "#faebe0" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -51,7 +51,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const css = brandCss(brand);
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body>
+      {/* browser extensions (ColorZilla, Grammarly, password managers…) add attributes to <body> before React
+          hydrates; ignore those attribute differences here only (one level deep, children are still checked) */}
+      <body suppressHydrationWarning>
         {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
         <BrandProvider brand={brand}>
           <Providers defaultTheme="dark" i18n={{ locale, messages }}>{children}</Providers>
