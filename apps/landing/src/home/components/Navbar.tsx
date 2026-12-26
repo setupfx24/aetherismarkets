@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X, ChevronDown, Download, ChevronRight } from 'lucide-react';
-import { NAV_ITEMS, BRAND, SIGNUP_HREF, APK_HREF, type NavItem } from '../data';
+import { NAV_ITEMS, BRAND, SIGNUP_HREF, APK_HREF, CLIENT_LOGIN_HREF, type NavItem } from '../data';
 
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -322,7 +322,7 @@ export function Navbar() {
                 <span className="hidden text-[14px] font-medium xl:inline">Download App</span>
               </a>
               <Link
-                href="/auth/login"
+                href={CLIENT_LOGIN_HREF}
                 className="inline-flex h-10 items-center rounded-xl bg-white/10 px-4 text-[14px] font-medium text-white transition-colors hover:bg-white/15"
               >
                 Client Login
@@ -388,7 +388,7 @@ export function Navbar() {
                 <a href={APK_HREF} download onClick={() => setOpen(false)} className="mk-btn mk-btn--ghost mk-btn--lg">
                   <Download className="size-4" /> Download App
                 </a>
-                <Link href="/auth/login" onClick={() => setOpen(false)} className="mk-btn mk-btn--ghost mk-btn--lg">
+                <Link href={CLIENT_LOGIN_HREF} onClick={() => setOpen(false)} className="mk-btn mk-btn--ghost mk-btn--lg">
                   Client Login
                 </Link>
                 <Link href={SIGNUP_HREF} onClick={() => setOpen(false)} className="mk-btn mk-btn--primary mk-btn--lg col-span-2">

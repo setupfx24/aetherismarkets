@@ -8,7 +8,7 @@
  * a brokerage, provide financial services, or hold/route client funds.
  *
  * Demo CTAs point at /company/contact ("Book a demo"); "Client Login"
- * keeps existing operators' users reaching /auth/login.
+ * opens the Client Area's sign-in (CLIENT_LOGIN_HREF).
  */
 
 import {
@@ -21,6 +21,9 @@ import {
 
 /** "Book a demo" target — the primary conversion across the site. */
 export const SIGNUP_HREF = '/company/contact';
+
+/** "Client Login" target: the Client Area sign-in (the marketing site has no login of its own). */
+export const CLIENT_LOGIN_HREF = 'https://app.aetherismarkets.com/login';
 
 /** Direct Android APK download (served from public/downloads). */
 export const APK_HREF = '/downloads/aetherismarkets.apk';

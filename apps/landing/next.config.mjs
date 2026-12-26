@@ -43,6 +43,13 @@ const nextConfig = {
     if (v) return v.replace(/[^a-zA-Z0-9._-]/g, '-').slice(0, 48) || 'release';
     return 'development';
   },
+  // Old links and bookmarks from the previous platform: sign-in and sign-up live in the Client Area.
+  async redirects() {
+    return [
+      { source: '/auth/login', destination: 'https://app.aetherismarkets.com/login', permanent: false },
+      { source: '/auth/register', destination: 'https://app.aetherismarkets.com/register', permanent: false },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: 'http', hostname: 'localhost' },
