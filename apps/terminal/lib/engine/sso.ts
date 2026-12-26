@@ -1,11 +1,14 @@
 // Server-only: SSO token redemption, shared by POST /api/engine/sso and GET /sso?token=.
 import type { NextRequest, NextResponse } from "next/server";
+import { ssoBound } from "@aetherismarkets/ui/sso-bind";
 import { clientAccount, engine, error, readSessions, reply, withSession, writeSessions, type Obj } from "./server";
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,256}$/;
 
 export async function redeemSso(req: NextRequest, token: string): Promise<NextResponse> {
   if (!TOKEN_RE.test(token)) return error(422, "validation", "This sign-in link is invalid.");
+  // a link another person sent must not sign this browser into their account; checked first, so the token stays unused
+  if (!ssoBound(req, token)) return error(403, "sso_other_browser", "This sign-in link was not opened from the Client Area in this browser. Press Trade in the Client Area to open Aetheris Trader.");
   const r = await engine<{ token?: string; expiresAt?: string; readOnly?: boolean; account?: Obj; error?: Obj }>("/v1/terminal/sso", { body: { token }, req });
   if (r.status !== 200 || !r.data.token || !r.data.account) {
     const expired = r.status === 401 || r.status === 404 || r.status === 409;

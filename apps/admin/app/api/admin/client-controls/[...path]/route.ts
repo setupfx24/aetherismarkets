@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { ssoBindCookie } from "@aetherismarkets/ui/sso-bind";
 import { clientIp, gateway } from "@/lib/gateway";
 import { apiError, mutationAllowed, requireStaff } from "@/lib/bff";
 import { engine } from "@/lib/trading";
@@ -114,7 +115,9 @@ async function handle(req: NextRequest, parts: string[], method: Method) {
         userAgent: fwd.userAgent,
       });
       if (s.status !== 200 || !s.data.token) return reply(s.status === 200 ? 502 : s.status, s.data);
-      return reply(200, { url: `${appOrigins(req).trade}/sso?token=${encodeURIComponent(s.data.token)}`, login, read_only: d.read_only, minutes: d.minutes });
+      const res = reply(200, { url: `${appOrigins(req).trade}/sso?token=${encodeURIComponent(s.data.token)}`, login, read_only: d.read_only, minutes: d.minutes });
+      res.headers.append("set-cookie", ssoBindCookie(req, s.data.token));
+      return res;
     }
   }
   if (method === "POST" && a === "bulk" && parts.length === 1) {

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { IS_DEMO } from "@aetherismarkets/mock/mode";
+import { ssoBindCookie } from "@aetherismarkets/ui/sso-bind";
 import { TERMINAL_BASE, engine, sessionUser } from "@/lib/trading";
 import { viewerHasAccount } from "@/lib/viewer";
 import { SESSION_COOKIE } from "@/lib/gateway";
@@ -84,5 +85,8 @@ export async function GET(req: NextRequest) {
     return redirect(new URL(`/accounts/${login}?trade=blocked`, req.url));
   }
   out.set("sso", sso.data.token);
-  return redirect(terminalUrl(out));
+  const res = redirect(terminalUrl(out));
+  // the terminal redeems the token only in the browser that asked for it
+  res.headers.append("set-cookie", ssoBindCookie(req, sso.data.token));
+  return res;
 }

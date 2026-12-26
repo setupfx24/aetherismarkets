@@ -13,6 +13,7 @@
     "./logo": "./src/shell/logo.tsx",
     "./primitives": "./src/components/primitives.tsx",
     "./swr-cache": "./src/lib/swr-cache.ts",
+    "./sso-bind": "./src/lib/sso-bind.ts",
     "./table-pdf": "./src/lib/table-pdf.ts",
     "./table-xlsx": "./src/lib/table-xlsx.ts",
     "./illustration": "./src/components/illustration.tsx",

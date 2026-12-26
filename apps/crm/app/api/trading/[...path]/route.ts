@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { ssoBindCookie } from "@aetherismarkets/ui/sso-bind";
 import { SESSION_COOKIE, consumeStepup, stepupTokenOf, type GatewayUser, type StepupAction } from "@/lib/gateway";
 import { TERMINAL_BASE, clientAccount, clientDeal, clientOrder, clientPosition, engine, sameOrigin, sessionUser } from "@/lib/trading";
 import { viewerHasAccount } from "@/lib/viewer";
@@ -333,7 +334,9 @@ export async function POST(req: NextRequest, { params }: Ctx) {
     case "sso": {
       const r = await engine<{ token?: string; expiresAt?: string }>(`/v1/accounts/${login}/sso`, { user, req, body: {} });
       if (r.status !== 200 || !r.data.token) return reply(r.status === 200 ? 502 : r.status, r.data);
-      return reply(200, { url: `${TERMINAL_BASE}/?sso=${encodeURIComponent(r.data.token)}`, expiresAt: r.data.expiresAt });
+      const res = reply(200, { url: `${TERMINAL_BASE}/?sso=${encodeURIComponent(r.data.token)}`, expiresAt: r.data.expiresAt });
+      res.headers.append("set-cookie", ssoBindCookie(req, r.data.token));
+      return res;
     }
   }
   return error(404, "not_found", "Not found.");
