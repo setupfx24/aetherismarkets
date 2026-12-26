@@ -101,6 +101,14 @@ export function clientIp(h: Headers): string {
 /** Only same-app relative paths are allowed as post-login redirects. */
 export function safeNext(next: string | null | undefined, fallback = "/"): string {
   if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\") || next.startsWith("/api/")) return fallback;
+  // browsers drop tabs/newlines and read "\\" as "/" ("/\t/evil.com" is //evil.com): refuse them, then make sure
+  // the path really stays on this origin
+  if (/[\u0000-\u001f\u007f\\]/.test(next)) return fallback;
+  try {
+    if (new URL(next, "https://same.invalid").origin !== "https://same.invalid") return fallback;
+  } catch {
+    return fallback;
+  }
   return next;
 }
 

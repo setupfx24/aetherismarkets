@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { TERMINAL_BASE, engine, sessionUser } from "@/lib/trading";
 import { viewerHasAccount } from "@/lib/viewer";
+import { SESSION_COOKIE } from "@/lib/gateway";
 
 // One-click entry to Aetheris Trader. The trading room has no login of its own: every Trade button and every
 // link into the terminal comes through here.
@@ -47,6 +48,11 @@ export async function GET(req: NextRequest) {
     if (want && LOGIN_RE.test(want)) out.set("account", want);
     return redirect(terminalUrl(out));
   }
+
+  // "Log in as client" sessions (staff, read-only `i.` or full `s.`) can look but must not get an unmarked client
+  // session in the trading room, where every trade would be booked as the client's own
+  const raw = req.cookies.get(SESSION_COOKIE)?.value ?? "";
+  if (raw.startsWith("i.") || raw.startsWith("s.")) return redirect(new URL("/accounts?trade=staff", req.url));
 
   const user = await sessionUser(req);
   if (user === "unavailable") return redirect(new URL("/unavailable", req.url));

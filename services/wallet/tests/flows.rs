@@ -276,6 +276,14 @@ async fn deposits_verify_confirm_and_credit() {
     assert_eq!(v["deposit"]["from_address"], CLIENT_TRON);
     t.tron.set_head(1019);
     watcher::tick(&t.st).await.unwrap();
+    // the first deposit from a sender address is reviewed: the shared receiving address can't tell clients
+    // apart, so anyone could have submitted this hash
+    let (_, v) = t.staff("GET", &format!("/v1/admin/deposits/{dep_id}"), None).await;
+    assert_eq!(v["deposit"]["status"], "review", "{v}");
+    assert!(v["deposit"]["review_reason"].as_str().unwrap().contains("First deposit from this sender address"), "{v}");
+    assert_eq!(t.balance(7).await.0, "0");
+    let (s, v) = t.staff("POST", &format!("/v1/admin/deposits/{dep_id}/assign"), Some(json!({"user_id": 7, "reason": "Client showed the sending wallet"}))).await;
+    assert_eq!(s, 200, "{v}");
     let (_, v) = t.get(&format!("/v1/deposits/{dep_id}?user_id=7")).await;
     assert_eq!(v["deposit"]["status"], "credited", "{v}");
     assert_eq!(t.balance(7).await.0, "50");
@@ -291,6 +299,31 @@ async fn deposits_verify_confirm_and_credit() {
     let (_, v) = t.post("/v1/deposits/intents", json!({"user_id": 8, "chain": "tron", "amount": "50"})).await;
     let (s, v) = t.post("/v1/deposits/submit", json!({"user_id": 8, "intent_id": v["intent"]["id"], "tx_hash": h1})).await;
     assert_eq!((s, v["error"]["code"].as_str()), (409, Some("tx_already_used")));
+
+    // a later deposit from the same, now known, sender is credited automatically
+    let (_, v) = t.post("/v1/deposits/intents", json!({"user_id": 7, "chain": "tron", "amount": "40"})).await;
+    let h6 = hash(6);
+    t.tron.put(&h6, usdt_tx(ChainId::Tron, CLIENT_TRON, TRON_ADDR, "40", 1015));
+    let (s, v) = t.post("/v1/deposits/submit", json!({"user_id": 7, "intent_id": v["intent"]["id"], "tx_hash": h6})).await;
+    assert_eq!(s, 200, "{v}");
+    let known_dep = v["deposit"]["id"].as_i64().unwrap();
+    t.tron.set_head(1040);
+    watcher::tick(&t.st).await.unwrap();
+    let (_, v) = t.get(&format!("/v1/deposits/{known_dep}?user_id=7")).await;
+    assert_eq!(v["deposit"]["status"], "credited", "{v}");
+    assert_eq!(t.balance(7).await.0, "90");
+    // someone else claiming a stranger's transfer with the right amount lands in review, not in their wallet
+    let (_, v) = t.post("/v1/deposits/intents", json!({"user_id": 8, "chain": "tron", "amount": "30"})).await;
+    let h7 = hash(7);
+    t.tron.put(&h7, usdt_tx(ChainId::Tron, "TVictimVictimVictimVictimVictim1234", TRON_ADDR, "30", 1035));
+    let (s, v) = t.post("/v1/deposits/submit", json!({"user_id": 8, "intent_id": v["intent"]["id"], "tx_hash": h7})).await;
+    assert_eq!(s, 200, "{v}");
+    let stolen = v["deposit"]["id"].as_i64().unwrap();
+    t.tron.set_head(1060);
+    watcher::tick(&t.st).await.unwrap();
+    let (_, v) = t.get(&format!("/v1/deposits/{stolen}")).await;
+    assert_eq!(v["deposit"]["status"], "review", "{v}");
+    assert_eq!(t.balance(8).await.0, "0");
 
     // BSC: amount differs from the intent → review → staff approve → credited
     let (_, v) = t.post("/v1/deposits/intents", json!({"user_id": 7, "chain": "bsc", "amount": "25"})).await;
@@ -308,7 +341,7 @@ async fn deposits_verify_confirm_and_credit() {
     let (s, v) = t.staff("POST", &format!("/v1/admin/deposits/{bsc_dep}/assign"), Some(json!({"user_id": 7, "reason": "Client confirmed the amount"}))).await;
     assert_eq!(s, 200, "{v}");
     assert_eq!(v["deposit"]["status"], "credited");
-    assert_eq!(t.balance(7).await.0, "74.999999", "BEP20 amount truncated to 6 decimals");
+    assert_eq!(t.balance(7).await.0, "114.999999", "BEP20 amount truncated to 6 decimals");
     // the first deposit stays the first one
     assert_eq!(funded(7).await, (true, first));
 
@@ -324,14 +357,14 @@ async fn deposits_verify_confirm_and_credit() {
             v["deposited"].as_str().unwrap().to_string()
         }
     };
-    // 50 on chain + 24.999999 credited after the staff assigned the BEP20 payment
-    assert_eq!(deposited(None).await, "74.999999");
+    // 50 + 40 on chain + 24.999999 credited after the staff assigned the BEP20 payment
+    assert_eq!(deposited(None).await, "114.999999");
     // money coming back from a trading account, an IB payout and a staff credit are all credits to the same
     // balance, and none of them is a deposit
     t.credit(7, "500", "not-a-deposit-ib").await;
     let (s, v) = t.post("/v1/wallets/transfers", json!({"idempotency_key": "nd-2", "user_id": 7, "currency": "USDT", "amount": "250", "direction": "credit", "kind": "refund"})).await;
     assert_eq!(s, 200, "{v}");
-    assert_eq!(deposited(None).await, "74.999999", "an IB payout and a refund are not deposits");
+    assert_eq!(deposited(None).await, "114.999999", "an IB payout and a refund are not deposits");
     // and `since` is honoured, so an offer can ask what was paid in after it was claimed
     assert_eq!(deposited(Some("2099-01-01T00:00:00Z")).await, "0");
 

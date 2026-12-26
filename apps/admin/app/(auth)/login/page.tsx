@@ -66,7 +66,12 @@ async function post<T>(action: string, body: unknown): Promise<{ ok: true; data:
 
 function nextPath(): string {
   const n = new URLSearchParams(window.location.search).get("next");
-  return n && n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/\\") && !n.startsWith("/api/") ? n : "/";
+  if (!n || !n.startsWith("/") || n.startsWith("//") || n.startsWith("/\\") || n.startsWith("/api/") || /[\u0000-\u001f\u007f\\]/.test(n)) return "/";
+  try {
+    return new URL(n, window.location.origin).origin === window.location.origin ? n : "/";
+  } catch {
+    return "/";
+  }
 }
 
 function FormError({ children }: { children?: React.ReactNode }) {

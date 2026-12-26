@@ -117,5 +117,10 @@ export async function authGet<T = Record<string, unknown>>(action: string): Prom
 export function nextPath(): string {
   if (typeof window === "undefined") return "/";
   const n = new URLSearchParams(window.location.search).get("next");
-  return n && n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/\\") && !n.startsWith("/api/") ? n : "/";
+  if (!n || !n.startsWith("/") || n.startsWith("//") || n.startsWith("/\\") || n.startsWith("/api/") || /[\u0000-\u001f\u007f\\]/.test(n)) return "/";
+  try {
+    return new URL(n, window.location.origin).origin === window.location.origin ? n : "/";
+  } catch {
+    return "/";
+  }
 }

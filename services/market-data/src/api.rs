@@ -342,9 +342,19 @@ struct StreamQ {
     group: Option<String>,
 }
 
-async fn stream(State(s): State<AppState>, Query(q): Query<StreamQ>, ws: WebSocketUpgrade) -> Response {
+/// Active (non-passive) symbols one public connection may ask the provider for. Passive subscriptions (the
+/// apps' full catalogue lists) only receive what already streams and are not limited.
+const PUBLIC_ACTIVE_SYMBOLS: usize = 300;
+
+async fn stream(State(s): State<AppState>, Query(q): Query<StreamQ>, headers: HeaderMap, ws: WebSocketUpgrade) -> Response {
     let group = q.group.unwrap_or_else(|| "raw".into());
-    ws.on_upgrade(move |socket| client(socket, s, group))
+    // nginx sets X-Real-IP / X-Forwarded-For on every request it proxies and this port is closed to the internet,
+    // so a connection without them comes from a service on this host (the trading engine). Only those may
+    // `hold` symbols: that tier outranks everything, and from a browser it could push the engine's own symbols
+    // off a limited provider plan.
+    let internal = !headers.contains_key("x-real-ip") && !headers.contains_key("x-forwarded-for");
+    let ws = if internal { ws } else { ws.max_message_size(256 * 1024).max_frame_size(256 * 1024) };
+    ws.on_upgrade(move |socket| client(socket, s, group, internal))
 }
 
 /// One quote frame. `t` = provider event time, `r` = when this service received it (both ms); `"d":1` = delayed
@@ -383,11 +393,13 @@ fn with_conversion(s: &AppState, symbol: &str) -> Vec<String> {
     v
 }
 
-async fn client(mut socket: WebSocket, s: AppState, group: String) {
+async fn client(mut socket: WebSocket, s: AppState, group: String, internal: bool) {
     let mut rx = s.market.tx.subscribe();
     // this connection's references on the provider stream, released however the connection ends
     let mut demand = ClientDemand::new(s.market.demand.clone(), s.market.demand_changed.clone());
     let mut syms: HashSet<String> = HashSet::new();
+    // symbols this connection asks the provider to stream (non-passive), capped for public connections
+    let mut active: usize = 0;
     let mut bars: HashSet<(String, Tf)> = HashSet::new();
     // depth-of-market subscriptions: levels per client; `feed_only` = provider depth only (relays)
     let mut depths: HashSet<String> = HashSet::new();
@@ -421,11 +433,16 @@ async fn client(mut socket: WebSocket, s: AppState, group: String) {
                             }
                             // passive: deliver what streams, ask for nothing; re-subscribing switches the mode
                             let watched = demand.holds(x, Tier::Watch);
+                            if !passive && !watched && !internal && active >= PUBLIC_ACTIVE_SYMBOLS {
+                                continue;
+                            }
                             if !passive && !watched {
+                                active += 1;
                                 for y in with_conversion(&s, x) {
                                     demand.add(&y, Tier::Watch);
                                 }
                             } else if passive && watched {
+                                active = active.saturating_sub(1);
                                 for y in with_conversion(&s, x) {
                                     demand.remove(&y, Tier::Watch);
                                 }
@@ -447,13 +464,14 @@ async fn client(mut socket: WebSocket, s: AppState, group: String) {
                         for x in v["symbols"].as_array().into_iter().flatten().filter_map(Value::as_str) {
                             syms.remove(x);
                             if demand.holds(x, Tier::Watch) {
+                                active = active.saturating_sub(1);
                                 for y in with_conversion(&s, x) {
                                     demand.remove(&y, Tier::Watch);
                                 }
                             }
                         }
                     }
-                    Some("hold") => {
+                    Some("hold") if internal => {
                         // the trading engine's positions and pending orders (+ conversion pairs): the whole set
                         let set: std::collections::BTreeSet<String> = v["symbols"].as_array().into_iter().flatten().filter_map(Value::as_str).filter(|x| s.market.cat.get(x).is_some()).map(str::to_string).collect();
                         demand.replace(Tier::Hold, &set);

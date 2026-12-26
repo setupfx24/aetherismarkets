@@ -117,7 +117,16 @@ impl T {
         self.tron.set_head(block + 25);
         let (s, v) = self.call("POST", "/v1/deposits/submit", Some(json!({"user_id": USER, "intent_id": intent, "tx_hash": h})), None).await;
         assert_eq!(s, 200, "{v}");
+        let id = v["deposit"]["id"].as_i64().unwrap();
         watcher::tick(&self.st).await.unwrap();
+        // the first deposit from a sender address waits for staff (ops/deposits.rs); later ones credit by themselves
+        let (_, v) = self.call("GET", &format!("/v1/admin/deposits/{id}"), None, Some("super_admin")).await;
+        if v["deposit"]["status"] == "review" {
+            let (s, v) = self.call("POST", &format!("/v1/admin/deposits/{id}/assign"), Some(json!({"user_id": USER, "reason": "sender checked"})), Some("super_admin")).await;
+            assert_eq!(s, 200, "{v}");
+            // the turnover sweep picks the credit up on its next round, as it does in the service
+            watcher::tick(&self.st).await.unwrap();
+        }
     }
 
     async fn summary(&self) -> Value {

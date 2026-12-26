@@ -530,9 +530,10 @@ impl FromRequestParts<AppState> for StaffCtx {
     }
 }
 
-/// The gateway client id, from `X-AetherisMarkets-User-Id` or `?user_id=`.
+/// The gateway client id, from `X-AetherisMarkets-User-Id` or `?user_id=`. The header (set by a BFF from the
+/// verified session) wins: a `user_id` passed through from a browser must never pick someone else's accounts.
 pub fn user_id(parts_user: Option<String>, query_user: Option<i64>) -> ApiResult<i64> {
-    query_user.or_else(|| parts_user.and_then(|v| v.parse().ok())).ok_or(ApiError::Validation { field: "user_id", message: "user_id is required".into() })
+    parts_user.and_then(|v| v.parse().ok()).or(query_user).ok_or(ApiError::Validation { field: "user_id", message: "user_id is required".into() })
 }
 
 pub fn ok(v: Value) -> Json<Value> {

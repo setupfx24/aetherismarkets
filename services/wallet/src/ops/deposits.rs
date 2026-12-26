@@ -365,6 +365,22 @@ pub async fn process(st: &AppState, id: i64) -> anyhow::Result<()> {
         if let Some(o) = other {
             reasons.push(format!("The sender address was used by another client (#{o})"));
         }
+        // Every client pays into the same receiving address, so a transfer carries nothing that ties it to a
+        // client: anyone watching the address could submit a stranger's tx hash (or claim an unmatched scanner
+        // record) with a matching amount. The first credit from a sender address to a client is therefore
+        // reviewed by staff; later deposits from an address already credited to this client stay automatic.
+        let known_sender: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM deposits WHERE tenant_id = $1 AND chain = $2 AND from_address = $3 AND user_id = $4 AND status = 'credited')",
+        )
+        .bind(tenant_id)
+        .bind(chain.as_str())
+        .bind(&first.from)
+        .bind(user_id)
+        .fetch_one(&st.pool)
+        .await?;
+        if !known_sender {
+            reasons.push("First deposit from this sender address: check that the client owns it".into());
+        }
         if let Some(c) = &cfg
             && amount < c.min_deposit
         {
