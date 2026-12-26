@@ -4,56 +4,53 @@ import './styles.css';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarketsGrid } from './components/MarketsGrid';
-import { Rewards } from './components/Rewards';
 import { PlatformShowcase } from './components/PlatformShowcase';
-import { Stats } from './components/Stats';
-import { TraderPaths } from './components/TraderPaths';
-import { JoinPanel } from './components/JoinPanel';
 import { Pourquoi } from './components/Pourquoi';
+import { TraderPaths } from './components/TraderPaths';
+import { Stats } from './components/Stats';
+import { JoinPanel } from './components/JoinPanel';
+import { StartCta } from './components/CtaFooter';
 import { Faq } from './components/Faq';
-import { CtaFooter } from './components/CtaFooter';
+import Footer from '@/landing/components/Footer';
 
 /**
  * Public marketing home.
  *
- * Section order follows the reference layout (2026-09-02):
+ * Section order follows the dark reference layout (2026-12-21):
  *
- *   1. Hero            headline, CTA pair, reserved product shot
- *   2. Ticker          live market strip (rendered inside <Hero />)
- *   3. MarketsGrid     3×2 market tiles + CTA pair
- *   4. Rewards         two image-led offer cards + CTA pair
- *   5. PlatformShowcase  screenshot left, ticked capability list right
- *   6. Stats           tinted rounded trust panel
- *   7. TraderPaths     "everything you need", split by audience
- *   8. JoinPanel       numbered signup steps + portrait image
- *   9. CtaFooter       closing CTA band + black footer
- *
- * `Pourquoi` (why-choose-us) and `Faq` have no counterpart in the
- * reference, which runs straight from the join panel to the footer. They
- * are kept — the copy is live content — and placed after the reference's
- * own flow so the sequence above still reads as designed. The testimonial
- * marquee that sat between them was removed on request (2026-09-02).
- *
- * `LiveChartSection` moved off the homepage to /markets, where the
- * instrument directory belongs; the reference puts a market ticker here,
- * not a full charting widget.
+ *   1. Hero              headline, CTA + text link, 3D product shot that
+ *                        flattens on scroll, trust points, live ticker
+ *   2. MarketsGrid       capabilities as stacked, pinned photo cards with
+ *                        floating glass panels ("trading modes")
+ *   3. PlatformShowcase  phone over rising columns + web / mobile device
+ *                        cards ("discover" + "trade on any device")
+ *   4. Pourquoi          benefits bento incl. the white-label offer
+ *                        ("why traders prefer")
+ *   5. TraderPaths       brokers / prop firms audience cards
+ *   6. Stats             giant chrome "2010" in a teal spotlight with the
+ *                        company facts as pills ("years of excellence")
+ *   7. JoinPanel         the three delivery steps as stacked cards
+ *                        ("knowledge base")
+ *   8. StartCta          giant gradient call to action
+ *   9. Faq               two-column FAQ
+ *  10. Footer            shared site footer
  */
 export default function BrandHomePage() {
   return (
-    <div className="brand-home">
+    <div className="brand-home ae-canvas">
       <Navbar />
       <main>
         <Hero />
         <MarketsGrid />
-        <Rewards />
         <PlatformShowcase />
-        <Stats />
-        <TraderPaths />
-        <JoinPanel />
         <Pourquoi />
+        <TraderPaths />
+        <Stats />
+        <JoinPanel />
+        <StartCta />
         <Faq />
-        <CtaFooter />
       </main>
+      <Footer />
     </div>
   );
 }

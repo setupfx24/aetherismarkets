@@ -176,7 +176,7 @@ function MediaCard({ title, body, href, image, sizes }: Card & { sizes: string }
         style={{ aspectRatio: '16 / 9', borderRadius: 'var(--mk-radius)' }}
       >
         {/* Decorative — the heading right below carries the meaning. */}
-        <Image src={image} alt="" aria-hidden fill sizes={sizes} className="object-cover" />
+        <Image src={image} alt="" aria-hidden fill sizes={sizes} className="object-cover mk-photo-tone" />
       </div>
       <h3 className="mk-h3">{title}</h3>
       <p className="mk-body" style={{ fontSize: 'var(--mk-text-sm)' }}>{body}</p>
@@ -233,10 +233,10 @@ export default function MarketsPage() {
         primary={{ label: 'Book a demo', href: SIGNUP_HREF }}
         secondary={{ label: 'View platforms', href: DEMO_HREF }}
         image={{
-          src: '/images/web img.png',
-          alt: 'The trading platform open on a laptop, showing the watchlist and an order ticket',
-          width: 1536,
-          height: 900,
+          src: '/images/aetheris/terminal-desktop.webp',
+          alt: 'The trading platform showing the watchlist, a live chart and open positions',
+          width: 2400,
+          height: 1440,
           priority: true,
         }}
       >
@@ -301,7 +301,7 @@ export default function MarketsPage() {
               aria-hidden
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover mk-photo-tone"
             />
           </div>
 

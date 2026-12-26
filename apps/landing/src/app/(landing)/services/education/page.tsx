@@ -50,7 +50,7 @@ export default function EducationPage() {
                   className="self-start rounded-full px-2.5 py-1 font-bold uppercase"
                   style={{
                     background: 'var(--mk-accent)',
-                    color: '#fff',
+                    color: 'var(--mk-on-accent)',
                     fontSize: '10px',
                     letterSpacing: '0.12em',
                   }}

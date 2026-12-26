@@ -30,13 +30,13 @@ const PLATFORMS = [
     name: 'Web platform',
     href: '/platforms/web',
     body: 'The full trading platform in any modern browser. Nothing to install and nothing to update.',
-    image: '/images/web img.png',
+    image: '/images/aetheris/terminal-desktop.webp',
   },
   {
     name: 'Mobile trading',
     href: '/download',
     body: 'Installs to the phone home screen and reaches the same account, with positions and watchlists in sync.',
-    image: '/images/mobile img.png',
+    image: '/images/aetheris/mobile-pair.webp',
   },
 ];
 
@@ -53,7 +53,7 @@ const FEATURE_TABS: { label: string; lead: string; points: string[]; image: stri
       'Server-side candle aggregation, so charts match the fills',
       'Full instrument directory across forex, indices, metals and crypto',
     ],
-    image: '/images/hero banner 4.png',
+    image: '/images/aetheris/terminal-desktop.webp',
   },
   {
     label: 'Orders and alerts',
@@ -75,7 +75,7 @@ const FEATURE_TABS: { label: string; lead: string; points: string[]; image: stri
       'Demo accounts funded with a virtual balance',
       'Instant transfers between a client’s own accounts',
     ],
-    image: '/images/features3.png',
+    image: '/images/aetheris/client-area.webp',
   },
 ];
 
@@ -155,10 +155,10 @@ export default function AccountTypesPage() {
         primary={{ label: 'Book a demo', href: '/company/contact' }}
         secondary={{ label: 'View platforms', href: '/platforms/web' }}
         image={{
-          src: '/images/trading page banner.png',
-          alt: 'Aetheris Markets brand banner',
+          src: '/images/aetheris/terminal-desktop.webp',
+          alt: 'The Aetheris Markets trading terminal: chart, watchlist and open positions',
           width: 2400,
-          height: 1000,
+          height: 1440,
           priority: true,
         }}
       />
@@ -183,7 +183,7 @@ export default function AccountTypesPage() {
                   aria-hidden
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -229,9 +229,9 @@ export default function AccountTypesPage() {
                 className="mk-btn"
                 style={
                   isActive
-                    ? { background: 'var(--mk-ink)', color: '#fff' }
+                    ? { background: 'var(--mk-grad)', color: 'var(--mk-on-accent)' }
                     : {
-                        background: '#fff',
+                        background: 'var(--mk-surface-2)',
                         color: 'var(--mk-text-muted)',
                         border: '1px solid var(--mk-line-strong)',
                       }
@@ -272,7 +272,7 @@ export default function AccountTypesPage() {
               aria-hidden
               fill
               sizes="(max-width: 1200px) 100vw, 1140px"
-              className="object-cover"
+              className={active.image.startsWith('/images/aetheris/') ? 'object-cover object-top' : 'object-cover mk-photo-tone'}
             />
           </div>
         </div>
@@ -303,7 +303,7 @@ export default function AccountTypesPage() {
               aria-hidden
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover mk-photo-tone"
             />
           </div>
         </div>

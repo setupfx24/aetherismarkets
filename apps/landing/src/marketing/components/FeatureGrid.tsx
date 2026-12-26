@@ -40,7 +40,7 @@ export function FeatureGrid({
   return (
     <div className={clsx('grid grid-cols-1 gap-5', cols, className)}>
       {items.map(({ icon: Icon, title, body, mediaLabel }) => (
-        <article key={title} className="mk-card mk-card--hover flex flex-col gap-4">
+        <article key={title} className="mk-card mk-card--hover flex flex-col gap-5">
           {media ? (
             <div className={clsx('mk-media', `mk-media--ratio-${mediaRatio}`)}>
               {mediaLabel ?? title}
@@ -48,10 +48,14 @@ export function FeatureGrid({
           ) : (
             Icon && (
               <span
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg"
-                style={{ background: 'var(--mk-accent-soft)', color: 'var(--mk-accent)' }}
+                className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
+                style={{
+                  background: 'linear-gradient(180deg, #262626 0%, #141414 100%)',
+                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12), 0 10px 20px -8px rgba(0,0,0,0.9)',
+                  color: 'var(--mk-accent)',
+                }}
               >
-                <Icon size={20} />
+                <Icon size={21} style={{ filter: 'drop-shadow(0 0 6px rgba(52,178,176,0.55))' }} />
               </span>
             )
           )}

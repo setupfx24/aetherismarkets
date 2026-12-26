@@ -1,165 +1,200 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useRef, type PointerEvent } from 'react';
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ChevronRight, Cpu, Headphones, Zap } from 'lucide-react';
 import { LiveTickerBar } from './LiveTickerBar';
 import { HERO, HERO_TRUST_PILLS, SIGNUP_HREF } from '../data';
 import { BRAND_NAME } from '@/lib/brand';
 
-/** Shared entrance transition; the global reduced-motion guard in
- *  marketing/tokens.css neutralises it for users who ask for that. */
 const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 14 },
-  animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+  initial: { opacity: 0, y: 18, filter: 'blur(6px)' },
+  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+  transition: { delay, duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
 });
 
+/** Icons for the three trust points, in the order HERO_TRUST_PILLS lists them. */
+const TRUST_ICONS = [Cpu, Zap, Headphones];
+const TRUST_GEMS = ['', 'ae-gem--mint', 'ae-gem--graphite'];
+
+/** Stacked slabs behind the screen, 2.5px apart: a solid ~35px device body. */
+const DEPTH_LAYERS = 14;
+const LAYER_GAP = 2.5;
+const LAYER_BG = Array.from({ length: DEPTH_LAYERS }, (_, i) => {
+  const l = 25 - i * 1.1; // lit at the front edge, darker toward the back
+  return `linear-gradient(180deg, hsl(178 9% ${l}%) 0%, hsl(180 7% ${Math.max(l - 12, 4)}%) 100%)`;
+});
+
+/** Splits the headline so its closing phrase can carry the accent. */
+function splitHeadline(text: string): [string, string] {
+  const marker = ' for ';
+  const i = text.indexOf(marker);
+  return i === -1 ? [text, ''] : [text.slice(0, i + marker.length), text.slice(i + marker.length)];
+}
+
 export function Hero() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  // The product shot starts tipped far back in space and eases up as it
+  // scrolls into view, but keeps a resting tilt so it always reads as a
+  // physical screen rather than a flat picture.
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ['start end', 'start 0.18'] });
+  const scrollTilt = useTransform(scrollYProgress, [0, 1], reduce ? [10, 10] : [34, 10]);
+  const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0.86, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [40, 0]);
+  const glow = useTransform(scrollYProgress, [0, 1], [0.25, 0.75]);
+
+  // Mouse tilt: the device turns toward the pointer, and a soft glare
+  // slides across the glass with it.
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const spring = { stiffness: 110, damping: 18, mass: 0.6 };
+  const sx = useSpring(px, spring);
+  const sy = useSpring(py, spring);
+  const rotateY = useTransform(sx, [-0.5, 0.5], [-12, 12]);
+  const tiltX = useTransform(sy, [-0.5, 0.5], [6, -6]);
+  const rotateX = useTransform([scrollTilt, tiltX], ([a, b]) => (a as number) + (b as number));
+  const glareX = useTransform(sx, [-0.5, 0.5], ['15%', '85%']);
+  const glareY = useTransform(sy, [-0.5, 0.5], ['5%', '60%']);
+  const glare = useMotionTemplate`radial-gradient(55% 45% at ${glareX} ${glareY}, rgba(255,255,255,0.09), rgba(255,255,255,0) 70%)`;
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width - 0.5);
+    py.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onPointerLeave = () => {
+    px.set(0);
+    py.set(0);
+  };
+
+  const [lead, accent] = splitHeadline(HERO.headline);
+
   return (
-    <section className="relative overflow-hidden">
-      {/* The old skin layered a coral bloom and a hairline grid behind the
-          headline to keep a black canvas from going dead. On white both
-          read as printing artefacts, so the backdrop is now a single very
-          faint neutral wash that just stops the fold from being flat. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, var(--mk-bg-raised) 0%, var(--mk-bg) 62%)',
-        }}
-      />
+    // The hero stays pure black on the grey home canvas; its own fades
+    // (product shot) resolve to black through --ae-page.
+    <section className="relative overflow-hidden" style={{ background: '#000', ['--ae-page' as string]: '#000' }}>
+      {/* Background art: top of the hero at its own height, faded out below. */}
+      <div aria-hidden className="ae-hero-bg">
+        <Image src="/images/aetheris/hero_img1.png" alt="" fill priority quality={85} sizes="100vw" className="object-cover object-top" />
+      </div>
 
       <div
-        className="mk-container relative flex flex-col items-center text-center"
+        className="mk-container relative z-10 flex flex-col items-center text-center"
         style={{
-          /* Clears the fixed 64px header with room to breathe underneath.
-             Trimmed by 2.25rem when the 36px black utility strip above the
-             nav was removed, so the gap under the header is unchanged. */
-          paddingTop: 'clamp(6.25rem, 4.25rem + 8vw, 9.75rem)',
-          paddingBottom: 'var(--mk-space-8)',
+          paddingTop: 'clamp(7rem, 5rem + 4vw, 8.5rem)',
           gap: 'var(--mk-space-5)',
         }}
       >
-        <motion.span {...rise(0.05)} className="mk-kicker">
-          <span className="relative inline-flex items-center justify-center" aria-hidden>
-            <span
-              className="absolute size-1.5 rounded-full animate-ping opacity-75"
-              style={{ background: 'var(--mk-accent)' }}
-            />
-            <span className="relative size-1.5 rounded-full" style={{ background: 'var(--mk-accent)' }} />
-          </span>
-          {HERO.pill}
-        </motion.span>
-
-        {/* No measure cap here on purpose — a 17ch limit broke the
-            headline across two lines on desktop. At the clamped display
-            size the line fits the container down to roughly 500px, then
-            wraps on its own for phones. */}
+        {/* Two lines from sm up: "Trading platforms built for" / "brokers and prop firms".
+            On phones the break is dropped and the headline wraps naturally. */}
         <motion.h1 {...rise(0.12)} className="mk-display">
-          {HERO.headline}
+          {lead}
+          {accent && (
+            <>
+              <br className="hidden sm:inline" />
+              <span className="mk-accent-text">{accent}</span>
+            </>
+          )}
         </motion.h1>
 
-        <motion.p {...rise(0.2)} className="mk-lead" style={{ maxWidth: '56ch' }}>
+        <motion.p {...rise(0.2)} className="mk-lead" style={{ maxWidth: '54ch' }}>
           {HERO.sub}
         </motion.p>
 
-        <motion.div
-          {...rise(0.28)}
-          className="flex flex-wrap items-center justify-center"
-          style={{ gap: 'var(--mk-space-3)', paddingTop: 'var(--mk-space-2)' }}
-        >
+        <motion.div {...rise(0.28)} className="flex flex-col items-center" style={{ gap: 'var(--mk-space-4)', paddingTop: 'var(--mk-space-2)' }}>
           <Link href={SIGNUP_HREF} className="mk-btn mk-btn--primary mk-btn--lg">
             {HERO.ctaPrimary}
-            <ArrowUpRight size={16} />
           </Link>
-          <Link href={HERO.ctaSecondaryHref} className="mk-btn mk-btn--ghost mk-btn--lg">
+          <Link href={HERO.ctaSecondaryHref} className="mk-link" style={{ fontSize: 'var(--mk-text-body)' }}>
             {HERO.ctaSecondary}
+            <ChevronRight size={17} />
           </Link>
         </motion.div>
       </div>
 
-      {/* Product shot — the fold's anchor, sitting directly under the CTAs.
-          Two deliberate departures from the placeholder it replaced: it is
-          rendered at the asset's own 2.04:1 ratio rather than forced into a
-          21:9 box (the artwork has hard-edged white and black regions, so
-          any crop would slice through them), and it runs wider than
-          .mk-container's 1200px measure on its own 1440px bound, keeping
-          just the page gutter either side. */}
+      {/* Product shot as a 3D device — pulled up so its top edge already shows
+          in the first screen. The fade wrapper carries the perspective, so its
+          opacity never flattens the 3D body inside it. */}
       <div
-        className="relative mx-auto w-full"
-        style={{
-          maxWidth: '1440px',
-          paddingInline: 'var(--mk-gutter)',
-          paddingBottom: 'var(--mk-space-8)',
-        }}
+        ref={stageRef}
+        onPointerMove={onPointerMove}
+        onPointerLeave={onPointerLeave}
+        className="ae-stage relative mx-auto w-full"
+        style={{ maxWidth: '1240px', paddingInline: 'var(--mk-gutter)', marginTop: 'clamp(0.75rem, 0.25rem + 1vw, 1.25rem)' }}
       >
+        <motion.div aria-hidden className="ae-spot" style={{ top: '-12%', width: '70%', height: '70%', opacity: glow }} />
         <motion.div
-          {...rise(0.44)}
-          className="overflow-hidden"
-          /* Scales with the viewport so the corners stay proportional to
-             the frame instead of flattening out as it grows. */
-          style={{ borderRadius: 'clamp(16px, 1.6vw, 28px)' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="ae-stage-view"
         >
-          <Image
-            src="/images/home banner 2fix.png"
-            alt={`${BRAND_NAME} trading platform shown on mobile`}
-            width={1791}
-            height={878}
-            /* Above the fold, so it is the LCP candidate — preload it
-               rather than letting it lazy-load. */
-            priority
-            sizes="(max-width: 1440px) 100vw, 1360px"
-            className="h-auto w-full"
-          />
+          <motion.div style={{ rotateX, rotateY, scale, y, transformOrigin: '50% 0%' }} className="ae-device">
+            <div className="ae-sway">
+              {LAYER_BG.map((background, i) => (
+                <span
+                  key={i}
+                  aria-hidden
+                  className={`ae-device-layer${i === DEPTH_LAYERS - 1 ? ' ae-device-layer--back' : ''}`}
+                  style={{ background, transform: `translateZ(${-(i + 1) * LAYER_GAP}px)` }}
+                />
+              ))}
+              <div className="ae-screen">
+                <div className="ae-screen-inner">
+                  <Image
+                    src="/images/aetheris/terminal-desktop.webp"
+                    alt={`The ${BRAND_NAME} trading terminal: live chart, instrument list, open positions and account summary`}
+                    width={2400}
+                    height={1440}
+                    priority
+                    sizes="(max-width: 1240px) 100vw, 1200px"
+                    className="h-auto w-full"
+                  />
+                  <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: glare }} />
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </motion.div>
+        {/* fade the bottom of the shot into the page */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3" style={{ background: 'linear-gradient(180deg, transparent 0%, var(--ae-page, #000) 92%)' }} />
       </div>
 
-      {/* What we are, in three lines — no numbers, no unverifiable claims. */}
-      {/* A full --mk-section-y here stacked on top of the ticker strip AND
-          the next section's own section-y, leaving ~330px of dead band
-          under the trust pills. The ticker is a full-bleed divider in its
-          own right, so the hero only needs to clear it. */}
-      <div className="mk-container relative" style={{ paddingBottom: 'var(--mk-space-7)' }}>
+      {/* What we are, in three lines. */}
+      <div className="mk-container relative z-10" style={{ marginTop: 'calc(-1 * clamp(2.5rem, 1rem + 6vw, 7rem))', paddingBottom: 'var(--mk-space-8)' }}>
         <motion.ul
-          {...rise(0.5)}
-          className="grid w-full grid-cols-1 gap-4 text-left sm:grid-cols-3"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="grid w-full grid-cols-1 gap-3 text-left sm:grid-cols-3"
         >
-          {HERO_TRUST_PILLS.map(({ icon, label, sub }) => (
-            <li
-              key={label}
-              className="mk-card mk-card--outline flex items-start"
-              style={{ gap: 'var(--mk-space-3)', padding: 'var(--mk-space-5)' }}
-            >
-              {/* Full-colour 3D marks, so no tinted plate behind them — that
-                  square only existed to give a monochrome line glyph a
-                  ground. Decorative: the label beside it carries the
-                  meaning, so the alt stays empty. */}
-              <Image
-                src={icon}
-                alt=""
-                aria-hidden
-                /* 128 rather than the rendered 56 so the mark stays crisp
-                   on 2x displays. */
-                width={128}
-                height={128}
-                className="h-14 w-14 shrink-0 object-contain"
-              />
-              <span className="min-w-0">
-                <span className="block font-bold" style={{ fontSize: 'var(--mk-text-sm)' }}>
-                  {label}
+          {HERO_TRUST_PILLS.map(({ label, sub }, i) => {
+            const Icon = TRUST_ICONS[i] ?? Cpu;
+            return (
+              <li key={label} className="ae-card flex items-center gap-4 p-5">
+                <span className={`ae-gem ${TRUST_GEMS[i] ?? ''}`} style={{ ['--gem-size' as string]: '52px' }} aria-hidden>
+                  <Icon size={22} strokeWidth={2.2} />
                 </span>
-                <span
-                  className="block"
-                  style={{ fontSize: 'var(--mk-text-xs)', color: 'var(--mk-text-faint)', marginTop: 2 }}
-                >
-                  {sub}
+                <span className="min-w-0">
+                  <span className="block text-[17px] font-medium tracking-[-0.01em] text-white">{label}</span>
+                  <span className="mt-0.5 block text-[14px] leading-snug text-white/55">{sub}</span>
                 </span>
-              </span>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </motion.ul>
       </div>
 
@@ -168,7 +203,6 @@ export function Hero() {
         trading platforms, back offices and risk engines for brokers and prop firms.
       </p>
 
-      {/* Real market data, straight from the TradingView tape. */}
       <LiveTickerBar />
     </section>
   );

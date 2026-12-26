@@ -248,7 +248,9 @@ export default function ContactPage() {
             src="https://www.google.com/maps?q=18+Young+Street+Edinburgh+EH2+4JB&output=embed"
             width="100%"
             height="360"
-            style={{ border: 0, display: 'block' }}
+            /* Google's embed has no dark mode: invert + hue-rotate turns the
+               light map into a dark one that keeps its road/water colours. */
+            style={{ border: 0, display: 'block', colorScheme: 'normal', filter: 'invert(0.9) hue-rotate(180deg) saturate(0.55) brightness(0.92)' }}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
@@ -522,7 +524,7 @@ export default function ContactPage() {
                       fontSize: 'var(--mk-text-sm)',
                       borderRadius: 'var(--mk-radius)',
                       background: msg.from === 'user' ? 'var(--mk-accent)' : 'var(--mk-surface-2)',
-                      color: msg.from === 'user' ? '#fff' : 'var(--mk-text)',
+                      color: msg.from === 'user' ? 'var(--mk-on-accent)' : 'var(--mk-text)',
                     }}
                   >
                     {msg.text}
@@ -554,7 +556,7 @@ export default function ContactPage() {
               <button
                 type="submit"
                 className="h-10 w-10 rounded-full flex items-center justify-center shrink-0"
-                style={{ background: 'var(--mk-accent)', color: '#fff' }}
+                style={{ background: 'var(--mk-accent)', color: 'var(--mk-on-accent)' }}
                 aria-label="Send"
               >
                 <Send className="h-4 w-4" />

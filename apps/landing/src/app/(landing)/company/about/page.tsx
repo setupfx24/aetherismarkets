@@ -170,7 +170,7 @@ export default function AboutUsPage() {
                     aria-hidden
                     fill
                     sizes="(max-width: 640px) 100vw, 33vw"
-                    className="object-cover"
+                    className="object-cover mk-photo-tone"
                   />
                 </div>
                 <div className="flex flex-col" style={{ gap: 'var(--mk-space-1)' }}>

@@ -25,7 +25,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   // Pinch-zoom intentionally allowed for WCAG 2.1.4 compliance.
-  themeColor: '#ffffff',
+  themeColor: '#000000',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -39,11 +39,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" translate="no" suppressHydrationWarning className={fontVariableClass}>
       <head>
         <meta name="google" content="notranslate" />
-        {/* The marketing site is light-only. Pinning the theme before first paint stops the flash of a
-            dark document for a visitor whose stored preference is dark. */}
+        {/* The marketing site is dark-only. Pinning the theme before first paint stops a flash of a
+            light document for a visitor whose stored preference is light. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var d=document.documentElement;d.setAttribute('data-theme','light');d.classList.add('theme-light');d.style.backgroundColor='#ffffff';d.style.color='#0A0A0A';}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.style.backgroundColor='#ffffff';document.documentElement.style.color='#0A0A0A';}})();`,
+            __html: `(function(){try{var d=document.documentElement;d.setAttribute('data-theme','dark');d.classList.add('theme-dark');d.style.backgroundColor='#000000';d.style.color='#ffffff';d.style.colorScheme='dark';}catch(e){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.backgroundColor='#000000';document.documentElement.style.color='#ffffff';}})();`,
           }}
         />
       </head>
