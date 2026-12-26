@@ -20,7 +20,8 @@ export async function GET(req: NextRequest) {
       if (v && /^[A-Z0-9._-]{2,20}$/.test(v)) to.searchParams.set(k, v);
     }
   } else to.pathname = "/login", to.searchParams.set("error", data.error?.code ?? "sso_failed");
-  const res = NextResponse.redirect(to, 303);
+  // a relative Location: behind nginx `req.nextUrl` is the internal https://localhost:3002, not the public host
+  const res = new NextResponse(null, { status: 303, headers: { location: `${to.pathname}${to.search}` } });
   for (const c of r.cookies.getAll()) res.cookies.set(c);
   res.headers.set("cache-control", "no-store");
   res.headers.set("referrer-policy", "no-referrer");

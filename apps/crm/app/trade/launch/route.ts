@@ -3,6 +3,7 @@ import { IS_DEMO } from "@aetherismarkets/mock/mode";
 import { ssoBindCookie } from "@aetherismarkets/ui/sso-bind";
 import { TERMINAL_BASE, engine, sessionUser } from "@/lib/trading";
 import { viewerHasAccount } from "@/lib/viewer";
+import { publicUrl } from "@/lib/tenant-host";
 import { SESSION_COOKIE } from "@/lib/gateway";
 
 // One-click entry to Aetheris Trader. The trading room has no login of its own: every Trade button and every
@@ -53,20 +54,20 @@ export async function GET(req: NextRequest) {
   // "Log in as client" sessions (staff, read-only `i.` or full `s.`) can look but must not get an unmarked client
   // session in the trading room, where every trade would be booked as the client's own
   const raw = req.cookies.get(SESSION_COOKIE)?.value ?? "";
-  if (raw.startsWith("i.") || raw.startsWith("s.")) return redirect(new URL("/accounts?trade=staff", req.url));
+  if (raw.startsWith("i.") || raw.startsWith("s.")) return redirect(publicUrl(req, "/accounts?trade=staff"));
 
   const user = await sessionUser(req);
-  if (user === "unavailable") return redirect(new URL("/unavailable", req.url));
+  if (user === "unavailable") return redirect(publicUrl(req, "/unavailable"));
   if (!user) {
     const next = `/trade/launch${req.nextUrl.search}`;
-    return redirect(new URL(`/login?next=${encodeURIComponent(next)}`, req.url));
+    return redirect(publicUrl(req, `/login?next=${encodeURIComponent(next)}`));
   }
 
   const [list, prefs] = await Promise.all([
     engine<{ accounts?: Acc[] }>("/v1/accounts", { user, req }),
     engine<{ defaultLogin?: unknown }>("/v1/accounts/prefs", { user, req }),
   ]);
-  if (list.status !== 200) return redirect(new URL("/unavailable", req.url));
+  if (list.status !== 200) return redirect(publicUrl(req, "/unavailable"));
   let accounts = (list.data.accounts ?? []).filter((a) => typeof a.login === "string" || typeof a.login === "number");
   if (user.viewer) accounts = accounts.filter((a) => viewerHasAccount(user.viewer!, String(a.login)));
   const active = accounts.filter((a) => a.status !== "archived" && a.status !== "closed");
@@ -76,13 +77,13 @@ export async function GET(req: NextRequest) {
     byLogin(prefs.status === 200 ? prefs.data.defaultLogin : null) ??
     active.find((a) => a.type === "live") ??
     active[0];
-  if (!pick) return redirect(new URL("/accounts/new?from=trade", req.url));
+  if (!pick) return redirect(publicUrl(req, "/accounts/new?from=trade"));
 
   const login = String(pick.login);
   const sso = await engine<{ token?: string }>(`/v1/accounts/${login}/sso`, { user, req, body: {} });
   if (sso.status !== 200 || !sso.data.token) {
     // login gate (account disabled, KYC hold…) or the engine is down: show the account page, which explains why
-    return redirect(new URL(`/accounts/${login}?trade=blocked`, req.url));
+    return redirect(publicUrl(req, `/accounts/${login}?trade=blocked`));
   }
   out.set("sso", sso.data.token);
   const res = redirect(terminalUrl(out));
