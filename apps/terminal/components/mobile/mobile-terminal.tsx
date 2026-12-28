@@ -216,8 +216,10 @@ function MChart() {
   const [vol, setVol] = React.useState(() => lotOf(T.ws, tab.symbol).toFixed(2));
   const v = Math.max(0.01, parseFloat(vol) || 0.01);
   const marketOpen = useMarketOpen(tab.symbol);
+  // no price, or a delayed snapshot: shown, never traded on
+  const blocked = q.missing ? t("desk.side.noPrice") : q.delayed ? t("desk.side.delayedTip") : undefined;
   const trade = (side: "buy" | "sell") => {
-    if (!marketOpen) return;
+    if (!marketOpen || blocked) return;
     if (T.guest) return void T.quickTrade(tab.symbol, side, v); // explains: no trading account yet
     if (T.ws.oneClick) T.quickTrade(tab.symbol, side, v);
     else T.openNewOrder({ symbol: tab.symbol, side, type: "market" });
@@ -243,15 +245,15 @@ function MChart() {
       </div>
       {!T.readOnly && (
         <div className="grid shrink-0 grid-cols-[1fr_110px_1fr] gap-1.5 border-t border-line bg-panel p-2">
-          <button onClick={() => trade("sell")} disabled={!marketOpen} title={T.guest ? t("trader.guest.title") : undefined} className={cn("rounded-[8px] bg-down px-2 py-1.5 text-left text-white disabled:bg-surface-3 disabled:text-fg-3 [&:disabled_span]:!text-fg-3", T.guest && "border border-down/40 bg-down/15 text-down")}>
+          <button onClick={() => trade("sell")} disabled={!marketOpen || !!blocked} title={blocked ? blocked : T.guest ? t("trader.guest.title") : undefined} className={cn("rounded-[8px] bg-down px-2 py-1.5 text-left text-white disabled:bg-surface-3 disabled:text-fg-3 [&:disabled_span]:!text-fg-3", T.guest && "border border-down/40 bg-down/15 text-down")}>
             <div className="text-[9.5px] font-semibold uppercase tracking-[0.1em] opacity-85">{t("common.sell")}</div>
             <PriceText symbol={tab.symbol} value={q.bid} dir={q.dir} className={cn("text-[15px]", !T.guest && "[&_span]:!text-white")} />
           </button>
           <div className="flex flex-col justify-center gap-1">
             <Stepper ariaLabel={t("trader.mobile.volume")} value={vol} onChange={setVol} step={0.01} min={0.01} decimals={2} className="h-8" />
-            <div className={cn("text-center font-mono text-[9.5px]", marketOpen ? "text-fg-3" : "text-warn")}>{!marketOpen ? t("trader.mobile.marketClosed") : T.guest ? t("trader.mobile.needsAccount") : T.ws.oneClick ? t("trader.mobile.oneClick") : t("trader.mobile.confirm")}</div>
+            <div className={cn("text-center font-mono text-[9.5px]", marketOpen && !blocked ? "text-fg-3" : "text-warn")}>{!marketOpen ? t("trader.mobile.marketClosed") : q.missing ? "—" : blocked ? t("desk.side.delayed") : T.guest ? t("trader.mobile.needsAccount") : T.ws.oneClick ? t("trader.mobile.oneClick") : t("trader.mobile.confirm")}</div>
           </div>
-          <button onClick={() => trade("buy")} disabled={!marketOpen} title={T.guest ? t("trader.guest.title") : undefined} className={cn("rounded-[8px] bg-[color-mix(in_oklab,var(--t-buy)_84%,black)] px-2 py-1.5 text-right text-white disabled:bg-surface-3 disabled:text-fg-3 [&:disabled_span]:!text-fg-3", T.guest && "border border-buy/40 bg-buy/15 text-buy")}>
+          <button onClick={() => trade("buy")} disabled={!marketOpen || !!blocked} title={blocked ? blocked : T.guest ? t("trader.guest.title") : undefined} className={cn("rounded-[8px] bg-[color-mix(in_oklab,var(--t-buy)_84%,black)] px-2 py-1.5 text-right text-white disabled:bg-surface-3 disabled:text-fg-3 [&:disabled_span]:!text-fg-3", T.guest && "border border-buy/40 bg-buy/15 text-buy")}>
             <div className="text-[9.5px] font-semibold uppercase tracking-[0.1em] opacity-85">{t("common.buy")}</div>
             <PriceText symbol={tab.symbol} value={q.ask} dir={q.dir} className={cn("justify-end text-[15px]", !T.guest && "[&_span]:!text-white")} />
           </button>

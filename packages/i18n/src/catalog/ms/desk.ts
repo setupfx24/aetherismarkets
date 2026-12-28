@@ -448,6 +448,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "Dagangan langsung untuk pasaran ini belum didayakan lagi",
   "side.delayed": "Tertunda",
   "side.delayedTip": "Harga tertunda; buka carta untuk menstrim harga langsung",
+  "side.noPrice": "Tiada harga langsung untuk pasaran ini buat masa ini",
   "ot.views": "Paparan opsyen",
   "ot.option": "Opsyen",
   "ot.both": "Kedua-duanya",

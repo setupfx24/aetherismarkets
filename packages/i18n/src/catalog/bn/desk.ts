@@ -449,6 +449,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "এই মার্কেটে লাইভ ট্রেডিং এখনো চালু হয়নি",
   "side.delayed": "বিলম্বিত",
   "side.delayedTip": "প্রাইস বিলম্বিত; লাইভ প্রাইস পেতে চার্ট খুলুন",
+  "side.noPrice": "এই মার্কেটের লাইভ প্রাইস এখন নেই",
   "ot.views": "অপশন ভিউ",
   "ot.option": "অপশন",
   "ot.both": "দুটোই",

@@ -449,6 +449,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "この銘柄のリアル取引はまだ有効になっていません",
   "side.delayed": "遅延",
   "side.delayedTip": "価格は遅延しています。リアルタイム価格を表示するにはチャートを開いてください",
+  "side.noPrice": "この銘柄のライブ価格は現在ありません",
   "ot.views": "オプションの表示",
   "ot.option": "オプション",
   "ot.both": "両方",

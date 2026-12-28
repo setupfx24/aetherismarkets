@@ -23,6 +23,7 @@ import type { TvChartApi, TvWidget } from "@/lib/tv/types";
 import { useContextMenu, type MenuItem } from "@/components/ui/menu";
 import { segmentLabel } from "@/components/market/segments";
 import { PEEK_EVENT, openActivity, showSide, toggleFullChart, useLayoutItems } from "@/components/shell/commands";
+import { NoPriceNote } from "./no-price-note";
 import { chartRegistry, readPalette, type ChartHandle, type Palette } from "./engine";
 import { TradeOverlay, lineColor, type ChartCoords, type DrawnLine, type PlotFrame } from "./trade-overlay";
 
@@ -729,6 +730,7 @@ export function TvChart({ tab, active, onActivate, compact, variant = "desktop",
       data-tv-chart
     >
       <div ref={host} className="absolute inset-0" />
+      <NoPriceNote symbol={tab.symbol} />
       {ready && <TradeOverlay symbol={tab.symbol} coords={ready.coords} onActivate={onActivate} onLines={onLines} oneClick={showBox ? { top: boxTop, compact } : null} hidden={popup} />}
       {cm.node}
     </div>

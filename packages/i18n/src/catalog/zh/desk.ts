@@ -449,6 +449,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "该市场尚未开通真实交易",
   "side.delayed": "延迟",
   "side.delayedTip": "价格有延迟；打开图表以获取实时价格",
+  "side.noPrice": "该市场目前没有实时价格",
   "ot.views": "期权视图",
   "ot.option": "期权",
   "ot.both": "两者",

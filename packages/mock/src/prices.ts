@@ -20,6 +20,11 @@ export interface Quote {
    * (market-data streams within the plan, by demand). Shown, never traded on.
    */
   delayed?: boolean;
+  /**
+   * Live mode, and the service has no price at all for this symbol (provider down or not connected). The numbers are
+   * only the built-in reference values: show "—" instead, never trade on them.
+   */
+  missing?: boolean;
 }
 
 export interface DayStats {
@@ -294,6 +299,9 @@ class PriceFeed {
           continue;
         }
         this.unavailable.add(inst.symbol);
+        const q = this.quotes.get(inst.symbol);
+        // demo builds keep their sample prices; `delayed` switches Sell / Buy off wherever a delayed price does
+        if (q && !IS_DEMO) this.quotes.set(inst.symbol, { ...q, delayed: true, missing: true });
         list.splice(i, 1);
       }
     }

@@ -448,6 +448,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "ยังไม่เปิดให้เทรดจริงในตลาดนี้",
   "side.delayed": "ล่าช้า",
   "side.delayedTip": "ราคาล่าช้า เปิดกราฟเพื่อรับราคาแบบเรียลไทม์",
+  "side.noPrice": "ขณะนี้ไม่มีราคาสดสำหรับตลาดนี้",
   "ot.views": "มุมมองออปชัน",
   "ot.option": "ออปชัน",
   "ot.both": "ทั้งสอง",

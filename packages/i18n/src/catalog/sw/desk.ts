@@ -448,6 +448,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "Biashara halisi kwa soko hili bado haijawezeshwa",
   "side.delayed": "Imechelewa",
   "side.delayedTip": "Bei imechelewa; fungua chati upate bei za moja kwa moja",
+  "side.noPrice": "Hakuna bei ya moja kwa moja ya soko hili kwa sasa",
   "ot.views": "Mionekano ya options",
   "ot.option": "Option",
   "ot.both": "Zote mbili",

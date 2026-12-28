@@ -14,6 +14,7 @@ import { INDICATOR_CATEGORIES, INDICATOR_LIST } from "@/lib/indicators";
 import { chartRegistry, pendingRanges, useChartEngine, type ChartHandle, type LegendData } from "./engine";
 import { IndicatorLegendRow } from "./indicators/legend";
 import { addIndicator, openIndicatorList, openIndicatorSettings, removeIndicator, toggleIndicator } from "./indicators/state";
+import { NoPriceNote } from "./no-price-note";
 import { OneClickPanel } from "./one-click";
 import { TradeChips, lineColor, useTradeLineState, type LineDrag, type TLine } from "./trade-overlay";
 import { clearDrawings, drawPrefs, editDrawings, setDrawPrefs, useDrawPrefs } from "./drawings";
@@ -640,6 +641,7 @@ export function ChartView({ tab, active, onActivate, compact, hideOneClick, high
       data-chart={tab.id}
     >
       <div ref={el} className="absolute inset-0" />
+      <NoPriceNote symbol={tab.symbol} />
 
       {/* drawings */}
       <svg className="pointer-events-none absolute inset-0 z-[2] h-full w-full overflow-hidden" style={{ width: geo.w, height: geo.h || "100%" }}>

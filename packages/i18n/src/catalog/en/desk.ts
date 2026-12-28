@@ -461,6 +461,7 @@ const desk = {
   "trade.demoOnly": "Live trading for this market isn't enabled yet",
   "side.delayed": "Delayed",
   "side.delayedTip": "Price is delayed; open the chart to stream live prices",
+  "side.noPrice": "No live price for this market right now",
   "ot.views": "Options views",
   "ot.option": "Option",
   "ot.both": "Both",

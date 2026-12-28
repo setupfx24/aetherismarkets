@@ -449,6 +449,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "이 종목은 아직 실거래가 활성화되지 않았습니다",
   "side.delayed": "지연",
   "side.delayedTip": "지연된 시세입니다. 실시간 시세를 보려면 차트를 여세요",
+  "side.noPrice": "현재 이 종목의 실시간 가격이 없습니다",
   "ot.views": "옵션 보기",
   "ot.option": "옵션",
   "ot.both": "둘 다",

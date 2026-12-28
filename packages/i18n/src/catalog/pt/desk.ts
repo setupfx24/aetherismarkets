@@ -449,6 +449,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "A negociação real neste mercado ainda não foi ativada",
   "side.delayed": "Atrasado",
   "side.delayedTip": "Preço com atraso; abra o gráfico para receber preços em tempo real",
+  "side.noPrice": "Sem preço ao vivo para este mercado no momento",
   "ot.views": "Visualizações de opções",
   "ot.option": "Opção",
   "ot.both": "Ambos",

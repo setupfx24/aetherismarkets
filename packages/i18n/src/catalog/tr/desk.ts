@@ -448,6 +448,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "Bu piyasada gerçek işlem henüz etkinleştirilmedi",
   "side.delayed": "Gecikmeli",
   "side.delayedTip": "Fiyat gecikmeli; canlı fiyatlar için grafiği açın",
+  "side.noPrice": "Bu piyasa için şu anda canlı fiyat yok",
   "ot.views": "Opsiyon görünümleri",
   "ot.option": "Opsiyon",
   "ot.both": "İkisi birden",

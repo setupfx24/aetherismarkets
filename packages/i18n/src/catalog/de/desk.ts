@@ -448,6 +448,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "Live-Handel ist für diesen Markt noch nicht freigeschaltet",
   "side.delayed": "Verzögert",
   "side.delayedTip": "Kurs ist verzögert; öffnen Sie den Chart für Live-Kurse",
+  "side.noPrice": "Für diesen Markt gibt es derzeit keinen Live-Kurs",
   "ot.views": "Optionsansichten",
   "ot.option": "Option",
   "ot.both": "Beide",

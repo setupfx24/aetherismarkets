@@ -15,11 +15,11 @@ import { useMarketOpen } from "@/lib/market-hours";
 export function useQuickTrade(symbol: string, volume: () => number) {
   const T = useTerminal();
   const t = useT();
-  const { bid, ask, dir, delayed } = useQuote(symbol);
+  const { bid, ask, dir, delayed, missing } = useQuote(symbol);
   const spread = Math.round((ask - bid) * 10 ** getInstrument(symbol).digits);
   const open = useMarketOpen(symbol);
   // a delayed snapshot (not streaming yet): prices shown, Sell / Buy off with the reason
-  const blocked = delayed ? t("desk.side.delayedTip") : null;
+  const blocked = missing ? t("desk.side.noPrice") : delayed ? t("desk.side.delayedTip") : null;
   const go = (side: "buy" | "sell") => {
     if (!open || blocked) return;
     if (T.guest) return void T.quickTrade(symbol, side, volume()); // explains: no trading account yet
@@ -28,7 +28,7 @@ export function useQuickTrade(symbol: string, volume: () => number) {
   };
   /** why Sell / Buy are off, or the guest note; undefined when they just work */
   const note = blocked ?? (open ? (T.guest ? t("trader.guest.title") : undefined) : t("chart.oneClick.marketClosed"));
-  return { bid, ask, dir, delayed, spread, open, blocked, go, note, instant: T.ws.oneClick && !T.guest };
+  return { bid, ask, dir, delayed, missing, spread, open, blocked, go, note, instant: T.ws.oneClick && !T.guest };
 }
 
 /** The floating Sell · lot · Buy box under the chart legend (collapsible to a small pill). */
@@ -94,7 +94,7 @@ export function OneClickPanel({ symbol, compact, top, left, className }: { symbo
           />
           <button onClick={() => step(1)} className="grid size-5 shrink-0 place-items-center rounded text-[13px] leading-none text-fg-3 hover:bg-surface-3 hover:text-fg" aria-label={t("chart.oneClick.increase")}>+</button>
         </div>
-        {!q.open ? <span className="whitespace-nowrap text-[10px] font-semibold text-warn">{t("chart.oneClick.marketClosed")}</span> : q.delayed ? <span className="whitespace-nowrap text-[10px] font-semibold text-warn">{t("desk.side.delayed")}</span> : <span className="font-mono text-[10.5px] text-fg-3">{q.spread}</span>}
+        {!q.open ? <span className="whitespace-nowrap text-[10px] font-semibold text-warn">{t("chart.oneClick.marketClosed")}</span> : q.missing ? <span className="font-mono text-[10.5px] text-fg-3">—</span> : q.delayed ? <span className="whitespace-nowrap text-[10px] font-semibold text-warn">{t("desk.side.delayed")}</span> : <span className="font-mono text-[10.5px] text-fg-3">{q.spread}</span>}
       </div>
       <button onClick={() => q.go("buy")} disabled={!q.open || !!q.blocked} title={q.note} className={cn("flex flex-col items-end bg-buy/12 px-2 py-1 text-right transition-colors hover:bg-buy/25 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:opacity-60", compact ? "min-w-[74px]" : "min-w-[92px]")} aria-label={t(q.open ? "chart.oneClick.buyAria" : "chart.oneClick.buyClosedAria", { symbol })}>
         <span className="flex items-center gap-1 text-[11px] font-semibold text-buy">{t("common.buy")}{q.instant && <Zap className="size-3 fill-current" aria-hidden />}</span>

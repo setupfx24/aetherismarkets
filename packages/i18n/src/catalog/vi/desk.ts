@@ -448,6 +448,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "Giao dịch thực cho thị trường này chưa được bật",
   "side.delayed": "Trễ",
   "side.delayedTip": "Giá bị trễ; mở biểu đồ để nhận giá trực tiếp",
+  "side.noPrice": "Hiện chưa có giá trực tiếp cho thị trường này",
   "ot.views": "Chế độ xem quyền chọn",
   "ot.option": "Quyền chọn",
   "ot.both": "Cả hai",

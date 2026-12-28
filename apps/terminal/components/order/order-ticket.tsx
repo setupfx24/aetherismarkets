@@ -266,9 +266,9 @@ function Ticket({ symbol, onSymbol, prefill, variant, onDone }: { symbol: string
 
   // the confirm button: its words are the order
   // a delayed price (the market isn't streaming yet): shown, not traded
-  const delayed = !!q.delayed && !pending;
+  const delayed = !!q.missing || (!!q.delayed && !pending);
   let confirm: string;
-  if (delayed) confirm = t("desk.side.delayedTip");
+  if (delayed) confirm = t(q.missing ? "desk.side.noPrice" : "desk.side.delayedTip");
   else if (!marketOpen) confirm = t("desk.op.confirm.closed");
   else if (busy) confirm = t("desk.op.confirm.sending");
   else if (!side) confirm = t("desk.op.confirm.pickSide");

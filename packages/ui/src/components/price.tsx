@@ -241,7 +241,10 @@ export function PriceText({
   pulse?: boolean;
 }) {
   const inst = getInstrument(symbol);
-  const { head, pips, tail } = splitPrice(value, inst.digits);
+  // no price from the service: the quote holds built-in reference numbers, which must not look like a market price
+  const quote = priceFeed().snapshot(symbol);
+  const missing = !!quote?.missing && (value === quote.bid || value === quote.ask);
+  const { head, pips, tail } = missing ? { head: "—", pips: "", tail: "" } : splitPrice(value, inst.digits);
   const prevValue = React.useRef(value);
   const moveDir: 1 | -1 | 0 = value === prevValue.current ? 0 : value > prevValue.current ? 1 : -1;
   const lastDir = React.useRef<1 | -1 | 0>(0);

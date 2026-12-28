@@ -448,6 +448,7 @@ const desk: NsMessages<"desk"> = {
   "trade.demoOnly": "Trading live untuk pasar ini belum diaktifkan",
   "side.delayed": "Tertunda",
   "side.delayedTip": "Harga tertunda; buka grafik untuk mendapatkan harga live",
+  "side.noPrice": "Harga live untuk pasar ini belum tersedia saat ini",
   "ot.views": "Tampilan opsi",
   "ot.option": "Opsi",
   "ot.both": "Keduanya",

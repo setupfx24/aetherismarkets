@@ -336,7 +336,7 @@ const InstrumentRow = React.memo(function InstrumentRow({ symbol, index, top, ac
   const q = useRowQuote(symbol);
   // a delayed snapshot (not streaming): shown, never traded on; opening the chart starts the live stream
   const delayed = !!q.delayed;
-  const blockedTip = delayed ? t("desk.side.delayedTip") : null;
+  const blockedTip = q.missing ? t("desk.side.noPrice") : delayed ? t("desk.side.delayedTip") : null;
   const price = (side: "sell" | "buy") => (e: React.MouseEvent) => {
     e.stopPropagation();
     onOpen(symbol);
@@ -408,7 +408,7 @@ const InstrumentCard = React.memo(function InstrumentCard({ symbol, top, active,
   useMarketClock();
   const t = useT();
   const q = useRowQuote(symbol);
-  const blockedTip = q.delayed ? t("desk.side.delayedTip") : undefined;
+  const blockedTip = q.missing ? t("desk.side.noPrice") : q.delayed ? t("desk.side.delayedTip") : undefined;
   const stress = isStressSymbol(symbol);
   const r = stress ? { low: q.bid * 0.99, high: q.ask * 1.01 } : getRange(symbol);
   const inst = getInstrument(symbol);
