@@ -25,6 +25,12 @@ export const SIGNUP_HREF = '/company/contact';
 /** "Client Login" target: the Client Area sign-in (the marketing site has no login of its own). */
 export const CLIENT_LOGIN_HREF = 'https://app.aetherismarkets.com/login';
 
+/** Opens Aetheris Trader through the Client Area (it asks the visitor to sign in first). */
+export const TRADER_HREF = 'https://app.aetherismarkets.com/trade/launch';
+
+/** The Academy courses, in the Client Area. */
+export const ACADEMY_HREF = 'https://app.aetherismarkets.com/academy';
+
 /** Direct Android APK download (served from public/downloads). */
 export const APK_HREF = '/downloads/aetherismarkets.apk';
 

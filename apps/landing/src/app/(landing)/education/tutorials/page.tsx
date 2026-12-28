@@ -7,6 +7,7 @@
 import { Clock, BarChart, GraduationCap, Smartphone, Trophy } from 'lucide-react';
 import { Section, SectionHeading, PageHero, FeatureGrid, CtaBanner } from '@/marketing/components';
 import { BRAND_NAME } from '@/lib/brand';
+import { ACADEMY_HREF } from '@/home/data';
 
 type Level = 'Beginner' | 'Intermediate' | 'Advanced';
 
@@ -60,7 +61,7 @@ export default function TutorialsPage() {
         kicker="Education"
         title="Platform Tutorials"
         lead="Step-by-step guides to the platform and back office, for operators and their teams — learn it at your own pace."
-        primary={{ label: 'Browse All Courses', href: '/academy' }}
+        primary={{ label: 'Browse All Courses', href: ACADEMY_HREF }}
       />
 
       <Section raised>
@@ -100,7 +101,7 @@ export default function TutorialsPage() {
                 <span className="inline-flex items-center gap-2"><Clock size={15} /> {course.duration}</span>
                 <span className="inline-flex items-center gap-2"><BarChart size={15} /> {course.lessons} lessons</span>
               </div>
-              <a href="/academy" className="mk-btn mk-btn--primary w-full mt-auto">Start Learning</a>
+              <a href={ACADEMY_HREF} className="mk-btn mk-btn--primary w-full mt-auto">Start Learning</a>
             </article>
           ))}
         </div>
@@ -122,7 +123,7 @@ export default function TutorialsPage() {
       <CtaBanner
         title="Browse All Courses"
         lead={`Work through the ${BRAND_NAME} platform tutorials at your own pace, then book a demo to see it live.`}
-        primary={{ label: 'Browse All Courses', href: '/academy' }}
+        primary={{ label: 'Browse All Courses', href: ACADEMY_HREF }}
         secondary={{ label: 'Book a demo', href: '/company/contact' }}
       />
     </main>

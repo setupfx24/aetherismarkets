@@ -1,8 +1,8 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Link from 'next/link';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { TRADER_HREF } from '../data';
 import { TradingViewChart } from './TradingViewChart';
 
 /** Initial chart state — first instrument loaded into the live chart on mount. */
@@ -145,8 +145,8 @@ export function LiveChartSection() {
 
         {/* Live chart card */}
         <div ref={chartRef} className="mt-10 scroll-mt-32">
-          <Link
-            href="/trading/terminal"
+          <a
+            href={TRADER_HREF}
             className="block rounded-3xl p-4 sm:p-8 text-left group transition-transform hover:scale-[1.005]"
             aria-label={`Open ${activeSymbol} on the trading terminal`}
           >
@@ -170,7 +170,7 @@ export function LiveChartSection() {
             <div className="mt-4 flex items-center justify-end text-xs text-foreground/55 group-hover:text-primary transition-colors">
               Open in Terminal <ArrowUpRight className="ml-1 size-3.5" />
             </div>
-          </Link>
+          </a>
         </div>
       </div>
     </section>

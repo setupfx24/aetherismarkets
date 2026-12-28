@@ -37,7 +37,9 @@ run() { # service name url condition
   fi
 }
 
-run aetherismarkets-market-data "Price feed" http://127.0.0.1:8081/health "d.get('ok') and len(d.get('provider_streams',[]))>0"
+# not `ok`: that is false whenever one provider business is missing (no Infoway key yet, provider outage). A restart
+# can't fix that, and it cuts the live crypto prices and the trading engine's feed every few minutes.
+run aetherismarkets-market-data "Price feed" http://127.0.0.1:8081/health "len(d.get('provider_streams',[]))>0"
 run aetherismarkets-gateway     "Sign-in service" http://127.0.0.1:8080/health "d.get('status')=='ok' and d.get('db')"
 run aetherismarkets-trading     "Trading engine" http://127.0.0.1:8090/health "d.get('status')=='ok' and d.get('feedConnected')"
 run aetherismarkets-options     "Options service" http://127.0.0.1:8104/health "d.get('status')=='ok' and d.get('db')"
