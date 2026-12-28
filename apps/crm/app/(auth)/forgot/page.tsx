@@ -122,7 +122,7 @@ export default function ForgotPage() {
         {step === 2 && (
           <form method="post" className="space-y-4" onSubmit={reset} noValidate>
             <Field label={t("auth.field.newPassword")} error={err?.field === "password" ? err.message : undefined}>
-              <Input leading={<Lock />} type="password" name="new-password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+              <Input leading={<Lock />} type="password" name="new-password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder={t("auth.placeholder.createPassword")} />
               <PasswordStrength value={pw} />
             </Field>
             <Button type="submit" variant="ember" size="xl" className="w-full" disabled={loading || !pw}>

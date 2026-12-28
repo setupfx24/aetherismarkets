@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "推荐码",
   "field.optionalHint": "可选",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "请输入密码",
   "placeholder.createPassword": "设置一个强密码",
   "togglePassword": "显示/隐藏密码",
 

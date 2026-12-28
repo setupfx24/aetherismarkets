@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "추천 코드",
   "field.optionalHint": "선택 사항",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "비밀번호를 입력하세요",
   "placeholder.createPassword": "강력한 비밀번호를 만드세요",
   "togglePassword": "비밀번호 표시 전환",
 

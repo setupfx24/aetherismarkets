@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "Kode referral",
   "field.optionalHint": "opsional",
   "placeholder.email": "anda@contoh.com",
+  "placeholder.password": "Masukkan kata sandi Anda",
   "placeholder.createPassword": "Buat kata sandi yang kuat",
   "togglePassword": "Tampilkan/sembunyikan kata sandi",
 

@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "رمز الإحالة",
   "field.optionalHint": "اختياري",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "أدخل كلمة المرور",
   "placeholder.createPassword": "أنشئ كلمة مرور قوية",
   "togglePassword": "إظهار/إخفاء كلمة المرور",
 

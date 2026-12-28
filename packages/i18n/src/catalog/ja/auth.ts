@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "紹介コード",
   "field.optionalHint": "任意",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "パスワードを入力してください",
   "placeholder.createPassword": "安全なパスワードを作成",
   "togglePassword": "パスワードの表示切り替え",
 

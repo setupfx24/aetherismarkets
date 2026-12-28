@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "Código de indicação",
   "field.optionalHint": "opcional",
   "placeholder.email": "voce@exemplo.com",
+  "placeholder.password": "Digite sua senha",
   "placeholder.createPassword": "Crie uma senha forte",
   "togglePassword": "Mostrar/ocultar senha",
 

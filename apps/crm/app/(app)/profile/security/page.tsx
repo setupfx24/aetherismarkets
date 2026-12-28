@@ -84,10 +84,10 @@ function DemoSecurityPage() {
                 >
                   <div className="space-y-4">
                     <Field label={t("profile.password.current")}>
-                      <Input type="password" />
+                      <Input type="password" placeholder={t("profile.password.currentPlaceholder")} />
                     </Field>
                     <Field label={t("profile.password.new")}>
-                      <Input type="password" value={pw} onChange={(e) => setPw(e.target.value)} />
+                      <Input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder={t("profile.password.newPlaceholder")} />
                       <PasswordStrength value={pw} />
                     </Field>
                     <Field label={t("profile.security.emailCode")}>

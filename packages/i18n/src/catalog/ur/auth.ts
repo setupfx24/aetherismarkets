@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "ریفرل کوڈ",
   "field.optionalHint": "اختیاری",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "اپنا پاس ورڈ درج کریں",
   "placeholder.createPassword": "ایک مضبوط پاس ورڈ بنائیں",
   "togglePassword": "پاس ورڈ دکھائیں/چھپائیں",
 

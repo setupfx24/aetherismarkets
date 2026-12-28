@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "Mã giới thiệu",
   "field.optionalHint": "không bắt buộc",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "Nhập mật khẩu của bạn",
   "placeholder.createPassword": "Tạo mật khẩu mạnh",
   "togglePassword": "Hiện/ẩn mật khẩu",
 

@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "รหัสแนะนำ",
   "field.optionalHint": "ไม่บังคับ",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "กรอกรหัสผ่านของคุณ",
   "placeholder.createPassword": "สร้างรหัสผ่านที่รัดกุม",
   "togglePassword": "แสดง/ซ่อนรหัสผ่าน",
 

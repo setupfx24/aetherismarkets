@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "Referans kodu",
   "field.optionalHint": "isteğe bağlı",
   "placeholder.email": "siz@ornek.com",
+  "placeholder.password": "Şifrenizi girin",
   "placeholder.createPassword": "Güçlü bir şifre oluşturun",
   "togglePassword": "Şifreyi göster/gizle",
 

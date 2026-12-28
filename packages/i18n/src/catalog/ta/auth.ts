@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "பரிந்துரைக் குறியீடு",
   "field.optionalHint": "விருப்பத்தேர்வு",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "உங்கள் கடவுச்சொல்லை உள்ளிடவும்",
   "placeholder.createPassword": "வலுவான கடவுச்சொல்லை உருவாக்குங்கள்",
   "togglePassword": "கடவுச்சொல்லைக் காட்டு/மறை",
 

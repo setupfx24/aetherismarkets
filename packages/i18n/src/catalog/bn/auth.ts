@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "রেফারেল কোড",
   "field.optionalHint": "ঐচ্ছিক",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "আপনার পাসওয়ার্ড লিখুন",
   "placeholder.createPassword": "একটি শক্তিশালী পাসওয়ার্ড দিন",
   "togglePassword": "পাসওয়ার্ড দেখান/লুকান",
 

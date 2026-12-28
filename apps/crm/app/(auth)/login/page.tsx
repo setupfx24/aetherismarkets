@@ -92,6 +92,7 @@ export default function LoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                placeholder={t("auth.placeholder.password")}
                 required
                 trailing={
                   <button type="button" onClick={() => setShow((s) => !s)} className="hover:text-fg" aria-label={t("auth.togglePassword")}>

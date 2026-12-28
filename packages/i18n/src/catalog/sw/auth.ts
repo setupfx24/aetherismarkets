@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "Msimbo wa rufaa",
   "field.optionalHint": "si lazima",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "Weka nenosiri lako",
   "placeholder.createPassword": "Unda nenosiri imara",
   "togglePassword": "Onyesha au ficha nenosiri",
 

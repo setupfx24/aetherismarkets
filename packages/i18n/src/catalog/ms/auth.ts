@@ -14,6 +14,7 @@ const auth: NsMessages<"auth"> = {
   "field.referralCode": "Kod rujukan",
   "field.optionalHint": "pilihan",
   "placeholder.email": "anda@example.com",
+  "placeholder.password": "Masukkan kata laluan anda",
   "placeholder.createPassword": "Cipta kata laluan yang kukuh",
   "togglePassword": "Tunjuk/sembunyi kata laluan",
 

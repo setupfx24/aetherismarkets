@@ -13,6 +13,7 @@ const auth = {
   "field.referralCode": "Referral code",
   "field.optionalHint": "optional",
   "placeholder.email": "you@example.com",
+  "placeholder.password": "Enter your password",
   "placeholder.createPassword": "Create a strong password",
   "togglePassword": "Toggle password",
 
