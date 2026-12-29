@@ -10,6 +10,7 @@ use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use sqlx::Row;
 
+use super::social_moderation::{blocked, blockers};
 use super::{ApiError, ApiResult, AppState, Body, Ctx};
 use crate::money::{D, ZERO, de_opt_dec, num, r2};
 use crate::social::math::{Sizing, SizingMode};
@@ -70,10 +71,11 @@ pub struct BoardQ {
     open_only: Option<bool>,
 }
 
-pub async fn leaderboard(State(st): State<AppState>, ctx: Ctx, Query(q): Query<BoardQ>) -> ApiResult<Json<Value>> {
+pub async fn leaderboard(State(st): State<AppState>, ctx: Ctx, h: HeaderMap, Query(q): Query<BoardQ>) -> ApiResult<Json<Value>> {
     let so = social(&st);
+    let blocked = blocked(&st, ctx.tenant.tenant_id, user(&h).ok()).await?;
     // A11: invite-only masters are reachable through their private link only
-    let masters: Vec<Master> = so.reg.read().unwrap().masters.values().filter(|m| m.tenant_id == ctx.tenant.tenant_id && m.status == "approved" && !m.hidden && !m.invite_only).cloned().collect();
+    let masters: Vec<Master> = so.reg.read().unwrap().masters.values().filter(|m| m.tenant_id == ctx.tenant.tenant_id && m.status == "approved" && !m.hidden && !m.invite_only && !blocked.contains(&m.id)).cloned().collect();
     let logins: Vec<i64> = masters.iter().map(|m| m.login).collect();
     let mut points = so.points(&logins).await;
     let mut items: Vec<Value> = Vec::new();
@@ -132,7 +134,7 @@ pub struct ProfileQ {
 }
 
 /// A11: an invite-only master is visible with the right code, to its followers and to its owner.
-fn invite_ok(st: &AppState, m: &Master, user: Option<i64>, code: Option<&str>) -> bool {
+pub(super) fn invite_ok(st: &AppState, m: &Master, user: Option<i64>, code: Option<&str>) -> bool {
     if !m.invite_only {
         return true;
     }
@@ -153,11 +155,13 @@ pub async fn master_profile(State(st): State<AppState>, ctx: Ctx, h: HeaderMap, 
     }
     let pts = so.points(&[m.login]).await.remove(&m.login).unwrap_or_default();
     let s = so.stats_for(m.login, pts).await;
+    let is_blocked = blocked(&st, m.tenant_id, user(&h).ok()).await?.contains(&m.id);
     let settings = so.settings(m.tenant_id);
     let equity: Vec<Value> = s.points.iter().zip(s.series.iter()).map(|(p, (_, idx))| json!({"day": p.day, "equity": (p.equity * 100.0).round() / 100.0, "index": (idx * 10000.0).round() / 10000.0})).collect();
     let monthly: Vec<Value> = crate::social::math::monthly_returns(&s.series).into_iter().map(|(m, r)| json!({"month": m, "returnPct": (r * 100.0).round() / 100.0})).collect();
     Ok(Json(json!({
         "master": so.master_view(&m, Some(&s), false).await,
+        "blocked": is_blocked,
         "equity": equity,
         "monthly": monthly,
         "trades": so.delayed_trades(m.login, settings.trade_delay_minutes, 100).await,
@@ -696,13 +700,15 @@ pub async fn subscription(State(st): State<AppState>, ctx: Ctx, h: HeaderMap, Pa
             }),
         )
         .await;
+    let is_blocked = blocked(&st, ctx.tenant.tenant_id, Some(u)).await?.contains(&s.master_id);
+    let news = if is_blocked { Vec::new() } else { announcements(&st, s.master_id, 10).await? };
     Ok(Json(json!({
         "subscription": sub_view(&st, &s).await,
         "positions": detail["positions"], "orders": detail["orders"],
         "log": st.social.copy_log(id, 100).await,
         "fees": fee_rows(&st, "f.sub_id = $1", id).await?,
         "execution": st.social.execution_report(id, 100).await["summary"].clone(),
-        "announcements": announcements(&st, s.master_id, 10).await?,
+        "announcements": news,
     })))
 }
 
@@ -751,7 +757,7 @@ pub async fn accept_terms(State(st): State<AppState>, ctx: Ctx, h: HeaderMap, Pa
 /* ------------------------------------------------------------------ */
 
 async fn announcements(st: &AppState, master_id: i64, limit: i64) -> ApiResult<Vec<Value>> {
-    let rows = sqlx::query("SELECT id, title, body, recipients, created_at FROM social_announcements WHERE master_id = $1 ORDER BY id DESC LIMIT $2").bind(master_id).bind(limit).fetch_all(&st.pool).await?;
+    let rows = sqlx::query("SELECT id, title, body, recipients, created_at FROM social_announcements WHERE master_id = $1 AND removed_at IS NULL ORDER BY id DESC LIMIT $2").bind(master_id).bind(limit).fetch_all(&st.pool).await?;
     Ok(rows
         .iter()
         .map(|r| json!({"id": r.get::<i64, _>("id"), "title": r.get::<String, _>("title"), "body": r.get::<String, _>("body"), "recipients": r.get::<i32, _>("recipients"), "createdAt": r.get::<chrono::DateTime<Utc>, _>("created_at")}))
@@ -773,7 +779,8 @@ pub async fn announce(State(st): State<AppState>, ctx: Ctx, h: HeaderMap, Body(b
     if today >= 5 {
         return Err(bad("too_many", "You can post up to 5 announcements a day"));
     }
-    let subs: Vec<crate::social::Sub> = so.reg.read().unwrap().subs_of(m.id).into_iter().cloned().collect();
+    let muted = blockers(&st, &m).await?;
+    let subs: Vec<crate::social::Sub> = so.reg.read().unwrap().subs_of(m.id).into_iter().filter(|s| !muted.contains(&s.user_id)).cloned().collect();
     let id: i64 = sqlx::query_scalar("INSERT INTO social_announcements (tenant_id, master_id, title, body, recipients) VALUES ($1,$2,$3,$4,$5) RETURNING id")
         .bind(m.tenant_id)
         .bind(m.id)
@@ -853,8 +860,9 @@ pub async fn stop_subscription(State(st): State<AppState>, ctx: Ctx, h: HeaderMa
 /* PAMM (D65–D67, D74)                                                 */
 /* ------------------------------------------------------------------ */
 
-pub async fn funds(State(st): State<AppState>, ctx: Ctx) -> ApiResult<Json<Value>> {
-    let list: Vec<crate::social::Fund> = st.social.reg.read().unwrap().funds.values().filter(|f| f.tenant_id == ctx.tenant.tenant_id && f.status != "closed").cloned().collect();
+pub async fn funds(State(st): State<AppState>, ctx: Ctx, h: HeaderMap) -> ApiResult<Json<Value>> {
+    let blocked = blocked(&st, ctx.tenant.tenant_id, user(&h).ok()).await?;
+    let list: Vec<crate::social::Fund> = st.social.reg.read().unwrap().funds.values().filter(|f| f.tenant_id == ctx.tenant.tenant_id && f.status != "closed" && !blocked.contains(&f.master_id)).cloned().collect();
     let visible: Vec<crate::social::Fund> = {
         let reg = st.social.reg.read().unwrap();
         list.into_iter().filter(|f| reg.masters.get(&f.master_id).is_some_and(|m| m.status == "approved" && !m.hidden)).collect()

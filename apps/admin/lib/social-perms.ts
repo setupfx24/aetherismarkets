@@ -13,7 +13,7 @@
  * |----------------|---------------------------------------------------------------------------------|-----------------------------------------------------|
  * | social.read    | overview, masters, subscriptions, funds, fees, settings, social audit, profiles | every staff role except marketing, partner_manager  |
  * | social.write   | suspend / reinstate / hide masters, emergency stop, stop a subscription,        | platform_owner, super_admin, admin, risk_manager    |
- * |                | freeze / unfreeze funds, rollovers, snapshots, social settings                  |                                                     |
+ * |                | freeze / unfreeze funds, rollovers, snapshots, settings, content reports        |                                                     |
  * | social.approve | master application review, performance-fee payout review                       | platform_owner, super_admin, admin, compliance      |
  */
 

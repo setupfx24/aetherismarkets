@@ -103,10 +103,11 @@ const List<NavModule> kNav = [
     key: 'prop',
     labelKey: 'shell.nav.prop',
     icon: LucideIcons.trophy,
-    href: '/prop',
+    href: '/prop/mine',
+    match: ['/prop'],
     section: 'grow',
+    // challenges are not sold in the app: the stores want their own billing for digital goods
     sub: [
-      NavSub('/prop', 'shell.nav.challenges', LucideIcons.target),
       NavSub('/prop/mine', 'shell.nav.myChallenges', LucideIcons.trophy),
       NavSub('/prop/payouts', 'shell.nav.payouts', LucideIcons.banknote),
       NavSub('/prop/certificates', 'shell.nav.certificates', LucideIcons.award),
@@ -167,7 +168,7 @@ const List<NavModule> kNav = [
       NavSub('/developer/strategies', 'shell.nav.strategyBuilder', LucideIcons.workflow),
       NavSub('/developer/deployments', 'shell.nav.runningStrategies', LucideIcons.bot),
       NavSub('/developer/backtests', 'shell.nav.backtests', LucideIcons.flaskConical),
-      NavSub('/developer/marketplace', 'shell.nav.marketplace', LucideIcons.store),
+      // the marketplace (paid strategies, client reviews) is on the web only, for the same reason as /prop
       NavSub('/developer/docs', 'shell.nav.docs', LucideIcons.bookOpen),
     ],
   ),
@@ -219,7 +220,6 @@ const List<(String, String)> _pageModules = [
   ('/developer/strategies', 'algo'),
   ('/developer/deployments', 'algo'),
   ('/developer/backtests', 'algo'),
-  ('/developer/marketplace', 'algo'),
   ('/developer', 'api'),
   ('/academy', 'academy'),
   ('/academy/coach', 'academy&ai_assistant'),

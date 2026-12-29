@@ -17,6 +17,7 @@ import 'social_api.dart';
 import 'widgets/bits.dart';
 import 'widgets/follow_sheet.dart';
 import 'widgets/invest_sheet.dart';
+import 'widgets/moderation.dart';
 
 const Map<String, int> _ranges = {'1M': 31, '3M': 92, '1Y': 366, 'All': 1000000000};
 const Map<String, String> _rangeKey = {'1M': 'social.lb.period.1m', '3M': 'social.lb.period.3m', '1Y': 'social.lb.period.1y', 'All': 'common.all'};
@@ -221,6 +222,20 @@ class MasterProfileScreen extends ConsumerWidget {
                 '${m.maxFollowers != null && accepting ? ' · ${t('social.profile.spotsLeft', {'count': math.max(0, m.maxFollowers! - s.followers)})}' : ''}',
                 style: context.text.footnote.copyWith(color: k.fg3, fontSize: 12),
               ),
+              if (p.blocked) ...[const SizedBox(height: 12), KNotice(icon: LucideIcons.ban, text: t('app.moderation.blockedNote'))],
+              if (!readOnly) ...[
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    KTextButton(label: t('app.moderation.report'), color: k.fg2, onPressed: () => showReportSheet(context, masterId: m.id, invite: invite)),
+                    const SizedBox(width: 20),
+                    if (p.blocked)
+                      KTextButton(label: t('app.moderation.unblock'), onPressed: () => unblockMaster(ref, context, masterId: m.id, name: m.nickname))
+                    else
+                      KTextButton(label: t('app.moderation.block'), color: k.down, onPressed: () => showBlockSheet(context, masterId: m.id, name: m.nickname, invite: invite)),
+                  ],
+                ),
+              ],
             ],
           ),
         ),

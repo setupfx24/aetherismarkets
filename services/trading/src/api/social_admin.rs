@@ -19,7 +19,7 @@ use crate::social::{Master, sub_json};
 pub const ROLES_SOCIAL_WRITE: &[&str] = &["platform_owner", "super_admin", "admin", "risk_manager"];
 pub const ROLES_SOCIAL_APPROVE: &[&str] = &["platform_owner", "super_admin", "admin", "compliance"];
 
-fn note(b: &Map<String, Value>) -> ApiResult<String> {
+pub(super) fn note(b: &Map<String, Value>) -> ApiResult<String> {
     let n = b.get("note").and_then(Value::as_str).map(str::trim).unwrap_or("");
     if n.is_empty() {
         return Err(ApiError::Validation { field: "note", message: "A note (reason) is required".into() });

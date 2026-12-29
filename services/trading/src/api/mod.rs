@@ -18,6 +18,7 @@ pub mod options_book;
 pub mod book_admin;
 pub mod social;
 pub mod social_admin;
+pub mod social_moderation;
 pub mod social_house;
 pub mod stream;
 pub mod terminal;
@@ -216,6 +217,9 @@ pub fn router(st: AppState) -> Router {
         .route("/v1/social/leaderboard", get(social::leaderboard))
         .route("/v1/social/masters/{id}", get(social::master_profile))
         .route("/v1/social/masters/{id}/preview", get(social::master_preview))
+        .route("/v1/social/masters/{id}/report", post(social_moderation::report))
+        .route("/v1/social/masters/{id}/block", post(social_moderation::block))
+        .route("/v1/social/blocks", get(social_moderation::blocks))
         .route("/v1/social/master/me", get(social::master_me).patch(social::master_update))
         .route("/v1/social/master/apply", post(social::master_apply))
         .route("/v1/social/master/dashboard", get(social::master_dashboard))
@@ -240,6 +244,8 @@ pub fn router(st: AppState) -> Router {
         .route("/v1/social/admin/masters/{id}/review", post(social_admin::review))
         .route("/v1/social/admin/masters/{id}/status", post(social_admin::master_status))
         .route("/v1/social/admin/masters/{id}/emergency", post(social_admin::emergency))
+        .route("/v1/social/admin/reports", get(social_moderation::admin_reports))
+        .route("/v1/social/admin/reports/{id}/review", post(social_moderation::admin_review))
         .route("/v1/social/admin/subscriptions", get(social_admin::subscriptions))
         .route("/v1/social/admin/subscriptions/{id}/stop", post(social_admin::stop_subscription))
         .route("/v1/social/admin/copy-dashboard", get(social_admin::copy_dashboard))

@@ -45,7 +45,6 @@ class PropCertificatesScreen extends ConsumerWidget {
                     art: KIllustrationName.propPassed,
                     title: t('prop.certs.emptyTitle'),
                     text: t('prop.certs.emptyText'),
-                    action: KButton(label: t('prop.browseChallenges'), onPressed: () => context.go('/prop')),
                   ),
                 )
               : Column(

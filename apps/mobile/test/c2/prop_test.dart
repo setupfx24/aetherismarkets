@@ -1,5 +1,5 @@
-// Prop Challenges (lib/features/prop): the web's formatting rules, and widget tests on the sample-data API: the store
-// and the buy flow (pay from the wallet, credentials once), My challenges (live phase, banners, rules, Trade, switching
+// Prop Challenges (lib/features/prop): the web's formatting rules, and widget tests on the sample-data API: no
+// sale in the app, My challenges (live phase, banners, rules, Trade, switching
 // challenge), payouts (request the eligible payout) and certificates.
 import 'dart:async';
 
@@ -7,7 +7,6 @@ import 'package:aetherismarkets/features/prop/certificates_screen.dart';
 import 'package:aetherismarkets/features/prop/mine_screen.dart';
 import 'package:aetherismarkets/features/prop/payouts_screen.dart';
 import 'package:aetherismarkets/features/prop/prop_api.dart';
-import 'package:aetherismarkets/features/prop/store_screen.dart';
 import 'package:aetherismarkets/features/prop/widgets/mine_sections.dart';
 import 'package:aetherismarkets/router/router.dart';
 import 'package:aetherismarkets/ui/ui.dart';
@@ -75,45 +74,15 @@ void main() {
     });
   });
 
-  testWidgets('store shows the configurator and buys a challenge from the wallet', (tester) async {
+  testWidgets('nothing is sold in the app: the store address opens My challenges', (tester) async {
     final c = await pumpApp(tester, signedIn: true);
     c.read(routerProvider).go('/prop');
     await settle(tester);
 
-    expect(find.text('Prop challenges'), findsWidgets);
-    expect(find.text('Choose your challenge'), findsOneWidget);
-    // two running challenges in the sample data
-    expect(find.text('2'), findsWidgets);
-    expect(find.text('Aetheris Classic 2-Step'), findsWidgets);
-    expect(find.text('Two evaluation phases with lower targets and wider limits.'), findsOneWidget);
-
-    final buy = find.text(r'Buy challenge · $299');
-    await _scrollTo(tester, buy, _page<PropStoreScreen>());
-    await tester.tap(buy);
-    await settle(tester);
-
-    expect(find.text('Buy Aetheris Classic 2-Step'), findsOneWidget);
-    expect(find.text('Wallet balance: 3,000.40 USDT'), findsOneWidget);
-    expect(find.text('Rules of this challenge'), findsOneWidget);
-    // Pay stays off until the rules are accepted
-    final pay = find.widgetWithText(KButton, r'Pay $299');
-    expect(tester.widget<KButton>(pay).onPressed, isNull);
-    final agree = find.textContaining('I have read the rules above');
-    await tester.ensureVisible(agree);
-    await tester.tap(agree);
-    await tester.pump();
-    expect(tester.widget<KButton>(pay).onPressed, isNotNull);
-    await tester.tap(pay);
-    await settle(tester);
-
-    expect(find.text('Your challenge is ready'), findsOneWidget);
-    expect(find.text('80520391'), findsOneWidget);
-    expect(find.text('Trading password'), findsOneWidget);
-    // passwords are hidden until revealed
-    expect(find.text('Kx7#pQ2v!mR9'), findsNothing);
-    await tester.tap(find.bySemanticsLabel('Show').first);
-    await tester.pump();
-    expect(find.text('Kx7#pQ2v!mR9'), findsOneWidget);
+    expect(find.byType(PropMineScreen), findsOneWidget);
+    expect(find.textContaining('Buy'), findsNothing);
+    expect(find.text('New challenge'), findsNothing);
+    expect(find.text('Challenges'), findsNothing);
     await unmount(tester);
   });
 

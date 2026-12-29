@@ -87,6 +87,47 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('a master can be reported, blocked (gone from Discover) and unblocked', (tester) async {
+    final c = await pumpApp(tester, signedIn: true);
+    c.read(routerProvider).go('/social');
+    await settle(tester);
+    expect(find.text('Blocked masters'), findsNothing);
+    await _scrollTo(tester, find.text('AlphaWave'), _page(DiscoverScreen));
+    await tester.tap(find.text('AlphaWave'));
+    await settle(tester);
+
+    final profile = _page(MasterProfileScreen);
+    await _scrollTo(tester, find.text('Report'), profile);
+    await tester.tap(find.text('Report'));
+    await settle(tester);
+    // a reason comes first
+    final send = find.widgetWithText(KButton, 'Send report');
+    expect(tester.widget<KButton>(send).onPressed, isNull);
+    await _tapInSheet(tester, find.text('Misleading or false claims'));
+    await _tapInSheet(tester, send);
+    expect(find.text('Report this content'), findsNothing);
+    expect(find.text('Report sent'), findsWidgets);
+
+    await _scrollTo(tester, find.text('Block'), profile);
+    await tester.tap(find.text('Block'));
+    await settle(tester);
+    expect(find.text('Block AlphaWave?'), findsOneWidget);
+    await _tapInSheet(tester, find.widgetWithText(KButton, 'Block'));
+    expect(find.text('You blocked this master.'), findsOneWidget);
+
+    c.read(routerProvider).go('/social');
+    await settle(tester);
+    expect(find.text('AlphaWave'), findsNothing);
+    await _scrollTo(tester, find.text('Blocked masters'), _page(DiscoverScreen), delta: -300);
+    await tester.tap(find.text('Blocked masters'));
+    await settle(tester);
+    expect(find.text('AlphaWave'), findsOneWidget);
+    await _tapInSheet(tester, find.text('Unblock'));
+    // the sheet is empty and the master is back on the board
+    expect(find.text('Unblock'), findsNothing);
+    await unmount(tester);
+  });
+
   testWidgets('my copies: KPIs, the current list and pausing a copy', (tester) async {
     final c = await pumpApp(tester, signedIn: true);
     c.read(routerProvider).go('/social/copy');

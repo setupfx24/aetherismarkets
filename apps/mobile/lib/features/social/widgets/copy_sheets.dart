@@ -14,6 +14,7 @@ import '../../../ui/ui.dart';
 import '../social_api.dart';
 import 'bits.dart';
 import 'follow_sheet.dart';
+import 'moderation.dart';
 
 const Map<String, KChipTone> feeStatusTone = {
   'pending': KChipTone.warn,
@@ -91,10 +92,13 @@ class FeesRows extends StatelessWidget {
 
 /// A master's announcements, newest first.
 class AnnouncementList extends StatelessWidget {
-  const AnnouncementList({super.key, required this.items, required this.empty, this.showRecipients = false});
+  const AnnouncementList({super.key, required this.items, required this.empty, this.showRecipients = false, this.reportMaster});
   final List<Map<String, dynamic>> items;
   final String empty;
   final bool showRecipients;
+
+  /// The master who wrote them: each one can be reported (not on the master's own dashboard).
+  final int? reportMaster;
 
   @override
   Widget build(BuildContext context) {
@@ -144,6 +148,17 @@ class AnnouncementList extends StatelessWidget {
                 if (strOf(a['body']).isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Text(strOf(a['body']), style: context.text.footnote.copyWith(color: k.fg2, height: 1.5)),
+                ],
+                if (reportMaster != null) ...[
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: KTextButton(
+                      label: t('app.moderation.report'),
+                      color: k.fg3,
+                      onPressed: () => showReportSheet(context, masterId: reportMaster!, announcementId: intOf(a['id'])),
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -1049,7 +1064,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
             _ => [
               Hint(t('social.subs.detail.newsHint', {'name': s.masterName})),
               const SizedBox(height: 8),
-              AnnouncementList(items: d.announcements, empty: t('social.subs.detail.noNews')),
+              AnnouncementList(items: d.announcements, empty: t('social.subs.detail.noNews'), reportMaster: s.masterId),
             ],
           },
           const SizedBox(height: 12),

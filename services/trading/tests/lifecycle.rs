@@ -439,3 +439,81 @@ async fn closure_queue_four_eyes_reopen_and_jobs() {
         assert_eq!(serde_json::to_value(&replayed[&l]).unwrap(), snapshot(&hub, l).await, "replay diverged for {l}");
     }
 }
+
+#[tokio::test]
+async fn reported_and_blocked_masters() {
+    use trading::api::{social, social_admin, social_moderation as moderation};
+    let Some((mut st, _quotes, pool)) = setup("moderation").await else { return };
+    let tenant = ctx(&st).await.tenant.tenant_id;
+    let master = |user: i64, login: i64, nick: &'static str, invite: Option<&'static str>| {
+        sqlx::query_scalar::<_, i64>("INSERT INTO social_masters (tenant_id, user_id, login, nickname, strategy, description, program, perf_fee_pct, fee_period, status, invite_only, invite_code, approved_at) VALUES ($1,$2,$3,$4,'Trend','Guaranteed profit','copy',20,'monthly','approved',$5,$6, now()) RETURNING id")
+            .bind(tenant).bind(user).bind(login).bind(nick).bind(invite.is_some()).bind(invite)
+    };
+    let a = master(900, 90_000_001, "Alpha", None).fetch_one(&pool).await.unwrap();
+    let own = master(USER, 90_000_002, "Mine", None).fetch_one(&pool).await.unwrap();
+    let private = master(901, 90_000_003, "Private", Some("SECRET99")).fetch_one(&pool).await.unwrap();
+    let ann: i64 = sqlx::query_scalar("INSERT INTO social_announcements (tenant_id, master_id, title, body) VALUES ($1,$2,'Join now','Send me money') RETURNING id").bind(tenant).bind(a).fetch_one(&pool).await.unwrap();
+    // the masters were inserted behind the service's back: load them
+    st.social = trading::social::Social::new(pool.clone(), st.hub.clone(), trading::social::wallet::WalletClient::new("", ""), st.logins.clone()).await.unwrap();
+
+    let board = |st: AppState, h: HeaderMap| async move {
+        let r = social::leaderboard(State(st.clone()), ctx(&st).await, h, q()).await.unwrap();
+        r.0["items"].as_array().unwrap().iter().map(|m| m["id"].as_i64().unwrap()).collect::<Vec<_>>()
+    };
+    let mut other = HeaderMap::new();
+    other.insert("x-aetherismarkets-user-id", "77".parse().unwrap());
+
+    // block: gone from this client's board only; the profile says so; unblock brings it back
+    assert!(board(st.clone(), headers()).await.contains(&a));
+    moderation::block(State(st.clone()), ctx(&st).await, headers(), Path(a), body(json!({"blocked": true}))).await.unwrap();
+    moderation::block(State(st.clone()), ctx(&st).await, headers(), Path(a), body(json!({"blocked": true}))).await.unwrap();
+    assert!(!board(st.clone(), headers()).await.contains(&a));
+    assert!(board(st.clone(), other.clone()).await.contains(&a) && board(st.clone(), HeaderMap::new()).await.contains(&a));
+    let p = social::master_profile(State(st.clone()), ctx(&st).await, headers(), Path(a), q()).await.unwrap().0;
+    assert_eq!(p["blocked"], true);
+    let l = moderation::blocks(State(st.clone()), ctx(&st).await, headers()).await.unwrap().0;
+    assert_eq!((l["items"].as_array().unwrap().len(), l["items"][0]["nickname"].as_str()), (1, Some("Alpha")));
+    moderation::block(State(st.clone()), ctx(&st).await, headers(), Path(a), body(json!({"blocked": false}))).await.unwrap();
+    assert!(board(st.clone(), headers()).await.contains(&a));
+
+    // not one's own profile; an invite-only master needs its code (its name must not leak through the block list)
+    assert_eq!(err_code(moderation::block(State(st.clone()), ctx(&st).await, headers(), Path(own), body(json!({"blocked": true}))).await.unwrap_err()), "own_profile");
+    assert!(moderation::block(State(st.clone()), ctx(&st).await, headers(), Path(private), body(json!({"blocked": true}))).await.is_err());
+    moderation::block(State(st.clone()), ctx(&st).await, headers(), Path(private), body(json!({"blocked": true, "invite": "SECRET99"}))).await.unwrap();
+
+    // report: a known reason, once per item while open
+    assert_eq!(err_code(moderation::report(State(st.clone()), ctx(&st).await, headers(), Path(a), body(json!({"reason": "x"}))).await.unwrap_err()), "field:reason");
+    for _ in 0..2 {
+        moderation::report(State(st.clone()), ctx(&st).await, headers(), Path(a), body(json!({"reason": "misleading", "details": "No one can guarantee"}))).await.unwrap();
+    }
+    moderation::report(State(st.clone()), ctx(&st).await, other.clone(), Path(a), body(json!({"reason": "spam"}))).await.unwrap();
+    moderation::report(State(st.clone()), ctx(&st).await, headers(), Path(a), body(json!({"reason": "abusive", "announcementId": ann}))).await.unwrap();
+    assert!(moderation::report(State(st.clone()), ctx(&st).await, headers(), Path(own), body(json!({"reason": "spam", "announcementId": ann}))).await.is_err(), "another master's announcement");
+
+    let c = ctx(&st).await;
+    let list = moderation::admin_reports(State(st.clone()), staff(&st, c, "1", "admin"), q()).await.unwrap().0;
+    assert_eq!((list["open"].as_i64(), list["items"].as_array().unwrap().len()), (Some(3), 3));
+    let find = |k: Value| list["items"].as_array().unwrap().iter().find(|r| r["announcementId"] == k).unwrap()["id"].as_i64().unwrap();
+    let (on_ann, on_profile) = (find(json!(ann)), find(Value::Null));
+
+    // a viewer can't decide; a note is needed
+    let c = ctx(&st).await;
+    assert_eq!(err_code(moderation::admin_review(State(st.clone()), staff(&st, c, "2", "viewer"), Path(on_ann), body(json!({"decision": "remove", "note": "x"}))).await.unwrap_err()), "forbidden");
+    let c = ctx(&st).await;
+    assert_eq!(err_code(moderation::admin_review(State(st.clone()), staff(&st, c, "1", "admin"), Path(on_ann), body(json!({"decision": "remove"}))).await.unwrap_err()), "field:note");
+
+    // taking the announcement down, then the profile text (both open profile reports close together)
+    let c = ctx(&st).await;
+    moderation::admin_review(State(st.clone()), staff(&st, c, "1", "admin"), Path(on_ann), body(json!({"decision": "remove", "note": "scam"}))).await.unwrap();
+    assert!(sqlx::query_scalar::<_, bool>("SELECT removed_at IS NOT NULL FROM social_announcements WHERE id = $1").bind(ann).fetch_one(&pool).await.unwrap());
+    let c = ctx(&st).await;
+    let r = moderation::admin_review(State(st.clone()), staff(&st, c, "1", "admin"), Path(on_profile), body(json!({"decision": "remove", "note": "false claim"}))).await.unwrap().0;
+    assert_eq!(r["closed"], 2);
+    assert!(!board(st.clone(), other).await.contains(&a));
+    let c = ctx(&st).await;
+    let m = social_admin::masters(State(st.clone()), staff(&st, c, "1", "admin"), q()).await.unwrap().0;
+    let m = m["items"].as_array().unwrap().iter().find(|m| m["id"] == a).unwrap().clone();
+    assert_eq!((m["hidden"].as_bool(), m["description"].as_str()), (Some(true), Some("")));
+    let c = ctx(&st).await;
+    assert_eq!(err_code(moderation::admin_review(State(st.clone()), staff(&st, c, "1", "admin"), Path(on_profile), body(json!({"decision": "dismiss", "note": "x"}))).await.unwrap_err()), "report_status");
+}

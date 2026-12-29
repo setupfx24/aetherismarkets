@@ -56,7 +56,6 @@ class ChallengeBanners extends ConsumerWidget {
               ? t('prop.banner.failedOn', {'phase': a.phase, 'date': fmtDateTime(t, a.endedAt)})
               : t('prop.banner.failed', {'phase': a.phase}),
           text: t('prop.banner.failedText', {'reason': a.endReason ?? c.failureReason ?? t('prop.banner.ruleBreached')}),
-          action: KButton(label: t('prop.banner.startNew'), variant: KButtonVariant.surface, size: KButtonSize.sm, onPressed: () => context.go('/prop')),
         ),
       if (a.status == 'passed')
         PropBanner(

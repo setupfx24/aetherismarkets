@@ -16,6 +16,7 @@ import 'widgets/bits.dart';
 import 'widgets/compare_sheet.dart';
 import 'widgets/follow_sheet.dart';
 import 'widgets/invest_sheet.dart';
+import 'widgets/moderation.dart';
 
 const List<String> _periods = ['1m', '3m', '1y', 'all'];
 const Map<String, String> _periodKey = {'1m': 'social.lb.period.1m', '3m': 'social.lb.period.3m', '1y': 'social.lb.period.1y', 'all': 'common.all'};
@@ -200,6 +201,8 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
           children: [
             KButton(label: t('social.mySubscriptions'), icon: LucideIcons.repeat, variant: KButtonVariant.surface, onPressed: () => context.go('/social/copy')),
             KButton(label: t('social.becomeMaster'), icon: LucideIcons.crown, onPressed: () => context.go('/social/master')),
+            if (ref.watch(blockedMastersProvider).value?.isNotEmpty ?? false)
+              KButton(label: t('app.moderation.blockedTitle'), icon: LucideIcons.ban, variant: KButtonVariant.surface, onPressed: () => showBlockedSheet(context)),
           ],
         ),
         const SizedBox(height: 18),

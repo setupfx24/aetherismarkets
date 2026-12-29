@@ -708,13 +708,6 @@ final propCertificatesProvider = FutureProvider.autoDispose<List<Certificate>>((
   return [for (final c in _l(j['certificates'])) Certificate.fromJson(c)];
 });
 
-/// POST challenges {planId, size, idempotencyKey}: buys a challenge from the USDT wallet. Never retried on its own; a
-/// retry by the client reuses the same key, so the fee is never charged twice.
-Future<PurchaseResult> buyChallenge(ApiClient api, {required String planId, required double size, required String key}) async {
-  final j = await api.post<Map<String, dynamic>>('prop/challenges', body: {'planId': planId, 'size': size, 'idempotencyKey': key});
-  return PurchaseResult.fromJson(j);
-}
-
 /// POST challenges/{id}/payouts: requests the payout of the current quote.
 Future<Payout> requestPayout(ApiClient api, int challengeId) async {
   final j = await api.post<Map<String, dynamic>>('prop/challenges/$challengeId/payouts', body: const <String, dynamic>{});

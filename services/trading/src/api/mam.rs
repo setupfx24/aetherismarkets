@@ -66,9 +66,10 @@ async fn track(st: &AppState, master: i64) -> Value {
 /* Client Area: programmes and links                                   */
 /* ------------------------------------------------------------------ */
 
-pub async fn managers(State(st): State<AppState>, ctx: Ctx) -> ApiResult<Json<Value>> {
+pub async fn managers(State(st): State<AppState>, ctx: Ctx, h: HeaderMap) -> ApiResult<Json<Value>> {
     let tenant = ctx.tenant.tenant_id;
-    let list = st.social.managers_where(|m| m.tenant_id == tenant && m.status == "active");
+    let blocked = super::social_moderation::blocked(&st, tenant, user(&h).ok()).await?;
+    let list = st.social.managers_where(|m| m.tenant_id == tenant && m.status == "active" && !blocked.contains(&m.master_id));
     let visible: Vec<Manager> = {
         let reg = st.social.reg.read().unwrap();
         list.into_iter().filter(|m| reg.masters.get(&m.master_id).is_some_and(|x| x.status == "approved" && !x.hidden && !x.frozen)).collect()

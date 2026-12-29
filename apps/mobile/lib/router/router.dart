@@ -292,6 +292,9 @@ final routerProvider = Provider<GoRouter>((ref) {
               ...stakingRoutes,
               // gated in live builds (apps/crm/lib/live.ts): old links open the Academy, never an empty page
               GoRoute(path: '/academy/coach', redirect: (_, _) => '/academy'),
+              // nothing is sold in the app (lib/shell/nav.dart)
+              GoRoute(path: '/prop', redirect: (_, _) => '/prop/mine'),
+              GoRoute(path: '/developer/marketplace', redirect: (_, _) => '/developer'),
             ],
           ),
         ],

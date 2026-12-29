@@ -130,8 +130,12 @@ class MasterProfile {
       trades = [for (final t in listOf(j['trades'])) ProfileTrade(t)],
       symbols = [for (final s in listOf(j['symbols'])) (symbol: strOf(s['symbol']), trades: intOf(s['trades']), share: numOf(s['share']))],
       tradeDelayMinutes = intOf(j['tradeDelayMinutes']),
+      blocked = j['blocked'] == true,
       terms = mapOf(j['terms']);
   final MasterView master;
+
+  /// This client blocked the master (widgets/moderation.dart).
+  final bool blocked;
   final List<({String day, double index})> equity;
   final List<({String month, double returnPct})> monthly;
   final List<ProfileTrade> trades;
@@ -444,6 +448,11 @@ final investmentsProvider = FutureProvider.autoDispose<({List<InvestmentView> it
   final j = await _get(ref, 'investments');
   return (items: [for (final i in listOf(j['items'])) InvestmentView(i)], requests: [for (final r in listOf(j['requests'])) RequestView(r)]);
 });
+
+/// `GET blocks`: the masters this client blocked.
+final blockedMastersProvider = FutureProvider.autoDispose<List<({int id, String name})>>(
+  (ref) async => [for (final b in listOf((await _get(ref, 'blocks'))['items'])) (id: intOf(b['masterId']), name: strOf(b['nickname']))],
+);
 
 /// `GET master/me`.
 final masterMeProvider = FutureProvider.autoDispose<MasterMe>((ref) async => MasterMe(await _get(ref, 'master/me')));

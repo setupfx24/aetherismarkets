@@ -144,6 +144,7 @@ export const ADMIN_NAV: NavModule[] = [
       { href: "/social/house", label: "House accounts" },
       { href: "/social/applications", label: "Applications" },
       { href: "/social/payouts", label: "Fee payouts" },
+      { href: "/social/reports", label: "Content reports" },
       { href: "/social/marketplace", label: "Marketplace" },
       { href: "/social/api-keys", label: "API keys" },
       { href: "/social/settings", label: "Fee caps" },

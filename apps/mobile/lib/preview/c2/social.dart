@@ -582,7 +582,7 @@ double _ret(_Seed s, String period) => switch (period) {
 };
 
 (int, Object) _leaderboard(Map<String, String> q) {
-  final visible = _seeds.where((s) => !s.inviteOnly).toList();
+  final visible = _seeds.where((s) => !s.inviteOnly && !_s.blocked.contains(s.id)).toList();
   final period = q['period'] ?? '3m';
   final program = q['program'] ?? 'all';
   final risk = q['risk'] ?? 'all';
@@ -684,6 +684,7 @@ List<Map<String, dynamic>> _masterTrades(_Seed s) {
     200,
     {
       'master': _masterView(s),
+      'blocked': _s.blocked.contains(s.id),
       'equity': [
         for (final (d, v) in curve) {'day': _ymd(d), 'equity': _r2(eqEnd * v / endIdx), 'index': v},
       ],
@@ -2059,6 +2060,7 @@ Map<String, dynamic> _ownTerms() => {
 /* ------------------------------------------------------------------ mutable sample state */
 
 class _State {
+  final Set<int> blocked = {};
   final List<Map<String, dynamic>> subs = [
     _sub(
       id: 3001,
@@ -2331,7 +2333,7 @@ class _State {
         {
           'items': [
             for (final f in _fundSeeds)
-              if (f.status != 'closed') _fundView(f),
+              if (f.status != 'closed' && !_s.blocked.contains(f.master)) _fundView(f),
           ],
         },
       );
@@ -2343,6 +2345,16 @@ class _State {
         return (200, {'fund': _fundView(f), 'master': _masterView(_seed(f.master)!), 'navHistory': _navHistory(f), 'rollovers': _rollovers(f)});
       }
       if (n == 3 && c == 'statement') return (200, _statement(f));
+    }
+    if (n == 1 && a == 'blocks') {
+      return (
+        200,
+        {
+          'items': [
+            for (final m in _s.blocked) {'masterId': m, 'nickname': _seed(m)!.nick},
+          ],
+        },
+      );
     }
     if (n == 1 && a == 'investments') {
       return (
@@ -2357,6 +2369,14 @@ class _State {
   }
 
   if (method == 'POST') {
+    if (a == 'masters' && id != null && n == 3) {
+      if (_seed(id) == null) return _notFound();
+      if (c == 'report') return (200, {'status': 'ok'});
+      if (c == 'block') {
+        body['blocked'] == true ? _s.blocked.add(id) : _s.blocked.remove(id);
+        return (200, {'blocked': body['blocked']});
+      }
+    }
     if (n == 1 && a == 'subscriptions') return _follow(body);
     if (a == 'subscriptions' && id != null && n == 3) {
       final sub = _s.subs.where((x) => x['id'] == id).firstOrNull;

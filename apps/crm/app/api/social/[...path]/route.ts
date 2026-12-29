@@ -12,6 +12,8 @@ import { mamGet, mamPatch, mamPost } from "@/lib/mam-bff";
 //   GET   leaderboard?period&program&sort&risk&minDays&maxDd&maxFee&minFollowers&openOnly
 //   GET   masters/{id}?invite                 (invite: the private-link code of an invite-only master)
 //   GET   masters/{id}/preview?allocation&equityStop?&maxDdPct?&sizing?&value?&invite?   (A9 risk preview before following)
+//   POST  masters/{id}/report                {reason: spam|misleading|abusive|other, details?, announcementId?, invite?}
+//   POST  masters/{id}/block                 {blocked, invite?} · GET blocks (the masters this client blocked)
 //   GET   master/me · master/dashboard
 //   POST  master/apply                        {login, nickname, strategy, description, program, perfFeePct, feePeriod, minAllocation?}
 //   PATCH master/me                           {nickname?, strategy?, description?, perfFeePct?, feePeriod?, minAllocation?,
@@ -43,6 +45,7 @@ const SYMBOL_RE = /^[A-Za-z0-9._#-]{1,24}$/;
 const PERIODS = ["daily", "weekly", "monthly"] as const;
 const PROGRAMS = ["copy", "pamm", "both"] as const;
 const SIZING = ["equity", "allocation", "multiplier", "fixed_lot"] as const;
+const REPORT_REASONS = ["spam", "misleading", "abusive", "other"] as const;
 const DIRECTIONS = ["add", "withdraw"] as const;
 const INVITE_RE = /^[A-Za-z0-9]{4,32}$/;
 /** Query-string number: plain decimal, at most 2 decimals (no exponent, sign or spaces). */
@@ -371,6 +374,11 @@ export async function GET(req: NextRequest, { params }: Ctx) {
     return reply(200, { ...r.data, master: publicMaster(r.data.master) });
   }
 
+  if (n === 1 && a === "blocks") {
+    const r = await socialEngine("/v1/social/blocks", { user, req });
+    return reply(r.status, r.data);
+  }
+
   if (n === 1 && a === "investments") {
     const r = await socialEngine("/v1/social/investments", { user, req });
     return reply(r.status, r.data);
@@ -404,6 +412,21 @@ export async function POST(req: NextRequest, { params }: Ctx) {
       const r = await socialEngine<Obj>("/v1/social/master/apply", { user, req, body: masterBody(body, true) });
       if (r.status !== 200) return reply(r.status, r.data);
       return reply(200, { ...r.data, master: ownMaster(r.data.master) });
+    }
+
+    if (n === 3 && a === "masters" && ID_RE.test(b!) && (c === "report" || c === "block")) {
+      const out: Obj = {};
+      if (c === "report") {
+        out.reason = oneOf(body, "reason", REPORT_REASONS, "a reason", true);
+        put(out, "details", text(body, "details", { max: 1000, label: "the details" }));
+        put(out, "announcementId", num(body, "announcementId", { int: true, min: 1, label: "announcement" }));
+      } else {
+        if (typeof body.blocked !== "boolean") throw new Invalid("Invalid blocked.", "blocked");
+        out.blocked = body.blocked;
+      }
+      if (body.invite !== undefined && body.invite !== null && body.invite !== "") out.invite = inviteCode(body.invite);
+      const r = await socialEngine(`/v1/social/masters/${b}/${c}`, { user, req, body: out });
+      return reply(r.status, r.data);
     }
 
     if (n === 1 && a === "subscriptions") {

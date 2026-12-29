@@ -55,7 +55,6 @@ class _PropMineScreenState extends ConsumerState<PropMineScreen> {
           runSpacing: 8,
           children: [
             KButton(label: t('prop.mine.payouts'), icon: LucideIcons.banknote, variant: KButtonVariant.surface, onPressed: () => context.go('/prop/payouts')),
-            KButton(label: t('prop.mine.newChallenge'), icon: LucideIcons.plus, variant: KButtonVariant.surface, onPressed: () => context.go('/prop')),
           ],
         ),
         const SizedBox(height: 20),
@@ -81,8 +80,7 @@ class _PropMineScreenState extends ConsumerState<PropMineScreen> {
                 child: KEmptyState(
                   art: KIllustrationName.propChallenge,
                   title: t('prop.mine.emptyTitle'),
-                  text: t('prop.mine.emptyText'),
-                  action: KButton(label: t('prop.browseChallenges'), trailingIcon: LucideIcons.target, onPressed: () => context.go('/prop')),
+                  text: t('prop.mine.subtitle'),
                 ),
               );
             }
@@ -117,44 +115,9 @@ class _Selector extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
-        itemCount: list.length + 1,
+        itemCount: list.length,
         separatorBuilder: (_, _) => const SizedBox(width: 12),
         itemBuilder: (context, i) {
-          if (i == list.length) {
-            return KPressable(
-              onTap: () => context.go('/prop'),
-              semanticLabel: t('prop.mine.newChallenge'),
-              child: Container(
-                width: 150,
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: k.fg3.withValues(alpha: 0.35)),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: k.line),
-                      ),
-                      child: Icon(LucideIcons.plus, size: 16, color: k.fg3),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      t('prop.mine.newChallenge'),
-                      textAlign: TextAlign.center,
-                      style: context.text.label.copyWith(color: k.fg3),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }
           final c = list[i];
           final on = c.id == value;
           final a = c.current;

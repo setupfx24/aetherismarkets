@@ -372,6 +372,9 @@ export const MASTER_STATUS: Record<string, { label: string; tone: ChipTone }> = 
   closed: { label: "Closed", tone: "neutral" },
   paid: { label: "Paid", tone: "up" },
   failed: { label: "Failed", tone: "down" },
+  open: { label: "Open", tone: "warn" },
+  removed: { label: "Taken down", tone: "down" },
+  dismissed: { label: "Dismissed", tone: "neutral" },
 };
 
 export function SocialStatus({ status }: { status: string }) {
