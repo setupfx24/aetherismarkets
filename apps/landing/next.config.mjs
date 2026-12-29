@@ -48,6 +48,7 @@ const nextConfig = {
     return [
       { source: '/auth/login', destination: 'https://app.aetherismarkets.com/login', permanent: false },
       { source: '/auth/register', destination: 'https://app.aetherismarkets.com/register', permanent: false },
+      { source: '/company/why-bullza', destination: '/company/why-aetheris', permanent: true },
     ];
   },
   images: {
