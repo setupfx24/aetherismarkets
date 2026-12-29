@@ -33,7 +33,8 @@
     "dashboard.heroTitle": "Trade like a sovereign.",
     "demo.sampleData": "Sample data",
     "demo.exit": "Exit demo",
-    "welcome.title": "Options on forex, made simple."
+    "welcome.title": "All your markets, one app.",
+    "dashboard.heroText": "Multi-asset trading with advanced tools, real-time data and institutional-grade execution."
   },
   "hi": {
     "unlock.title": "Aetheris Markets लॉक है",
@@ -68,7 +69,8 @@
     "dashboard.heroTitle": "एक सम्राट की तरह ट्रेड करें।",
     "demo.sampleData": "सैंपल डेटा",
     "demo.exit": "डेमो से बाहर निकलें",
-    "welcome.title": "फ़ॉरेक्स पर ऑप्शंस, आसान बनाए।"
+    "welcome.title": "आपके सभी मार्केट, एक ऐप में।",
+    "dashboard.heroText": "उन्नत टूल, रीयल-टाइम डेटा और संस्थागत स्तर के एक्ज़ीक्यूशन के साथ मल्टी-एसेट ट्रेडिंग।"
   },
   "ar": {
     "unlock.title": "Aetheris Markets مقفل",
@@ -103,7 +105,8 @@
     "dashboard.heroTitle": "تداول كالملوك.",
     "demo.sampleData": "بيانات تجريبية",
     "demo.exit": "الخروج من النسخة التجريبية",
-    "welcome.title": "خيارات على الفوركس، ببساطة."
+    "welcome.title": "كل أسواقك في تطبيق واحد.",
+    "dashboard.heroText": "تداول متعدد الأصول بأدوات متقدمة وبيانات لحظية وتنفيذ بمستوى مؤسسي."
   },
   "ur": {
     "unlock.title": "Aetheris Markets لاک ہے",
@@ -138,7 +141,8 @@
     "dashboard.heroTitle": "بادشاہ کی طرح ٹریڈ کریں۔",
     "demo.sampleData": "نمونہ ڈیٹا",
     "demo.exit": "ڈیمو سے باہر نکلیں",
-    "welcome.title": "فاریکس پر آپشنز، آسان بنا دیے۔"
+    "welcome.title": "آپ کی تمام مارکیٹس، ایک ایپ میں۔",
+    "dashboard.heroText": "جدید ٹولز، ریئل ٹائم ڈیٹا اور ادارہ جاتی معیار کے ایگزیکیوشن کے ساتھ ملٹی ایسٹ ٹریڈنگ۔"
   },
   "fa": {
     "unlock.title": "Aetheris Markets قفل است",
@@ -173,7 +177,8 @@
     "dashboard.heroTitle": "مثل یک پادشاه معامله کنید.",
     "demo.sampleData": "داده‌های نمونه",
     "demo.exit": "خروج از دمو",
-    "welcome.title": "آپشن‌های فارکس، به سادگی."
+    "welcome.title": "همه بازارهای شما، در یک اپلیکیشن.",
+    "dashboard.heroText": "معاملات چنددارایی با ابزارهای پیشرفته، داده‌های لحظه‌ای و اجرای در سطح نهادی."
   },
   "es": {
     "unlock.title": "Aetheris Markets está bloqueado",
@@ -208,7 +213,8 @@
     "dashboard.heroTitle": "Opera como un soberano.",
     "demo.sampleData": "Datos de muestra",
     "demo.exit": "Salir de la demo",
-    "welcome.title": "Opciones sobre forex, hechas simples."
+    "welcome.title": "Todos sus mercados, en una sola app.",
+    "dashboard.heroText": "Trading multiactivo con herramientas avanzadas, datos en tiempo real y ejecución de nivel institucional."
   },
   "pt": {
     "unlock.title": "O Aetheris Markets está bloqueado",
@@ -243,7 +249,8 @@
     "dashboard.heroTitle": "Negocie como um soberano.",
     "demo.sampleData": "Dados de exemplo",
     "demo.exit": "Sair da demo",
-    "welcome.title": "Opções sobre forex, de forma simples."
+    "welcome.title": "Todos os seus mercados, em um só app.",
+    "dashboard.heroText": "Trading multiativos com ferramentas avançadas, dados em tempo real e execução de nível institucional."
   },
   "fr": {
     "unlock.title": "Aetheris Markets est verrouillé",
@@ -278,7 +285,8 @@
     "dashboard.heroTitle": "Tradez en souverain.",
     "demo.sampleData": "Données d'exemple",
     "demo.exit": "Quitter la démo",
-    "welcome.title": "Les options sur le forex, en toute simplicité."
+    "welcome.title": "Tous vos marchés, une seule application.",
+    "dashboard.heroText": "Trading multi-actifs avec des outils avancés, des données en temps réel et une exécution de niveau institutionnel."
   },
   "de": {
     "unlock.title": "Aetheris Markets ist gesperrt",
@@ -313,7 +321,8 @@
     "dashboard.heroTitle": "Handeln wie ein Souverän.",
     "demo.sampleData": "Beispieldaten",
     "demo.exit": "Demo beenden",
-    "welcome.title": "Optionen auf Forex, ganz einfach."
+    "welcome.title": "Alle Ihre Märkte, eine App.",
+    "dashboard.heroText": "Multi-Asset-Trading mit fortschrittlichen Tools, Echtzeitdaten und Ausführung auf institutionellem Niveau."
   },
   "it": {
     "unlock.title": "Aetheris Markets è bloccato",
@@ -348,7 +357,8 @@
     "dashboard.heroTitle": "Fai trading da sovrano.",
     "demo.sampleData": "Dati di esempio",
     "demo.exit": "Esci dalla demo",
-    "welcome.title": "Opzioni sul forex, in tutta semplicità."
+    "welcome.title": "Tutti i tuoi mercati, in una sola app.",
+    "dashboard.heroText": "Trading multi-asset con strumenti avanzati, dati in tempo reale ed esecuzione di livello istituzionale."
   },
   "ru": {
     "unlock.title": "Aetheris Markets заблокирован",
@@ -383,7 +393,8 @@
     "dashboard.heroTitle": "Торгуйте по-королевски.",
     "demo.sampleData": "Пример данных",
     "demo.exit": "Выйти из демо",
-    "welcome.title": "Опционы на форекс — это просто."
+    "welcome.title": "Все Ваши рынки в одном приложении.",
+    "dashboard.heroText": "Мультиактивный трейдинг с продвинутыми инструментами, данными в реальном времени и исполнением институционального уровня."
   },
   "tr": {
     "unlock.title": "Aetheris Markets kilitli",
@@ -418,7 +429,8 @@
     "dashboard.heroTitle": "Bir hükümdar gibi işlem yapın.",
     "demo.sampleData": "Örnek veriler",
     "demo.exit": "Demodan çık",
-    "welcome.title": "Forex opsiyonları, basitleştirildi."
+    "welcome.title": "Tüm piyasalarınız tek uygulamada.",
+    "dashboard.heroText": "Gelişmiş araçlar, gerçek zamanlı veri ve kurumsal düzeyde emir iletimiyle çoklu varlık alım satımı."
   },
   "id": {
     "unlock.title": "Aetheris Markets terkunci",
@@ -453,7 +465,8 @@
     "dashboard.heroTitle": "Trading layaknya penguasa.",
     "demo.sampleData": "Data contoh",
     "demo.exit": "Keluar dari demo",
-    "welcome.title": "Opsi forex, dibuat sederhana."
+    "welcome.title": "Semua pasar Anda, dalam satu aplikasi.",
+    "dashboard.heroText": "Trading multi-aset dengan alat canggih, data real-time, dan eksekusi berstandar institusional."
   },
   "ms": {
     "unlock.title": "Aetheris Markets dikunci",
@@ -488,7 +501,8 @@
     "dashboard.heroTitle": "Berdagang bak seorang raja.",
     "demo.sampleData": "Data contoh",
     "demo.exit": "Keluar daripada demo",
-    "welcome.title": "Opsyen forex, dipermudah."
+    "welcome.title": "Semua pasaran anda, dalam satu aplikasi.",
+    "dashboard.heroText": "Dagangan pelbagai aset dengan alatan canggih, data masa nyata dan pelaksanaan bertaraf institusi."
   },
   "vi": {
     "unlock.title": "Aetheris Markets đang bị khóa",
@@ -523,7 +537,8 @@
     "dashboard.heroTitle": "Giao dịch như một bậc đế vương.",
     "demo.sampleData": "Dữ liệu mẫu",
     "demo.exit": "Thoát bản demo",
-    "welcome.title": "Quyền chọn ngoại hối, thật đơn giản."
+    "welcome.title": "Mọi thị trường của bạn, trong một ứng dụng.",
+    "dashboard.heroText": "Giao dịch đa tài sản với công cụ nâng cao, dữ liệu thời gian thực và khớp lệnh cấp tổ chức."
   },
   "th": {
     "unlock.title": "Aetheris Markets ถูกล็อกอยู่",
@@ -558,7 +573,8 @@
     "dashboard.heroTitle": "เทรดอย่างผู้ครองบัลลังก์",
     "demo.sampleData": "ข้อมูลตัวอย่าง",
     "demo.exit": "ออกจากเดโม",
-    "welcome.title": "ออปชันฟอเร็กซ์ ง่ายกว่าที่เคย"
+    "welcome.title": "ทุกตลาดของคุณ ในแอปเดียว",
+    "dashboard.heroText": "การเทรดหลายสินทรัพย์ด้วยเครื่องมือขั้นสูง ข้อมูลเรียลไทม์ และการดำเนินการระดับสถาบัน"
   },
   "zh": {
     "unlock.title": "Aetheris Markets 已锁定",
@@ -593,7 +609,8 @@
     "dashboard.heroTitle": "如王者般交易。",
     "demo.sampleData": "示例数据",
     "demo.exit": "退出演示",
-    "welcome.title": "外汇期权，化繁为简。"
+    "welcome.title": "您的所有市场，一个应用尽览。",
+    "dashboard.heroText": "多资产交易，配备先进工具、实时数据和机构级执行。"
   },
   "ja": {
     "unlock.title": "Aetheris Markets はロックされています",
@@ -628,7 +645,8 @@
     "dashboard.heroTitle": "王者のようにトレードを。",
     "demo.sampleData": "サンプルデータ",
     "demo.exit": "デモを終了",
-    "welcome.title": "FXオプションを、もっとシンプルに。"
+    "welcome.title": "すべてのマーケットを、ひとつのアプリで。",
+    "dashboard.heroText": "高度なツール、リアルタイムデータ、機関投資家レベルの約定を備えたマルチアセット取引。"
   },
   "ko": {
     "unlock.title": "Aetheris Markets가 잠겨 있습니다",
@@ -663,7 +681,8 @@
     "dashboard.heroTitle": "군주처럼 트레이딩하세요.",
     "demo.sampleData": "샘플 데이터",
     "demo.exit": "데모 종료",
-    "welcome.title": "외환 옵션, 더 간단하게."
+    "welcome.title": "모든 시장을 하나의 앱에서.",
+    "dashboard.heroText": "고급 도구, 실시간 데이터, 기관급 체결을 갖춘 멀티에셋 트레이딩."
   },
   "bn": {
     "unlock.title": "Aetheris Markets লক করা আছে",
@@ -698,7 +717,8 @@
     "dashboard.heroTitle": "সম্রাটের মতো ট্রেড করুন।",
     "demo.sampleData": "নমুনা ডেটা",
     "demo.exit": "ডেমো থেকে বের হন",
-    "welcome.title": "ফরেক্সে অপশন, সহজ করে।"
+    "welcome.title": "আপনার সব মার্কেট, এক অ্যাপে।",
+    "dashboard.heroText": "উন্নত টুল, রিয়েল-টাইম ডেটা ও প্রাতিষ্ঠানিক মানের এক্সিকিউশনসহ মাল্টি-অ্যাসেট ট্রেডিং।"
   },
   "ta": {
     "unlock.title": "Aetheris Markets பூட்டப்பட்டுள்ளது",
@@ -733,7 +753,8 @@
     "dashboard.heroTitle": "ஒரு அரசரைப் போல வர்த்தகம் செய்யுங்கள்.",
     "demo.sampleData": "மாதிரி தரவு",
     "demo.exit": "டெமோவிலிருந்து வெளியேறு",
-    "welcome.title": "ஃபாரெக்ஸ் ஆப்ஷன்கள், எளிமையாக."
+    "welcome.title": "உங்கள் சந்தைகள் அனைத்தும், ஒரே செயலியில்.",
+    "dashboard.heroText": "மேம்பட்ட கருவிகள், நிகழ்நேர தரவு மற்றும் நிறுவன தர நிறைவேற்றத்துடன் பல சொத்து வர்த்தகம்."
   },
   "sw": {
     "unlock.title": "Aetheris Markets imefungwa",
@@ -768,6 +789,7 @@
     "dashboard.heroTitle": "Fanya biashara kama mfalme.",
     "demo.sampleData": "Data ya mfano",
     "demo.exit": "Toka kwenye demo",
-    "welcome.title": "Chaguo za forex, kwa urahisi."
+    "welcome.title": "Masoko yako yote, katika programu moja.",
+    "dashboard.heroText": "Biashara ya mali nyingi yenye zana za kisasa, data ya wakati halisi na utekelezaji wa kiwango cha kitaasisi."
   }
 }

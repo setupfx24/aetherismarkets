@@ -20,7 +20,7 @@ void main() {
 
     testWidgets('signs in with the email code from the sign-in sheet, then opens the Client Area', (tester) async {
       final c = await pumpApp(tester);
-      expect(find.text('Options on forex, made simple.'), findsOneWidget);
+      expect(find.text('All your markets, one app.'), findsOneWidget);
       expect(find.byType(TextField), findsNothing);
       await openSignIn(tester);
       expect(find.text('Welcome back'), findsOneWidget);

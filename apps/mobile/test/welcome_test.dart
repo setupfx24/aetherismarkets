@@ -16,7 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'helpers/test_app.dart';
 
 void main() {
-  const headline = 'Options on forex, made simple.';
+  const headline = 'All your markets, one app.';
   final welcomePhoto = find.byWidgetPredicate((w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName == 'assets/photos/welcome.jpg');
 
   Future<void> openSignIn(WidgetTester tester) async {

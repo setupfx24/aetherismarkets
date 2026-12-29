@@ -81,6 +81,8 @@ class AppConfig {
       },
     },
     'tenant': {'slug': 'aetherismarkets', 'name': 'Aetheris Markets', 'default': true},
+    // not offered: they stay hidden until the server's own answer says otherwise
+    'modules': {'options': false, 'staking': false},
   });
 
   static AppConfig fromJson(Map<String, dynamic> j) {

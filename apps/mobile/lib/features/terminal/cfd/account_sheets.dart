@@ -370,7 +370,7 @@ class _AddAccountFormState extends ConsumerState<_AddAccountForm> {
           if (_error != null) ...[const SizedBox(height: 10), KFormError(_error)],
           const SizedBox(height: 14),
           KButton(
-            label: _busy ? t('trader.splash.connecting', {'server': _server}) : t('trader.guest.logIn'),
+            label: _busy ? t('trader.splash.connecting', {'server': _server}) : t('desk.top.logIn'),
             size: KButtonSize.lg,
             expand: true,
             loading: _busy,

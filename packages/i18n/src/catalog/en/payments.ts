@@ -189,6 +189,7 @@ const payments = {
   "checkout.statusExpired": "Expired",
   "checkout.statusFailed": "Failed",
   "checkout.statusCancelled": "Cancelled",
+  "checkout.demoOpen": "On your live account, OxaPay's payment page opens here.",
 
   // The deposit entry popup: pick a payment brand, agree to the terms, go to that method.
   "gate.title": "How do you want to deposit?",

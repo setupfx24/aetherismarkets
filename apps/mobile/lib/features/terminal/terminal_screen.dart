@@ -473,7 +473,7 @@ class _Gate extends ConsumerWidget {
                 variant: KButtonVariant.surface,
                 onPressed: () => ref.read(tradeSessionsProvider.notifier).retry(),
               ),
-              KButton(label: t('trader.guest.logInToTrade'), size: KButtonSize.sm, onPressed: () => showAddAccountSheet(context)),
+              KButton(label: t('desk.top.logIn'), size: KButtonSize.sm, onPressed: () => showAddAccountSheet(context)),
             ],
           ),
         ),

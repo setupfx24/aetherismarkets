@@ -164,7 +164,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     },
                   ),
                   const SizedBox(height: 14),
-                  _Pill(label: t('trader.guest.logIn'), bg: ink, fg: inkFg, onTap: _openSignIn),
+                  _Pill(label: t('desk.top.logIn'), bg: ink, fg: inkFg, onTap: _openSignIn),
                   if (registration) ...[
                     const SizedBox(height: 12),
                     _Pill(label: t('trader.guest.openAccount'), bg: ink, fg: inkFg, onTap: () => context.go('/register')),

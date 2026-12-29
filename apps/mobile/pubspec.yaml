@@ -3,7 +3,7 @@ description: "Aetheris Markets: the Client Area and Aetheris Trader as one nativ
 publish_to: 'none'
 
 # versionName+versionCode (sent as X-AetherisMarkets-App-Version, compared with config.minAppVersion)
-version: 1.0.34+36
+version: 1.0.35+37
 
 environment:
   sdk: ^3.13.5
