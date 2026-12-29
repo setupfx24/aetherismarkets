@@ -37,11 +37,11 @@ const POSTS = [
     image: '🎯',
   },
   {
-    title: 'Why Market Data and Liquidity Integration Matters',
+    title: 'Why Market Data Integration Matters',
     category: 'Technology',
     date: 'March 8, 2025',
-    excerpt: 'Connecting reliable price feeds and liquidity is the foundation of any trading platform.',
-    body: `A trading platform is only as good as the data behind it. We integrate market-data feeds, liquidity providers, and bridges so instruments quote accurately and orders route where the operator needs them. These integrations are built in-house rather than resold as a template, which means latency, failover, and instrument coverage can be tuned to each deployment. Payments, KYC/AML, and CRM connect the same way — through integrations we wire in during delivery and keep running after launch.`,
+    excerpt: 'Connecting reliable price feeds is the foundation of any trading platform.',
+    body: `A trading platform is only as good as the data behind it. We integrate market-data feeds, price providers, and bridges so instruments quote accurately and orders route where the operator needs them. These integrations are built in-house rather than resold as a template, which means latency, failover, and instrument coverage can be tuned to each deployment. Payments, KYC/AML, and CRM connect the same way — through integrations we wire in during delivery and keep running after launch.`,
     image: '🥇',
   },
   {
@@ -57,7 +57,7 @@ const POSTS = [
     category: 'Product',
     date: 'March 1, 2025',
     excerpt: 'The back office is where operators manage clients, risk, and reporting day to day.',
-    body: `Behind every trading platform is an admin back office. It is where an operator manages client accounts, sets risk parameters, routes liquidity, handles partner and IB structures, and pulls reporting. We build this alongside the trading terminal so the two stay in sync, and we connect it to the integrations — payments, KYC/AML, CRM — that keep the operation running. Built in-house, delivered white-label, and supported after launch by the same team.`,
+    body: `Behind every trading platform is an admin back office. It is where an operator manages client accounts, sets risk parameters, routes orders, handles partner and IB structures, and pulls reporting. We build this alongside the trading terminal so the two stay in sync, and we connect it to the integrations — payments, KYC/AML, CRM — that keep the operation running. Built in-house, delivered white-label, and supported after launch by the same team.`,
     image: '🛡️',
   },
 ];

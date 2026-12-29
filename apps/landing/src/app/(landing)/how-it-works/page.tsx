@@ -15,7 +15,7 @@ const STEPS = [
   { eyebrow: 'Step', title: 'Book a Demo', body: 'See the platform and tell us what your brokerage needs.' },
   { eyebrow: 'Step', title: 'Scope & Plan', body: 'We agree modules, integrations, branding and a launch timeline.' },
   { eyebrow: 'Step', title: 'Brand & Configure', body: `Your logo, domain and colours across web, mobile and desktop.` },
-  { eyebrow: 'Step', title: 'Wire Integrations', body: 'Payments, KYC/AML, liquidity and CRM connected to your setup.' },
+  { eyebrow: 'Step', title: 'Wire Integrations', body: 'Payments, KYC/AML, market data and CRM connected to your setup.' },
   { eyebrow: 'Step', title: 'Test & Review', body: 'You review the platform end to end before anything goes live.' },
   { eyebrow: 'Step', title: 'Go Live', body: 'We launch on your domain, under your brand — typically in weeks.' },
   { eyebrow: 'Step', title: 'Ongoing Support', body: 'The same team keeps the platform running and evolving after launch.' },

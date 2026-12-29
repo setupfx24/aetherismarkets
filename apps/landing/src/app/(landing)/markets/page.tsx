@@ -107,7 +107,7 @@ const CONDITIONS: { Icon: LucideIcon; title: string; body: string }[] = [
   {
     Icon: Zap,
     title: 'Flexible execution',
-    body: 'Route orders through the execution model you choose, with pricing wired to your liquidity providers.',
+    body: 'Route orders through the execution model you choose, with pricing wired to your price providers.',
   },
 ];
 

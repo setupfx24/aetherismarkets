@@ -84,7 +84,7 @@ export default function ContactPage() {
   const getAutoReply = (text: string) => {
     const t = text.toLowerCase();
     if (t.includes('account') || t.includes('open') || t.includes('demo')) return 'You can book a demo in under 2 minutes from our contact form below. Would you like me to walk you through it?';
-    if (t.includes('deposit') || t.includes('fund') || t.includes('payment')) return 'We wire payment, wallet, KYC/AML and liquidity integrations into the platforms we build. Which providers are you planning to use?';
+    if (t.includes('deposit') || t.includes('fund') || t.includes('payment')) return 'We wire payment, wallet, KYC/AML and market data integrations into the platforms we build. Which providers are you planning to use?';
     if (t.includes('price') || t.includes('cost') || t.includes('fee')) return 'Pricing depends on the modules and integrations you need. Tell us about your setup and we will scope it for you.';
     if (t.includes('platform')) return 'We build web, mobile and desktop terminals, copy trading, prop trading, and IB management tools. Visit the Platforms page to learn more.';
     if (t.includes('hi') || t.includes('hello') || t.includes('hey')) return 'Hello! 👋 How can I help you with your white-label platform today?';

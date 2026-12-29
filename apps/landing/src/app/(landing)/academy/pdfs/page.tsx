@@ -25,7 +25,7 @@ const PDFS: Pdf[] = [
   { id: 'p1', title: 'White-Label Launch Handbook',          description: 'How a branded platform goes from kickoff to live on your domain, step by step.', pages: 42, size: '3.1 MB', category: 'Guides'   },
   { id: 'p2', title: 'Risk & Back-Office Setup Playbook',    description: 'Configuring account groups, leverage tiers, margin and stop-out rules before launch.', pages: 28, size: '1.8 MB', category: 'Guides'   },
   { id: 'p3', title: 'Platform Feature Reference',           description: 'Terminal, charting, order types and watchlists — a reference to what the platform ships.', pages: 56, size: '5.4 MB', category: 'Guides'   },
-  { id: 'p4', title: 'Integrations Field Guide',             description: 'Payments, KYC/AML, liquidity bridges and CRM — how the platform connects to the providers you use.', pages: 78, size: '6.9 MB', category: 'E-books'  },
+  { id: 'p4', title: 'Integrations Field Guide',             description: 'Payments, KYC/AML, market data and CRM — how the platform connects to the providers you use.', pages: 78, size: '6.9 MB', category: 'E-books'  },
   { id: 'p5', title: 'AI & Algorithmic Trading Overview',    description: 'Strategy builder, backtesting and live algo — the modules the platform can offer clients.', pages: 64, size: '4.7 MB', category: 'E-books'  },
   { id: 'p6', title: 'Copy Trading & Managed Accounts',      description: 'How copy trading, MAM and PAMM modules are delivered and run by the operator.', pages: 18, size: '1.2 MB', category: 'Reports'  },
   { id: 'p7', title: 'IB & Partner Management Brief',        description: 'The IB, referral and partner modules the platform ships for operators to run.', pages: 14, size: '0.9 MB', category: 'Reports'  },

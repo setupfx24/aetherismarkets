@@ -49,7 +49,7 @@ export default function WhyUsPage() {
           items={[
             { icon: Shield,     title: 'Built In-House',        body: 'Every platform is engineered by our own team since 2010 — not a resold template you have to grow out of.' },
             { icon: Lock,       title: 'Your Brand, Your Domain', body: 'Everything ships white-label: your name, your branding, your domain, top to bottom.' },
-            { icon: TrendingUp, title: 'Admin & Risk Controls', body: 'A full back office with CRM, risk controls, liquidity routing and reporting for your team.' },
+            { icon: TrendingUp, title: 'Admin & Risk Controls', body: 'A full back office with CRM, risk controls, order routing and reporting for your team.' },
             { icon: Zap,        title: 'Fast, Reliable Engine', body: 'A high-performance matching and pricing engine that stays responsive through volatile sessions.' },
             { icon: Award,      title: 'Supported After Launch', body: 'The same team that builds your platform supports it after go-live — by live chat, email and phone.' },
             { icon: Users,      title: 'Clear Scope & Pricing', body: 'Scope, timeline and pricing agreed up front. No hidden fees, no surprises.' },

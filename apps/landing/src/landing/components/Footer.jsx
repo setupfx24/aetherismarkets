@@ -17,7 +17,6 @@ const columns = {
     { name: 'Copy Trading',            path: '/platforms/copy-trading' },
     { name: 'IB Management',           path: '/platforms/ib-management' },
     { name: 'Prop Trading',            path: '/platforms/prop-trading' },
-    { name: 'Liquidity',               path: 'https://liquidity.aetherismarkets.com', external: true },
   ],
   'Back Office': [
     { name: 'Admin & Back Office', path: '/platforms/super-admin' },

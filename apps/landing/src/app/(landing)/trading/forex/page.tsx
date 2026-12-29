@@ -126,7 +126,7 @@ export default function ForexPage() {
             {
               icon: DollarSign,
               title: 'Configurable Spreads',
-              body: 'Set spreads on major pairs with transparent pricing wired to your own liquidity providers.',
+              body: 'Set spreads on major pairs with transparent pricing wired to your own price providers.',
             },
             {
               icon: Lock,

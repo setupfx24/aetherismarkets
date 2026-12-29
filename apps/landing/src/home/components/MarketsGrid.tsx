@@ -33,7 +33,7 @@ function Toggle({ on = true }: { on?: boolean }) {
   );
 }
 
-/** Liquidity routing: hybrid mode, decided per order. */
+/** Order routing: hybrid mode, decided per order. */
 function RoutingPanel() {
   const rows = [
     { s: 'EURUSD', side: 'Buy', v: '1.00', b: 'A-book' },
@@ -260,7 +260,7 @@ export function MarketsGrid() {
             Everything a trading business <span className="mk-accent-text">runs on</span>
           </h2>
           <p className="ae-sub max-w-[56ch]">
-            Liquidity routing, managed accounts and copy trading — all administered from one back office, all shipped white-label under your brand.
+            Order routing, managed accounts and copy trading — all administered from one back office, all shipped white-label under your brand.
           </p>
           <Link href="/platforms/web" className="mk-link">
             Explore platforms <ChevronRight size={16} />

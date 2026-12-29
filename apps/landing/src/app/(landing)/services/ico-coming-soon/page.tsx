@@ -102,7 +102,7 @@ export default function IcoComingSoonPage() {
             { icon: Gem,         title: 'Strategic-Round Pricing', body: 'Offer strategic-round pricing to selected clients — below public-sale rates, with vesting to align incentives.' },
             { icon: ShieldCheck, title: 'Audit Requirements',   body: 'Enforce listing rules — a clean contract audit and a published bug-bounty programme — before a project goes live.' },
             { icon: Lock,        title: 'Vesting Transparency', body: 'Vesting schedules are published on-chain, so every team and investor unlock is visible before anyone commits.' },
-            { icon: Layers,      title: 'Secondary Liquidity',  body: 'Tokens settle to investor wallets — tradable on any DEX from the moment vesting unlocks.' },
+            { icon: Layers,      title: 'Secondary Trading',    body: 'Tokens settle to investor wallets — tradable on any DEX from the moment vesting unlocks.' },
           ]}
         />
       </Section>

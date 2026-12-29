@@ -43,7 +43,7 @@ const GETTING_STARTED: FaqItem[] = [
           {[
             'Web, mobile and desktop terminals',
             'Admin back office, CRM and reporting',
-            'Risk controls and liquidity routing',
+            'Risk controls and order routing',
             'Payments, KYC/AML and CRM integrations',
           ].map((item) => (
             <li key={item} className="flex items-start gap-3">
@@ -68,7 +68,7 @@ const GETTING_STARTED: FaqItem[] = [
             'Book a demo — see the platform and tell us what your brokerage needs.',
             'Scope & plan — agree modules, integrations, branding and a launch timeline.',
             'Brand & configure — your logo, domain and colours across every screen.',
-            'Wire integrations — payments, KYC/AML, liquidity and CRM connected to your setup.',
+            'Wire integrations — payments, KYC/AML, market data and CRM connected to your setup.',
             'Test & review — you review the platform end to end before go-live.',
             'Go live — we launch on your domain, under your brand.',
             'Ongoing support — the same team keeps it running after launch.',
@@ -100,7 +100,7 @@ const FUNDING: FaqItem[] = [
         <p className="mt-3">Common integrations include:</p>
         <p className="mt-1">
           Card and bank-transfer processors · Cryptocurrency wallets (BTC, ETH, USDT, USDC) · KYC/AML
-          providers · CRM and liquidity bridges.
+          providers · CRM and trading bridges.
         </p>
         <p className="mt-3">
           The exact providers depend on your licence and jurisdiction. We wire in the integrations you
@@ -114,7 +114,7 @@ const FUNDING: FaqItem[] = [
     a: (
       <>
         <p>
-          Yes. We can integrate the payment, KYC, liquidity and CRM providers you already use, or
+          Yes. We can integrate the payment, KYC, market data and CRM providers you already use, or
           recommend ones that fit your setup.
         </p>
         <p className="mt-3">
@@ -129,7 +129,7 @@ const FUNDING: FaqItem[] = [
       <>
         <p>
           {BRAND_NAME} builds a full back office into your platform: client CRM, KYC/AML workflows,
-          risk controls, liquidity routing, reporting and partner management — everything your team
+          risk controls, order routing, reporting and partner management — everything your team
           needs to run the brokerage.
         </p>
       </>

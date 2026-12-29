@@ -81,7 +81,7 @@ const FEATURE_TABS: { label: string; lead: string; points: string[]; image: stri
 
 /* ── Trading conditions (reference's "integration options" accordion) ── */
 const CONDITIONS = [
-  { q: 'Spreads and commission', a: 'Spreads and commission are configured per account tier by the operator and shown on the order ticket before the client confirms. The platform wires pricing to your liquidity providers with no forced markup.' },
+  { q: 'Spreads and commission', a: 'Spreads and commission are configured per account tier by the operator and shown on the order ticket before the client confirms. The platform wires pricing to your price providers with no forced markup.' },
   { q: 'Leverage and margin',    a: 'Leverage limits are set by the operator per account tier and instrument. Required margin is calculated per position and shown before the client confirms. Higher leverage increases both potential gains and potential losses for the end client.' },
   { q: 'Execution',              a: 'The platform supports the execution models you choose, with orders filled against your configured pricing. Pending orders, stop-loss and take-profit levels are held server-side so they stay active whether or not the client is signed in.' },
   { q: 'Market hours',           a: 'Forex can be quoted 24 hours a day, five days a week. Indices, metals and digital assets follow their own sessions, shown on each instrument in the platform.' },

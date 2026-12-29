@@ -95,7 +95,7 @@ export default function ProAccountPage() {
             {
               icon: Zap,
               title: 'Raw Spreads',
-              body: 'Wire in institutional-grade pricing with raw spreads on major pairs, configured to your liquidity.',
+              body: 'Wire in institutional-grade pricing with raw spreads on major pairs, configured to your price feed.',
             },
           ]}
         />

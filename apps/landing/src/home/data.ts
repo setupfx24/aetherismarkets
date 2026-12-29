@@ -50,7 +50,7 @@ export type NavItem = {
   label: string;
   href: string;
   children?: { label: string; href: string }[];
-  // When true the link points off-site (e.g. the liquidity subdomain) and is
+  // When true the link points off-site and is
   // rendered as a plain <a target="_blank"> instead of a Next <Link>.
   external?: boolean;
 };
@@ -73,7 +73,6 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Admin & Back Office', href: '/platforms/super-admin' },
     ],
   },
-  { label: 'Liquidity', href: 'https://liquidity.aetherismarkets.com', external: true },
   {
     label: 'Solutions',
     href: '/services/market-research',
@@ -148,7 +147,7 @@ export const LIVE_TICKER = [
  * operated by the client under their own brand and licence.
  */
 export const INSTRUMENTS = [
-  { image: '/images/card1.png', title: 'Liquidity Routing',   badge: 'A-book / B-book', body: 'Bridge order flow to your own liquidity providers, or run it internally — configurable per client.', href: '/platforms/web' },
+  { image: '/images/card1.png', title: 'Order Routing',       badge: 'A-book / B-book', body: 'Bridge order flow to your own execution providers, or run it internally — configurable per client.', href: '/platforms/web' },
   { image: '/images/card2.png', title: 'Managed Accounts',    badge: 'MAM / PAMM',      body: 'Unit-based managed-account structures with high-water-mark performance fees, handled by the engine.', href: '/platforms/ib-management' },
   { image: '/images/card3.png', title: 'Copy Trading',        badge: 'Master / follower', body: 'Followers mirror a master account automatically, with performance-fee accounting built in.',      href: '/platforms/copy-trading' },
 ] as const;
@@ -174,7 +173,7 @@ export const PLATFORM_FEATURES = [
   'Web, mobile and desktop terminals under your brand',
   'Admin back office with CRM, risk and reporting',
   'Server-side risk engine: margin, stop-out, SL/TP',
-  'Payments, KYC and liquidity integrations wired in',
+  'Payments, KYC and market data integrations wired in',
 ] as const;
 
 /**
@@ -187,7 +186,7 @@ export const TRADER_PATHS = [
     image: '/images/card-banner1.png',
     links: [
       { label: 'Global trading platform', href: '/platforms/web' },
-      { label: 'Liquidity & back office', href: '/platforms/super-admin' },
+      { label: 'Admin & back office', href: '/platforms/super-admin' },
       { label: 'Copy trading & MAM/PAMM', href: '/platforms/copy-trading' },
       { label: 'Book a demo', href: '/company/contact' },
     ],
@@ -214,7 +213,7 @@ export const WHY_US = [
   { icon: 'Cpu',          title: 'Built in-house',             body: 'We write the engine we sell, so a change you ask for is a change we can actually make.' },
   { icon: 'MonitorSmartphone', title: 'Every surface, one login', body: 'Web, mobile and desktop terminals plus a full admin back office, all on one account model.' },
   { icon: 'ShieldCheck',  title: 'Risk engine included',       body: 'Server-side margin, stop-out and SL/TP handling that keeps working when the browser is closed.' },
-  { icon: 'Briefcase',    title: 'Integrations that fit',      body: 'Payments, KYC, liquidity, CRM and third-party APIs connected to what your business already uses.' },
+  { icon: 'Briefcase',    title: 'Integrations that fit',      body: 'Payments, KYC, market data, CRM and third-party APIs connected to what your business already uses.' },
 ] as const;
 
 /**
@@ -223,7 +222,7 @@ export const WHY_US = [
 export const PLATFORMS = [
   { icon: 'Globe2',    title: 'Global Trading Platform', body: 'Multi-asset terminal for web, mobile and desktop — charting, orders and account management.' },
   { icon: 'Smartphone', title: 'AI & Algo Trading',     body: 'An in-platform strategy builder, backtesting and live algorithmic execution, under your brand.' },
-  { icon: 'Monitor',   title: 'Admin & Back Office',    body: 'CRM, risk controls, liquidity routing and reporting — the console your team runs the business from.' },
+  { icon: 'Monitor',   title: 'Admin & Back Office',    body: 'CRM, risk controls, order routing and reporting — the console your team runs the business from.' },
 ] as const;
 
 export const HOW_IT_WORKS = [
@@ -249,7 +248,7 @@ export const FAQ = [
   },
   {
     q: 'What exactly do you build?',
-    a: 'Complete trading terminals for web, mobile and desktop; an admin back office with CRM, risk and reporting; a server-side risk engine; and the integrations around them — payments, KYC, liquidity routing, copy trading and MAM/PAMM. The whole stack is ours, delivered white-label under your brand.',
+    a: 'Complete trading terminals for web, mobile and desktop; an admin back office with CRM, risk and reporting; a server-side risk engine; and the integrations around them — payments, KYC, order routing, copy trading and MAM/PAMM. The whole stack is ours, delivered white-label under your brand.',
   },
   {
     q: 'How long does a platform take to launch?',
@@ -261,7 +260,7 @@ export const FAQ = [
   },
   {
     q: 'Which integrations do you support?',
-    a: 'Payment gateways, KYC/AML providers, liquidity providers and bridges, CRM systems and third-party APIs. If your business already relies on a particular provider, we connect the platform to it rather than forcing a replacement.',
+    a: 'Payment gateways, KYC/AML providers, market data providers and bridges, CRM systems and third-party APIs. If your business already relies on a particular provider, we connect the platform to it rather than forcing a replacement.',
   },
   {
     q: 'What happens after launch?',

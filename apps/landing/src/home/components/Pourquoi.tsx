@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
-  Activity, ArrowRight, BadgeCheck, CalendarRange, CreditCard, Droplets, Globe, KeyRound, Layers, LayoutDashboard, Lock,
+  Activity, ArrowRight, BadgeCheck, CalendarRange, CreditCard, Globe, KeyRound, Layers, LayoutDashboard, Lock,
   Monitor, Network, Palette, Plug, ScanFace, ShieldCheck, Smartphone, Timer, Users, Waypoints,
   type LucideIcon,
 } from 'lucide-react';
@@ -241,7 +241,7 @@ function IntegrationGrid() {
   const items = [
     { Icon: CreditCard, label: 'Payments' },
     { Icon: ScanFace, label: 'KYC / AML' },
-    { Icon: Droplets, label: 'Liquidity' },
+    { Icon: Activity, label: 'Market data' },
     { Icon: Waypoints, label: 'Bridges' },
     { Icon: Users, label: 'CRM' },
     { Icon: Plug, label: 'APIs' },
