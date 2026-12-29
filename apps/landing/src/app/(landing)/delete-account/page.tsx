@@ -13,8 +13,8 @@ import { BRAND_NAME, BRAND_SUPPORT_EMAIL } from '@/lib/brand';
  * a user requests deletion, what is erased, and what we are legally required
  * to retain (financial/AML records). Linked from the Play Console listing.
  *
- * Restyled onto the shared marketing design system; every line of copy is
- * carried over verbatim from the previous version of this page.
+ * Restyled onto the shared marketing design system. The steps name the real
+ * menu entries of the app and the Client Area: keep them in step.
  */
 
 const SUPPORT_EMAIL = `${BRAND_SUPPORT_EMAIL}`;
@@ -40,6 +40,7 @@ const DELETED = [
 ];
 
 const RETAINED = [
+  'Records of trades, deposits and withdrawals, which record-keeping and anti-money-laundering rules require.',
   'Records of our business dealings with you (such as contracts, invoices, and correspondence) required for tax, accounting, or audit purposes — for the period required by applicable law.',
   'Identity or verification records we are required to keep to meet a legal or regulatory obligation, for the mandated retention period.',
   'Records needed to resolve disputes, prevent fraud, or comply with a legal/regulatory order.',
@@ -85,8 +86,9 @@ export default function DeleteAccountPage() {
                   <span style={{ color: 'var(--mk-text)', fontWeight: 700 }}>
                     In the app / website:
                   </span>{' '}
-                  Go to <span style={{ color: 'var(--mk-text)' }}>Settings → Account → Delete account</span>{' '}
-                  and follow the prompts, or contact our support team from the help menu.
+                  In the app, open <span style={{ color: 'var(--mk-text)' }}>More → Delete my account</span>. On the
+                  website, open <span style={{ color: 'var(--mk-text)' }}>Profile &amp; Security → Security → Your data and account</span>.
+                  Then choose <span style={{ color: 'var(--mk-text)' }}>Request deletion</span>.
                 </span>
               </li>
               <li className="mk-body flex items-start gap-3">
@@ -153,7 +155,7 @@ export default function DeleteAccountPage() {
               <li className="mk-body flex items-start gap-3">
                 <span className="shrink-0 rounded-full" style={{ width: '5px', height: '5px', marginTop: '0.62em', background: 'var(--mk-accent)' }} />
                 <span>
-                  Before deletion, please{' '}
+                  Before deletion, close open positions, withdraw your balance and{' '}
                   <span style={{ color: 'var(--mk-text)' }}>save anything you need</span> from your
                   account. We will contact you if any action is needed.
                 </span>

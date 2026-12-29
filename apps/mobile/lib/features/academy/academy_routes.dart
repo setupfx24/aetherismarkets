@@ -1,5 +1,5 @@
 // The module's screens by web path, wired in lib/router/router.dart (_moduleRoutes). Web paths: /academy, /academy/glossary, /academy/progress; detail /academy/phase/:phase, /academy/phase/:phase/exam, /academy/chapter/:slug.
-// /academy/coach is gated in live builds and stays the router's stub.
+// /academy/coach is gated in live builds and the router sends its links to /academy.
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 

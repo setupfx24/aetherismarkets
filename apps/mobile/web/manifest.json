@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "background_color": "#07070A",
-    "theme_color": "#FF5A1F",
+    "theme_color": "#006466",
     "description": "Aetheris Markets app, development preview",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,

@@ -275,7 +275,7 @@ pub async fn run_one(app: &App, id: i64, trigger: &str, actor: &Actor) -> ApiRes
         let lines = summary_lines(&summary);
         let text = format!("{name}\n{label}, {span} (server time)\n\n{}\n\nThe full report is attached.\n", lines.join("\n"));
         let html = format!(
-            "<div style=\"font-family:Helvetica,Arial,sans-serif;color:#15151a\"><div style=\"height:3px;background:#ff5a1f\"></div><h2 style=\"margin:16px 0 4px\">{}</h2><p style=\"color:#6b6b76;margin:0 0 12px\">{} &middot; {} (server time)</p><table style=\"border-collapse:collapse;font-size:13px\">{}</table><p style=\"color:#6b6b76;font-size:12px\">The full report is attached ({}).</p></div>",
+            "<div style=\"font-family:Helvetica,Arial,sans-serif;color:#15151a\"><div style=\"height:3px;background:#006466\"></div><h2 style=\"margin:16px 0 4px\">{}</h2><p style=\"color:#6b6b76;margin:0 0 12px\">{} &middot; {} (server time)</p><table style=\"border-collapse:collapse;font-size:13px\">{}</table><p style=\"color:#6b6b76;font-size:12px\">The full report is attached ({}).</p></div>",
             html_escape(&name),
             html_escape(label),
             span,

@@ -2,14 +2,14 @@
 // - packages/ui/src/styles.css                 (the Aetheris Markets base palette, light and dark)
 // - apps/crm/app/globals.css                   (Client Area: pastel light by default, washes mixed from the brand)
 // - apps/terminal/app/globals.css              (Aetheris Trader: dark by default, frosted panels)
-// Every tint is mixed from the tenant brand colour (`ember`, #FF5A1F for Aetheris Markets; config.tenant.primary for brokers)
+// Every tint is mixed from the tenant brand colour (`ember`, #006466 for Aetheris Markets; config.tenant.primary for brokers)
 // with the same color-mix(in oklab) maths as the web, so a blue brand gets blue-tinted pastels automatically.
 import 'package:flutter/material.dart';
 
 import 'color_mix.dart';
 
 /// The Aetheris Markets brand defaults (web --k-ember, --k-gold).
-const Color kEmber = Color(0xFFFF5A1F);
+const Color kEmber = Color(0xFF006466);
 const Color kGold = Color(0xFFE9B949);
 
 /// The near-black canvas of the icon and splash.
@@ -143,7 +143,7 @@ class KTokens extends ThemeExtension<KTokens> {
       fg2: const Color(0xFF5F5B6B),
       fg3: const Color(0xFF9893A3),
       ember: ember,
-      ember2: ember == kEmber ? const Color(0xFFFF8A3D) : mixOklab(ember, const Color(0xFFFFFFFF), 0.78),
+      ember2: mixOklab(ember, const Color(0xFFFFFFFF), 0.78),
       emberSoft: _alpha(ember, 0.12),
       onEmber: const Color(0xFFFFFFFF),
       gold: gold,
@@ -208,7 +208,7 @@ class KTokens extends ThemeExtension<KTokens> {
       fg2: const Color(0xFFACA8B8),
       fg3: const Color(0xFF706B7D),
       ember: ember,
-      ember2: ember == kEmber ? const Color(0xFFFF8A3D) : mixOklab(ember, const Color(0xFFFFFFFF), 0.78),
+      ember2: mixOklab(ember, const Color(0xFFFFFFFF), 0.78),
       emberSoft: _alpha(ember, 0.16),
       onEmber: const Color(0xFFFFFFFF),
       gold: gold,
@@ -272,7 +272,7 @@ class KTokens extends ThemeExtension<KTokens> {
       fg2: const Color(0xFFA1A1AA),
       fg3: const Color(0xFF8B8B96),
       ember: ember,
-      ember2: ember == kEmber ? const Color(0xFFFF8A3D) : mixOklab(ember, const Color(0xFFFFFFFF), 0.78),
+      ember2: mixOklab(ember, const Color(0xFFFFFFFF), 0.78),
       emberSoft: _alpha(ember, 0.12),
       onEmber: const Color(0xFFFFFFFF),
       gold: gold,
@@ -334,7 +334,7 @@ class KTokens extends ThemeExtension<KTokens> {
       fg2: const Color(0xFF55555F),
       fg3: const Color(0xFF6B6B75),
       ember: ember,
-      ember2: ember == kEmber ? const Color(0xFFFF8A3D) : mixOklab(ember, const Color(0xFFFFFFFF), 0.78),
+      ember2: mixOklab(ember, const Color(0xFFFFFFFF), 0.78),
       emberSoft: _alpha(ember, 0.12),
       onEmber: const Color(0xFFFFFFFF),
       gold: const Color(0xFFA16207),

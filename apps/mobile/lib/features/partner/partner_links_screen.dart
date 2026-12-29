@@ -505,7 +505,7 @@ class _SnippetCardState extends State<_SnippetCard> {
     final link = widget.link;
     final html = _style == 'link'
         ? '<a href="${_esc(link)}" target="_blank" rel="noopener">${_esc(label)}</a>'
-        : '<a href="${_esc(link)}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#ff5a1f;'
+        : '<a href="${_esc(link)}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#0b8283;'
               'color:#ffffff;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none">${_esc(label)}</a>';
     return KCard(
       child: Column(

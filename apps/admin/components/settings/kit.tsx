@@ -179,7 +179,7 @@ export function ClientOnly({ children, fallback = null }: { children: React.Reac
  */
 export function BrandImg({ src, className, color = "#F5F5F7", ratio }: { src: string; className?: string; color?: string; ratio?: number }) {
   if (src.startsWith("/assets/brand/") && src.endsWith(".svg")) {
-    const r = ratio ?? (src.includes("mark") ? 652 / 460 : 2801 / 559);
+    const r = ratio ?? (src.includes("mark") ? 652 / 460 : 1600 / 223);
     return (
       <span
         role="img"

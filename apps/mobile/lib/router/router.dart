@@ -290,11 +290,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                 if (branchOf(m.key) == 4) ..._moduleRoutes(m.key, screens: {..._c1Screens, ..._c2Screens, ...stakingScreens}),
               ..._c2Routes,
               ...stakingRoutes,
-              // gated in live builds (apps/crm/lib/live.ts), kept reachable for links
-              GoRoute(
-                path: '/academy/coach',
-                pageBuilder: (c, s) => _tab(const StubScreen(path: '/academy/coach'), s),
-              ),
+              // gated in live builds (apps/crm/lib/live.ts): old links open the Academy, never an empty page
+              GoRoute(path: '/academy/coach', redirect: (_, _) => '/academy'),
             ],
           ),
         ],

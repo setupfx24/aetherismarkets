@@ -63,7 +63,7 @@ final Map<String, dynamic> previewConfig = {
     'name': 'Aetheris Markets',
     'default': true,
     'logoUrl': null,
-    'primary': '#ff5a1f',
+    'primary': '#006466',
     'accent': '#e9b949',
     'supportEmail': 'support@aetherismarkets.com',
     'website': 'https://aetherismarkets.com',

@@ -80,7 +80,7 @@ export function LiveClientPage() {
         {/* presence, devices and restrictions (client-controls.tsx); nothing to control on a deleted client */}
         {!u?.deleted && <ClientControlsSection />}
         <Reveal delay={0.05}>
-          <ClientDetailView key={version} id={id} />
+          <ClientDetailView key={version} id={id} onDeleted={changed} />
         </Reveal>
       </div>
     </ClientControlsProvider>

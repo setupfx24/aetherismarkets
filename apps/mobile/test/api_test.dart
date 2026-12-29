@@ -3,10 +3,10 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:aetherismarkets/core/api/api_client.dart';
 import 'package:aetherismarkets/core/api/api_error.dart';
 import 'package:aetherismarkets/i18n/t.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Records the request and answers with a fixed status and body.

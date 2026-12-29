@@ -17,7 +17,6 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:dio/dio.dart';
 import 'package:aetherismarkets/core/api/api_providers.dart';
 import 'package:aetherismarkets/core/theme_controller.dart';
 import 'package:aetherismarkets/features/profile/kyc/kyc_checks.dart';
@@ -32,6 +31,7 @@ import 'package:aetherismarkets/preview/c1/preview_profile.dart';
 import 'package:aetherismarkets/preview/preview_adapter.dart';
 import 'package:aetherismarkets/router/router.dart';
 import 'package:aetherismarkets/ui/ui.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

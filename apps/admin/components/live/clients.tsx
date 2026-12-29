@@ -398,7 +398,7 @@ export function LiveClients() {
           ) : undefined
         }
       >
-        {open && <ClientDetailView id={open.id} compact />}
+        {open && <ClientDetailView id={open.id} compact onDeleted={changed} />}
       </Dialog>
     </div>
   );

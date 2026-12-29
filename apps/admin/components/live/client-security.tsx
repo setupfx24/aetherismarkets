@@ -2,12 +2,16 @@
 
 // Client 360: account closure / data-export requests (D94) and the client's view-only logins (D90), with the
 // staff actions on them. Every action goes through the gateway, which checks the permission and audits it.
+// A client who asks for deletion is told their personal data is erased, so staff finish that request with the Delete
+// client dialog (gateway client_lifecycle.rs), which also completes the request; only closing the sign-in would not do it.
 
 import * as React from "react";
-import { Eye, FileArchive, LogOut, ShieldOff } from "lucide-react";
+import { Eye, FileArchive, LogOut, ShieldOff, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Card, CardHeader, Chip, Dialog, Skeleton, type ChipTone } from "@aetherismarkets/ui";
 import { TextArea } from "@/components/config/kit";
+import { DeleteDialog, type ManageResult } from "@/components/clients/manage";
+import { useCan } from "@/components/staff-session";
 import { ErrorState, sendJson, useApi, when } from "./kit";
 
 type ClientRequest = {
@@ -36,7 +40,9 @@ const VSTATUS: Record<Viewer["status"], ChipTone> = { active: "up", expired: "ne
 
 type Act = { r: ClientRequest; to: "in_progress" | "completed" | "rejected" };
 
-export function ClientSecurityCard({ userId, onChanged }: { userId: number; onChanged: () => void }) {
+export function ClientSecurityCard({ userId, name, email, onChanged, onDeleted }: { userId: number; name: string; email: string; onChanged: () => void; onDeleted?: (r: ManageResult) => void }) {
+  const canDelete = useCan("clients.delete");
+  const [deleting, setDeleting] = React.useState(false);
   const sec = useApi<Security>(`/api/admin/users/${userId}/security`);
   const [act, setAct] = React.useState<Act | null>(null);
   const [note, setNote] = React.useState("");
@@ -51,7 +57,7 @@ export function ClientSecurityCard({ userId, onChanged }: { userId: number; onCh
     const r = await sendJson(`/api/admin/requests/${act.r.id}`, { status: act.to, note: note.trim() || undefined });
     setBusy(false);
     if (!r.ok) return toast.error("Couldn't update the request", { description: r.error.message });
-    toast.success(act.to === "completed" && act.r.kind === "closure" ? "Account closed" : "Request updated", { description: "Logged to the audit trail." });
+    toast.success("Request updated", { description: "Logged to the audit trail." });
     setAct(null);
     setNote("");
     sec.reload();
@@ -96,7 +102,7 @@ export function ClientSecurityCard({ userId, onChanged }: { userId: number; onCh
         ) : (
           <>
             <div>
-              <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-fg-3">Closure and data export</div>
+              <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-fg-3">Account deletion and data export</div>
               {d.requests.length === 0 ? (
                 <p className="text-[12.5px] text-fg-3">No requests.</p>
               ) : (
@@ -105,7 +111,7 @@ export function ClientSecurityCard({ userId, onChanged }: { userId: number; onCh
                     <div key={r.id} className="space-y-1.5 px-3 py-2.5 text-[12.5px]" data-testid={`client-request-${r.id}`}>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="flex items-center gap-2 font-medium">
-                          {r.kind === "closure" ? "Account closure" : "Data export"}
+                          {r.kind === "closure" ? "Account deletion" : "Data export"}
                           <Chip size="sm" tone={REQ[r.status].tone} dot>
                             {REQ[r.status].label}
                           </Chip>
@@ -125,9 +131,19 @@ export function ClientSecurityCard({ userId, onChanged }: { userId: number; onCh
                               Start
                             </Button>
                           )}
-                          <Button size="xs" variant="up-outline" onClick={() => setAct({ r, to: "completed" })}>
-                            {r.kind === "closure" ? "Close account" : "Mark export ready"}
-                          </Button>
+                          {r.kind === "closure" ? (
+                            canDelete ? (
+                              <Button size="xs" variant="down-outline" onClick={() => setDeleting(true)}>
+                                <Trash2 /> Delete client
+                              </Button>
+                            ) : (
+                              <span className="self-center text-[11.5px] text-fg-3">An administrator deletes the client.</span>
+                            )
+                          ) : (
+                            <Button size="xs" variant="up-outline" onClick={() => setAct({ r, to: "completed" })}>
+                              Mark export ready
+                            </Button>
+                          )}
                           <Button size="xs" variant="ghost" onClick={() => setAct({ r, to: "rejected" })}>
                             Reject
                           </Button>
@@ -174,18 +190,29 @@ export function ClientSecurityCard({ userId, onChanged }: { userId: number; onCh
         )}
       </div>
 
+      {deleting && (
+        <DeleteDialog
+          client={{ id: userId, name, email }}
+          onClose={() => setDeleting(false)}
+          onDone={(r) => {
+            setDeleting(false);
+            if (onDeleted) return onDeleted(r);
+            sec.reload();
+            onChanged();
+          }}
+        />
+      )}
+
       <Dialog
         open={!!act}
         onOpenChange={(o) => !o && setAct(null)}
-        title={act ? (act.to === "in_progress" ? "Start processing" : act.to === "rejected" ? "Reject request" : act.r.kind === "closure" ? "Close this account" : "Mark the export ready") : ""}
+        title={act ? (act.to === "in_progress" ? "Start processing" : act.to === "rejected" ? "Reject request" : "Mark the export ready") : ""}
         description={
-          act?.to === "completed" && act.r.kind === "closure"
-            ? "The client can no longer sign in; their sessions and view-only logins end now. Records are retained. Close or archive trading accounts and settle the wallet first."
-            : act?.to === "completed"
-              ? "The client can download their personal-data file from the Security page."
-              : act?.to === "rejected"
-                ? "The client sees your note."
-                : "The client sees the request as in progress and can no longer cancel it."
+          act?.to === "completed"
+            ? "The client can download their personal-data file from the Security page."
+            : act?.to === "rejected"
+              ? "The client sees your note."
+              : "The client sees the request as in progress and can no longer cancel it."
         }
         width={480}
         footer={
@@ -193,7 +220,7 @@ export function ClientSecurityCard({ userId, onChanged }: { userId: number; onCh
             <Button size="sm" variant="ghost" onClick={() => setAct(null)}>
               Cancel
             </Button>
-            <Button size="sm" variant={act?.to === "rejected" || (act?.to === "completed" && act.r.kind === "closure") ? "down-outline" : "ember"} disabled={busy || (act?.to === "rejected" && !note.trim())} onClick={() => void process()}>
+            <Button size="sm" variant={act?.to === "rejected" ? "down-outline" : "ember"} disabled={busy || (act?.to === "rejected" && !note.trim())} onClick={() => void process()}>
               {busy ? "Saving…" : "Confirm"}
             </Button>
           </>

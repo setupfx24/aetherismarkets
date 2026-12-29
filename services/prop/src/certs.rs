@@ -164,10 +164,10 @@ pub fn svg(c: &Certificate, verify_base: &str) -> String {
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Inter, Helvetica, Arial, sans-serif">
 <rect width="1200" height="675" fill="#0b0b0d"/>
 <rect x="24" y="24" width="1152" height="627" rx="28" fill="#121215" stroke="#2a2a30"/>
-<rect x="24" y="24" width="1152" height="6" rx="3" fill="#ff5a1f"/>
+<rect x="24" y="24" width="1152" height="6" rx="3" fill="#0b8283"/>
 <text x="80" y="110" font-size="28" font-weight="700" fill="#f5f5f6" letter-spacing="1">AETHERISMARKETS<tspan dx="14" font-size="18" font-weight="400" letter-spacing="0" fill="#9a9aa3">PROP</tspan></text>
 <text x="1120" y="110" text-anchor="end" font-size="16" fill="#9a9aa3">No. {code}</text>
-<text x="80" y="200" font-size="22" fill="#ff8a3d" letter-spacing="3">{headline_upper}</text>
+<text x="80" y="200" font-size="22" fill="#5fc4c5" letter-spacing="3">{headline_upper}</text>
 <text x="80" y="275" font-size="56" font-weight="600" fill="#f5f5f6">{name}</text>
 <text x="80" y="395" font-size="92" font-weight="700" fill="#f5f5f6">{big}</text>
 <text x="80" y="450" font-size="24" fill="#c4c4cc">{sub}</text>

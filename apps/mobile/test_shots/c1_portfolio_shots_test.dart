@@ -4,11 +4,11 @@
 // shots show this module's sample data whatever the other modules' preview answers are.
 import 'dart:convert';
 
-import 'package:dio/dio.dart';
 import 'package:aetherismarkets/app.dart';
 import 'package:aetherismarkets/core/api/api_providers.dart';
 import 'package:aetherismarkets/preview/c1/preview_portfolio.dart';
 import 'package:aetherismarkets/router/router.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

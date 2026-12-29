@@ -913,7 +913,7 @@ class _WorldMapState extends State<WorldMap> with SingleTickerProviderStateMixin
               dot: k.fg3.withValues(alpha: 0.55),
               surface: k.surface,
               fg: k.fg,
-              ember: const Color(0xFFFF5A1F),
+              ember: const Color(0xFF0B8283),
               up: const Color(0xFF22C55E),
               down: const Color(0xFFF04438),
               countStyle: context.text.mono(10, weight: FontWeight.w700, color: k.fg),

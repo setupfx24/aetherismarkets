@@ -11,7 +11,7 @@ import { ClientSecurityCard } from "./client-security";
 import { ClientKycCard } from "@/components/kyc/client-kyc-card";
 import { ClientBalanceCard } from "@/components/clients/balance-card";
 import { ClientTurnoverCard } from "@/components/clients/turnover-card";
-import { ClientStateChips } from "@/components/clients/manage";
+import { ClientStateChips, type ManageResult } from "@/components/clients/manage";
 import type { ClientDetail, Session, SessionsPage } from "./types";
 
 /** UTM source / medium / campaign, landing page, referrer and marketing-email consent. */
@@ -105,7 +105,7 @@ function Section({ title, icon, children, action }: { title: string; icon: React
 }
 
 /** Full client record from the gateway: profile, referral, sessions and activity. `compact` = drawer layout. */
-export function ClientDetailView({ id, compact = false }: { id: number; compact?: boolean }) {
+export function ClientDetailView({ id, compact = false, onDeleted }: { id: number; compact?: boolean; onDeleted?: (r: ManageResult) => void }) {
   const now = useNow();
   const canSessions = useCan("clients.read");
   const canRevoke = useCan("sessions.revoke");
@@ -259,7 +259,7 @@ export function ClientDetailView({ id, compact = false }: { id: number; compact?
           <ClientKycCard userId={u.id} kycStatus={u.kyc_status} />
           {security}
           {sessionsCard}
-          <ClientSecurityCard userId={u.id} onChanged={() => (sessions.reload(), reload())} />
+          <ClientSecurityCard userId={u.id} name={u.name} email={u.email} onChanged={() => (sessions.reload(), reload())} onDeleted={onDeleted} />
           {referral}
           {activity}
         </>
@@ -272,7 +272,7 @@ export function ClientDetailView({ id, compact = false }: { id: number; compact?
           </div>
           <div className="space-y-4 xl:col-span-5">
             {security}
-            <ClientSecurityCard userId={u.id} onChanged={() => (sessions.reload(), reload())} />
+            <ClientSecurityCard userId={u.id} name={u.name} email={u.email} onChanged={() => (sessions.reload(), reload())} onDeleted={onDeleted} />
             <ClientKycCard userId={u.id} kycStatus={u.kyc_status} />
             {referral}
             <ClientBalanceCard userId={u.id} clientName={u.name} />

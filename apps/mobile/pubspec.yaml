@@ -130,9 +130,9 @@ flutter_launcher_icons:
     generate: true
     image_path: assets/brand/icon.png
     background_color: "#07070A"
-    theme_color: "#FF5A1F"
+    theme_color: "#006466"
 
-# dart run flutter_native_splash:create  (the ember mark on the canvas colour, like the icon)
+# dart run flutter_native_splash:create  (the Aetheris mark on the canvas colour, like the icon)
 flutter_native_splash:
   color: "#07070A"
   image: assets/brand/splash.png

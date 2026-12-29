@@ -41,6 +41,8 @@ class SecurityScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t;
     final readOnly = ref.watch(meProvider)?.readOnly ?? false;
+    // More › Delete my account: the request card comes first, not at the end of a long page
+    final deleteFirst = query['request'] == 'closure';
     return KPageScroll(
       onRefresh: () => _refresh(ref),
       children: [
@@ -56,14 +58,14 @@ class SecurityScreen extends ConsumerWidget {
             ),
           ],
         ),
+        if (deleteFirst) ...[const DataRequestsCard(), const SizedBox(height: 16)],
         const ProtectCard(),
         if (!readOnly) ...[const SizedBox(height: 16), const ChangePasswordCard(forgotToastKey: 'security.resetSigningOut')],
         const SizedBox(height: 16),
         const SessionsCard(),
         const SizedBox(height: 16),
         const LoginHistoryCard(),
-        const SizedBox(height: 16),
-        const DataRequestsCard(),
+        if (!deleteFirst) ...[const SizedBox(height: 16), const DataRequestsCard()],
       ],
     );
   }

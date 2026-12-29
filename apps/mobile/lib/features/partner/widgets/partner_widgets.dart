@@ -1040,7 +1040,7 @@ class _CapsuleBarsState extends State<CapsuleBars> {
                               gradient: LinearGradient(
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
-                                colors: i == sel ? const [Color(0xFFFF8A3D), Color(0xFFB8330F)] : [k.surface3, k.surface2],
+                                colors: i == sel ? [k.ember2, k.ember] : [k.surface3, k.surface2],
                               ),
                               boxShadow: i == sel ? [BoxShadow(color: k.ember.withValues(alpha: 0.45), blurRadius: 24, spreadRadius: -8)] : null,
                             ),

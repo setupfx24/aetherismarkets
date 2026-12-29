@@ -1,22 +1,17 @@
 //! The logo as vector paths, parsed from a brand SVG (absolute M / L / C / Z commands with implicit repeats).
-//! The mark (the subpaths left of the wordmark) is drawn in ember, the wordmark in ink.
+//! The mark (the subpaths left of the wordmark) is drawn in the brand colour, the wordmark in ink.
 //!
-//! NOT YET REBRANDED — this still draws the previous (AetherisMarkets) wordmark and is the one place in the repo that does.
-//! The Aetheris Markets artwork is raster-only (no SVG master), and `crate::pdf` writes paths and text but has no image
-//! XObject support, so there is nothing faithful to swap in here. Two ways out, in order of preference:
-//!   1. get an SVG master of the Aetheris Markets wordmark and point `SVG` at it — this file then needs no other change;
-//!   2. teach `crate::pdf` image XObjects (FlateDecode + an SMask for the alpha) and draw the PNG instead.
-//! The old artwork now lives beside this crate rather than in the shared `assets/brand/`, so the web apps no longer
-//! serve it; it stays in the tree only because `include_str!` below resolves it at compile time.
+//! The SVG is traced from the raster master (assets/brand/aetheris-logo-on-light.png, same 1600 x 223 frame) because
+//! `crate::pdf` writes paths and text but no images. It lives beside this crate since `include_str!` needs it at compile time.
 
 use crate::pdf::{A4_H, Page, Rgb};
 
-const SVG: &str = include_str!("../assets/legacy-wordmark.svg");
+const SVG: &str = include_str!("../assets/aetheris-wordmark.svg");
 /// SVG viewBox of the logo.
-const VIEW_W: f64 = 2801.0;
-const VIEW_H: f64 = 559.0;
+const VIEW_W: f64 = 1600.0;
+const VIEW_H: f64 = 223.0;
 /// Subpaths entirely left of this x belong to the mark.
-const MARK_MAX_X: f64 = 660.0;
+const MARK_MAX_X: f64 = 300.0;
 
 #[derive(Clone, Debug)]
 enum Seg {
@@ -124,8 +119,8 @@ mod tests {
     #[test]
     fn logo_has_mark_and_wordmark() {
         let p = super::parse();
-        assert_eq!(p.len(), 10);
+        assert_eq!(p.len(), 20);
         let marks = p.iter().filter(|s| super::max_x(s) < super::MARK_MAX_X).count();
-        assert_eq!(marks, 4);
+        assert_eq!(marks, 2);
     }
 }

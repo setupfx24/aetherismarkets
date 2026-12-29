@@ -1000,7 +1000,7 @@ class SheetLead extends StatelessWidget {
 
 /// The web's chart palette (packages/ui CHART_COLORS).
 const List<Color> kChartColors = [
-  Color(0xFFFF5A1F),
+  Color(0xFF0B8283),
   Color(0xFFE9B949),
   Color(0xFF22C55E),
   Color(0xFF38BDF8),

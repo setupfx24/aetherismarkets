@@ -141,6 +141,9 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
               ),
             ),
             KListRow(leading: const Icon(LucideIcons.settings, size: 19), title: t('shell.preferences'), onTap: () => context.go('/profile/preferences')),
+            // Google Play: the way to delete the account must be easy to find in the app
+            if (me != null && !me.readOnly)
+              KListRow(leading: const Icon(LucideIcons.userX, size: 19), title: t('security.requests.closureTitle'), onTap: () => context.go('/profile/security?request=closure')),
           ],
         ),
         if (Env.preview)

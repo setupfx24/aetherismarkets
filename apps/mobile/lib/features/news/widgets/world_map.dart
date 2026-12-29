@@ -195,7 +195,7 @@ class _MapPainter extends CustomPainter {
       canvas.drawCircle(
         p.at,
         glow,
-        Paint()..shader = ui.Gradient.radial(p.at, glow, [const Color(0xFFFF5A1F).withValues(alpha: 0.55), const Color(0xFFFF5A1F).withValues(alpha: 0)]),
+        Paint()..shader = ui.Gradient.radial(p.at, glow, [const Color(0xFF0B8283).withValues(alpha: 0.55), const Color(0xFF0B8283).withValues(alpha: 0)]),
       );
       canvas.drawCircle(p.at, 11, Paint()..color = surface);
       canvas.drawCircle(

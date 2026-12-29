@@ -8,7 +8,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:aetherismarkets/core/api/api_providers.dart';
 import 'package:aetherismarkets/features/wallet/deposit_screen.dart';
 import 'package:aetherismarkets/features/wallet/manual_api.dart';
@@ -19,6 +18,7 @@ import 'package:aetherismarkets/preview/c1/preview_manual.dart';
 import 'package:aetherismarkets/preview/c1/preview_wallet.dart';
 import 'package:aetherismarkets/router/router.dart';
 import 'package:aetherismarkets/ui/ui.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
