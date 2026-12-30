@@ -10,6 +10,9 @@ import '../env.dart';
 
 Map<String, String> get _query => Env.preview ? Uri.base.queryParameters : const {};
 
+/// Options trading is off in live builds: `--dart-define=AETHERIS_PREVIEW_OPTIONS=false` for store screenshots.
+const bool previewOptions = bool.fromEnvironment('AETHERIS_PREVIEW_OPTIONS', defaultValue: true);
+
 /// Start signed in as the sample client.
 bool get previewSignedIn => const bool.fromEnvironment('AETHERIS_PREVIEW_SIGNED_IN') || _query['signedIn'] == '1';
 
@@ -77,7 +80,7 @@ final Map<String, dynamic> previewConfig = {
     'copy_trading': true,
     'ib': true,
     'news': true,
-    'options': true,
+    'options': previewOptions,
     'pamm': true,
     'prop': true,
     'rewards': true,
@@ -140,7 +143,7 @@ final Map<String, dynamic> previewAccounts = {
     _account(10051123, 'live', 'cent', 'Cent', 254300, 251980.2, cent: true, positions: 1, margin: 12000),
     _account(20017734, 'demo', 'standard', 'Standard', 10000, 10342.75, positions: 2, margin: 640),
     // an Options account (an account trades CFDs or options): Aetheris Trader opens it in options mode
-    _account(20031150, 'demo', 'options', 'Options', 10000, 10000, product: 'options'),
+    if (previewOptions) _account(20031150, 'demo', 'options', 'Options', 10000, 10000, product: 'options'),
   ],
 };
 

@@ -157,6 +157,10 @@ final ModuleScreens _c1Screens = {
   '/support': (s) => SupportScreen(query: s.uri.queryParameters),
 };
 
+/// Every module's screens. All branches of the shell share this one registry, so a module can move to another tab
+/// without losing its pages (test/router_test.dart: no menu entry may open the Coming soon stub).
+final ModuleScreens moduleScreens = {'/': (_) => const DashboardScreen(), ..._c1Screens, ..._c2Screens, ...stakingScreens};
+
 /// Path and query of a location (deep links arrive with a scheme and host).
 String _loc(Uri uri) => '${uri.path.isEmpty ? '/' : uri.path}${uri.hasQuery ? '?${uri.query}' : ''}';
 
@@ -259,14 +263,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: _moduleRoutes(
               'dashboard',
-              screens: {'/': (_) => const DashboardScreen(), ..._c2Screens},
+              screens: moduleScreens,
               extra: [...marketsRoutes, ...newsRoutes, ...calendarRoutes, ...updatesRoutes],
             ),
           ),
           StatefulShellBranch(
             routes: _moduleRoutes(
               'trading',
-              screens: _c1Screens,
+              screens: moduleScreens,
               extra: [
                 GoRoute(
                   path: '/accounts/:login',
@@ -275,8 +279,8 @@ final routerProvider = Provider<GoRouter>((ref) {
               ],
             ),
           ),
-          StatefulShellBranch(routes: _moduleRoutes('wallet', screens: _c1Screens)),
-          StatefulShellBranch(routes: _moduleRoutes('analytics', screens: _c1Screens)),
+          StatefulShellBranch(routes: _moduleRoutes('wallet', screens: moduleScreens)),
+          StatefulShellBranch(routes: _moduleRoutes('analytics', screens: moduleScreens)),
           StatefulShellBranch(
             routes: [
               GoRoute(path: '/more', pageBuilder: (c, s) => _tab(const MoreScreen(), s)),
@@ -287,7 +291,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   builder: (c, s) => GalleryScreen(open: s.uri.queryParameters['open']),
                 ),
               for (final m in kNav)
-                if (branchOf(m.key) == 4) ..._moduleRoutes(m.key, screens: {..._c1Screens, ..._c2Screens, ...stakingScreens}),
+                if (branchOf(m.key) == 4) ..._moduleRoutes(m.key, screens: moduleScreens),
               ..._c2Routes,
               ...stakingRoutes,
               // gated in live builds (apps/crm/lib/live.ts): old links open the Academy, never an empty page

@@ -23,6 +23,11 @@ void main() {
   String? go(AuthState a, String location, {bool maintenance = false, bool update = false, AppConfig? config}) =>
       redirectFor(auth: a, maintenance: maintenance, updateRequired: update, uri: Uri.parse(location), config: config);
 
+  test('every page of the menu has its screen, never the Coming soon stub', () {
+    final paths = {for (final m in kNav) ...{m.href, for (final sub in m.sub) sub.href}};
+    expect(paths.where((p) => !moduleScreens.containsKey(p)), isEmpty);
+  });
+
   test('booting, signed out and locked', () {
     expect(go(const AuthBooting(), '/wallet'), '/boot');
     expect(go(const AuthSignedOut(), '/wallet/deposit?x=1'), '/login?next=%2Fwallet%2Fdeposit%3Fx%3D1');
