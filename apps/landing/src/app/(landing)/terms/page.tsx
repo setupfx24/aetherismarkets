@@ -12,7 +12,7 @@ import { BRAND_NAME, BRAND_SUPPORT_EMAIL } from '@/lib/brand';
  * "terms and condition.pdf" (delivered 2026-06-09). The 14-section
  * structure + numbered clauses match the PDF; only the visual chrome
  * follows the shared marketing design system. No clause has been
- * reworded, reordered, merged or dropped. Clause 4.5 (the app is a demonstration platform) was added on 2026-12-31.
+ * reworded, reordered, merged or dropped.
  */
 
 /* Official PDF links live in the footer "Legal documents" row now —
@@ -53,7 +53,6 @@ const SECTIONS: { h: string; clauses: { n: string; body: string }[] }[] = [
       { n: '4.2', body: `${BRAND_NAME} does not solicit or accept investments, and does not execute, route, or manage trades for end users. Trading platforms built by ${BRAND_NAME} and placed into production are operated by our clients under their own brand, licence, and regulatory obligations.` },
       { n: '4.3', body: 'Nothing on this website or within our materials constitutes an offer, solicitation, or recommendation to buy or sell any financial product or to engage in any trading activity.' },
       { n: '4.4', body: 'Leveraged trading carries a high level of risk. Any references to trading functionality describe capabilities of the software; the availability and operation of that functionality for end users is the sole responsibility of the licensed operator of the platform.' },
-      { n: '4.5', body: `The ${BRAND_NAME} mobile app and web platform are provided to demonstrate our software. Demo accounts use virtual funds, which have no cash value and cannot be withdrawn. Results on a demo account do not indicate future results in real trading.` },
     ],
   },
   {
@@ -146,7 +145,7 @@ export default function TermsPage() {
       />
 
       <Section raised>
-        <LegalDoc toc={TOC} updated="December 2026">
+        <LegalDoc toc={TOC} updated="June 2026">
           {SECTIONS.map(({ h, clauses }) => (
             <LegalSection key={h} id={legalAnchor(h)} heading={h}>
               {clauses.map(({ n, body }) => (

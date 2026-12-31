@@ -40,7 +40,7 @@ const INTRO: PolicySection = {
 const APP_SECTION: PolicySection = {
   h: `The ${BRAND_NAME} App and Platform`,
   lead: [
-    `This section applies to the ${BRAND_NAME} mobile app and the web platform behind it. We provide them to demonstrate our trading platform. The following is what the app collects, and why.`,
+    `This section applies to the ${BRAND_NAME} mobile app and the web platform behind it. The following is what the app collects, and why.`,
   ],
   subs: [
     { title: 'Information you give us in the app', bullets: [
@@ -51,7 +51,7 @@ const APP_SECTION: PolicySection = {
       'Content you publish, such as a strategy provider profile, and reports you make about other users',
     ] },
     { title: 'Information created when you use the app', bullets: [
-      'Trading accounts, orders, positions, balances and transaction history, including those of demo accounts',
+      'Trading accounts, orders, positions, balances and transaction history',
       'A random identifier created for each installation of the app, the phone model, Android version, app version, language and IP address',
       'Sign-in history and active sessions',
     ] },
