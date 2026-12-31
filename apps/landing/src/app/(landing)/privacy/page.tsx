@@ -11,7 +11,8 @@ import { BRAND_NAME, BRAND_SUPPORT_EMAIL } from '@/lib/brand';
  * Section copy is preserved verbatim from the client-supplied PDF
  * "privcy policy.pdf" (delivered 2026-06-09). The 15-section structure
  * is preserved; only the visual chrome follows the shared marketing
- * design system. Nothing has been reworded, reordered or dropped.
+ * design system. Added on 2026-12-31, not from the PDF: APP_SECTION (what the mobile app collects; keep it
+ * in step with the Google Play Data safety form) and the app in the intro's scope.
  */
 
 /**
@@ -32,8 +33,47 @@ const INTRO: PolicySection = {
   h: `Privacy Policy of ${BRAND_NAME}`,
   lead: [
     `At ${BRAND_NAME} ("${BRAND_NAME}", "Company", "we", "our", or "us"), protecting your privacy and personal information is one of our highest priorities. ${BRAND_NAME} is a software development company that builds and licenses trading technology to licensed operators. We are committed to collecting, processing, storing, and protecting personal data responsibly and in accordance with applicable data protection laws and industry best practices.`,
-    `This Privacy Policy explains how we handle the personal information of visitors to our website, prospective clients, and people who contact us or request a demonstration. By accessing our website or engaging with ${BRAND_NAME}, you consent to the collection and processing of your personal information as described in this Privacy Policy.`,
+    `This Privacy Policy explains how we handle the personal information of visitors to our website, prospective clients, people who contact us or request a demonstration, and people who use the ${BRAND_NAME} mobile app and web platform. By accessing our website, using the app or engaging with ${BRAND_NAME}, you consent to the collection and processing of your personal information as described in this Privacy Policy.`,
   ],
+};
+
+const APP_SECTION: PolicySection = {
+  h: `The ${BRAND_NAME} App and Platform`,
+  lead: [
+    `This section applies to the ${BRAND_NAME} mobile app and the web platform behind it. We provide them to demonstrate our trading platform. The following is what the app collects, and why.`,
+  ],
+  subs: [
+    { title: 'Information you give us in the app', bullets: [
+      'Account details: name, email address, password, phone number, country, date of birth and, if you use one, a referral code',
+      'Identity verification, if you choose to complete it: nationality, address, identity document and its number, a selfie, and proof of address',
+      'Payment details, if you make a deposit or withdrawal request: amounts, crypto wallet addresses, transaction references and payment proofs',
+      'Messages, photos and files you send to our support team',
+      'Content you publish, such as a strategy provider profile, and reports you make about other users',
+    ] },
+    { title: 'Information created when you use the app', bullets: [
+      'Trading accounts, orders, positions, balances and transaction history, including those of demo accounts',
+      'A random identifier created for each installation of the app, the phone model, Android version, app version, language and IP address',
+      'Sign-in history and active sessions',
+    ] },
+    { title: 'Why we use it', bullets: [
+      'To create and run your account and provide the features of the app',
+      'To verify identity, prevent fraud and keep accounts secure',
+      'To answer support requests and send service messages',
+      'To send marketing emails, only if you agreed to them; you can opt out at any time',
+    ] },
+    { title: 'Phone permissions', bullets: [
+      'Camera, photos and files: used only when you take or choose a document, photo or file to send us',
+      'Fingerprint or face unlock: handled by your phone; we never receive your biometric data',
+    ] },
+    { title: 'What the app does not do', bullets: [
+      'It shows no third-party advertising and does not use the advertising ID',
+      'It does not collect your location, contacts, call logs, text messages or microphone recordings',
+      'We do not sell your personal information',
+    ] },
+    { title: 'Sharing, security and storage', lead: 'We share app data only as described in section 6, for example with hosting providers, or with a payment provider when you choose to pay through it. Data is encrypted while it travels between the app and our servers, and identity documents are stored encrypted.' },
+    { title: 'Deleting your account', lead: 'You can request deletion in the app under More, Delete my account, or on our Delete Your Account page. Deletion is normally completed within 30 days of a verified request. That page also lists the records the law may require us to keep.' },
+  ],
+  trailing: ['The app is for people aged 18 and over. We do not knowingly collect information from children.'],
 };
 
 const SECTIONS: PolicySection[] = [
@@ -174,6 +214,7 @@ const CONTACT_HEADING = '15. Contact Information';
 
 const TOC = [
   { id: legalAnchor(INTRO.h), label: INTRO.h },
+  { id: legalAnchor(APP_SECTION.h), label: APP_SECTION.h },
   ...SECTIONS.map((s) => ({ id: legalAnchor(s.h), label: s.h })),
   { id: legalAnchor(CONTACT_HEADING), label: CONTACT_HEADING },
 ];
@@ -207,12 +248,12 @@ export default function PrivacyPage() {
       />
 
       <Section raised>
-        <LegalDoc toc={TOC} updated="June 2026">
+        <LegalDoc toc={TOC} updated="December 2026">
           <LegalSection id={legalAnchor(INTRO.h)} heading={INTRO.h}>
             <SectionBody sec={INTRO} />
           </LegalSection>
 
-          {SECTIONS.map((sec) => (
+          {[APP_SECTION, ...SECTIONS].map((sec) => (
             <LegalSection key={sec.h} id={legalAnchor(sec.h)} heading={sec.h}>
               <SectionBody sec={sec} />
             </LegalSection>
